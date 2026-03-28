@@ -1,2 +1,2 @@
-# Proiect-Tehnologii-Web
-Proiect inca nestabilit
+# GaT (Gardening Tutor)
+Să se realizeze o aplicație Web oferind suport pentru invatarea interactiva a conceptelor si activităților specifice gradinaritului. Pentru fiecare (categorie de) concepte/instrumente specifice, se vor pune la dispoziție informații precum semnificația, tipul, sfaturi practice, contextul de utilizare, plus sugestii privind momentul propice realizării unor activități – e.g., însămânțare, irigare etc. Sistemul va monitoriza progresul înregistrat de fiecare utilizator în procesul de învățare, eventual structurata pe niveluri de dificultate. Se va genera, de asemenea, un clasament al celor mai sârguincioși utilizatori, disponibil si ca flux de date RSS.
