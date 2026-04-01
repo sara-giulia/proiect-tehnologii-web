@@ -1,0 +1,6 @@
+CREATE TABLE utilizatori (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    parola VARCHAR(255) NOT NULL,
+    data_inregistrare DATETIME DEFAULT CURRENT_TIMESTAMP
+);
