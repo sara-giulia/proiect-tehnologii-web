@@ -16,7 +16,14 @@ form {
     gap : 10px; /* spatiu intre boxuri */
 }
 
-.formular {
+.inregistrare {
+    background-color: white;
+    padding: 40px; /* spatiu inauntrul div ului intre elemente si margine */
+    border-radius: 12px;   /* colturi */
+    width: 350px;
+}
+
+.login {
     background-color: white;
     padding: 40px; /* spatiu inauntrul div ului intre elemente si margine */
     border-radius: 12px;   /* colturi */
