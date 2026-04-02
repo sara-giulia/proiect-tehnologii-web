@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
+    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/style.css">    
+
 </head>
-<body>
+<body class="homebody">
     <nav>  
         <!--nav e meniu de navigare -->
         <a href="index.php">Gat</a>

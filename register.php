@@ -64,7 +64,7 @@
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/style.css">    
     <title>GaT</title>
 </head>
-<body>
+<body class="registerbody">
     <div class="inregistrare">
     <h1>Înregistrare</h1>
         <form method="POST">

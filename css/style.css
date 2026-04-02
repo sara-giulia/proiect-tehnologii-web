@@ -1,4 +1,4 @@
-body {   
+.loginbody, .registerbody {   
     /* body e toata pagina */
     font-family:Arial, Helvetica, sans-serif;
     background-color: rgb(116, 205, 27);
@@ -8,6 +8,23 @@ body {
     height: 100vh;  /* vh e viewport height si 100 e suta la suta */
     margin: 0; /* spatiu intre body si celelalte elemente */
     flex-direction: column; /*schimba axa principala a flexbox ului in verticala (elementele stau pe verticala) */
+}
+
+.homebody {
+    margin: 0;
+}
+
+nav {
+    background-color: rgb(116, 205, 27);
+    padding: 12px 24px;  /* spatiu intre marginea elementului si continutul lui */
+    display: flex;
+    gap: 20px;
+    justify-content:space-evenly;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
 }
 
 form {

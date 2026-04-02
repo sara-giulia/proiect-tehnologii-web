@@ -46,7 +46,7 @@
     <title>Login</title>
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/style.css">    
 </head>
-<body>
+<body class="loginbody">
     <div class="login">
         <h1>Login</h1>
         <form method="POST" autocomplete="off">
