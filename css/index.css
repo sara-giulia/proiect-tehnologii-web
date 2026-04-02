@@ -1,0 +1,119 @@
+nav {
+    background-color: rgb(116, 205, 27);
+    padding: 24px 24px;  /* spatiu intre marginea elementului si continutul lui */
+    display: flex;
+    gap: 20px;
+    justify-content:space-evenly;
+    align-items: center;
+    position: relative; /* fata de cine e copilul absolut */
+}
+
+body {
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* .corp {
+    width: 80px;
+    height: 60px;
+    background-color: orange;
+    clip-path: polygon(0 10%, 100% 50%, 0 90%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 30px;
+    padding-bottom: 5px;
+}
+
+.logo-text {
+    font-size: 22px;
+    color: #986434;
+    margin-right: 20px;
+    margin-top: 5px;
+}
+
+.frunze {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+}
+
+.frunza1 {
+    width: 3px;
+    background-color: green;
+    height: 12px;
+    transform: rotate(-30deg);
+}
+
+.frunza2 {
+    width: 3px;
+    background-color: green;
+    height: 12px;
+}
+
+.frunza3 {
+    width: 3px;
+    background-color: green;
+    height: 12px;
+    transform: rotate(30deg);
+}
+
+.morcov {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 80px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 22px;
+    font-weight: bold;
+    font-family: Georgia, serif;
+    color: green;
+} */
+
+.categorii {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    text-decoration: none; /* ca sa nu se vada linia de link */
+}
+
+.card img {
+    width: 100%;
+    height: 100%px;
+    transition: transform 0.3s;
+}
+
+.card:hover img {
+    transform: scale(1.02);
+}
+
+.card span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(45, 106, 45, 0.75);
+    color: white;
+    padding: 14px 0;
+    font-size: 20px;
+    font-family: Georgia, serif;
+    text-align: center;
+    width: 80%;
+}
+

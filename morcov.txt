@@ -1,0 +1,79 @@
+<a href="index.php" class="logo">
+            <div class="morcov">
+                <div class="frunze">
+                    <div class="frunza1"></div>
+                    <div class="frunza2"></div>
+                    <div class="frunza3"></div>
+                </div>
+                <div class="corp">
+                    <span class="logo-text">GaT</span>
+                </div>
+            </div>
+        </a>
+        
+
+/* .corp {
+    width: 80px;
+    height: 60px;
+    background-color: orange;
+    clip-path: polygon(0 10%, 100% 50%, 0 90%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 30px;
+    padding-bottom: 5px;
+}
+
+.logo-text {
+    font-size: 22px;
+    color: #986434;
+    margin-right: 20px;
+    margin-top: 5px;
+}
+
+.frunze {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+}
+
+.frunza1 {
+    width: 3px;
+    background-color: green;
+    height: 12px;
+    transform: rotate(-30deg);
+}
+
+.frunza2 {
+    width: 3px;
+    background-color: green;
+    height: 12px;
+}
+
+.frunza3 {
+    width: 3px;
+    background-color: green;
+    height: 12px;
+    transform: rotate(30deg);
+}
+
+.morcov {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 80px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 22px;
+    font-weight: bold;
+    font-family: Georgia, serif;
+    color: green;
+} */
+

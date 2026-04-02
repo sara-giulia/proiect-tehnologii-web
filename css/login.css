@@ -14,19 +14,6 @@
     margin: 0;
 }
 
-nav {
-    background-color: rgb(116, 205, 27);
-    padding: 12px 24px;  /* spatiu intre marginea elementului si continutul lui */
-    display: flex;
-    gap: 20px;
-    justify-content:space-evenly;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-}
-
 form {
     display: flex;
     flex-direction: column;
