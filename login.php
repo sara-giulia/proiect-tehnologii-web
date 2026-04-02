@@ -53,6 +53,7 @@
             <input type="text" name="username" placeholder="Username">
             <input type="password" name="parola" placeholder="Parolă">
             <button type="submit">Autentifică-te</button>
+            <p class="textul-meu">Nu ai cont? <a href="register.php">Înregistrează-te</a></p>
         </form>
     </div>
     

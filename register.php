@@ -47,8 +47,6 @@
 
                 echo "Cont creat cu succes!";   
                 
-                header("Location: login.php");
-                exit();
             }
 
         }
@@ -80,6 +78,7 @@
             <input type="password" name="parola" placeholder="Parolă">
             <input type="password" name="parola_confirmare" placeholder="Confirmare parolă">
             <button type="submit">Creează cont</button>
+            <p class="textul-meu">Ai deja cont? <a href="login.php">Autentifică-te</a></p>
         </form>
     </div>
 
