@@ -56,6 +56,11 @@ nav a:hover {
     font-size: 16px;
 }
 
+.buton:hover {
+    background-color: #c8fc9e;
+    color: black;
+}
+
 html {
     scroll-behavior: smooth;
 }
