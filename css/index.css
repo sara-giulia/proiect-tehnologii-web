@@ -22,6 +22,10 @@ nav a {
     text-decoration: none;
 }
 
+nav a:hover {
+    color: #c8fc9e;
+}
+
 .banner {
     background-image: url('/Proiect-Tehnologii-Web/images/banner.png');
     background-size: cover;
