@@ -1,11 +1,16 @@
 nav {
-    background-color: rgb(116, 205, 27);
-    padding: 24px 24px;  /* spatiu intre marginea elementului si continutul lui */
+    background-color: #2d6a2d;
+    padding: 16px 40px;
     display: flex;
     gap: 20px;
-    justify-content:space-evenly;
+    justify-content: space-evenly;
     align-items: center;
-    position: relative; /* fata de cine e copilul absolut */
+    width: 70%;
+    margin: -30px auto 0;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    margin: -65px auto 0;
 }
 
 body {
@@ -17,74 +22,40 @@ nav a {
     text-decoration: none;
 }
 
-/* .corp {
-    width: 80px;
-    height: 60px;
-    background-color: orange;
-    clip-path: polygon(0 10%, 100% 50%, 0 90%);
+.banner {
+    background-image: url('/Proiect-Tehnologii-Web/images/banner.png');
+    background-size: cover;
+    background-position: center;
+    height: 500px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding-right: 30px;
-    padding-bottom: 5px;
+    padding-left: 60px;
+    margin-bottom: 40px;
+    padding-bottom: 60px;
 }
 
-.logo-text {
-    font-size: 22px;
-    color: #986434;
-    margin-right: 20px;
-    margin-top: 5px;
+.banner-text {
+    background-color: rgba(0, 0, 0, 0.45);
+    padding: 40px 40px;
+    border-radius: 12px;
+    color: white;
 }
 
-.frunze {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    align-items: center;
+.buton {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 28px;
+    background-color: #2d6a2d;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
 }
-
-.frunza1 {
-    width: 3px;
-    background-color: green;
-    height: 12px;
-    transform: rotate(-30deg);
-}
-
-.frunza2 {
-    width: 3px;
-    background-color: green;
-    height: 12px;
-}
-
-.frunza3 {
-    width: 3px;
-    background-color: green;
-    height: 12px;
-    transform: rotate(30deg);
-}
-
-.morcov {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    position: absolute;
-    top: 0;
-    left: 80px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 22px;
-    font-weight: bold;
-    font-family: Georgia, serif;
-    color: green;
-} */
 
 .categorii {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
+    padding-top: 30px;
 }
 
 .card {
