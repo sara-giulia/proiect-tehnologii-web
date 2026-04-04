@@ -27,7 +27,7 @@
             <a href="#">Gardening Tutor</a>
             <a href="#">Lecții</a>
             <a href="#">Grădina mea</a>
-            <a href="#">Clasament</a>
+            <a href="clasament.php">Clasament</a>
              <?php if(isset($_SESSION['user_id'])): ?>
                 <a href="profil.php">Contul meu: <?= $_SESSION['username'] ?></a>
             <?php else: ?>

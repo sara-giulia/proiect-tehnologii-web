@@ -30,8 +30,8 @@
             <p>Puncte: <span><?= $user['puncte'] ?></span></p>
             <a href="#" class="buton-gradina">Grădina mea</a>
             <a href="logout.php" class="buton-logout">Ieșire din cont</a>
+            <a href="rss.php">Abonare RSS</a>
         </div>
     </main>
-    
 </body>
 </html>
