@@ -1,0 +1,37 @@
+<?php
+    session_start();
+    if(!isset($_SESSION['user_id'])) {
+       header("Location: login.php");
+       exit();
+    }
+
+    $conn = mysqli_connect("localhost", "root", "", "gat");
+
+    $stmt = mysqli_prepare($conn, "SELECT * FROM utilizatori WHERE id = ?");
+    $stmt->bind_param("i", $_SESSION['user_id']);
+    $stmt->execute();
+    $rezultat = $stmt->get_result();
+    $user = $rezultat->fetch_assoc();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contul meu</title>
+    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/profil.css"> 
+</head>
+<body>
+    <main>
+        <div class="profil">
+            <h1>Contul meu</h1>
+            <p>Username: <span><?= $user['username'] ?></span></p>
+            <p>Puncte: <span><?= $user['puncte'] ?></span></p>
+            <a href="#" class="buton-gradina">Grădina mea</a>
+            <a href="logout.php" class="buton-logout">Ieșire din cont</a>
+        </div>
+    </main>
+    
+</body>
+</html>

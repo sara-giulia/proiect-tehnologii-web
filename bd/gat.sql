@@ -19,3 +19,4 @@ INSERT INTO categorii (nume, descriere, imagine) VALUES
 ('Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/sol.png'),
 ('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/unelte.png');
 
+ALTER TABLE utilizatori ADD puncte INT DEFAULT 0;

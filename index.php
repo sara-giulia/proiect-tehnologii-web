@@ -29,7 +29,7 @@
             <a href="#">Grădina mea</a>
             <a href="#">Clasament</a>
              <?php if(isset($_SESSION['user_id'])): ?>
-                <a href="#">Contul meu: <?= $_SESSION['username'] ?></a>
+                <a href="profil.php">Contul meu: <?= $_SESSION['username'] ?></a>
             <?php else: ?>
                 <a href="login.php">Intră în cont</a>
             <?php endif; ?>
