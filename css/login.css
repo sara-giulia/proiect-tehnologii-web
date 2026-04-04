@@ -1,7 +1,7 @@
 .loginbody, .registerbody {   
     /* body e toata pagina */
     font-family:Arial, Helvetica, sans-serif;
-    background-color: rgb(116, 205, 27);
+    background-color: #2d6a2d;
     display: flex;   /* pune elementele unul langa altul pe linie */
     justify-content: center; /*pune in centru pe linie */
     align-items: center; /* pune pe mijloc in inaltime */

@@ -43,6 +43,7 @@ nav a:hover {
     padding: 40px 40px;
     border-radius: 12px;
     color: white;
+    font-size: large;
 }
 
 .buton {
@@ -75,6 +76,7 @@ html {
     position: relative;
     width: 100%;
     text-decoration: none; /* ca sa nu se vada linia de link */
+    font-weight: bold;
 }
 
 .card img {
@@ -101,3 +103,6 @@ html {
     width: 80%;
 }
 
+a {
+    font-weight: bold;
+}

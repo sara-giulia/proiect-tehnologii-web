@@ -12,8 +12,8 @@
     <main>
         <div class="banner">
             <div class="banner-text">
-                <h1>Învață grădinăritul pas cu pas</h1>
-                <p>Descoperă tehnici, sfaturi și activități pentru orice nivel</p>
+                <h1>Gardening Tutor</h1>
+                <p>Învață grădinăritul pas cu pas - descoperă tehnici, sfaturi și activități pentru orice nivel.</p>
                 <a href="#categorii" class="buton">Începe acum</a>
             </div>
         </div>
