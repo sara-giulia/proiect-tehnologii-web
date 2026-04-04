@@ -28,6 +28,9 @@
                     $_SESSION['username'] = $user['username'];
 
                     echo "Autentificat cu succes!";
+
+                    header("Location: index.php");
+                    exit();
                 } else{
                     echo "Parolă incorectă!";
                 }

@@ -1,3 +1,7 @@
+<?php
+    session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,14 +22,16 @@
             </div>
         </div>
 
-        <nav>  
-            <!--nav e meniu de navigare -->
-            <!-- a de la anchor pt link -->
+        <nav>
             <a href="#">Gardening Tutor</a>
             <a href="#">Lecții</a>
             <a href="#">Grădina mea</a>
             <a href="#">Clasament</a>
-            <a href="login.php">Intră în cont</a>
+             <?php if(isset($_SESSION['user_id'])): ?>
+                <a href="#">Contul meu: <?= $_SESSION['username'] ?></a>
+            <?php else: ?>
+                <a href="login.php">Intră în cont</a>
+            <?php endif; ?>
         </nav>
 
         <div class="categorii" id="categorii">
