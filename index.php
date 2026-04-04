@@ -1,5 +1,6 @@
 <?php
     session_start();
+    $conn = mysqli_connect("localhost", "root", "", "gat");
 ?>
 
 <!DOCTYPE html>
@@ -35,7 +36,7 @@
         </nav>
 
         <div class="categorii" id="categorii">
-            <a href="#" class="card">
+            <!-- <a href="#" class="card">
                 <img src="images/semanat.png" alt="Semănat">
                 <span>Semănat</span>
             </a>
@@ -54,7 +55,16 @@
             <a href="#" class="card">
                 <img src="images/unelte.png" alt="Unelte">
                 <span>Unelte</span>
-            </a>
+            </a> -->
+            <?php
+            $sql = mysqli_query($conn, "SELECT * FROM categorii");
+            while ($categorie = mysqli_fetch_assoc($sql)) {
+            ?>
+                <a href="#" class="card">
+                    <img src="<?= $categorie['imagine'] ?>" alt="<?= $categorie['nume'] ?>">
+                    <span><?= $categorie['nume'] ?></span>
+                </a>
+            <?php } ?>
         </div>
     </main>
 
