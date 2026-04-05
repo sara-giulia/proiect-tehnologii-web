@@ -26,9 +26,9 @@
         $parola_confirmare = $_POST['parola_confirmare'];
 
         if(empty($username) || empty($parola) || empty($parola_confirmare)){
-            echo "Completează toate câmpurile!";
+            echo '<span style="color: red;">Completează toate câmpurile!</span>';
         } elseif ($parola !== $parola_confirmare){
-            echo "Parolele nu coincid";
+            echo '<span style="color: red;">Parolele nu coincid!</span>';
         } else {
             $check = mysqli_prepare($conn, "SELECT id FROM utilizatori WHERE username = ?");
             $check->bind_param("s", $username);
@@ -36,7 +36,7 @@
             $rezultat = $check->get_result();
             
             if($rezultat->num_rows > 0){
-                echo "Username ul exista deja!";
+                echo '<span style="color: red;">Numele de utilizator exista deja!</span>';
             } else {
                 $parola_criptata = password_hash($parola, PASSWORD_DEFAULT);
                 // PASSWORD_DEFAULT  e ce algoritm pt criptare sa foloseasca
@@ -44,8 +44,12 @@
                 $stmt = mysqli_prepare($conn, "INSERT INTO utilizatori (username, parola) VALUES (?, ?)");
                 $stmt->bind_param("ss", $username, $parola_criptata); // ss e pt ca ambele valori sunt stringuri
                 $stmt->execute();
+                $user_id = mysqli_insert_id($conn); // ia id-ul utilizatorului proaspat creat
+                $stmt = mysqli_prepare($conn, "INSERT INTO utilizatori_normali (id_utilizator) VALUES (?)");
+                $stmt->bind_param("i", $user_id); // i e pt ca e un integer
+                $stmt->execute();
 
-                echo "Cont creat cu succes!";   
+                echo '<span style="color: lime;">Cont creat cu succes!</span>'; 
                 
             }
 

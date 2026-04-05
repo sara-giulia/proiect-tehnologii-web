@@ -2,7 +2,8 @@
     session_start();
     $conn = mysqli_connect("localhost", "root", "", "gat");
 
-    $rezultat = mysqli_query($conn, "SELECT username, puncte FROM utilizatori ORDER BY puncte DESC");
+    $rezultat = mysqli_query($conn, "SELECT username, puncte FROM utilizatori u
+    JOIN utilizatori_normali un ON u.id = un.id_utilizator ORDER BY puncte DESC");
 ?>
 
 <!DOCTYPE html>

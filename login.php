@@ -27,12 +27,12 @@
                     $_SESSION['user_id'] = $user['id'];;
                     $_SESSION['username'] = $user['username'];
 
-                    echo "Autentificat cu succes!";
+                    echo '<span style="color: lime;">Autentificat cu succes!</span>';
 
                     header("Location: index.php");
                     exit();
                 } else{
-                    echo "Parolă incorectă!";
+                    echo '<span style="color: red;">Parolă incorectă!</span>';
                 }
             }
 

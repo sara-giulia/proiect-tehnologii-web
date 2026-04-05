@@ -5,12 +5,63 @@ CREATE TABLE utilizatori (
     data_inregistrare DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Initial doream sa includ si o tabela de tip leaderboard, dar ar fi redudanta, intrucat
+-- se poate realiza lejer cu un query care sa sorteze utilizatorii in functie de punctaj
+CREATE TABLE utilizatori_normali (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_utilizator INT, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
+    puncte INT DEFAULT 0
+);
+
+CREATE TABLE admin (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_utilizator INT, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
+    rank INT DEFAULT 1 -- 1 - admin de baza, 2 - super admin
+);
+
+CREATE TABLE permisiuni (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_admin INT, FOREIGN KEY (id_admin) REFERENCES admin(id),
+    can_manage_users BOOLEAN DEFAULT FALSE, -- are permisiunea de a gestiona utilizatori normali
+    can_manage_content BOOLEAN DEFAULT FALSE, -- poate sterge lectii, adauga lectii noi etc.
+    can_manage_admins BOOLEAN DEFAULT FALSE -- administreaza admini de rang inferior
+);
+
 CREATE TABLE categorii (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nume VARCHAR(100) NOT NULL,
     descriere TEXT,
     imagine VARCHAR(200)
 );
+
+CREATE TABLE lectii (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titlu VARCHAR(128) NOT NULL DEFAULT 'Lectie fara titlu',
+    descriere TEXT DEFAULT 'Adauga descriere',
+    dificultate ENUM('Incepator', 'Intermediar', 'Avansat') NOT NULL DEFAULT 'Incepator',
+    continut TEXT DEFAULT 'Adauga continut',
+    id_categorie INT, FOREIGN KEY (id_categorie) REFERENCES categorii(id),
+    data_publicare DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE progres(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_utilizator INT, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id),
+    id_lectie INT, FOREIGN KEY (id_lectie) REFERENCES lectii(id),
+    scor INT DEFAULT 0,
+    data_ultima_actualizare DATETIME DEFAULT CURRENT_TIMESTAMP, 
+    finalizat BOOLEAN DEFAULT FALSE, 
+
+    -- Progresul este gestionat unic, pentru a evita duplicatele si a mentine o evidenta clara
+    -- a progresului fiecarui utilizator pentru fiecare lectie. 
+
+    UNIQUE(id_utilizator, id_lectie) 
+
+);
+
+
+
 
 INSERT INTO categorii (nume, descriere, imagine) VALUES
 ('Semănat', 'Totul despre semințe și răsaduri', 'images/semanat.png'),
@@ -19,4 +70,3 @@ INSERT INTO categorii (nume, descriere, imagine) VALUES
 ('Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/sol.png'),
 ('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/unelte.png');
 
-ALTER TABLE utilizatori ADD puncte INT DEFAULT 0;
