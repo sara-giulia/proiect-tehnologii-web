@@ -2,7 +2,8 @@
 header("Content-Type: application/rss+xml; charset=UTF-8");
 
 $conn = mysqli_connect("localhost", "root", "", "gat");
-$rezultat = mysqli_query($conn, "SELECT username, puncte FROM utilizatori ORDER BY puncte DESC LIMIT 10");
+$rezultat = mysqli_query($conn, "SELECT username, puncte FROM utilizatori u
+JOIN utilizatori_normali un ON u.id = un.id_utilizator ORDER BY puncte DESC LIMIT 10");
 
 echo '<?xml version="1.0" encoding="UTF-8"?>';
 echo '<rss version="2.0">';

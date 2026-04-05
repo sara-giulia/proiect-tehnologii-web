@@ -7,7 +7,8 @@
 
     $conn = mysqli_connect("localhost", "root", "", "gat");
 
-    $stmt = mysqli_prepare($conn, "SELECT * FROM utilizatori WHERE id = ?");
+    $stmt = mysqli_prepare($conn, "SELECT u.*, un.puncte FROM utilizatori u
+    JOIN utilizatori_normali un ON u.id = un.id_utilizator WHERE u.id = ?");
     $stmt->bind_param("i", $_SESSION['user_id']);
     $stmt->execute();
     $rezultat = $stmt->get_result();
