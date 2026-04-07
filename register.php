@@ -31,7 +31,10 @@
                 $stmt = $conn->prepare("INSERT INTO utilizatori_normali (id_utilizator) VALUES (?)");
                 $stmt->execute([$user_id]);
 
-                echo '<span style="color: lime;">Cont creat cu succes!</span>';
+                $_SESSION['user_id'] = $user['id'];
+                $_SESSION['username'] = $user['username'];
+                header("Location: index.php");
+                exit();
             }
         }
     }
