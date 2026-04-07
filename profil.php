@@ -1,25 +1,25 @@
 <?php
     session_start();
     if(!isset($_SESSION['user_id'])) {
-       header("Location: login.php");
-       exit();
+        header("Location: login.php");
+        exit();
     }
 
-    $conn = mysqli_connect("localhost", "root", "", "gat");
+    try {
+        $conn = new PDO("mysql:host=localhost;dbname=gat;charset=utf8", "root", "");
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    } catch (PDOException $e) {
+        die("Eroare conexiune: " . $e->getMessage());
+    }
+    $stmt = $conn->prepare("SELECT u.*, un.puncte FROM utilizatori u
+        JOIN utilizatori_normali un ON u.id = un.id_utilizator WHERE u.id = ?");
+    $stmt->execute([$_SESSION['user_id']]);
+    $normal_user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    $stmt = mysqli_prepare($conn, "SELECT u.*, un.puncte FROM utilizatori u
-    JOIN utilizatori_normali un ON u.id = un.id_utilizator WHERE u.id = ?");
-    $stmt->bind_param("i", $_SESSION['user_id']);
-    $stmt->execute();
-    $rezultat = $stmt->get_result();
-    $normal_user = $rezultat->fetch_assoc();
-
-    $stmt = mysqli_prepare($conn, "SELECT u.* FROM utilizatori u
-    JOIN admin a ON u.id = a.id_utilizator WHERE u.id = ?");
-    $stmt->bind_param("i", $_SESSION['user_id']);
-    $stmt->execute();
-    $rezultat = $stmt->get_result();
-    $admin = $rezultat->fetch_assoc();
+    $stmt = $conn->prepare("SELECT u.* FROM utilizatori u
+        JOIN admin a ON u.id = a.id_utilizator WHERE u.id = ?");
+    $stmt->execute([$_SESSION['user_id']]);
+    $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if($admin) {
         $user = $admin;
@@ -28,7 +28,6 @@
         $user = $normal_user;
         $isAdmin = false;
     }
-
 ?>
 
 <!DOCTYPE html>

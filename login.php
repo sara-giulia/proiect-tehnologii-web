@@ -1,9 +1,10 @@
 <?php
     session_start();
-    $conn = mysqli_connect("localhost", "root", "", "gat");
-
-    if(!$conn){
-        die ("Eroare la conectare la bd:" . mysqli_connect_error());
+    try {
+        $conn = new PDO("mysql:host=localhost;dbname=gat;charset=utf8", "root", "");
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    } catch (PDOException $e) {
+        die("Eroare conexiune: " . $e->getMessage());
     }
 
     if($_SERVER['REQUEST_METHOD'] == "POST"){
@@ -11,34 +12,26 @@
         $password = $_POST["parola"];
 
         if(empty($username) || empty($password)){
-            echo "Completează toate câmpurile!";
-        } else{
+            echo '<span style="color: red;">Completează toate câmpurile!</span>';
+        } else {
+            $check = $conn->prepare("SELECT * FROM utilizatori WHERE username = ?");
+            $check->execute([$username]);
+            $user = $check->fetch(PDO::FETCH_ASSOC);
 
-            $check = mysqli_prepare($conn, " SELECT * FROM utilizatori WHERE username = ?");
-            $check->bind_param("s", $username);
-            $check->execute();  
-            $rezultat = $check->get_result();
-
-            if($rezultat->num_rows === 0){
-                echo "Nu s-a găsit utilizatorul";
+            if(!$user){
+                echo '<span style="color: red;">Nu s-a găsit utilizatorul!</span>';
             } else {
-                $user = $rezultat->fetch_assoc(); // ia primul rand din query si l transforma intr un array asociativ si poti sa i iei coloanele
                 if(password_verify($password, $user['parola'])){
-                    $_SESSION['user_id'] = $user['id'];;
+                    $_SESSION['user_id'] = $user['id'];
                     $_SESSION['username'] = $user['username'];
-
-                    echo '<span style="color: lime;">Autentificat cu succes!</span>';
-
                     header("Location: index.php");
                     exit();
-                } else{
+                } else {
                     echo '<span style="color: red;">Parolă incorectă!</span>';
                 }
             }
-
         }
     }
-
 ?>
 
 <!DOCTYPE html>

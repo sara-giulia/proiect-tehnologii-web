@@ -1,26 +1,12 @@
 <?php
-    $conn = mysqli_connect("localhost", "root", "", "gat");
-
-    // - mysqli_connect e o functie php care conecteaza la mysql 
-    // - parametri: 
-    //     "localhost" - unde e serverul bd ului 
-    //     "root" - utilizatorul mysql 
-    //     "" - parola (in xamp e goala implicit)
-    //     "gat" - numele bazei de date la care te conectezi
-
-
-    if(!$conn){
-        die("Eroare la conexiunea cu bd:" . mysqli_connect_error()); // . e concatenare
-    }  // die e un fel de exit
+    try {
+        $conn = new PDO("mysql:host=localhost;dbname=gat;charset=utf8", "root", "");
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    } catch (PDOException $e) {
+        die("Eroare conexiune: " . $e->getMessage());
+    }
 
     if($_SERVER['REQUEST_METHOD'] == "POST"){
-        // - $_SERVER e o variabila creata automat de php de fiecare data cand acceseaza cineva o pagina
-        //         si contine informatii despre cererea facuta de browser
-        //         - mai exista si $_SERVER['REQUEST_URI'] si $_SERVER['REMOTE_ADDR']
-        // - $_POST contine tot ce trimite formularul
-        // - in php orice variabila incepe cu $
-        // - $_ inseamna ca e variabila super globala 
-
         $username = $_POST['username'];
         $parola = $_POST['parola'];
         $parola_confirmare = $_POST['parola_confirmare'];
@@ -30,35 +16,26 @@
         } elseif ($parola !== $parola_confirmare){
             echo '<span style="color: red;">Parolele nu coincid!</span>';
         } else {
-            $check = mysqli_prepare($conn, "SELECT id FROM utilizatori WHERE username = ?");
-            $check->bind_param("s", $username);
-            $check->execute();
-            $rezultat = $check->get_result();
+            $check = $conn->prepare("SELECT id FROM utilizatori WHERE username = ?");
+            $check->execute([$username]);
             
-            if($rezultat->num_rows > 0){
+            if($check->fetch()){
                 echo '<span style="color: red;">Numele de utilizator exista deja!</span>';
             } else {
                 $parola_criptata = password_hash($parola, PASSWORD_DEFAULT);
-                // PASSWORD_DEFAULT  e ce algoritm pt criptare sa foloseasca
 
-                $stmt = mysqli_prepare($conn, "INSERT INTO utilizatori (username, parola) VALUES (?, ?)");
-                $stmt->bind_param("ss", $username, $parola_criptata); // ss e pt ca ambele valori sunt stringuri
-                $stmt->execute();
-                $user_id = mysqli_insert_id($conn); // ia id-ul utilizatorului proaspat creat
-                $stmt = mysqli_prepare($conn, "INSERT INTO utilizatori_normali (id_utilizator) VALUES (?)");
-                $stmt->bind_param("i", $user_id); // i e pt ca e un integer
-                $stmt->execute();
+                $stmt = $conn->prepare("INSERT INTO utilizatori (username, parola) VALUES (?, ?)");
+                $stmt->execute([$username, $parola_criptata]);
+                $user_id = $conn->lastInsertId();
 
-                echo '<span style="color: lime;">Cont creat cu succes!</span>'; 
-                
+                $stmt = $conn->prepare("INSERT INTO utilizatori_normali (id_utilizator) VALUES (?)");
+                $stmt->execute([$user_id]);
+
+                echo '<span style="color: lime;">Cont creat cu succes!</span>';
             }
-
         }
     }
-?> 
-<!-- 
-    - tot ce pui in php il vede xampp nu browserul
--->
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -73,12 +50,6 @@
     <h1>Înregistrare</h1>
         <form method="POST">
             <input type="text" name="username" placeholder="Username" autocomplete="off">
-            <!-- 
-                - input creeaza o tabela in care poti scrie
-                - type="text" spune ca e o casuta normala de tip text (daca era type password punea punctulete)
-                - name e numele casutei
-                - placeholder e textul care apare in casuta inainte sa scrii 
-            -->
             <input type="password" name="parola" placeholder="Parolă">
             <input type="password" name="parola_confirmare" placeholder="Confirmare parolă">
             <button type="submit">Creează cont</button>

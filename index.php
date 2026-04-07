@@ -1,6 +1,14 @@
 <?php
     session_start();
-    $conn = mysqli_connect("localhost", "root", "", "gat");
+    try {
+        $conn = new PDO("mysql:host=localhost;dbname=gat;charset=utf8", "root", "");
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    } catch (PDOException $e) {
+        die("Eroare conexiune: " . $e->getMessage());
+    }
+
+    $sql = $conn->query("SELECT * FROM categorii");
+    $categorii = $sql->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -36,35 +44,12 @@
         </nav>
 
         <div class="categorii" id="categorii">
-            <!-- <a href="#" class="card">
-                <img src="images/semanat.png" alt="Semănat">
-                <span>Semănat</span>
-            </a>
-            <a href="#" class="card">
-                <img src="images/irigare.png" alt="Irigare">
-                <span>Irigare</span>
-            </a>
-            <a href="#" class="card">
-                <img src="images/ingrijire.png" alt="Îngrijire">
-                <span>Îngrijire</span>
-            </a>
-            <a href="#" class="card">
-                <img src="images/sol.png" alt="Sol">
-                <span>Sol și îngrășăminte</span>
-            </a>
-            <a href="#" class="card">
-                <img src="images/unelte.png" alt="Unelte">
-                <span>Unelte</span>
-            </a> -->
-            <?php
-            $sql = mysqli_query($conn, "SELECT * FROM categorii");
-            while ($categorie = mysqli_fetch_assoc($sql)) {
-            ?>
+            <?php foreach ($categorii as $categorie): ?>
                 <a href="#" class="card">
                     <img src="<?= $categorie['imagine'] ?>" alt="<?= $categorie['nume'] ?>">
                     <span><?= $categorie['nume'] ?></span>
                 </a>
-            <?php } ?>
+            <?php endforeach; ?>
         </div>
     </main>
 
