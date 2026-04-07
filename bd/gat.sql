@@ -61,9 +61,6 @@ CREATE TABLE progres(
 
 );
 
-
-
-
 INSERT INTO categorii (nume, descriere, imagine) VALUES
 ('Semănat', 'Totul despre semințe și răsaduri', 'images/semanat.png'),
 ('Irigare', 'Tehnici pentru udarea corectă', 'images/irigare.png'),
@@ -71,3 +68,17 @@ INSERT INTO categorii (nume, descriere, imagine) VALUES
 ('Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/sol.png'),
 ('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/unelte.png');
 
+
+--- ce trebuie sa mai pui dupa ultimul push ca sa modifici tabelele:
+
+ALTER TABLE lectii 
+ADD imagine_1 VARCHAR(200),
+ADD text_1 TEXT,
+ADD sfat_practic TEXT,
+ADD imagine_2 VARCHAR(200),
+ADD text_2 TEXT,
+ADD imagine_3 VARCHAR(200),
+ADD text_3 TEXT,
+ADD imagine_4 VARCHAR(200),
+ADD text_4 TEXT,
+ADD moment_propice VARCHAR(200);
