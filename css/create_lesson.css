@@ -1,0 +1,11 @@
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.continutLectie{
+    height: 100px;
+    resize: vertical;
+}

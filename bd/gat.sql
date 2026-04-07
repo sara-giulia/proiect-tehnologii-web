@@ -38,17 +38,18 @@ CREATE TABLE lectii (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titlu VARCHAR(128) NOT NULL DEFAULT 'Lectie fara titlu',
     descriere TEXT DEFAULT 'Adauga descriere',
-    dificultate ENUM('Incepator', 'Intermediar', 'Avansat') NOT NULL DEFAULT 'Incepator',
+    dificultate ENUM('Începător', 'Intermediar', 'Avansat') NOT NULL DEFAULT 'Începător',
     continut TEXT DEFAULT 'Adauga continut',
     id_categorie INT, FOREIGN KEY (id_categorie) REFERENCES categorii(id),
+    id_autor INT, FOREIGN KEY (id_autor) REFERENCES utilizatori(id),
     data_publicare DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 
 CREATE TABLE progres(
     id INT AUTO_INCREMENT PRIMARY KEY,
-    id_utilizator INT, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id),
-    id_lectie INT, FOREIGN KEY (id_lectie) REFERENCES lectii(id),
+    id_utilizator INT, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
+    id_lectie INT, FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE,
     scor INT DEFAULT 0,
     data_ultima_actualizare DATETIME DEFAULT CURRENT_TIMESTAMP, 
     finalizat BOOLEAN DEFAULT FALSE, 
