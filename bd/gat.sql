@@ -42,7 +42,18 @@ CREATE TABLE lectii (
     continut TEXT DEFAULT 'Adauga continut',
     id_categorie INT, FOREIGN KEY (id_categorie) REFERENCES categorii(id),
     id_autor INT, FOREIGN KEY (id_autor) REFERENCES utilizatori(id),
+    moment_propice VARCHAR(100),
     data_publicare DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE campuri_lectie(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_lectie INT, FOREIGN KEY(id_lectie) REFERENCES lectii(id),
+    imagine VARCHAR(200),
+    pozitionare_imagine ENUM('Stanga', 'Dreapta', 'Mijloc') DEFAULT 'Mijloc',
+    continut TEXT,
+    sfat_practic TEXT,
+    ordine INT NOT NULL
 );
 
 
@@ -70,15 +81,23 @@ INSERT INTO categorii (nume, descriere, imagine) VALUES
 
 
 --- ce trebuie sa mai pui dupa ultimul push ca sa modifici tabelele:
+ALTER TABLE lectii
+DROP COLUMN imagine_1 VARCHAR(200),
+DROP COLUMN text_1 TEXT,
+DROP COLUMN sfat_practic TEXT,
+DROP COLUMN imagine_2 VARCHAR(200),
+DROP COLUMN text_2 TEXT,
+DROP COLUMN imagine_3 VARCHAR(200),
+DROP COLUMN text_3 TEXT,
+DROP COLUMN imagine_4 VARCHAR(200),
+DROP COLUMN text_4 TEXT,
 
-ALTER TABLE lectii 
-ADD imagine_1 VARCHAR(200),
-ADD text_1 TEXT,
-ADD sfat_practic TEXT,
-ADD imagine_2 VARCHAR(200),
-ADD text_2 TEXT,
-ADD imagine_3 VARCHAR(200),
-ADD text_3 TEXT,
-ADD imagine_4 VARCHAR(200),
-ADD text_4 TEXT,
-ADD moment_propice VARCHAR(200);
+CREATE TABLE campuri_lectie(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_lectie INT, FOREIGN KEY(id_lectie) REFERENCES lectii(id),
+    imagine VARCHAR(200),
+    pozitionare_imagine ENUM('Stanga', 'Dreapta', 'Mijloc') DEFAULT 'Mijloc',
+    continut TEXT,
+    sfat_practic TEXT,
+    ordine INT NOT NULL
+);

@@ -21,55 +21,104 @@
         exit();
     }
 
-    function uploadImagine($numeCamp) {
-        if (isset($_FILES[$numeCamp]) && $_FILES[$numeCamp]['error'] === 0) {
-            $extensii_permise = ['jpg', 'jpeg', 'png', 'webp'];
-            $extensie = strtolower(pathinfo($_FILES[$numeCamp]['name'], PATHINFO_EXTENSION));
-            
-            if (!in_array($extensie, $extensii_permise)) {
-                return '';
-            }
-            
-            $numeFisier = uniqid() . '.' . $extensie;
-            $cale = 'images/' . $numeFisier;
-            
-            if (move_uploaded_file($_FILES[$numeCamp]['tmp_name'], $cale)) {
-                return $cale;
-            }
-        }
-        return '';
-    }
-
     if($_SERVER['REQUEST_METHOD'] == "POST"){
         $titlu = $_POST['title'];
         $descriere = $_POST['descriere'];
         $dificultate = $_POST['difficulty'];
         $categorie = (int) $_POST['tag'];
-        $continut = $_POST['content'];
         $submitLesson = true;
+
+        $tipuri = $_POST['numar_campuri'] ?? [];
+        $paragrafe = $_POST['paragrafe'] ?? [];
+        $sfaturi = $_POST['sfaturi'] ?? [];
+
+        $p_idx = 0;
+        $s_idx = 0;
+
+        echo "<div>";
+
+        foreach ($tipuri as $type) {
+
+            if ($type == 1) {
+                $text = htmlspecialchars($paragrafe[$p_idx] ?? '');
+                $p_idx++;
+
+            } 
+            elseif ($type == 3) {
+            $text = htmlspecialchars($sfaturi[$s_idx] ?? '');
+            $s_idx++;
+            }
+        }
+
+        echo "</div>";
 
         if(empty($titlu)){
             echo '<span style="color: red;">Titlul nu poate fi gol!</span>';
             $submitLesson = false;
         }
 
-        if(empty($continut)){
-            echo '<span style="color: red;">Continutul lectiei nu poate fi gol!</span>';
-            $submitLesson = false;
-        }
-
         if($submitLesson) {
-            $stmt = $conn->prepare("INSERT INTO lectii (titlu, descriere, continut, dificultate, id_categorie, id_autor, imagine_1, text_1, sfat_practic, imagine_2, text_2, imagine_3, text_3, imagine_4, text_4, moment_propice)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+
+            $paragrafe = $_POST['paragrafe'] ?? null;
+            $sfaturi = $_POST['sfaturi'] ?? null;
+            $imagini = $_FILES['imageField'] ?? null;
+
+            $stmt = $conn->prepare("INSERT INTO lectii (titlu, descriere, dificultate, id_categorie, id_autor, moment_propice)
+            VALUES (?, ?, ?, ?, ?, ?)");
             $stmt->execute([
-                $titlu, $descriere, $continut, $dificultate, $categorie, $_SESSION['user_id'],
-                uploadImagine('imagine_1'), $_POST['text_1'] ?? '',
-                $_POST['sfat_practic'] ?? '',
-                uploadImagine('imagine_2'), $_POST['text_2'] ?? '',
-                uploadImagine('imagine_3'), $_POST['text_3'] ?? '',
-                uploadImagine('imagine_4'), $_POST['text_4'] ?? '',
+                $titlu, $descriere, $dificultate, $categorie, $_SESSION['user_id'],
                 $_POST['moment_propice'] ?? ''
             ]);
+
+            $lesson_id = $conn->lastInsertId();
+
+            $ordine = 1;
+            $p_idx = 0;
+            $s_idx = 0;
+            $img_idx = 0;
+            foreach ($tipuri as $type) {
+
+                if ($type == 1) {
+                    $text = $paragrafe[$p_idx] ?? '';
+                    $p_idx++;
+                    $stmt = $conn->prepare("INSERT INTO campuri_lectie (id_lectie, continut, ordine)
+                    VALUES (?, ?, ?)");
+                    $stmt->execute([
+                    $lesson_id, $text, $ordine
+                    ]);
+
+                } 
+                elseif ($type == 2) {
+                    $cale = '';
+    
+                    if ($imagini && isset($imagini['tmp_name'][$img_idx]) && $imagini['error'][$img_idx] === 0) {
+                        $extensii_permise = ['jpg', 'jpeg', 'png', 'webp'];
+                        $extensie = strtolower(pathinfo($imagini['name'][$img_idx], PATHINFO_EXTENSION));
+        
+                        if (in_array($extensie, $extensii_permise)) {
+                            $numeFisier = uniqid() . '.' . $extensie;
+                            $cale = 'images/' . $numeFisier;
+                            move_uploaded_file($imagini['tmp_name'][$img_idx], $cale);
+                        }
+                    }
+    
+                    $stmt = $conn->prepare("INSERT INTO campuri_lectie (id_lectie, imagine, ordine) VALUES (?, ?, ?)");
+                    $stmt->execute([$lesson_id, $cale, $ordine]);
+    
+                    $img_idx++;
+                } 
+                elseif ($type == 3) {
+                    $text = $sfaturi[$s_idx] ?? '';
+                    $s_idx++;
+                    $stmt = $conn->prepare("INSERT INTO campuri_lectie (id_lectie, sfat_practic, ordine)
+                    VALUES (?, ?, ?)");
+                    $stmt->execute([
+                    $lesson_id, $text, $ordine
+                    ]);
+
+                }
+                $ordine++;
+        }
             echo '<span style="color: lime;">Lectie creata cu succes!</span>';
         }
     }
@@ -116,35 +165,13 @@
                     <option value="Avansat">Avansat</option>
                 </select>
 
-                <label>Conținut principal</label>
-                <textarea name="content" id="content" placeholder="Conținut lecție" rows="4"></textarea>
+                <div id="fields-container"></div>
 
-                <label>Imagine 1</label>
-                <input type="file" name="imagine_1" id="imagine_1" accept="lesson_images/*">
-
-                <label>Text 1</label>
-                <textarea name="text_1" id="text_1" rows="3" placeholder="Text după imaginea principală"></textarea>
-
-                <label>Sfat practic</label>
-                <textarea name="sfat_practic" id="sfat_practic" rows="2" placeholder="Sfat practic"></textarea>
-
-                <label>Imagine 2</label>
-                <input type="file" name="imagine_2" id="imagine_2" accept="lesson_images/*">
-
-                <label>Text 2</label>
-                <textarea name="text_2" id="text_2" rows="3"></textarea>
-
-                <label>Imagine 3</label>
-                <input type="file" name="imagine_3" id="imagine_3" accept="lesson_images/*">
-
-                <label>Text 3</label>
-                <textarea name="text_3" id="text_3" rows="3"></textarea>
-
-                <label>Imagine 4</label>
-                <input type="file" name="imagine_4" id="imagine_4" accept="lesson_images/*">
-
-                <label>Text 4</label>
-                <textarea name="text_4" id="text_4" rows="3"></textarea>
+                <div class="buttons">
+                <button type="button" onclick="adaugaParagraf()">Adaugă paragraf</button>
+                <button type="button" onclick="adaugaImagine()">Adaugă imagine</button>
+                <button type="button" onclick="adaugaSfat()">Adaugă sfat</button>
+                </div>
 
                 <label>Momentul propice</label>
                 <input type="text" name="moment_propice" id="moment_propice" placeholder="ex: Februarie - Martie">
@@ -178,17 +205,22 @@
 
     function actualizeazaPreview() {
         const date = new FormData();
-        
         document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea, #formLectie select').forEach(input => {
             date.append(input.name, input.value);
         });
-        
-        document.querySelectorAll('input[type="file"]').forEach(input => {
-            if (input.dataset.previewUrl) {
-                date.append(input.name + '_preview', input.dataset.previewUrl);
-            }
+
+        document.querySelectorAll('#formLectie input[type="hidden"]').forEach(input => {
+            date.append(input.name, input.value);
         });
-        
+    
+        let imgIdx = 0;
+        document.querySelectorAll('#formLectie input[type="file"]').forEach((input) => {
+            if (input.dataset.previewUrl) {
+                date.append('img_preview_' + imgIdx, input.dataset.previewUrl);
+            }
+        imgIdx++; 
+        });
+    
         fetch('/Proiect-Tehnologii-Web/preview_lectie.php', {
             method: 'POST',
             body: date
@@ -198,6 +230,106 @@
             document.getElementById('preview-continut').innerHTML = html;
         });
     }
+
+    function adaugaListener(div) {
+        div.querySelectorAll('textarea').forEach(el => {
+            el.addEventListener('input', actualizeazaPreview);
+        });
+
+        div.querySelectorAll('input[type="file"]').forEach(el => {
+            el.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    this.dataset.previewUrl = URL.createObjectURL(this.files[0]);
+                }
+                actualizeazaPreview();
+            });
+        });
+    }
+
+
+    function adaugaParagraf() {
+        const container = document.getElementById('fields-container');
+
+        const index = document.querySelectorAll('textarea[name="paragrafe[]"]').length + 1;
+
+        const div = document.createElement('div');
+        div.className = 'field';
+
+        div.innerHTML = `
+            <label>Paragraf ${index}<br>
+            <div class="paragrafe">
+            <textarea name="paragrafe[]"></textarea>
+            </label>
+            <input type="hidden" name="numar_campuri[]" value="1">
+            <button type="button" onclick="stergeCamp(this)">Șterge</button>
+            </div>
+        `;
+
+        container.appendChild(div);
+
+        adaugaListener(div);
+        actualizeazaPreview()
+    }
+
+    function adaugaImagine() {
+        const container = document.getElementById('fields-container');
+
+        const index = document.querySelectorAll('input[name="imageField[]"]').length + 1;
+
+
+
+        const div = document.createElement('div');
+        div.className = 'field';
+
+        div.innerHTML = `
+            <label>Imagine ${index}<br>
+            <div class="image_field">
+            <input type="file" name="imageField[]">
+            </label>
+            <input type="hidden" name="numar_campuri[]" value="2">
+            </div>
+            <button type="button" onclick="stergeCamp(this)">Șterge</button>
+        `;
+
+        container.appendChild(div);
+
+        adaugaListener(div);
+        actualizeazaPreview()
+    }
+
+    function adaugaSfat() {
+        const container = document.getElementById('fields-container');
+    
+        const index = document.querySelectorAll('textarea[name="sfaturi[]"]').length + 1;
+
+        const div = document.createElement('div');
+
+        div.className = 'field';
+
+        div.innerHTML = `
+            <label>Sfat ${index}<br>
+            <div class="tips_field">
+            <textarea name="sfaturi[]"></textarea>
+            </label>
+            <input type="hidden" name="numar_campuri[]" value="3">
+            <button type="button" onclick="stergeCamp(this)">Șterge</button>
+            </div>
+        `;
+
+        container.appendChild(div);
+
+        adaugaListener(div);
+        actualizeazaPreview()
+    }
+
+
+    function stergeCamp(btn) {
+        btn.closest('.field').remove();
+        actualizeazaPreview()
+    }
+
+
+    adaugaParagraf();
     </script>
 </body>
 </html>

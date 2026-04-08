@@ -13,6 +13,10 @@
     $stmt->execute([$id]);
     $lectie = $stmt->fetch(PDO::FETCH_ASSOC);
 
+    $stmt = $conn->prepare("SELECT * FROM campuri_lectie WHERE id_lectie = ? ORDER BY ordine ASC");
+    $stmt->execute([$id]);
+    $campuri = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
     if(!$lectie) {
         header("Location: index.php");
         exit();
@@ -56,45 +60,24 @@
         <p class="descriere"><?= htmlspecialchars($lectie['descriere']) ?></p>
 
         <div class="continut">
-            <?= $lectie['continut'] ?>
+            <?php foreach($campuri as $camp): ?>
+
+                <?php if($camp['continut']): ?>
+                    <p><?= (htmlspecialchars($camp['continut'])) ?></p>
+
+                <?php elseif($camp['imagine']): ?>
+                    <img src="<?= htmlspecialchars($camp['imagine']) ?>" alt="Imagine" class="imagine-lectie">
+
+                <?php elseif($camp['sfat_practic']): ?>
+                    <div class="sfat-practic">
+                        <p class="sfat-titlu">Sfat practic</p>
+                        <p><?=(htmlspecialchars($camp['sfat_practic'])) ?></p>
+                    </div>
+
+                <?php endif; ?>
+
+                <?php endforeach; ?>
         </div>
-
-        <?php if($lectie['imagine_1']): ?>
-        <img src="<?= $lectie['imagine_1'] ?>" alt="Imagine principala" class="imagine-principala">
-
-        <?php endif; ?>
-
-        <?php if($lectie['text_1']): ?>
-            <p class="text-principal"><?= $lectie['text_1'] ?></p>
-        <?php endif; ?>
-
-        <?php if($lectie['sfat_practic']): ?>
-            <div class="sfat-practic">
-                <p class="sfat-titlu">Sfat practic</p>
-                <p><?= $lectie['sfat_practic'] ?></p>
-            </div>
-        <?php endif; ?>
-
-        <?php if($lectie['imagine_2'] || $lectie['text_2']): ?>
-            <div class="sectiune-img-text">
-                <img src="<?= $lectie['imagine_2'] ?>" alt="Imagine 2">
-                <p><?= $lectie['text_2'] ?></p>
-            </div>
-        <?php endif; ?>
-
-        <?php if($lectie['imagine_3'] || $lectie['text_3']): ?>
-            <div class="sectiune-text-img">
-                <p><?= $lectie['text_3'] ?></p>
-                <img src="<?= $lectie['imagine_3'] ?>" alt="Imagine 3">
-            </div>
-        <?php endif; ?>
-
-        <?php if($lectie['imagine_4'] || $lectie['text_4']): ?>
-            <div class="sectiune-img-text">
-                <img src="<?= $lectie['imagine_4'] ?>" alt="Imagine 4">
-                <p><?= $lectie['text_4'] ?></p>
-            </div>
-        <?php endif; ?>
 
         <?php if($lectie['moment_propice']): ?>
             <div class="moment-propice">

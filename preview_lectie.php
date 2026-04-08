@@ -2,16 +2,13 @@
 $titlu = $_POST['title'] ?? '';
 $descriere = $_POST['descriere'] ?? '';
 $dificultate = $_POST['difficulty'] ?? '';
-$continut = $_POST['content'] ?? '';
-$imagine_1 = $_POST['imagine_1_preview'] ?? '';
-$text_1 = $_POST['text_1'] ?? '';
-$sfat_practic = $_POST['sfat_practic'] ?? '';
-$imagine_2 = $_POST['imagine_2_preview'] ?? '';
-$text_2 = $_POST['text_2'] ?? '';
-$imagine_3 = $_POST['imagine_3_preview'] ?? '';
-$text_3 = $_POST['text_3'] ?? '';
-$imagine_4 = $_POST['imagine_4_preview'] ?? '';
-$text_4 = $_POST['text_4'] ?? '';
+$tipuri = $_POST['numar_campuri'] ?? []; //retine tipurile fiecarui camp. 1 = paragraf 2 = imagini 3 = sfaturi
+$paragrafe = $_POST['paragrafe'] ?? [];
+$sfaturi = $_POST['sfaturi'] ?? [];
+
+$p_idx = 0; //index paragrafe
+$s_idx = 0; //index sfaturi
+$img_idx = 0; //index imagini
 $moment_propice = $_POST['moment_propice'] ?? '';
 ?>
 
@@ -21,49 +18,36 @@ $moment_propice = $_POST['moment_propice'] ?? '';
 
 <h1><?= htmlspecialchars($titlu) ?></h1>
 <p class="descriere"><?= htmlspecialchars($descriere) ?></p>
-<p><?= htmlspecialchars($continut) ?></p>
 
-<?php if($imagine_1): ?>
-    <img src="<?= htmlspecialchars($imagine_1) ?>" alt="Imagine 1" style="width:100%;border-radius:8px;margin:12px 0;">
-<?php endif; ?>
+<?php foreach ($tipuri as $type): ?>   
 
-<?php if($text_1): ?>
-    <p><?= htmlspecialchars($text_1) ?></p>
-<?php endif; ?>
-
-<?php if($sfat_practic): ?>
-    <div class="sfat-practic">
-        <p class="sfat-titlu">Sfat practic</p>
-        <p><?= htmlspecialchars($sfat_practic) ?></p>
-    </div>
-<?php endif; ?>
-
-<?php if($imagine_2 || $text_2): ?>
-    <div class="sectiune-img-text">
-        <?php if($imagine_2): ?>
-            <img src="<?= htmlspecialchars($imagine_2) ?>" alt="Imagine 2">
+    <?php if ($type == 1): ?>
+        <?php if($paragrafe[$p_idx]!==null && $paragrafe[$p_idx]!==''): ?>
+        <p><?= htmlspecialchars($paragrafe[$p_idx] ?? '') ?></p>
+        <?php else:?>
+        <p>Paragraful <?=$p_idx+1?> </p>
         <?php endif; ?>
-        <p><?= htmlspecialchars($text_2) ?></p>
-    </div>
-<?php endif; ?>
+        <?php $p_idx++; ?>
 
-<?php if($imagine_3 || $text_3): ?>
-    <div class="sectiune-text-img">
-        <p><?= htmlspecialchars($text_3) ?></p>
-        <?php if($imagine_3): ?>
-            <img src="<?= htmlspecialchars($imagine_3) ?>" alt="Imagine 3">
+    <?php elseif ($type == 2): ?>
+        <?php $url = $_POST['img_preview_' . $img_idx] ?? ''; ?>
+        <?php if ($url): ?>
+            <img src="<?= htmlspecialchars($url) ?>" style="width:100%;border-radius:8px;margin:12px 0;">
+        <?php else: ?>
+            <div style="background:#eee;padding:20px;text-align:center;border-radius:8px;">Imagine <?=$img_idx+1?></div>
         <?php endif; ?>
-    </div>
-<?php endif; ?>
+        <?php $img_idx++; ?>
 
-<?php if($imagine_4 || $text_4): ?>
-    <div class="sectiune-img-text">
-        <?php if($imagine_4): ?>
-            <img src="<?= htmlspecialchars($imagine_4) ?>" alt="Imagine 4">
-        <?php endif; ?>
-        <p><?= htmlspecialchars($text_4) ?></p>
-    </div>
-<?php endif; ?>
+    <?php elseif ($type == 3): ?>
+        <div class="sfat-practic">
+            <p class="sfat-titlu">Sfat practic <?=$s_idx+1?></p>
+            <p><?=(htmlspecialchars($sfaturi[$s_idx] ?? '')) ?></p>
+        </div>
+        <?php $s_idx++; ?>
+
+    <?php endif; ?>
+
+<?php endforeach; ?>
 
 <?php if($moment_propice): ?>
     <div class="moment-propice">
