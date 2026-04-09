@@ -63,6 +63,12 @@
             $submitLesson = false;
         }
 
+        $are_imagine = in_array('2', $tipuri);
+        if (!$are_imagine) {
+            echo '<span style="color: red;">Lecția trebuie să aibă cel puțin o imagine!</span>';
+            $submitLesson = false;
+        }
+
         if($submitLesson) {
 
             $paragrafe = $_POST['paragrafe'] ?? null;
@@ -99,7 +105,7 @@
                         $extensie = strtolower(pathinfo($imagini['name'][$img_idx], PATHINFO_EXTENSION));
                         if (in_array($extensie, $extensii_permise)) {
                             $numeFisier = uniqid() . '.' . $extensie;
-                            $cale = 'images/' . $numeFisier;
+                            $cale = 'images/lectii/' . $numeFisier;
                             move_uploaded_file($imagini['tmp_name'][$img_idx], $cale);
                         }
                     }

@@ -31,7 +31,8 @@ CREATE TABLE categorii (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nume VARCHAR(100) NOT NULL,
     descriere TEXT,
-    imagine VARCHAR(200)
+    imagine VARCHAR(200),
+    imagine_banner VARCHAR(200);
 );
 
 CREATE TABLE lectii (
@@ -74,13 +75,16 @@ CREATE TABLE progres(
 );
 
 INSERT INTO categorii (nume, descriere, imagine) VALUES
-('Semănat', 'Totul despre semințe și răsaduri', 'images/semanat.png'),
-('Irigare', 'Tehnici pentru udarea corectă', 'images/irigare.png'),
-('Îngrijire', 'Tăiere, tutorare și protecție', 'images/ingrijire.png'),
-('Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/sol.png'),
-('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/unelte.png');
+('Semănat', 'Totul despre semințe și răsaduri', 'images/index/semanat.png', 'images/categorii/semanat.jpg'),
+('Irigare', 'Tehnici pentru udarea corectă', 'images/index/irigare.png', 'images/categorii/irigat.jpg'),
+('Îngrijire', 'Tăiere, tutorare și protecție', 'images/index/ingrijire.png', 'images/categorii/ingrijire.jpg'),
+('Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/index/sol.png', 'images/categorii/sol.jpg'),
+('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.jpg');
 
+-- acest path                                                                     ^^^^^^^^^^^^^^^^^^^^^^^
 
--- adaugari:
-ALTER TABLE campuri_lectie ADD tip INT DEFAULT 1;
+-- ultimele adaugari:
+ALTER TABLE categorii ADD imagine_banner VARCHAR(200);
 
+-- si apoi in campul asta trebuie sa pui ultimele path uri de imagini fix de aici de deasupra
+-- eu doar le am editat din phpmyadmin gen dai edit si pui in ultimul camp path ul 
