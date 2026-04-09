@@ -66,6 +66,7 @@ nav a {
 .preview {
     padding: 24px;
     overflow-y: auto;
+    overflow-x: hidden;
     background: #f9f9f9;
 }
 
@@ -74,52 +75,3 @@ nav a {
     color: #2d6a2d;
 }
 
-.sfat-practic {
-    background: #eaf3de;
-    border-left: 3px solid #3b6d11;
-    padding: 16px 20px;
-    margin: 16px 0;
-    border-radius: 0 8px 8px 0;
-}
-
-.sfat-titlu {
-    font-weight: bold;
-    color: #27500a;
-    margin: 0 0 4px;
-}
-
-.sectiune-img-text, .sectiune-text-img {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    align-items: center;
-    margin: 16px 0;
-}
-
-.sectiune-img-text img, .sectiune-text-img img {
-    width: 100%;
-    border-radius: 8px;
-}
-
-.moment-propice {
-    background: #faeeda;
-    padding: 16px 20px;
-    border-radius: 8px;
-    margin: 16px 0;
-}
-
-.moment-titlu {
-    font-weight: bold;
-    color: #633806;
-    margin: 0 0 4px;
-}
-
-.badge-dificultate {
-    background: #e6f1fb;
-    color: #0c447c;
-    font-size: 12px;
-    padding: 3px 10px;
-    border-radius: 20px;
-    display: inline-block;
-    margin-bottom: 12px;
-}

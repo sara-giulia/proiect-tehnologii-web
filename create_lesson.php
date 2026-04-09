@@ -57,6 +57,12 @@
             $submitLesson = false;
         }
 
+        $are_sfat = in_array('3', $tipuri);
+        if (!$are_sfat) {
+            echo '<span style="color: red;">Lecția trebuie să aibă cel puțin un sfat practic!</span>';
+            $submitLesson = false;
+        }
+
         if($submitLesson) {
 
             $paragrafe = $_POST['paragrafe'] ?? null;
@@ -76,49 +82,86 @@
             $p_idx = 0;
             $s_idx = 0;
             $img_idx = 0;
+            $col_idx = 0;
+            
             foreach ($tipuri as $type) {
 
                 if ($type == 1) {
                     $text = $paragrafe[$p_idx] ?? '';
                     $p_idx++;
-                    $stmt = $conn->prepare("INSERT INTO campuri_lectie (id_lectie, continut, ordine)
-                    VALUES (?, ?, ?)");
-                    $stmt->execute([
-                    $lesson_id, $text, $ordine
-                    ]);
+                    $stmt = $conn->prepare("INSERT INTO campuri_lectie (id_lectie, continut, ordine, tip) VALUES (?, ?, ?, ?)");
+                    $stmt->execute([$lesson_id, $text, $ordine, 1]);
 
-                } 
-                elseif ($type == 2) {
+                } elseif ($type == 2) {
                     $cale = '';
-    
                     if ($imagini && isset($imagini['tmp_name'][$img_idx]) && $imagini['error'][$img_idx] === 0) {
                         $extensii_permise = ['jpg', 'jpeg', 'png', 'webp'];
                         $extensie = strtolower(pathinfo($imagini['name'][$img_idx], PATHINFO_EXTENSION));
-        
                         if (in_array($extensie, $extensii_permise)) {
                             $numeFisier = uniqid() . '.' . $extensie;
                             $cale = 'images/' . $numeFisier;
                             move_uploaded_file($imagini['tmp_name'][$img_idx], $cale);
                         }
                     }
-    
-                    $stmt = $conn->prepare("INSERT INTO campuri_lectie (id_lectie, imagine, ordine) VALUES (?, ?, ?)");
-                    $stmt->execute([$lesson_id, $cale, $ordine]);
-    
+                    $stmt = $conn->prepare("INSERT INTO campuri_lectie (id_lectie, imagine, ordine, tip) VALUES (?, ?, ?, ?)");
+                    $stmt->execute([$lesson_id, $cale, $ordine, 2]);
                     $img_idx++;
-                } 
-                elseif ($type == 3) {
+
+                } elseif ($type == 3) {
                     $text = $sfaturi[$s_idx] ?? '';
                     $s_idx++;
-                    $stmt = $conn->prepare("INSERT INTO campuri_lectie (id_lectie, sfat_practic, ordine)
-                    VALUES (?, ?, ?)");
-                    $stmt->execute([
-                    $lesson_id, $text, $ordine
+                    $stmt = $conn->prepare("INSERT INTO campuri_lectie (id_lectie, sfat_practic, ordine, tip) VALUES (?, ?, ?, ?)");
+                    $stmt->execute([$lesson_id, $text, $ordine, 3]);
+
+                } elseif ($type == 4) {
+                    $tip_stanga = $_POST['col_stanga_tip'][$col_idx] ?? 'text';
+                    $tip_dreapta = $_POST['col_dreapta_tip'][$col_idx] ?? 'text';
+                    $text_stanga = $_POST['col_stanga_text'][$col_idx] ?? '';
+                    $text_dreapta = $_POST['col_dreapta_text'][$col_idx] ?? '';
+
+                    $img_stanga = '';
+                    if ($tip_stanga === 'imagine' && isset($_FILES['col_stanga_imagine']['tmp_name'][$col_idx])) {
+                        $f = $_FILES['col_stanga_imagine'];
+                        if ($f['error'][$col_idx] === 0) {
+                            $ext = strtolower(pathinfo($f['name'][$col_idx], PATHINFO_EXTENSION));
+                            if (in_array($ext, ['jpg','jpeg','png','webp'])) {
+                                $nume = uniqid() . '.' . $ext;
+                                $img_stanga = 'images/' . $nume;
+                                move_uploaded_file($f['tmp_name'][$col_idx], $img_stanga);
+                            }
+                        }
+                    }
+
+                    $img_dreapta = '';
+                    if ($tip_dreapta === 'imagine' && isset($_FILES['col_dreapta_imagine']['tmp_name'][$col_idx])) {
+                        $f = $_FILES['col_dreapta_imagine'];
+                        if ($f['error'][$col_idx] === 0) {
+                            $ext = strtolower(pathinfo($f['name'][$col_idx], PATHINFO_EXTENSION));
+                            if (in_array($ext, ['jpg','jpeg','png','webp'])) {
+                                $nume = uniqid() . '.' . $ext;
+                                $img_dreapta = 'images/' . $nume;
+                                move_uploaded_file($f['tmp_name'][$col_idx], $img_dreapta);
+                            }
+                        }
+                    }
+
+                    $continut = json_encode([
+                        'tip_stanga' => $tip_stanga,
+                        'tip_dreapta' => $tip_dreapta,
+                        'text_stanga' => $text_stanga,
+                        'text_dreapta' => $text_dreapta,
+                        'img_stanga' => $img_stanga,
+                        'img_dreapta' => $img_dreapta
                     ]);
 
+                    $stmt = $conn->prepare("INSERT INTO campuri_lectie (id_lectie, continut, ordine, tip) VALUES (?, ?, ?, ?)");
+                    $stmt->execute([$lesson_id, $continut, $ordine, 4]);
+                    $col_idx++;
                 }
+
                 $ordine++;
-        }
+            }
+
             echo '<span style="color: lime;">Lectie creata cu succes!</span>';
         }
     }
@@ -131,7 +174,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Creează lecție</title>
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/create_lesson.css">    
-
+    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/lectie.css">
 </head>
 <body>
     <nav>
@@ -171,6 +214,7 @@
                 <button type="button" onclick="adaugaParagraf()">Adaugă paragraf</button>
                 <button type="button" onclick="adaugaImagine()">Adaugă imagine</button>
                 <button type="button" onclick="adaugaSfat()">Adaugă sfat</button>
+                <button type="button" onclick="adaugaSectiune2Col()">Adaugă secțiune cu 2 coloane</button>
                 </div>
 
                 <label>Momentul propice</label>
@@ -220,6 +264,18 @@
             }
         imgIdx++; 
         });
+
+        let colIdx = 0;
+        document.querySelectorAll('.sectiune-2col').forEach(sectiune => {
+            sectiune.querySelectorAll('.coloana').forEach((coloana, i) => {
+                const parte = i === 0 ? 'stanga' : 'dreapta';
+                const fileInput = coloana.querySelector('input[type="file"]');
+                if (fileInput && fileInput.dataset.previewUrl) {
+                    date.append('col_' + parte + '_imagine_preview_' + colIdx, fileInput.dataset.previewUrl);
+                }
+            });
+            colIdx++;
+        });
     
         fetch('/Proiect-Tehnologii-Web/preview_lectie.php', {
             method: 'POST',
@@ -236,6 +292,10 @@
             el.addEventListener('input', actualizeazaPreview);
         });
 
+        div.querySelectorAll('select').forEach(el => {
+            el.addEventListener('change', actualizeazaPreview);
+        });
+
         div.querySelectorAll('input[type="file"]').forEach(el => {
             el.addEventListener('change', function() {
                 if (this.files && this.files[0]) {
@@ -245,7 +305,6 @@
             });
         });
     }
-
 
     function adaugaParagraf() {
         const container = document.getElementById('fields-container');
@@ -273,28 +332,23 @@
 
     function adaugaImagine() {
         const container = document.getElementById('fields-container');
-
         const index = document.querySelectorAll('input[name="imageField[]"]').length + 1;
-
-
 
         const div = document.createElement('div');
         div.className = 'field';
 
         div.innerHTML = `
-            <label>Imagine ${index}<br>
+            <label>Imagine ${index}</label>
             <div class="image_field">
-            <input type="file" name="imageField[]">
-            </label>
-            <input type="hidden" name="numar_campuri[]" value="2">
+                <input type="file" name="imageField[]" accept="image/*">
             </div>
+            <input type="hidden" name="numar_campuri[]" value="2">
             <button type="button" onclick="stergeCamp(this)">Șterge</button>
         `;
 
         container.appendChild(div);
-
         adaugaListener(div);
-        actualizeazaPreview()
+        actualizeazaPreview();
     }
 
     function adaugaSfat() {
@@ -330,6 +384,76 @@
 
 
     adaugaParagraf();
+
+    function adaugaSectiune2Col() {
+        const container = document.getElementById('fields-container');
+        const index = document.querySelectorAll('.sectiune-2col').length + 1;
+
+        const div = document.createElement('div');
+        div.className = 'field sectiune-2col';
+
+        div.innerHTML = `
+            <label>Secțiune 2 coloane ${index}</label>
+            <div class="doua-coloane">
+                <div class="coloana">
+                    <select class="tip-coloana" onchange="schimbaTip(this)">
+                        <option value="text">Text</option>
+                        <option value="imagine">Imagine</option>
+                    </select>
+                    <textarea name="col_stanga_text[]" rows="4" placeholder="Text stânga..."></textarea>
+                    <input type="hidden" name="col_stanga_tip[]" value="text">
+                </div>
+                <div class="coloana">
+                    <select class="tip-coloana" onchange="schimbaTip(this)">
+                        <option value="text">Text</option>
+                        <option value="imagine">Imagine</option>
+                    </select>
+                    <textarea name="col_dreapta_text[]" rows="4" placeholder="Text dreapta..."></textarea>
+                    <input type="hidden" name="col_dreapta_tip[]" value="text">
+                </div>
+            </div>
+            <input type="hidden" name="numar_campuri[]" value="4">
+            <button type="button" onclick="stergeCamp(this)">Șterge</button>
+        `;
+
+        container.appendChild(div);
+        adaugaListener(div);
+        actualizeazaPreview();
+    }
+
+    function schimbaTip(select) {
+        const coloana = select.parentElement;
+        const tip = select.value;
+        const hiddenTip = coloana.querySelector('input[type="hidden"]');
+        
+        coloana.querySelectorAll('textarea, input[type="file"]').forEach(el => el.remove());
+        
+        if (tip === 'text') {
+            const textarea = document.createElement('textarea');
+            textarea.rows = 4;
+            textarea.placeholder = 'Text...';
+            const name = hiddenTip.name.replace('tip', 'text');
+            textarea.name = name;
+            coloana.appendChild(textarea);
+            textarea.addEventListener('input', actualizeazaPreview);
+        } else {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            const name = hiddenTip.name.replace('tip', 'imagine');
+            input.name = name;
+            coloana.appendChild(input);
+            input.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    this.dataset.previewUrl = URL.createObjectURL(this.files[0]);
+                }
+                actualizeazaPreview();
+            });
+        }
+        
+        hiddenTip.value = tip;
+        actualizeazaPreview();
+    }
     </script>
 </body>
 </html>

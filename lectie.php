@@ -13,9 +13,9 @@
     $stmt->execute([$id]);
     $lectie = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    $stmt = $conn->prepare("SELECT * FROM campuri_lectie WHERE id_lectie = ? ORDER BY ordine ASC");
-    $stmt->execute([$id]);
-    $campuri = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $campuri = $conn->prepare("SELECT * FROM campuri_lectie WHERE id_lectie = ? ORDER BY ordine ASC");
+    $campuri->execute([$id]);
+    $campuri = $campuri->fetchAll(PDO::FETCH_ASSOC);
 
     if(!$lectie) {
         header("Location: index.php");
@@ -60,23 +60,48 @@
         <p class="descriere"><?= htmlspecialchars($lectie['descriere']) ?></p>
 
         <div class="continut">
-            <?php foreach($campuri as $camp): ?>
+        <?php foreach ($campuri as $camp): ?>
 
-                <?php if($camp['continut']): ?>
-                    <p><?= (htmlspecialchars($camp['continut'])) ?></p>
+            <?php if ($camp['tip'] == 1): ?>
+                <p><?= nl2br(htmlspecialchars($camp['continut'])) ?></p>
 
-                <?php elseif($camp['imagine']): ?>
-                    <img src="<?= htmlspecialchars($camp['imagine']) ?>" alt="Imagine" class="imagine-lectie">
-
-                <?php elseif($camp['sfat_practic']): ?>
-                    <div class="sfat-practic">
-                        <p class="sfat-titlu">Sfat practic</p>
-                        <p><?=(htmlspecialchars($camp['sfat_practic'])) ?></p>
-                    </div>
-
+            <?php elseif ($camp['tip'] == 2): ?>
+                <?php if ($camp['imagine']): ?>
+                    <img src="<?= htmlspecialchars($camp['imagine']) ?>" class="imagine-mijloc">
                 <?php endif; ?>
 
-                <?php endforeach; ?>
+            <?php elseif ($camp['tip'] == 3): ?>
+                <div class="sfat-practic">
+                    <p class="sfat-titlu">Sfat practic</p>
+                    <p><?= nl2br(htmlspecialchars($camp['sfat_practic'])) ?></p>
+                </div>
+
+            <?php elseif ($camp['tip'] == 4): ?>
+                <?php $col = json_decode($camp['continut'], true); ?>
+                <div class="sectiune-2col-preview">
+                    <div class="coloana-preview">
+                        <?php if ($col['tip_stanga'] === 'text'): ?>
+                            <p><?= nl2br(htmlspecialchars($col['text_stanga'])) ?></p>
+                        <?php else: ?>
+                            <?php if ($col['img_stanga']): ?>
+                                <img src="<?= htmlspecialchars($col['img_stanga']) ?>" class="imagine-lateral">
+                            <?php endif; ?>
+                        <?php endif; ?>
+                    </div>
+                    <div class="coloana-preview">
+                        <?php if ($col['tip_dreapta'] === 'text'): ?>
+                            <p><?= nl2br(htmlspecialchars($col['text_dreapta'])) ?></p>
+                        <?php else: ?>
+                            <?php if ($col['img_dreapta']): ?>
+                                <img src="<?= htmlspecialchars($col['img_dreapta']) ?>" class="imagine-lateral">
+                            <?php endif; ?>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+            <?php endif; ?>
+
+        <?php endforeach; ?>
         </div>
 
         <?php if($lectie['moment_propice']): ?>

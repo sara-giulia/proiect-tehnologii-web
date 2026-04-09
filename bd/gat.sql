@@ -53,7 +53,8 @@ CREATE TABLE campuri_lectie(
     pozitionare_imagine ENUM('Stanga', 'Dreapta', 'Mijloc') DEFAULT 'Mijloc',
     continut TEXT,
     sfat_practic TEXT,
-    ordine INT NOT NULL
+    ordine INT NOT NULL,
+    tip INT DEFAULT 1;
 );
 
 
@@ -80,24 +81,6 @@ INSERT INTO categorii (nume, descriere, imagine) VALUES
 ('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/unelte.png');
 
 
---- ce trebuie sa mai pui dupa ultimul push ca sa modifici tabelele:
-ALTER TABLE lectii
-DROP COLUMN imagine_1 VARCHAR(200),
-DROP COLUMN text_1 TEXT,
-DROP COLUMN sfat_practic TEXT,
-DROP COLUMN imagine_2 VARCHAR(200),
-DROP COLUMN text_2 TEXT,
-DROP COLUMN imagine_3 VARCHAR(200),
-DROP COLUMN text_3 TEXT,
-DROP COLUMN imagine_4 VARCHAR(200),
-DROP COLUMN text_4 TEXT,
+-- adaugari:
+ALTER TABLE campuri_lectie ADD tip INT DEFAULT 1;
 
-CREATE TABLE campuri_lectie(
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_lectie INT, FOREIGN KEY(id_lectie) REFERENCES lectii(id),
-    imagine VARCHAR(200),
-    pozitionare_imagine ENUM('Stanga', 'Dreapta', 'Mijloc') DEFAULT 'Mijloc',
-    continut TEXT,
-    sfat_practic TEXT,
-    ordine INT NOT NULL
-);

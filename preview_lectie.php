@@ -9,6 +9,7 @@ $sfaturi = $_POST['sfaturi'] ?? [];
 $p_idx = 0; //index paragrafe
 $s_idx = 0; //index sfaturi
 $img_idx = 0; //index imagini
+$col_idx = 0; // index 2 col
 $moment_propice = $_POST['moment_propice'] ?? '';
 ?>
 
@@ -23,7 +24,7 @@ $moment_propice = $_POST['moment_propice'] ?? '';
 
     <?php if ($type == 1): ?>
         <?php if($paragrafe[$p_idx]!==null && $paragrafe[$p_idx]!==''): ?>
-        <p><?= htmlspecialchars($paragrafe[$p_idx] ?? '') ?></p>
+        <p><?= nl2br(htmlspecialchars($paragrafe[$p_idx] ?? '')) ?></p>
         <?php else:?>
         <p>Paragraful <?=$p_idx+1?> </p>
         <?php endif; ?>
@@ -32,9 +33,9 @@ $moment_propice = $_POST['moment_propice'] ?? '';
     <?php elseif ($type == 2): ?>
         <?php $url = $_POST['img_preview_' . $img_idx] ?? ''; ?>
         <?php if ($url): ?>
-            <img src="<?= htmlspecialchars($url) ?>" style="width:100%;border-radius:8px;margin:12px 0;">
+            <img src="<?= htmlspecialchars($url) ?>" class="imagine-mijloc">
         <?php else: ?>
-            <div style="background:#eee;padding:20px;text-align:center;border-radius:8px;">Imagine <?=$img_idx+1?></div>
+            <div class="imagine-placeholder">Imagine <?=$img_idx+1?></div>
         <?php endif; ?>
         <?php $img_idx++; ?>
 
@@ -45,7 +46,43 @@ $moment_propice = $_POST['moment_propice'] ?? '';
         </div>
         <?php $s_idx++; ?>
 
+    <?php elseif ($type == 4): ?>
+        <?php
+        $tip_stanga = $_POST['col_stanga_tip'][$col_idx] ?? 'text';
+        $tip_dreapta = $_POST['col_dreapta_tip'][$col_idx] ?? 'text';
+        $text_stanga = $_POST['col_stanga_text'][$col_idx] ?? '';
+        $text_dreapta = $_POST['col_dreapta_text'][$col_idx] ?? '';
+        $img_stanga = $_POST['col_stanga_imagine_preview_' . $col_idx] ?? '';
+        $img_dreapta = $_POST['col_dreapta_imagine_preview_' . $col_idx] ?? '';
+        ?>
+        <div class="sectiune-2col-preview">
+            <div class="coloana-preview">
+                <?php if ($tip_stanga === 'text'): ?>
+                    <p><?= $text_stanga ? nl2br(htmlspecialchars($text_stanga)) : '<span class="text-placeholder">Text stânga...</span>' ?></p>
+                <?php else: ?>
+                    <?php if ($img_stanga): ?>
+                        <img src="<?= htmlspecialchars($img_stanga) ?>" class="imagine-lateral">
+                    <?php else: ?>
+                        <div class="imagine-placeholder">Imagine stânga</div>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </div>
+            <div class="coloana-preview">
+                <?php if ($tip_dreapta === 'text'): ?>
+                    <p><?= $text_dreapta ? nl2br(htmlspecialchars($text_dreapta)) : '<span class="text-placeholder">Text dreapta...</span>' ?></p>
+                <?php else: ?>
+                    <?php if ($img_dreapta): ?>
+                        <img src="<?= htmlspecialchars($img_dreapta) ?>" class="imagine-lateral">
+                    <?php else: ?>
+                        <div class="imagine-placeholder">Imagine dreapta</div>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php $col_idx++; ?>
+
     <?php endif; ?>
+
 
 <?php endforeach; ?>
 
