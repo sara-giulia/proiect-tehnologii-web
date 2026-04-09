@@ -45,7 +45,7 @@
 
         <div class="categorii" id="categorii">
             <?php foreach ($categorii as $categorie): ?>
-                <a href="#" class="card">
+                <a href="lista_lectii.php?categorie=<?= $categorie['id'] ?>" class="card">
                     <img src="<?= $categorie['imagine'] ?>" alt="<?= $categorie['nume'] ?>">
                     <span><?= $categorie['nume'] ?></span>
                 </a>
