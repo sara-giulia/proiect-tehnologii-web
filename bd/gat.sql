@@ -32,7 +32,7 @@ CREATE TABLE categorii (
     nume VARCHAR(100) NOT NULL,
     descriere TEXT,
     imagine VARCHAR(200),
-    imagine_banner VARCHAR(200);
+    imagine_banner VARCHAR(200)
 );
 
 CREATE TABLE lectii (
@@ -55,7 +55,7 @@ CREATE TABLE campuri_lectie(
     continut TEXT,
     sfat_practic TEXT,
     ordine INT NOT NULL,
-    tip INT DEFAULT 1;
+    tip INT DEFAULT 1
 );
 
 
@@ -74,7 +74,7 @@ CREATE TABLE progres(
 
 );
 
-INSERT INTO categorii (nume, descriere, imagine) VALUES
+INSERT INTO categorii (nume, descriere, imagine, imagine_banner) VALUES
 ('Semănat', 'Totul despre semințe și răsaduri', 'images/index/semanat.png', 'images/categorii/semanat.jpg'),
 ('Irigare', 'Tehnici pentru udarea corectă', 'images/index/irigare.png', 'images/categorii/irigat.jpg'),
 ('Îngrijire', 'Tăiere, tutorare și protecție', 'images/index/ingrijire.png', 'images/categorii/ingrijire.jpg'),
