@@ -41,15 +41,15 @@ CREATE TABLE lectii (
     descriere TEXT DEFAULT 'Adauga descriere',
     dificultate ENUM('Începător', 'Intermediar', 'Avansat') NOT NULL DEFAULT 'Începător',
     continut TEXT DEFAULT 'Adauga continut',
-    id_categorie INT, FOREIGN KEY (id_categorie) REFERENCES categorii(id),
-    id_autor INT, FOREIGN KEY (id_autor) REFERENCES utilizatori(id),
+    id_categorie INT, FOREIGN KEY (id_categorie) REFERENCES categorii(id) ON DELETE SET NULL,
+    id_autor INT, FOREIGN KEY (id_autor) REFERENCES utilizatori(id) ON DELETE CASCADE,
     moment_propice VARCHAR(100),
     data_publicare DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE campuri_lectie(
     id INT AUTO_INCREMENT PRIMARY KEY,
-    id_lectie INT, FOREIGN KEY(id_lectie) REFERENCES lectii(id),
+    id_lectie INT, FOREIGN KEY(id_lectie) REFERENCES lectii(id) ON DELETE CASCADE,
     imagine VARCHAR(200),
     pozitionare_imagine ENUM('Stanga', 'Dreapta', 'Mijloc') DEFAULT 'Mijloc',
     continut TEXT,
@@ -81,10 +81,57 @@ INSERT INTO categorii (nume, descriere, imagine, imagine_banner) VALUES
 ('Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/index/sol.png', 'images/categorii/sol.jpg'),
 ('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.jpg');
 
+CREATE TABLE teste(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_lectie INT FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE,
+    premiu VARCHAR(200),
+    timp_limita INT NOT NULL
+)
+
+CREATE TABLE intrebare(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_test INT FOREIGN KEY (id_test) REFERENCES teste(id) ON DELETE CASCADE,
+    textul_intrebarii VARCHAR(200) NOT NULL,
+    imagine asociata VARCHAR(200),
+    alegeri_multiple BOOLEAN DEFAULT FALSE
+)
+
+CREATE TABLE optiuni_intrebare(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_intrebare INT FOREIGN KEY (id_intrebare) REFERENCES intrebare(id) ON DELETE CASCADE,
+    textul_optiunii VARCHAR(200) NOT NULL,
+    este_corecta BOOLEAN DEFAULT FALSE
+);
+
 -- acest path                                                                     ^^^^^^^^^^^^^^^^^^^^^^^
 
 -- ultimele adaugari:
-ALTER TABLE categorii ADD imagine_banner VARCHAR(200);
+ALTER TABLE lectii
+DROP FOREIGN KEY lectii_ibfk_1;
 
--- si apoi in campul asta trebuie sa pui ultimele path uri de imagini fix de aici de deasupra
--- eu doar le am editat din phpmyadmin gen dai edit si pui in ultimul camp path ul 
+ALTER TABLE lectii
+ADD CONSTRAINT lectii_ibfk_1
+FOREIGN KEY (id_categorie)
+REFERENCES categorii(id)
+ON DELETE SET NULL;
+
+
+ALTER TABLE lectii
+DROP FOREIGN KEY lectii_ibfk_2;
+
+ALTER TABLE lectii
+ADD CONSTRAINT lectii_ibfk_2
+FOREIGN KEY (id_autor)
+REFERENCES utilizatori(id)
+ON DELETE CASCADE;
+
+ALTER TABLE campuri_lectie
+DROP FOREIGN KEY campuri_lectie_ibfk_1;
+
+ALTER TABLE campuri_lectie
+ADD CONSTRAINT campuri_lectie_ibfk_1
+FOREIGN KEY (id_lectie)
+REFERENCES lectii(id)
+ON DELETE CASCADE;
+
+-- am adaugat niste constrangeri noi pe cheile straine ca sa nu mai fie probleme cand stergi o lectie sau categorie
