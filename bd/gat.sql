@@ -100,9 +100,7 @@ CREATE TABLE intrebare(
     textul_intrebarii VARCHAR(200) NOT NULL,
     imagine_asociata VARCHAR(200),
     alegeri_multiple BOOLEAN DEFAULT FALSE,
-    raspuns_partial BOOLEAN DEFAULT FALSE,
-    punctaj_complet INT NOT NULL,
-    punctaj_partial INT NOT NULL
+    punctaj INT NOT NULL
 );
 
 CREATE TABLE optiuni_intrebare(
