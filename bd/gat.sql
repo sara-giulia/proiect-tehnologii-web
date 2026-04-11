@@ -85,16 +85,25 @@ CREATE TABLE teste(
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_lectie INT FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE,
     premiu VARCHAR(200),
-    timp_limita INT NOT NULL
-)
+    timp_limita INT NOT NULL,
+    punctaj_maxim INT NOT NULL,
+    punctaj_minim INT NOT NULL
+);
+
+ALTER TABLE teste
+ADD CONSTRAINT chk_punctaj_max
+CHECK (punctaj_maxim <= 100);
 
 CREATE TABLE intrebare(
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_test INT FOREIGN KEY (id_test) REFERENCES teste(id) ON DELETE CASCADE,
     textul_intrebarii VARCHAR(200) NOT NULL,
-    imagine asociata VARCHAR(200),
-    alegeri_multiple BOOLEAN DEFAULT FALSE
-)
+    imagine_asociata VARCHAR(200),
+    alegeri_multiple BOOLEAN DEFAULT FALSE,
+    raspuns_partial BOOLEAN DEFAULT FALSE,
+    punctaj_complet INT NOT NULL,
+    punctaj_partial INT NOT NULL
+);
 
 CREATE TABLE optiuni_intrebare(
     id INT AUTO_INCREMENT PRIMARY KEY,
