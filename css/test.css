@@ -1,0 +1,154 @@
+main {
+    padding: 40px 60px;
+    font-size: 16px;
+}
+
+nav {
+    background-color: #2d6a2d;
+    padding: 16px 40px;
+    display: flex;
+    gap: 20px;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.info-lectie {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.info-lectie a {
+    color: #2d6a2d;
+    text-decoration: none;
+}
+
+.badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.badge-categorie {
+    background: #eaf3de;
+    color: #27500a;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.badge-dificultate {
+    background: #e6f1fb;
+    color: #0c447c;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.imagine-mijloc {
+    width: 100%;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 12px 0;
+    display: block;
+}
+
+.imagine-placeholder {
+    background: #eee;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.sectiune-imagine-stanga, .sectiune-imagine-dreapta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: center;
+    margin: 16px 0;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.imagine-lateral {
+    width: 100%;
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+
+.text-lateral {
+    color: #888;
+}
+
+.intrebare {
+    background: #ffffff;
+    border: 3px solid #3b6d11;
+    padding: 16px 20px;
+    margin: 16px 0;
+}
+
+.titlu-intrebare {
+    font-weight: bold;
+    color: #262924;
+    margin: 0 0 4px;
+    text-align: center;
+}
+
+.moment-propice {
+    background: #faeeda;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.moment-titlu {
+    font-weight: bold;
+    color: #633806;
+    margin: 0 0 4px;
+}
+
+.sectiune-2col-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+    margin: 16px 0;
+}
+
+.text-placeholder {
+    color: #aaa;
+}
+
+.coloana-preview img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.buton-test {
+    display: block;
+    text-align: center;
+    background: #2d6a2d;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 32px;
+    font-size: 16px;
+}

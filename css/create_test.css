@@ -1,0 +1,82 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    background-color: #2d6a2d;
+    padding: 16px 24px;
+    display: flex;
+    gap: 20px;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: calc(100vh - 60px);
+}
+
+.formular {
+    padding: 24px;
+    overflow-y: auto;
+    border-right: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.formular h2 {
+    margin: 0 0 16px;
+    color: #2d6a2d;
+}
+
+.formular form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formular input, .formular textarea, .formular select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #a3c97a;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+input[type="checkbox"] {
+    display: inline;
+    width: auto;
+}
+
+.formular button {
+    padding: 12px;
+    background: #2d6a2d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.preview {
+    padding: 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #f9f9f9;
+}
+
+.preview h2 {
+    margin: 0 0 16px;
+    color: #2d6a2d;
+}
+
