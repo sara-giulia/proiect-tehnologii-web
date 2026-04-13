@@ -31,7 +31,13 @@ $moment_propice = $_POST['moment_propice'] ?? '';
         <?php $p_idx++; ?>
 
     <?php elseif ($type == 2): ?>
-        <?php $url = $_POST['img_preview_' . $img_idx] ?? ''; ?>
+        <?php 
+        $url = $_POST['img_preview_' . $img_idx] ?? '';
+        if(empty($url)) {
+            $existenta = $_POST['imagine_existenta_' . $img_idx] ?? '';
+            if($existenta) $url = '/Proiect-Tehnologii-Web/' . $existenta;
+        }
+        ?>
         <?php if ($url): ?>
             <img src="<?= htmlspecialchars($url) ?>" class="imagine-mijloc">
         <?php else: ?>

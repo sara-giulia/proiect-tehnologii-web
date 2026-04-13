@@ -18,9 +18,10 @@
         exit();
     }
 
-    $lectii = $conn->prepare(" SELECT l.*, (SELECT cl.imagine FROM campuri_lectie cl WHERE cl.id_lectie = l.id 
-        AND cl.imagine IS NOT NULL AND cl.imagine != '' ORDER BY cl.ordine ASC 
-        LIMIT 1) AS prima_imagine FROM lectii l WHERE l.id_categorie = ? ORDER BY l.data_publicare DESC");
+    $lectii = $conn->prepare("SELECT l.*, 
+    (SELECT cl.imagine FROM campuri_lectie cl WHERE cl.id_lectie = l.id 
+     AND cl.imagine IS NOT NULL AND cl.imagine != '' ORDER BY cl.ordine ASC LIMIT 1) AS prima_imagine
+    FROM lectii l WHERE l.id_categorie = ? AND l.status = 'publicata' ORDER BY l.data_publicare DESC");
     $lectii->execute([$id_categorie]);
     $lectii = $lectii->fetchAll(PDO::FETCH_ASSOC);
 ?>
