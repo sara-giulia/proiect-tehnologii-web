@@ -83,32 +83,32 @@ INSERT INTO categorii (nume, descriere, imagine, imagine_banner) VALUES
 ('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.jpg');
 
 CREATE TABLE teste(
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_lectie INT FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE,
+    id INT AUTO_INCREMENT PRIMARY KEY,                        
+    id_lectie INT,
     premiu VARCHAR(200),
     timp_limita INT NOT NULL,
     punctaj_maxim INT NOT NULL,
-    punctaj_minim INT NOT NULL
+    punctaj_minim INT NOT NULL,
+    CONSTRAINT chk_punctaj_max CHECK (punctaj_maxim <= 100), --constrangerea se adauga in interior direct
+    FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE
 );
 
-ALTER TABLE teste
-ADD CONSTRAINT chk_punctaj_max
-CHECK (punctaj_maxim <= 100);
-
 CREATE TABLE intrebare(
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_test INT FOREIGN KEY (id_test) REFERENCES teste(id) ON DELETE CASCADE,
+    id INT AUTO_INCREMENT PRIMARY KEY,                        
+    id_test INT,
     textul_intrebarii VARCHAR(200) NOT NULL,
     imagine_asociata VARCHAR(200),
     alegeri_multiple BOOLEAN DEFAULT FALSE,
-    punctaj INT NOT NULL
+    punctaj INT NOT NULL,
+    FOREIGN KEY (id_test) REFERENCES teste(id) ON DELETE CASCADE 
 );
 
 CREATE TABLE optiuni_intrebare(
     id INT AUTO_INCREMENT PRIMARY KEY,
-    id_intrebare INT FOREIGN KEY (id_intrebare) REFERENCES intrebare(id) ON DELETE CASCADE,
+    id_intrebare INT,
     textul_optiunii VARCHAR(200) NOT NULL,
-    este_corecta BOOLEAN DEFAULT FALSE
+    este_corecta BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (id_intrebare) REFERENCES intrebare(id) ON DELETE CASCADE
 );
 
 

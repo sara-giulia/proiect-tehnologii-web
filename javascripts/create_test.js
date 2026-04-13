@@ -119,12 +119,14 @@
                 <label>Punctaj
                 <input type="number" name="punctaj_intrebare[${index}]" placeholder="Punctaj" min="1" max="100" required>
                 <input type="checkbox" name="alegeri[${index}]" id="alegeri_${index}">Intrebarea are alegeri multiple<br>
+                <input type="file" name="imagine_asociata[]" style="display:none;">
                 </label>
             </label>
             <div class="question-container"></div>
             <input type="hidden" name="numar_campuri[]" value="3">
             <button type="button" onclick="stergeCamp(this)">Șterge Intrebare</button>
             <button type="button" id="btnAdaugaImagine_${index}" onclick="adaugaImagineIntrebare(this, ${index})">Adauga imagine</button>
+            <button type="button" id="stergeImagineIntrebare_${index}" onclick="stergeImagineIntrebare(this, ${index})" style="display:none;">Elimina imagine</button>
             <button type="button" onclick="adaugaOptiuni(this, ${index})">Adauga optiuni</button>
             </div>
         `;
@@ -138,24 +140,16 @@
     }
 
     function adaugaImagineIntrebare(btn, q_index){
-        console.log("Intrebarea" + q_index + " has image=" + question_has_image[q_index]);
         if(question_has_image[q_index]){
             return;
         }
-        const container = btn.closest('.field').querySelector('.question-container');
-        const div = document.createElement('div');
-        div.className = 'field';
-
-        div.innerHTML = `
-            <label>Imagine asociata intrebarii</label>
-            <div class="question_image_field">
-                <input type="file" name="question_imageField[]" accept="image/*">
-            </div>
-            <input type="hidden" name="numar_campuri[]" value="2">
-            <button type="button" onclick="stergeImagineIntrebare(this, ${q_index})">Elimina imagine</button>
-        `;
-
-        document.getElementById('btnAdaugaImagine_' + q_index).style.display = 'none';
+        const container = btn.closest('.question_field');
+        const input = container.querySelector('input[type="file"]');
+        const deleteButton = container.querySelector(`#stergeImagineIntrebare_${q_index}`);
+        
+        input.style.display = 'block';
+        btn.style.display = 'none';
+        deleteButton.style.display = 'inline';
 
         question_has_image[q_index] = true;
         container.appendChild(div);
@@ -169,7 +163,12 @@
     }
 
     function stergeImagineIntrebare(btn, q_index) {
-        btn.closest('.field').remove();
+        const container = btn.closest('.question_field');
+        const input = container.querySelector('input[type="file"]');
+        const addImg = container.querySelector(`#btnAdaugaImagine_${q_index}`);
+        input.style.display = 'none';
+        addImg.style.display = 'inline';
+        btn.style.display = 'none';
         actualizeazaPreview()
         question_has_image[q_index] = false;
         document.getElementById('btnAdaugaImagine_' + q_index).style.display = 'inline-block';

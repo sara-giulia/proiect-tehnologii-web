@@ -24,44 +24,61 @@
 
     if($_SERVER['REQUEST_METHOD'] == "POST"){
         $lectie = $_POST['lectie'];
+        $timp_limita = $_POST['timp_limita'];
         $punctaj_maxim = $_POST['punctaj_maxim'];
         $punctaj_minim = $_POST['punctaj_minim'];
         $submitTest = true;
 
 
-        $intrebari = $_POST['intrebari'] ?? [];
-        $punctaj_intrebare = $_POST['punctaj_intrebare'] ?? [];
-        $alegeri = $_POST['alegeri'] ?? [];
-        $imagine_asociata = $_FILES['imagini'] ?? [];
-        $optiuni = $_POST['optiuni'] ?? [];
+        $intrebari = $_POST['intrebari'] ?? [];      
         $valoare_adevar = $_POST['valoare_adevar'] ?? [];
+        $imagine_asociata = $_FILES['imagine_asociata'] ?? [];
+        $alegeri = $_POST['alegeri'] ?? [];
+        $punctaj_intrebare = $_POST['punctaj_intrebare'] ?? [];
+
+        $optiuni = $_POST['optiuni'] ?? [];
 
         $o_idx = 0;
         $s_idx = 0;
 
-        echo '<pre>';
-            print_r($_POST);
-            print_r($_GET);
-            print_r($_REQUEST);
-            print_r($_FILES);
-        echo '</pre>';
-
         
 
-        if(count($intrebari) < 5){
-            echo '<span style="color: red;">Un test necesita cel putin 5 intrebari!</span>';
-            $submitTest = false;
-        }
+        // if(count($intrebari) < 5){
+        //     echo '<span style="color: red;">Un test necesita cel putin 5 intrebari!</span>';
+        //     $submitTest = false;
+        // }
 
-        if (isset($_FILES['premiu'])) {
-            $premiu = $_FILES['premiu'];
-        }
+        $premiu = isset($_FILES['premiu']) && $_FILES['premiu']['error'] === 0 ? $_FILES['premiu']['name'] : null;
 
         for($i=0;$i<count($intrebari);$i++){
             if(count($optiuni[$i])<2){
                 echo '<span style="color: red;">Toate intrebarile necesita cel putin 2 optiuni!</span>';
                 $submitTest = false;
             }
+        }
+
+        if($submitTest){
+
+            $stmt = $conn->prepare("INSERT INTO teste (id_lectie, premiu, timp_limita, punctaj_minim, punctaj_maxim)
+                                                VALUES (?, ?, ?, ?, ?)");
+            $stmt->execute([$lectie, $premiu, $timp_limita, $punctaj_minim, $punctaj_maxim]);
+            $test_id = $conn->lastInsertId();
+            
+            for($i=0;$i<count($intrebari);$i++){
+                $alegeri_multiple = isset($alegeri[$i]) ? 1 : 0;
+                $img = $imagine_asociata['name'][$i] ?? null;
+                $stmt = $conn->prepare("INSERT INTO intrebare (id_test, textul_intrebarii, imagine_asociata, alegeri_multiple, punctaj)
+                                                    VALUES (?, ?, ?, ?, ?)");
+                $stmt->execute([$test_id, $intrebari[$i], $img, $alegeri_multiple, $punctaj_intrebare[$i]]);
+                $question_id = $conn->lastInsertId();
+                for($j=0;$j<count($optiuni[$i]);$j++){
+                    $este_corecta = isset($valoare_adevar[$i][$j]) ? 1 : 0;
+                    $stmt = $conn->prepare("INSERT INTO optiuni_intrebare (id_intrebare, textul_optiunii, este_corecta)
+                                                        VALUES (?, ?, ?)");
+                    $stmt->execute([$question_id, $optiuni[$i][$j], $este_corecta]);
+                }
+            }
+            echo '<span style="color: lime;">'. 'Test creeat cu succes' . '</span>';
         }
 
     }
@@ -104,6 +121,10 @@
                     </label>
                 <label>Punctaj minim de trecere
                 <input type="number" name="punctaj_minim" id="punctaj_minim" placeholder="Punctaj minim de trecere" min="1" max="100" required>
+                    </label>
+
+                <label>Timp limita
+                <input type="number" name="timp_limita" placeholder="Timp limita (secunde)" min="60" required>
                     </label>
                 <div id="fields-container"></div>
 

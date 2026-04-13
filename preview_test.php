@@ -22,16 +22,7 @@ $moment_propice = $_POST['moment_propice'] ?? '';
 
 <?php $index = 0;
 foreach ($tipuri as $type): ?>   
-
-    <?php if ($type == 4): ?>
-        <?php if($optiuni[$p_idx][$index]!==null && $optiuni[$p_idx][$index]!==''): ?>
-        <p><?= nl2br(htmlspecialchars($optiuni[$p_idx][$index] ?? '')) ?></p>
-        <?php else:?>
-        <p>Paragraful <?=$p_idx+1?> </p>
-        <?php endif; ?>
-        <?php $p_idx++; ?>
-
-    <?php elseif ($type == 2): ?>
+    <?php if ($type == 2): ?>
         <?php $url = $_POST['img_preview_' . $img_idx] ?? ''; ?>
         <?php if ($url): ?>
             <img src="<?= htmlspecialchars($url) ?>" class="imagine-mijloc">
@@ -46,6 +37,14 @@ foreach ($tipuri as $type): ?>
             <p><?=(htmlspecialchars($intrebari[$s_idx] ?? '')) ?></p>
         </div>
         <?php $s_idx++; ?>
+
+    <?php elseif ($type == 4): ?>
+        <?php if($optiuni[$index][$p_idx]!==null && $optiuni[$index][$p_idx]!==''): ?>
+        <p><?= nl2br(htmlspecialchars($optiuni[$index][$p_idx] ?? '')) ?></p>
+        <?php else:?>
+        <p>Paragraful <?=$p_idx+1?> </p>
+        <?php endif; ?>
+        <?php $p_idx++; ?>
 
     <?php endif; ?>
 
