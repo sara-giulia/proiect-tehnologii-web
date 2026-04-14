@@ -111,8 +111,3 @@ CREATE TABLE optiuni_intrebare(
     FOREIGN KEY (id_intrebare) REFERENCES intrebare(id) ON DELETE CASCADE
 );
 
-
--- ultimele adaugari:
-
-ALTER TABLE lectii ADD status ENUM('draft', 'publicata') DEFAULT 'draft';
-

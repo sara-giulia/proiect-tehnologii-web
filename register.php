@@ -1,4 +1,5 @@
 <?php
+    session_start();
     try {
         $conn = new PDO("mysql:host=localhost;dbname=gat;charset=utf8", "root", "");
         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -31,8 +32,8 @@
                 $stmt = $conn->prepare("INSERT INTO utilizatori_normali (id_utilizator) VALUES (?)");
                 $stmt->execute([$user_id]);
 
-                $_SESSION['user_id'] = $user['id'];
-                $_SESSION['username'] = $user['username'];
+                $_SESSION['user_id'] = $user_id;
+                $_SESSION['username'] = $username;
                 header("Location: index.php");
                 exit();
             }
