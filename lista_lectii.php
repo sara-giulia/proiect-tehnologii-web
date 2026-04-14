@@ -18,12 +18,20 @@
         exit();
     }
 
-    $lectii = $conn->prepare("SELECT l.*, 
-    (SELECT cl.imagine FROM campuri_lectie cl WHERE cl.id_lectie = l.id 
-     AND cl.imagine IS NOT NULL AND cl.imagine != '' ORDER BY cl.ordine ASC LIMIT 1) AS prima_imagine
-    FROM lectii l WHERE l.id_categorie = ? AND l.status = 'publicata' ORDER BY l.data_publicare DESC");
+    $lectii = $conn->prepare("SELECT l.*,
+        COALESCE(
+            NULLIF(l.imagine_banner, ''),
+            (SELECT cl.imagine FROM campuri_lectie cl 
+            WHERE cl.id_lectie = l.id 
+            AND cl.imagine IS NOT NULL AND cl.imagine != '' 
+            ORDER BY cl.ordine ASC LIMIT 1)
+        ) AS poza_card
+        FROM lectii l 
+        WHERE l.id_categorie = ? AND l.status = 'publicata' 
+        ORDER BY l.data_publicare DESC");
     $lectii->execute([$id_categorie]);
     $lectii = $lectii->fetchAll(PDO::FETCH_ASSOC);
+    
 ?>
 
 <!DOCTYPE html>
@@ -65,8 +73,8 @@
                 <?php foreach ($lectii as $lectie): ?>
                 <a href="lectie.php?id=<?= $lectie['id'] ?>" class="card-lectie">
                     <div class="card-lectie-imagine">
-                        <?php if ($lectie['prima_imagine']): ?>
-                            <img src="<?= htmlspecialchars($lectie['prima_imagine']) ?>" alt="<?= htmlspecialchars($lectie['titlu']) ?>">
+                        <?php if ($lectie['poza_card']): ?>
+                            <img src="<?= htmlspecialchars($lectie['poza_card']) ?>" alt="<?= htmlspecialchars($lectie['titlu']) ?>">
                         <?php else: ?>
                             <div class="imagine-placeholder-card"></div>
                         <?php endif; ?>

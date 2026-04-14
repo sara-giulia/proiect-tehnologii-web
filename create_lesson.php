@@ -103,19 +103,31 @@
         if($submitLesson){
             $imagini = $_FILES['imageField'] ?? null;
 
+            $banner = '';
+            if(isset($_FILES['imagine_banner']) && $_FILES['imagine_banner']['error'] === 0 && $_FILES['imagine_banner']['size'] > 0){
+                $ext = strtolower(pathinfo($_FILES['imagine_banner']['name'], PATHINFO_EXTENSION));
+                if(in_array($ext, ['jpg','jpeg','png','webp'])){
+                    $nume = uniqid() . '.' . $ext;
+                    $banner = 'images/lectii/' . $nume;
+                    move_uploaded_file($_FILES['imagine_banner']['tmp_name'], $banner);
+                }
+            } elseif($lectie_editata && empty($banner)){
+                $banner = $_POST['banner_existent'] ?? $lectie_editata['imagine_banner'] ?? '';
+            }
+
             if($lectie_editata){
-                $stmt = $conn->prepare("UPDATE lectii SET titlu=?, descriere=?, dificultate=?, id_categorie=?, moment_propice=?, status=? WHERE id=?");
+                $stmt = $conn->prepare("UPDATE lectii SET titlu=?, descriere=?, dificultate=?, id_categorie=?, moment_propice=?, status=?, imagine_banner=? WHERE id=?");
                 $stmt->execute([
                     $titlu, $descriere, $dificultate, $categorie,
-                    $_POST['moment_propice'] ?? '', $status, $lectie_editata['id']
+                    $_POST['moment_propice'] ?? '', $status, $lectie_editata['id'], $banner
                 ]);
                 $lesson_id = $lectie_editata['id'];
                 $conn->prepare("DELETE FROM campuri_lectie WHERE id_lectie = ?")->execute([$lesson_id]);
             } else {
-                $stmt = $conn->prepare("INSERT INTO lectii (titlu, descriere, dificultate, id_categorie, id_autor, moment_propice, status) VALUES (?, ?, ?, ?, ?, ?, ?)");
+                $stmt = $conn->prepare("INSERT INTO lectii (titlu, descriere, dificultate, id_categorie, id_autor, moment_propice, status, imagine_banner) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
                 $stmt->execute([
                     $titlu, $descriere, $dificultate, $categorie, $_SESSION['user_id'],
-                    $_POST['moment_propice'] ?? '', $status
+                    $_POST['moment_propice'] ?? '', $status, $banner
                 ]);
                 $lesson_id = $conn->lastInsertId();
             }
@@ -279,6 +291,11 @@
                 <label>Momentul propice</label>
                 <input type="text" name="moment_propice" id="moment_propice" placeholder="ex: Februarie - Martie" 
                     value="<?= htmlspecialchars($_POST['moment_propice'] ?? $lectie_editata['moment_propice'] ?? '') ?>">
+
+                <label>Imagine banner</label>
+                <div class="image_field" id="banner_field">
+                    <input type="file" name="imagine_banner" id="imagine_banner" accept="image/*">
+                </div>
 
                 <button type="submit" name="actiune" value="draft">Salvează ca draft</button>
                 <button type="submit" name="actiune" value="publicata">Publică lecția</button>

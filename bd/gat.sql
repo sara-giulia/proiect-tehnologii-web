@@ -45,7 +45,8 @@ CREATE TABLE lectii (
     id_autor INT, FOREIGN KEY (id_autor) REFERENCES utilizatori(id) ON DELETE CASCADE,
     moment_propice VARCHAR(100),
     data_publicare DATETIME DEFAULT CURRENT_TIMESTAMP,
-    status ENUM('draft', 'publicata') DEFAULT 'draft'
+    status ENUM('draft', 'publicata') DEFAULT 'draft',
+    imagine_banner VARCHAR(200)
 );
 
 CREATE TABLE campuri_lectie(
@@ -111,3 +112,6 @@ CREATE TABLE optiuni_intrebare(
     FOREIGN KEY (id_intrebare) REFERENCES intrebare(id) ON DELETE CASCADE
 );
 
+
+-- ce sa adaugi:
+ALTER TABLE lectii ADD imagine_banner VARCHAR(200);
