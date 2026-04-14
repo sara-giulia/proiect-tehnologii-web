@@ -55,17 +55,17 @@
         <?php endif; ?>
     </nav>
 
-    <main>
-        <?php if ($categorie['imagine_banner']): ?>
-            <div class="banner-categorie">
-                <img src="<?= htmlspecialchars($categorie['imagine_banner']) ?>" alt="<?= htmlspecialchars($categorie['categorie']) ?>">
-                <div class="banner-text">
-                    <h1><?= htmlspecialchars($categorie['categorie']) ?></h1>
-                    <p><?= htmlspecialchars($categorie['descriere']) ?></p>
-                </div>
+    <?php if ($categorie['imagine_banner']): ?>
+        <div class="banner-categorie">
+            <img src="<?= htmlspecialchars($categorie['imagine_banner']) ?>" alt="<?= htmlspecialchars($categorie['categorie']) ?>">
+            <div class="banner-text">
+                <h1><?= htmlspecialchars($categorie['categorie']) ?></h1>
+                <p><?= htmlspecialchars($categorie['descriere']) ?></p>
             </div>
-        <?php endif; ?>
+        </div>
+    <?php endif; ?>
 
+    <main>
         <div class="lista-lectii">
             <?php if (empty($lectii)): ?>
                 <p>Nu există lecții în această categorie încă.</p>
