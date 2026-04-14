@@ -1,6 +1,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 nav {
@@ -79,10 +80,10 @@ main {
 
 .card-lectie-imagine {
     width: 160px;
-    min-height: 110px;
+    height: 110px;
     flex-shrink: 0;
     background: #eaf3de;
-    height: 110px;
+    overflow: hidden;
 }
 
 .card-lectie-imagine img {
