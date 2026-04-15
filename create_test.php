@@ -48,7 +48,27 @@
         //     $submitTest = false;
         // }
 
-        $premiu = isset($_FILES['premiu']) && $_FILES['premiu']['error'] === 0 ? $_FILES['premiu']['name'] : null;
+
+
+        //-------------------------------------------------------------------
+
+        //asta aveai tu
+        //$premiu = isset($_FILES['premiu']) && $_FILES['premiu']['error'] === 0 ? $_FILES['premiu']['name'] : null;
+
+        // si asta am pus eu
+
+        $premiu = null;
+        if(isset($_FILES['premiu']) && $_FILES['premiu']['error'] === 0 && $_FILES['premiu']['size'] > 0){
+            // if ul verifica daca exista premiu, daca nu a fost eroare la upload si daca fisierul nu e gol
+            $ext = strtolower(pathinfo($_FILES['premiu']['name'], PATHINFO_EXTENSION));  // ia extensia gen png si asa
+            if(in_array($ext, ['jpg','jpeg','png','webp'])){ // daca e din astea pe care le acceptamn noi
+                $nume = uniqid() . '.' . $ext; // genereaza un numeunic.extensie
+                $premiu = 'images/premii/' . $nume;  // pune calea 
+                move_uploaded_file($_FILES['premiu']['tmp_name'], $premiu); // si muta fisierul in folder
+            }
+        }
+
+        // -------------------------------------------------------------
 
         for($i=0;$i<count($intrebari);$i++){
             if(count($optiuni[$i])<2){

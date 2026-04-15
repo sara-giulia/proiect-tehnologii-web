@@ -1,0 +1,83 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f9f0;
+}
+
+nav {
+    background-color: #2d6a2d;
+    padding: 16px 24px;
+    display: flex;
+    gap: 20px;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+main {
+    padding: 40px 32px;
+}
+
+h1 {
+    color: #2d6a2d;
+    margin: 0 0 8px;
+}
+
+.subtitlu {
+    color: #666;
+    margin: 0 0 32px;
+}
+
+.gradina-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.planta.castigata {
+    border-color: #2d6a2d;
+}
+
+.planta {
+    background: white;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    border: 2px solid #d0d0d0;
+}
+
+.planta-imagine {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    margin: 0 auto 10px;
+}
+
+.planta-imagine img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.planta.blocata .planta-imagine img {
+    filter: grayscale(100%);
+}
+
+.lacat {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+}
+
+.planta-nume {
+    font-size: 13px;
+    color: #333;
+    margin: 0;
+}

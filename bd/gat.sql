@@ -112,6 +112,18 @@ CREATE TABLE optiuni_intrebare(
     FOREIGN KEY (id_intrebare) REFERENCES intrebare(id) ON DELETE CASCADE
 );
 
+CREATE TABLE gradina (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_utilizator INT,
+    id_lectie INT,
+    data_castig DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE,
+    UNIQUE(id_utilizator, id_lectie)
+);
+
 
 -- ce sa adaugi:
 ALTER TABLE lectii ADD imagine_banner VARCHAR(200);
+-- si tabelul gradina
+
