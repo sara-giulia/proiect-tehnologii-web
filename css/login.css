@@ -17,7 +17,7 @@
 form {
     display: flex;
     flex-direction: column;
-    gap : 10px; /* spatiu intre boxuri */
+    gap : 10px; 
 }
 
 .inregistrare, .login {
@@ -39,4 +39,13 @@ input, button {
 .textul-meu {
     width: 100%;
     text-align: center;
+}
+
+.eroare {
+    color: #c0392b;
+    font-size: 14px;
+    padding: 8px 12px;
+    background-color: #fde8e8;
+    border-radius: 6px;
+    margin-bottom: 8px;
 }

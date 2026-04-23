@@ -2,6 +2,8 @@ CREATE TABLE utilizatori (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
     parola VARCHAR(255) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    poza_profil VARCHAR(200),
     data_inregistrare DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -26,5 +28,4 @@ CREATE TABLE permisiuni (
     can_manage_content BOOLEAN DEFAULT FALSE, -- poate sterge lectii, adauga lectii noi etc.
     can_manage_admins BOOLEAN DEFAULT FALSE -- administreaza admini de rang inferior
 );
-
 
