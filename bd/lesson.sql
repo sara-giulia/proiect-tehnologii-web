@@ -1,32 +1,3 @@
-CREATE TABLE utilizatori (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) UNIQUE NOT NULL,
-    parola VARCHAR(255) NOT NULL,
-    data_inregistrare DATETIME DEFAULT CURRENT_TIMESTAMP
-);
-
--- Initial doream sa includ si o tabela de tip leaderboard, dar ar fi redudanta, intrucat
--- se poate realiza lejer cu un query care sa sorteze utilizatorii in functie de punctaj
-CREATE TABLE utilizatori_normali (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_utilizator INT, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
-    puncte INT DEFAULT 0
-);
-
-CREATE TABLE admin (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_utilizator INT, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
-    rank INT DEFAULT 1 -- 1 - admin de baza, 2 - super admin
-);
-
-CREATE TABLE permisiuni (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_admin INT, FOREIGN KEY (id_admin) REFERENCES admin(id),
-    can_manage_users BOOLEAN DEFAULT FALSE, -- are permisiunea de a gestiona utilizatori normali
-    can_manage_content BOOLEAN DEFAULT FALSE, -- poate sterge lectii, adauga lectii noi etc.
-    can_manage_admins BOOLEAN DEFAULT FALSE -- administreaza admini de rang inferior
-);
-
 CREATE TABLE categorii (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nume VARCHAR(100) NOT NULL,
@@ -35,12 +6,18 @@ CREATE TABLE categorii (
     imagine_banner VARCHAR(200)
 );
 
+INSERT INTO categorii (nume, descriere, imagine, imagine_banner) VALUES
+('Semănat', 'Totul despre semințe și răsaduri', 'images/index/semanat.png', 'images/categorii/semanat.jpg'),
+('Irigare', 'Tehnici pentru udarea corectă', 'images/index/irigare.png', 'images/categorii/irigat.jpg'),
+('Îngrijire', 'Tăiere, tutorare și protecție', 'images/index/ingrijire.png', 'images/categorii/ingrijire.jpg'),
+('Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/index/sol.png', 'images/categorii/sol.jpg'),
+('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.jpg');
+
 CREATE TABLE lectii (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titlu VARCHAR(128) NOT NULL DEFAULT 'Lectie fara titlu',
     descriere TEXT DEFAULT 'Adauga descriere',
     dificultate ENUM('Începător', 'Intermediar', 'Avansat') NOT NULL DEFAULT 'Începător',
-    continut TEXT DEFAULT 'Adauga continut',
     id_categorie INT, FOREIGN KEY (id_categorie) REFERENCES categorii(id) ON DELETE SET NULL,
     id_autor INT, FOREIGN KEY (id_autor) REFERENCES utilizatori(id) ON DELETE CASCADE,
     moment_propice VARCHAR(100),
@@ -57,9 +34,18 @@ CREATE TABLE campuri_lectie(
     continut TEXT,
     sfat_practic TEXT,
     ordine INT NOT NULL,
-    tip INT DEFAULT 1
+    tip INT DEFAULT 1 -- 1 - paragraf de text, 2 - imagine, 3 - sfat practic, 4 - secțiune 2 coloane
 );
 
+-- tipul 4 stocheaza un json in continut de tipul
+-- {
+--     "tip_stanga": "",  // text sau imagine
+--     "tip_dreapta": "",  // text sau imagine
+--     "text_stanga": "",  // continut sau sir gol
+--     "text_dreapta": "",
+--     "img_stanga": "",
+--     "img_dreapta": ""
+-- }
 
 CREATE TABLE progres(
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -75,13 +61,6 @@ CREATE TABLE progres(
     UNIQUE(id_utilizator, id_lectie) 
 
 );
-
-INSERT INTO categorii (nume, descriere, imagine, imagine_banner) VALUES
-('Semănat', 'Totul despre semințe și răsaduri', 'images/index/semanat.png', 'images/categorii/semanat.jpg'),
-('Irigare', 'Tehnici pentru udarea corectă', 'images/index/irigare.png', 'images/categorii/irigat.jpg'),
-('Îngrijire', 'Tăiere, tutorare și protecție', 'images/index/ingrijire.png', 'images/categorii/ingrijire.jpg'),
-('Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/index/sol.png', 'images/categorii/sol.jpg'),
-('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.jpg');
 
 CREATE TABLE teste(
     id INT AUTO_INCREMENT PRIMARY KEY,                        
@@ -121,9 +100,3 @@ CREATE TABLE gradina (
     FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE,
     UNIQUE(id_utilizator, id_lectie)
 );
-
-
--- ce sa adaugi:
-ALTER TABLE lectii ADD imagine_banner VARCHAR(200);
--- si tabelul gradina
-
