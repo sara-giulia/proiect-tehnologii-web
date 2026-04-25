@@ -1,5 +1,5 @@
 
-<?php require_once 'includes/register_logic.php'; ?>
+<?php require_once 'includes/logic/register_logic.php'; ?>
 
 <!DOCTYPE html>
 <html lang="ro">
