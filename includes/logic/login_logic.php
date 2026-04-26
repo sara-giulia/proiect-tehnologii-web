@@ -1,6 +1,5 @@
 <?php
-    session_start();
-    require_once 'bd/db.php';
+    require_once 'includes/init.php';
 
     $eroare = null;
 
