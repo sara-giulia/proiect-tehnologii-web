@@ -20,7 +20,7 @@
 
         <nav>
             <a href="index.php">Gardening Tutor</a>
-            <a href="#">Lecții</a>
+            <a href="#categorii">Lecții</a>
             <a href="gradina.php">Grădina mea</a>
             <a href="clasament.php">Clasament</a>
             <?php if(isset($_SESSION['user_id'])): ?>
