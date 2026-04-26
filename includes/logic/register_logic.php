@@ -7,8 +7,9 @@
         $username = $_POST['username'];
         $parola = $_POST['parola'];
         $parola_confirmare = $_POST['parola_confirmare'];
+        $email = $_POST['email'];
 
-        if(empty($username) || empty($parola) || empty($parola_confirmare)){
+        if(empty($username) || empty($parola) || empty($parola_confirmare) || empty($email)){
             $eroare = "Completează toate câmpurile!";
         } elseif ($parola !== $parola_confirmare){
             $eroare = "Parolele nu coincid!";
@@ -20,7 +21,7 @@
             } else {
                 $parola_criptata = password_hash($parola, PASSWORD_DEFAULT);
 
-                DB::execute("INSERT INTO utilizatori (username, parola) VALUES (?, ?)", [$username, $parola_criptata]);
+                DB::execute("INSERT INTO utilizatori (username, parola, email) VALUES (?, ?, ?)", [$username, $parola_criptata, $email]);
                 $user_id = DB::lastInsertId();
 
                 DB::execute("INSERT INTO utilizatori_normali (id_utilizator) VALUES (?)", [$user_id]);

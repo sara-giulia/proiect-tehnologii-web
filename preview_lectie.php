@@ -1,16 +1,16 @@
 <?php
-$titlu = $_POST['title'] ?? '';
-$descriere = $_POST['descriere'] ?? '';
-$dificultate = $_POST['difficulty'] ?? '';
-$tipuri = $_POST['numar_campuri'] ?? []; //retine tipurile fiecarui camp. 1 = paragraf 2 = imagini 3 = sfaturi
-$paragrafe = $_POST['paragrafe'] ?? [];
-$sfaturi = $_POST['sfaturi'] ?? [];
+    $titlu = $_POST['title'] ?? '';
+    $descriere = $_POST['descriere'] ?? '';
+    $dificultate = $_POST['difficulty'] ?? '';
+    $tipuri = $_POST['numar_campuri'] ?? []; //retine tipurile fiecarui camp. 1 = paragraf 2 = imagini 3 = sfaturi
+    $paragrafe = $_POST['paragrafe'] ?? [];
+    $sfaturi = $_POST['sfaturi'] ?? [];
 
-$p_idx = 0; //index paragrafe
-$s_idx = 0; //index sfaturi
-$img_idx = 0; //index imagini
-$col_idx = 0; // index 2 col
-$moment_propice = $_POST['moment_propice'] ?? '';
+    $p_idx = 0; //index paragrafe
+    $s_idx = 0; //index sfaturi
+    $img_idx = 0; //index imagini
+    $col_idx = 0; // index 2 col
+    $moment_propice = $_POST['moment_propice'] ?? '';
 ?>
 
 <div class="badges">

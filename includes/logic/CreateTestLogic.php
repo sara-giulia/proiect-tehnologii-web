@@ -17,6 +17,9 @@
         exit();
     }
 
+
+
+
     if($_SERVER['REQUEST_METHOD'] == "POST"){
         $lectie = $_POST['lectie'];
         $timp_limita = $_POST['timp_limita'];

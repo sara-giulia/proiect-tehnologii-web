@@ -1,4 +1,5 @@
 <?php require_once 'includes/logic/index_logic.php'; ?>
+
 <!DOCTYPE html>
 <html lang="ro">
 <head>

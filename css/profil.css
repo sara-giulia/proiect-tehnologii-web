@@ -1,3 +1,153 @@
-.valoare {
-    font-weight: bold;
+main {
+    padding: 40px 32px;
+    margin: 0 auto;  /* ca sa l centrez pe orizontal */
 }
+
+.profil-card {
+    background: white;
+    border-radius: 12px;
+    border: 0.5px solid #d0d0d0;
+    overflow: hidden;
+}
+
+.profil-header {
+    display: grid;   /* imparte in coloane */
+    grid-template-columns: auto 1fr auto;  /* prima si ultima cat continutul si aia din mijloc ocupa restul */
+    align-items: center;
+    gap: 24px;
+    padding: 32px;
+    background: #f5f9f0;
+    border-bottom: 0.5px solid #d0d0d0;
+}
+
+.poza-placeholder {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #eaf3de;
+    border: 2px solid #639922;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 500;
+    color: #3b6d11;
+}
+
+.poza-profil {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;  /* taie poza ca sa nu se deformeze */
+    border: 2px solid #639922;
+}
+
+.profil-info h1 {
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0 0 6px;
+}
+
+.profil-info p {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 8px;
+}
+
+.puncte {
+    text-align: center;
+    background: white;
+    border: 0.5px solid #d0d0d0;
+    border-radius: 12px;
+    padding: 16px 24px;
+}
+
+.puncte p {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 4px;
+}
+
+.puncte span {
+    font-size: 32px;
+    font-weight: 500;
+    color: #3b6d11;
+}
+
+.profil-actiuni {
+    padding: 20px 32px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;  /*nca sa treaca pe randul urmator daca nu mai incap */
+    border-bottom: 0.5px solid #d0d0d0;
+}
+
+.profil-actiuni a, .profil-actiuni button {
+    font-size: 13px;
+    padding: 8px 20px;
+    border: 0.5px solid #639922;
+    border-radius: 8px;
+    color: #3b6d11;
+    text-decoration: none;
+    background: white;
+    cursor: pointer;  /* pentru manuta */
+}
+
+.profil-actiuni .logout {
+    border-color: #e24b4a;
+    color: #a32d2d;
+}
+
+#profil-form {
+    padding: 32px;
+}
+
+#profil-form h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 20px;
+    color: #2d6a2d;
+}
+
+#profil-form label {
+    font-size: 13px;
+    color: #666;
+    display: block;  /* intr un fel sa se duca pe toata latimea si sa treaca la urmatorul rand */
+    margin-bottom: 4px;
+}
+
+#profil-form input {
+    width: 100%;
+    padding: 10px;
+    border: 0.5px solid #a3c97a;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;   /* ca sa fie 100% */
+    margin-bottom: 16px;
+}
+
+.form-butoane {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.form-butoane button {
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.form-butoane button[type="submit"] {
+    background: #2d6a2d;
+    color: white;
+    border: none;
+}
+
+.form-butoane button[type="button"] {
+    background: white;
+    color: #666;
+    border: 0.5px solid #d0d0d0;
+}
+

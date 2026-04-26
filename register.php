@@ -17,6 +17,7 @@
         <?php endif; ?>
         <form method="POST">
             <input type="text" name="username" placeholder="Username" autocomplete="off">
+            <input type="text" name="email" placeholder="Email">
             <input type="password" name="parola" placeholder="Parolă">
             <input type="password" name="parola_confirmare" placeholder="Confirmare parolă">
             <button type="submit">Creează cont</button>

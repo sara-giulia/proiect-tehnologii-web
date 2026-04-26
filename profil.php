@@ -1,58 +1,90 @@
-<?php
-    session_start();
-    if(!isset($_SESSION['user_id'])) {
-        header("Location: login.php");
-        exit();
-    }
-
-    try {
-        $conn = new PDO("mysql:host=localhost;dbname=gat;charset=utf8", "root", "");
-        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    } catch (PDOException $e) {
-        die("Eroare conexiune: " . $e->getMessage());
-    }
-    $stmt = $conn->prepare("SELECT u.*, un.puncte FROM utilizatori u
-        JOIN utilizatori_normali un ON u.id = un.id_utilizator WHERE u.id = ?");
-    $stmt->execute([$_SESSION['user_id']]);
-    $normal_user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    $stmt = $conn->prepare("SELECT u.* FROM utilizatori u
-        JOIN admin a ON u.id = a.id_utilizator WHERE u.id = ?");
-    $stmt->execute([$_SESSION['user_id']]);
-    $admin = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if($admin) {
-        $user = $admin;
-        $isAdmin = true;
-    } else {
-        $user = $normal_user;
-        $isAdmin = false;
-    }
-?>
-
+<?php require_once __DIR__ . '/includes/logic/profil_logic.php'; ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contul meu</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/profil.css"> 
+    <title>GaT - Contul meu</title>
+    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/profil.css">
+    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
 </head>
 <body>
+    <?php require_once 'includes/nav.php'; ?>
+
     <main>
-        <div class="profil">
-            <h1>Contul meu</h1>
-            <p>Username: <span><?= $user['username'] ?></span></p>
-            <?php if(!$isAdmin): ?>
-            <p>Puncte: <span><?= $user['puncte'] ?></span></p>
+        <div class="profil-card">
+
+            <?php if($eroare): ?>
+                <div class="eroare"><?= htmlspecialchars($eroare) ?></div>
             <?php endif; ?>
-            <a href="#" class="buton-gradina">Grădina mea</a>
-            <a href="logout.php" class="buton-logout">Ieșire din cont</a>
-            <a href="rss.php">Abonare RSS</a>
-            <?php if($isAdmin): ?>
-                <a href="create_lesson.php" class="buton-admin">Panou de administrare</a>
+            <?php if($succes): ?>
+                <div class="succes"><?= htmlspecialchars($succes) ?></div>
             <?php endif; ?>
+
+            <!-- datele profilului -->
+            <div id="profil-date">
+                <div class="profil-header">
+                    <div class="poza-container">
+                        <?php if($user['poza_profil']): ?>
+                            <img src="<?= htmlspecialchars($user['poza_profil']) ?>" alt="Poza profil" class="poza-profil">
+                        <?php else: ?>
+                            <div class="poza-placeholder"><?= strtoupper(substr($user['username'], 0, 1)) ?></div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="profil-info">
+                        <h1><?= htmlspecialchars($user['username']) ?></h1>
+                        <p><?= htmlspecialchars($user['email']) ?></p>
+                        <span class="badge"><?= $isAdmin ? 'Admin' : 'Utilizator' ?></span>
+                    </div>
+                    <?php if(!$isAdmin): ?>
+                    <div class="puncte">
+                        <p>Puncte</p>
+                        <span><?= $user['puncte'] ?></span>
+                    </div>
+                    <?php endif; ?>
+                </div>
+
+                <div class="profil-actiuni">
+                    <button onclick="arataFormular()">Modifică profilul</button>
+                    <a href="gradina.php">Grădina mea</a>
+                    <a href="rss.php">Abonare RSS</a>
+                    <?php if($isAdmin): ?>
+                        <a href="create_lesson.php">Panou de administrare</a>
+                        <a href="drafts.php">Drafturi</a>
+                    <?php endif; ?>
+                    <a href="logout.php" class="logout">Ieșire din cont</a>
+                </div>
+            </div>
+
+            <!-- formular modificare -->
+            <div id="profil-form" class="ascuns">
+                <h2>Modifică profilul</h2>
+                <form method="POST" enctype="multipart/form-data">
+                    <label>Poză profil</label>
+                    <input type="file" name="poza_profil" accept="image/*">
+
+                    <label>Username</label>
+                    <input type="text" name="username" value="<?= htmlspecialchars($user['username']) ?>">
+
+                    <label>Email</label>
+                    <input type="text" name="email" value="<?= htmlspecialchars($user['email']) ?>">
+
+                    <label>Parolă nouă</label>
+                    <input type="password" name="parola_noua">
+
+                    <label>Confirmă parola nouă</label>
+                    <input type="password" name="parola_confirmare">
+
+                    <div class="form-butoane">
+                        <button type="submit">Salvează modificările</button>
+                        <button type="button" onclick="ascundeFormular()">Anulează</button>
+                    </div>
+                </form>
+            </div>
+
         </div>
     </main>
+
+    <script src="/Proiect-Tehnologii-Web/javascripts/profil.js"></script>
 </body>
 </html>
