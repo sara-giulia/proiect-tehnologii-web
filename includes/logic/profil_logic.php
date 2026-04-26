@@ -6,22 +6,44 @@
         exit();
     }
 
-    // ia datele utilizatorului
-    $normal_user = DB::getRow("SELECT u.*, un.puncte FROM utilizatori u
-        JOIN utilizatori_normali un ON u.id = un.id_utilizator WHERE u.id = ?", 
-        [$_SESSION['user_id']]);
-
+    // verifica daca e admin
     $admin = DB::getRow("SELECT u.* FROM utilizatori u
         JOIN admin a ON u.id = a.id_utilizator WHERE u.id = ?", 
         [$_SESSION['user_id']]);
 
+    // ia datele utilizatorului in functie de tip
     if($admin) {
         $user = $admin;
         $isAdmin = true;
     } else {
-        $user = $normal_user;
+        $user = DB::getRow("SELECT u.*, un.puncte FROM utilizatori u
+            JOIN utilizatori_normali un ON u.id = un.id_utilizator WHERE u.id = ?", 
+            [$_SESSION['user_id']]);
         $isAdmin = false;
     }
+
+    // statistici doar pt utilizatori normali
+    $lectii_completate = 0;
+    $plante_castigate = 0;
+    $pozitie = null;
+
+    if(!$isAdmin) {
+        $lectii_completate = DB::getRow("SELECT COUNT(*) AS total FROM progres 
+            WHERE id_utilizator = ? AND finalizat = 1", 
+            [$_SESSION['user_id']])['total'];
+
+        $plante_castigate = DB::getRow("SELECT COUNT(*) AS total FROM gradina 
+            WHERE id_utilizator = ?", 
+            [$_SESSION['user_id']])['total'];
+
+        $pozitie = DB::getRow("SELECT COUNT(*) + 1 AS pozitie FROM utilizatori_normali 
+            WHERE puncte > (SELECT puncte FROM utilizatori_normali WHERE id_utilizator = ?)", 
+            [$_SESSION['user_id']])['pozitie'];
+    }
+
+    // data inregistrarii formatata
+    $data = new DateTime($user['data_inregistrare']);
+    $luna = $data->format('m/Y');
 
     $eroare = null;
     $succes = null;
