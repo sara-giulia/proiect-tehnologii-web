@@ -1,67 +1,124 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f5f9f0;
-}
-
-nav {
-    background-color: #2d6a2d;
-    padding: 16px 24px;
-    display: flex;
-    gap: 20px;
-    justify-content: space-evenly;
-    align-items: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
+    background-color: #f5f0e8;
 }
 
 main {
     padding: 40px 32px;
 }
 
-h1 {
-    color: #2d6a2d;
-    margin: 0 0 8px;
+.gradina-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
 }
 
 .subtitlu {
-    color: #666;
-    margin: 0 0 32px;
+    color: #7a5c3f;
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.statistici {
+    background: white;
+    border: 1px solid #c4a882;
+    border-radius: 8px;
+    padding: 8px 20px;
+    text-align: center;
+}
+
+.stat-numar {
+    display: block;
+    font-size: 22px;
+    font-weight: 500;
+    color: #27500a;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #7a5c3f;
+}
+
+.progress-bar-container {
+    height: 8px;
+    background: #eaf3de;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    border: 0.5px solid #c0dd97;
+}
+
+.planta.castigata {
+    border-color: #3b6d11;
+    border-bottom-color: #1a4a1a;
+    background: #f5faf0;
+}
+
+.categorie-sectiune h2 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #27500a;
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid #c0dd97;
+}
+
+h1 {
+    color: #27500a;
+    margin: 0 0 4px;
+    font-size: 28px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #639922;
+    border-radius: 4px;
+}
+
+.categorie-sectiune {
+    margin-bottom: 40px;
 }
 
 .gradina-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 20px;
-}
-
-.planta.castigata {
-    border-color: #2d6a2d;
+    gap: 16px;
 }
 
 .planta {
     background: white;
-    border-radius: 12px;
-    padding: 8px;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 10px 0;
     text-align: center;
-    border: 2px solid #d0d0d0;
+    border: 1px solid #c4a882;
+    border-bottom: 4px solid #7a5c3f;
+    text-decoration: none;
+    transition: transform 0.2s;
+    display: block;
+}
+
+.planta:hover {
+    transform: translateY(-6px);
+}
+
+.planta.blocata {
+    opacity: 0.55;
 }
 
 .planta-imagine {
     position: relative;
     width: 100%;
     height: 120px;
-    margin: 0 auto 10px;
+    margin-bottom: 8px;
 }
 
 .planta-imagine img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 6px;
 }
 
 .planta.blocata .planta-imagine img {
@@ -77,7 +134,12 @@ h1 {
 }
 
 .planta-nume {
-    font-size: 13px;
-    color: #333;
-    margin: 0;
+    font-size: 12px;
+    color: #3d2b1f;
+    margin: 0 0 8px;
+}
+
+.gol {
+    color: #7a5c3f;
+    font-size: 14px;
 }

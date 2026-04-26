@@ -13,7 +13,6 @@
 
     <main>
         <h1>Clasament</h1>
-        <p class="subtitlu">Cei mai activi utilizatori</p>
 
         <table class="tabel-clasament">
             <thead>
