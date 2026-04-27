@@ -35,7 +35,7 @@
                 <span class="badge"><?= $isAdmin ? 'Admin' : 'Utilizator' ?></span>
 
                 <div class="profil-butoane">
-                    <button onclick="aratăFormular()" class="btn-actiune">Modifică profilul</button>
+                    <button onclick="arataFormular()" class="btn-actiune">Modifică profilul</button>
                     <a href="gradina.php" class="btn-actiune">Grădina mea</a>
                     <a href="rss.php" class="btn-actiune">Abonare RSS</a>
                     <?php if($isAdmin): ?>
