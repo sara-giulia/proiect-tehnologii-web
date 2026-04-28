@@ -1,4 +1,3 @@
-<?php require_once __DIR__ . '/includes/logic/CreateTestLogic.php'; ?>
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -19,7 +18,7 @@
             {{eroare}}
             {{succes}}
 
-            <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data">
+            <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data" action="create_test2.php">
 
                 <!-- selecteaza lectia pentru care se creeaza testul -->
                 <label>Lecția</label>

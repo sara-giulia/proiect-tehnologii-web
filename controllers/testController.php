@@ -2,13 +2,36 @@
 require_once  __DIR__ . "/Controller.php";
 
 class TestController extends Controller{
+    private $error_message = "";
+    private $userModel;
+    private $user;
+
     function __construct($action, $parameters){
         parent::__construct();
+
+    $this->userModel = new UserModel();
+
+    $this->requiresAdmin();
+
+    $_SESSION['error_message'] = '';
+    $_SESSION['success_message'] = '';
     
     if($action=="renderTemplate"){
         $this->renderTemplate();
     }
 
+    if($action== "storeData"){
+        
+        $this->storeData();
+        }
+    }
+
+    private function requiresAdmin(){
+        if($this->userModel->verifyIfAdmin()==false){
+            header("Location: index.php");
+            exit();
+        }
+        $this->user = $_SESSION['user_id'];
     }
 
     private function buildOptions($lectii) {
@@ -24,13 +47,70 @@ class TestController extends Controller{
         $data = [
             'lectie' => $this->buildOptions($lectii),
             'navigation' => file_get_contents(__DIR__ . '/../includes/nav.php'),
-            'logic' => file_get_contents(__DIR__ . '/../includes/logic/CreateTestLogic.php'),
-            'eroare' => '<div class="eroare"><?= htmlspecialchars($eroare) ?></div>',
-            'succes' => ''
+            'eroare' =>  $_SESSION['error_message'],
+            'succes' =>  $_SESSION['success_message']
         ];
 
         echo $this->view->renderTemplate(__DIR__. "/../templates/create_test.tpl" ,$data);
     }
+
+    private function storeData(){
+        if($_SERVER['REQUEST_METHOD'] == "POST"){
+            $lectie = $_POST['lectie'];
+            $timp_limita = $_POST['timp_limita'];
+            $punctaj_maxim = $_POST['punctaj_maxim'];
+            $punctaj_minim = $_POST['punctaj_minim'];
+        
+
+
+            $intrebari = $_POST['intrebari'] ?? [];      
+            $valoare_adevar = $_POST['valoare_adevar'] ?? [];
+            $imagine_asociata = $_FILES['imagine_asociata'] ?? [];
+            $alegeri = $_POST['alegeri'] ?? [];
+            $punctaj_intrebare = $_POST['punctaj_intrebare'] ?? [];
+
+            $optiuni = $_POST['optiuni'] ?? [];
+
+            
+
+            $premiu = null;
+            if(isset($_FILES['premiu']) && $_FILES['premiu']['error'] === 0 && $_FILES['premiu']['size'] > 0){
+                // if ul verifica daca exista premiu, daca nu a fost eroare la upload si daca fisierul nu e gol
+                $ext = strtolower(pathinfo($_FILES['premiu']['name'], PATHINFO_EXTENSION));  // ia extensia gen png si asa
+                if(in_array($ext, ['jpg','jpeg','png','webp'])){ // daca e din astea pe care le acceptamn noi
+                    $nume = uniqid() . '.' . $ext; // genereaza un numeunic.extensie
+                    $premiu = 'images/premii/' . $nume;  // pune calea 
+                    move_uploaded_file($_FILES['premiu']['tmp_name'], $premiu); // si muta fisierul in folder
+             }
+            }
+
+
+        $submitTest = $this->model->verifyTestData($timp_limita, $punctaj_maxim, $punctaj_minim, count($intrebari), $punctaj_intrebare, $optiuni, $lectie, $this->user);
+        if($submitTest['success'] == true){
+            $this->model->createFullTest($lectie,
+                                        $premiu,
+                                        $timp_limita,
+                                         $punctaj_minim,
+                                          $punctaj_maxim,
+                                           $intrebari,
+                                            $valoare_adevar,
+                                             $imagine_asociata,
+                                              $alegeri,
+                                              $punctaj_intrebare,
+                                              $optiuni
+                                              );
+            $_SESSION['success_message'] = "Test creat cu succes";
+            header("Location: create_test2.php");
+            exit();
+        }
+        else{
+            $_SESSION['error_message'] = $submitTest['message'];
+            header("Location: create_test2.php");
+            exit();
+        }
+
+    }
+}
 
 
 

@@ -36,6 +36,17 @@
             return DB::getConnection()->lastInsertId();
         }
 
+        public static function beginTransaction() {
+            DB::getConnection()->beginTransaction();
+        }
+        public static function commit() {
+            DB::getConnection()->commit();
+        }
+        public static function rollBack() {
+            DB::getConnection()->rollBack();
+        }
+
+
     }
 
 ?>
