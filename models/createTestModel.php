@@ -8,14 +8,6 @@
             return DB::getData($query, $params);
         }
 
-        public function getTest(){
-            if(!isset($_GET['id'])) {
-                header("Location: index.php");
-                exit();
-            }
-            return (int) $_GET['id'];
-        }
-
 
         public function createFullTest($lectie,
                                         $premiu,

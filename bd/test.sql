@@ -38,8 +38,8 @@ CREATE TABLE test_attempt(
     attempt_status ENUM('FINALIZAT', 'IN_PROGRES') NOT NULL DEFAULT 'IN_PROGRES',
     FOREIGN KEY (id_test) REFERENCES teste(id) ON DELETE CASCADE,
     FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
-    UNIQUE(id_utilizator, id_test) 
-)
+    UNIQUE(id_utilizator, id_test)
+);
 
 CREATE TABLE answer_attempt(
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -48,7 +48,7 @@ CREATE TABLE answer_attempt(
     is_correct BOOLEAN DEFAULT FALSE,
     FOREIGN KEY (id_attempt) REFERENCES test_attempt(id) ON DELETE CASCADE,
     FOREIGN KEY (id_intrebare) REFERENCES intrebare(id) ON DELETE CASCADE
-)
+);
 
 CREATE TABLE option_attempt(
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -57,7 +57,7 @@ CREATE TABLE option_attempt(
 
     FOREIGN KEY (id_optiune) REFERENCES optiuni_intrebare(id) ON DELETE CASCADE,
     FOREIGN KEY (id_answer) REFERENCES answer_attempt(id) ON DELETE CASCADE
-)
+);
 
 --Modifica cand te apuci iar de lucru
 

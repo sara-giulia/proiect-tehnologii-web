@@ -6,18 +6,19 @@ class TestController extends Controller{
 
     private $userModel;
     private $user;
-    
-    private $test_id;
 
-    function __construct($action, $parameters){
+    function __construct($action, $test_id){
         parent::__construct();
     $this->userModel = new UserModel();
     $this->requireNormalUser();
-    $this->requireTest();
+    //$this->verifyTest($test_id);
     if($action == "startTest"){
-        $this->startTest();
+        $this->startTest($test_id);
     }
+    if($action == "renderTemplate"){
+        $this->renderTemplate($test_id);
 
+    }
     }
 
     private function requireNormalUser(){
@@ -28,17 +29,25 @@ class TestController extends Controller{
         $this->user = $_SESSION['user_id'];
     }
 
-    private function requireTest(){
-        $this->test_id = $this->model->getTestId();
-        if($this->model->userFirstTest($this->test_id, $this->user)==false){
-            header("Location: index.php");
+    private function verifyTest($test_id){
+        if($this->model->userFirstTest($test_id, $this->user)==false){
+            echo 'NOT YOUR FIRST TEST BOY';
+            //header("Location: index.php");
             exit();
         }
     }
 
-    private function startTest(){
-        $data = $this->model->getTestData($this->test_id);
+    private function startTest($test_id){
+        $data = $this->model->getTestData($test_id);
         $this->view->sendJson($data);
+    }
+
+    private function renderTemplate($test_id){
+        $data = [
+            'titlu_lectie' => $this->model->getTestLesson($test_id)['titlu']
+        ];
+
+        echo $this->view->renderTemplate(__DIR__. "/../templates/test.tpl" ,$data);
     }
 
 }
