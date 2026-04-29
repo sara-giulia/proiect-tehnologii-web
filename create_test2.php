@@ -5,9 +5,9 @@ define ('SLASH', DIRECTORY_SEPARATOR);
 
 require_once __DIR__ . SLASH . 'includes' . SLASH . 'config' . SLASH . 'autoload.php';
 
-// rulezi direct controller-ul
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    new TestController("storeData", []);
+    new CreateTestController("storeData", []);
 } else {
-    new TestController("renderTemplate", []);
+    new CreateTestController("renderTemplate", []);
 }
