@@ -62,35 +62,6 @@ CREATE TABLE progres(
 
 );
 
-CREATE TABLE teste(
-    id INT AUTO_INCREMENT PRIMARY KEY,                        
-    id_lectie INT,
-    premiu VARCHAR(200),
-    timp_limita INT NOT NULL,
-    punctaj_maxim INT NOT NULL,
-    punctaj_minim INT NOT NULL,
-    CONSTRAINT chk_punctaj_max CHECK (punctaj_maxim <= 100), --constrangerea se adauga in interior direct
-    FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE
-);
-
-CREATE TABLE intrebare(
-    id INT AUTO_INCREMENT PRIMARY KEY,                        
-    id_test INT,
-    textul_intrebarii VARCHAR(200) NOT NULL,
-    imagine_asociata VARCHAR(200),
-    alegeri_multiple BOOLEAN DEFAULT FALSE,
-    punctaj INT NOT NULL,
-    FOREIGN KEY (id_test) REFERENCES teste(id) ON DELETE CASCADE 
-);
-
-CREATE TABLE optiuni_intrebare(
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_intrebare INT,
-    textul_optiunii VARCHAR(200) NOT NULL,
-    este_corecta BOOLEAN DEFAULT FALSE,
-    FOREIGN KEY (id_intrebare) REFERENCES intrebare(id) ON DELETE CASCADE
-);
-
 CREATE TABLE gradina (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_utilizator INT,
