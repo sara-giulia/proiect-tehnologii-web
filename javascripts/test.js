@@ -1,4 +1,5 @@
-const base_path = window.location.pathname.split('/').slice(0, 2).join('/');
+const base_path = window.location.pathname.split('/').slice(0, 2).join('/');  //Ia locatia curenta, o desparte la /, pastreaza doar primele doua cuvinte, si le uneste cu /
+//Primul element va fi gol deoarece il ia ca fiind /, care este eliminat.
 const apiPath = base_path + "/api/"
 
 async function fetchData() {

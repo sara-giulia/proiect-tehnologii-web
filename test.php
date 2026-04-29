@@ -5,4 +5,9 @@ define ('SLASH', DIRECTORY_SEPARATOR);
 
 require_once __DIR__ . SLASH . 'includes' . SLASH . 'config' . SLASH . 'autoload.php';
 
- new TestController('renderTemplate', 15);
+if(!isset($_GET['id'])){
+    header("Location: " . DIRECTORY_SITE . "index.php");
+    exit();
+}
+
+ new TestController('renderTemplate', $_GET['id']);

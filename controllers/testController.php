@@ -11,7 +11,7 @@ class TestController extends Controller{
         parent::__construct();
     $this->userModel = new UserModel();
     $this->requireNormalUser();
-    //$this->verifyTest($test_id);
+    $this->verifyTest($test_id);
     if($action == "startTest"){
         $this->startTest($test_id);
     }
@@ -23,7 +23,7 @@ class TestController extends Controller{
 
     private function requireNormalUser(){
         if($this->userModel->verifyIfNormalUser()==false){
-            header("Location: index.php");
+            header("Location: " . DIRECTORY_SITE . "index.php");
             exit();
         }
         $this->user = $_SESSION['user_id'];
