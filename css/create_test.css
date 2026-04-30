@@ -80,3 +80,24 @@ input[type="checkbox"] {
     color: #2d6a2d;
 }
 
+.mesaj_eroare, .mesaj_success{
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 25px;   
+    padding: 0px 0px 0px 10px;
+}
+
+.mesaj_success{
+    background-color: #3e893e;
+    color:#27500a; 
+    border: #10422e solid 3px;
+
+}
+
+.mesaj_eroare{
+    background-color: #db4a4a;
+    color:#500e0a;
+    border: #500e0a solid 3px;
+
+}
+

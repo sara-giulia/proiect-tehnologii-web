@@ -7,6 +7,8 @@ class CreateTestController extends Controller{
 
     private $error;
     private $success;
+    private $display_succes;
+    private $display_eroare;
 
     function __construct($action, $parameters){
         parent::__construct();
@@ -17,8 +19,12 @@ class CreateTestController extends Controller{
 
     $this->error   = $_SESSION['error_message'] ?? '';
     $this->success = $_SESSION['success_message'] ?? '';
+    $this->display_succes = $_SESSION['display_success'] ?? 'none';
+    $this->display_eroare = $_SESSION['display_eroare'] ?? 'none';
     $_SESSION['error_message']   = '';
     $_SESSION['success_message'] = '';
+    $_SESSION['display_eroare'] = 'none';
+    $_SESSION['display_success'] = 'none';
     
     if($action=="renderTemplate"){
         $this->renderTemplate();
@@ -55,7 +61,9 @@ class CreateTestController extends Controller{
             'lectie' => $this->buildOptions($lectii),
             'navigation' => file_get_contents(__DIR__ . '/../includes/nav.php'),
             'eroare' =>  $this->error,
-            'succes' =>  $this->success
+            'display_eroare' => $this->display_eroare,
+            'succes' =>  $this->success,
+            'display_succes' => $this->display_succes
         ];
 
         echo $this->view->renderTemplate(__DIR__. "/../templates/create_test.tpl" ,$data);
@@ -132,11 +140,13 @@ class CreateTestController extends Controller{
                                               $optiuni
                                               );
             $_SESSION['success_message'] = "Test creat cu succes";
+            $_SESSION['display_success'] = "inline";
             header("Location: create_test2.php");
             exit();
         }
         else{
             $_SESSION['error_message'] = $submitTest['message'];
+            $_SESSION['display_eroare'] = "inline";
             header("Location: create_test2.php");
             exit();
         }
