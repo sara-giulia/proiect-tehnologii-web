@@ -11,15 +11,6 @@ function autoload($class) {
         DIRECTORY_SITE . SLASH . 'includes' . SLASH . 'logic' . SLASH . $class . '.php',
         DIRECTORY_SITE . SLASH . 'includes' . SLASH . 'validators' . SLASH . $class . '.php',
         DIRECTORY_SITE . SLASH . 'includes' . SLASH . 'config' . SLASH . $class . '.php',
-
-        DIRECTORY_SITE . SLASH . '..' . SLASH . 'controllers' . SLASH . $class . '.php',
-        DIRECTORY_SITE . SLASH . '..' . SLASH . 'models' . SLASH . $class . '.php',
-        DIRECTORY_SITE . SLASH . '..' . SLASH . 'views' . SLASH . $class . '.php',
-        DIRECTORY_SITE . SLASH . '..' . SLASH . 'bd' . SLASH . $class . '.php',
-        DIRECTORY_SITE . SLASH . '..' . SLASH . 'includes' . SLASH . $class . '.php',
-        DIRECTORY_SITE . SLASH . '..' . SLASH . 'includes' . SLASH . 'logic' . SLASH . $class . '.php',
-        DIRECTORY_SITE . SLASH . '..' . SLASH . 'includes' . SLASH . 'validators' . SLASH . $class . '.php',
-        DIRECTORY_SITE . SLASH . '..' . SLASH . 'includes' . SLASH . 'config' . SLASH . $class . '.php',
     ];
 
     foreach ($paths as $file) {

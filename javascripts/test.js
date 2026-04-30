@@ -3,13 +3,15 @@ const base_path = window.location.pathname.split('/').slice(0, 2).join('/');  //
 const apiPath = base_path + "/api/"
 
 async function fetchData() {
-
+    console.log('testFetch');
     let params = new URL(document.location.toString()).searchParams;
 
     let testId = params.get("id");
 
     let testResponse = await fetch(apiPath + "sendData.php?action=startTest&id=" + testId);
     if(!testResponse.ok){
+        console.error(testResponse.status);
+        console.error(testResponse.statusText);
         return;
     }
     let testData = await testResponse.json();
@@ -21,8 +23,90 @@ async function fetchData() {
 }
 
 function renderPage(testData){
-    const container = document.getElementById('test-container');
-    const question_field = document.getElementById('question-field');
+    console.log('test');
+    console.log(testData['question-field']);
+    console.log(testData['question-field'][0].id_test);
+    addPrize(testData.premiu);
+    let index = 1;
+    testData['question-field'].forEach(question => {
+        addQuestion(question, index);
+        index++;
+    });
+}
+
+function addQuestion(question, index){
+    if(question==null){
+        console.log("No question");
+        return;
+    }
+
+    const container = document.getElementById('test_container');
+    if(!container){
+        console.log("ERROR! Nu exista containerul");
+        return;
+    }
+
+    const text_intrebare = encodeHTML(question.textul_intrebarii);
+    const imagine_intrebare = encodeHTML(question.imagine_asociata);
+    const alegeri_multiple = question.alegeri_multiple;
+
+    const div = document.createElement('div');
+    div.className = 'question_field';
+
+    div.innerHTML = `
+            <label>Intrebarea ${index}:
+            <div class="question_content">
+                <img src=${imagine_intrebare} class="premiu_img" alt="prize_icon">
+                <p>${text_intrebare}</p>
+                <div class = "option_filed"></div>
+            </div>
+            </label>
+            `;
+    container.appendChild(div);
+
+}
+
+function addPrize(prize){
+    if(prize==null){
+        console.log("No prize");
+        return;
+    }
+    const prize_adress = encodeHTML(prize);
+    const container = document.getElementById('prize_container');
+
+    if(!container){
+        console.log("ERROR! Nu exista containerul");
+        return;
+    }
+
+    const div = document.createElement('div');
+        div.className = 'prize-field';
+
+        div.innerHTML = `
+            <label>Premiul cel mare:
+            <div class="premiu">
+                <img src=${prize_adress} class="premiu_img" alt="prize_icon">
+            </div>
+            </label>
+            `;
+    container.appendChild(div);
+}
+
+function encodeHTML(str) {
+    if(str==null){
+        return "";
+    }
+    //Construieste un dictionar care traduce caracterele special HTML in forma lor special encodata
+  const encodedCharacters = {
+    '&': '&amp;',
+    '<': '&lt;',    
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+
+  //inlocuieste caracterele specifice la nivel (g)lobal cu echivalentul din map
+  return str.replace(/[&<>"']/g, function(character) { return encodedCharacters [character]; });
 }
 
 fetchData();

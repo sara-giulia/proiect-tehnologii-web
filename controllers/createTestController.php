@@ -87,6 +87,30 @@ class CreateTestController extends Controller{
              }
             }
 
+            for($i=0;$i<count($intrebari);$i++){
+
+                if(!isset($_FILES['imagine_asociata']['error'][$i])){
+                    $imagine_asociata[$i] = null;
+                    continue;
+                }
+
+                $error = $_FILES['imagine_asociata']['error'][$i];
+                $size = $_FILES['imagine_asociata']['size'][$i];
+                if($error == 0 && $size >0){
+                    $ext = strtolower(pathinfo($_FILES['imagine_asociata']['name'][$i], PATHINFO_EXTENSION));
+                    if(in_array($ext, ['jpg','jpeg','png','webp'])){ // daca e din astea pe care le acceptamn noi
+                        $nume = uniqid() . '.' . $ext; // genereaza un numeunic.extensie
+                        $cale = 'images/teste/' . $nume;  // pune calea 
+                        move_uploaded_file($_FILES['imagine_asociata']['tmp_name'][$i], $cale); // si muta fisierul in folder
+                        $imagine_asociata[$i] = $cale;
+                    }
+                    else{ $imagine_asociata[$i] = null; }
+                }
+                else{
+                    $imagine_asociata[$i] = null;
+                }
+            }
+
 
         $submitTest = $this->model->verifyTestData($timp_limita, $punctaj_maxim, $punctaj_minim, count($intrebari), $punctaj_intrebare, $optiuni, $lectie, $this->user);
         if($submitTest['success'] == true){

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{titlu_lectie}} - GaT</title>
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/lectie.css">
+    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/test.css">
 </head>
 <body>
 
@@ -17,7 +17,8 @@
 
         <h1>Test {{titlu_lectie}}</h1>
 
-        <div class="test-container">
+        <div id="prize_container" class = "prize-container"></div>
+        <div id="test_container">
 
         </div>
     </main>
