@@ -39,7 +39,13 @@ class TestController extends Controller{
 
     private function startTest($test_id){
         $data = $this->model->getTestData($test_id);
+        $test_attempt = $this->startAttempt($test_id);
+        $data['test_attempt'] = $test_attempt;
         $this->view->sendJson($data);
+    }
+
+    private function startAttempt($test_id){
+        return $this->model->startAttempt($test_id, $this->user);
     }
 
     private function renderTemplate($test_id){
