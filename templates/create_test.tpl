@@ -15,6 +15,9 @@
         <div class="formular">
             <h2>Creează un test nou</h2>
 
+            <p>{{eroare}}</p>
+            <p>{{succes}}</p>
+
             <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data" action="create_test2.php">
 
                 <!-- selecteaza lectia pentru care se creeaza testul -->

@@ -27,7 +27,7 @@
             $test_id = $this->insertTest($lectie, $premiu, $timp_limita, $punctaj_minim, $punctaj_maxim);
             for($i=0;$i<count($intrebari);$i++){
                 $alegeri_multiple = isset($alegeri[$i]) ? 1 : 0;
-                $img = $imagine_asociata['name'][$i] ?? null;
+                $img = $imagine_asociata[$i] ?? null;
                 $question_id = $this->insertQuestionsIntoTest($test_id, $intrebari[$i], $img, $alegeri_multiple, $punctaj_intrebare[$i]);
 
                 for($j=0;$j<count($optiuni[$i]);$j++){

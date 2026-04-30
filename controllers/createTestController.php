@@ -5,6 +5,9 @@ class CreateTestController extends Controller{
     private $userModel;
     private $user;
 
+    private $error;
+    private $success;
+
     function __construct($action, $parameters){
         parent::__construct();
 
@@ -12,7 +15,9 @@ class CreateTestController extends Controller{
 
     $this->requiresAdmin();
 
-    $_SESSION['error_message'] = '';
+    $this->error   = $_SESSION['error_message'] ?? '';
+    $this->success = $_SESSION['success_message'] ?? '';
+    $_SESSION['error_message']   = '';
     $_SESSION['success_message'] = '';
     
     if($action=="renderTemplate"){
@@ -49,8 +54,8 @@ class CreateTestController extends Controller{
         $data = [
             'lectie' => $this->buildOptions($lectii),
             'navigation' => file_get_contents(__DIR__ . '/../includes/nav.php'),
-            'eroare' =>  $_SESSION['error_message'],
-            'succes' =>  $_SESSION['success_message']
+            'eroare' =>  $this->error,
+            'succes' =>  $this->success
         ];
 
         echo $this->view->renderTemplate(__DIR__. "/../templates/create_test.tpl" ,$data);
@@ -68,7 +73,6 @@ class CreateTestController extends Controller{
 
             $intrebari = $_POST['intrebari'] ?? [];      
             $valoare_adevar = $_POST['valoare_adevar'] ?? [];
-            $imagine_asociata = $_FILES['imagine_asociata'] ?? [];
             $alegeri = $_POST['alegeri'] ?? [];
             $punctaj_intrebare = $_POST['punctaj_intrebare'] ?? [];
 
@@ -86,11 +90,11 @@ class CreateTestController extends Controller{
                     move_uploaded_file($_FILES['premiu']['tmp_name'], $premiu); // si muta fisierul in folder
              }
             }
-
+            $imagini_salvate = [];
             for($i=0;$i<count($intrebari);$i++){
 
                 if(!isset($_FILES['imagine_asociata']['error'][$i])){
-                    $imagine_asociata[$i] = null;
+                    $imagini_salvate[$i] = null;
                     continue;
                 }
 
@@ -102,14 +106,15 @@ class CreateTestController extends Controller{
                         $nume = uniqid() . '.' . $ext; // genereaza un numeunic.extensie
                         $cale = 'images/teste/' . $nume;  // pune calea 
                         move_uploaded_file($_FILES['imagine_asociata']['tmp_name'][$i], $cale); // si muta fisierul in folder
-                        $imagine_asociata[$i] = $cale;
+                        $imagini_salvate[$i] = $cale;
                     }
-                    else{ $imagine_asociata[$i] = null; }
+                    else{ $imagini_salvate[$i] = null; }
                 }
                 else{
-                    $imagine_asociata[$i] = null;
+                    $imagini_salvate[$i] = null;
                 }
             }
+
 
 
         $submitTest = $this->model->verifyTestData($timp_limita, $punctaj_maxim, $punctaj_minim, count($intrebari), $punctaj_intrebare, $optiuni, $lectie, $this->user);
@@ -121,7 +126,7 @@ class CreateTestController extends Controller{
                                           $punctaj_maxim,
                                            $intrebari,
                                             $valoare_adevar,
-                                             $imagine_asociata,
+                                             $imagini_salvate,
                                               $alegeri,
                                               $punctaj_intrebare,
                                               $optiuni

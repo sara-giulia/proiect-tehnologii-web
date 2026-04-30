@@ -58,10 +58,41 @@ function addQuestion(question, index){
             <div class="question_content">
                 <img src=${imagine_intrebare} class="premiu_img" alt="prize_icon">
                 <p>${text_intrebare}</p>
-                <div class = "option_filed"></div>
+                <div class = "option_field" id = "option_field_${index}"></div>
             </div>
             </label>
             `;
+    container.appendChild(div);
+
+    let index_optiune = 0;
+    question['option-field'].forEach(option => {
+        addOption(option, index+index_optiune, index);
+        index_optiune++;
+    });
+
+}
+
+function addOption(option, index, id_intrebare){
+    if(option==null){
+        console.log("No option");
+        return;
+    }
+
+    const container = document.getElementById('option_field_' + id_intrebare);
+
+    if(!container){
+        console.log("ERROR! Nu exista containerul");
+        return;
+    }
+
+    const textOptiune = encodeHTML(option.textul_optiunii);
+    const div = document.createElement('div');
+
+    div.innerHTML = `
+        <div class="option_field">
+            <input type="checkbox" name="alegeri_test[${index}]" id="alegeri_test_${index}">${textOptiune}<br>
+        </div>
+        `;
     container.appendChild(div);
 
 }
