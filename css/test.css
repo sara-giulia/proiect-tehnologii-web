@@ -164,3 +164,26 @@ nav a {
     height: 100%;
     object-fit: contain;
 }
+
+.timer{
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 15%;
+    height: 10%;
+    border: 3px solid #000000;
+    background-color: #e6f1fb;
+    border-radius: 10px;
+    font-weight: bolder;
+    font-size: 30px;
+    color: #0f9020;
+    line-height: 5%;
+    text-align: center;
+}
+
+.time_left{
+    font-weight: bolder;
+    font-size: 30px;
+    color: #0f9020;
+    text-align: center;
+}

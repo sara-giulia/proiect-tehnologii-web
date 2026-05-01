@@ -16,7 +16,7 @@
             <h2>Creează un test nou</h2>
 
             <div class="mesaj_success" style="display: {{display_succes}}"><p>{{succes}}</p></div>
-            <div class="mesaj_eroare" id= "mesaj_eroare" style="display: {{display_eroare}}"><p>{{eroare}}</p></div>
+            <div class="mesaj_eroare" id = "mesaj_eroare" style="display: {{display_eroare}}"><p>{{eroare}}</p></div>
             
 
             <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data" action="create_test2.php">

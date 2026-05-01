@@ -27,7 +27,7 @@ function renderPage(testData){
     console.log(testData['question-field']);
     console.log(testData['question-field'][0].id_test);
     addPrize(testData.premiu);
-    let index = 1;
+    let index = 0;
     testData['question-field'].forEach(question => {
         addQuestion(question, index);
         index++;
@@ -54,7 +54,7 @@ function addQuestion(question, index){
     div.className = 'question_field';
 
     div.innerHTML = `
-            <label>Intrebarea ${index}:
+            <label>Intrebarea ${index+1}:
             <div class="question_content">
                 <img src=${imagine_intrebare} class="premiu_img" alt="prize_icon">
                 <p>${text_intrebare}</p>
@@ -66,19 +66,19 @@ function addQuestion(question, index){
 
     let index_optiune = 0;
     question['option-field'].forEach(option => {
-        addOption(option, index+index_optiune, index);
+        addOption(option, index, index_optiune);
         index_optiune++;
     });
 
 }
 
-function addOption(option, index, id_intrebare){
+function addOption(option, index_intrebare, index_optiune){
     if(option==null){
         console.log("No option");
         return;
     }
 
-    const container = document.getElementById('option_field_' + id_intrebare);
+    const container = document.getElementById('option_field_' + index_intrebare);
 
     if(!container){
         console.log("ERROR! Nu exista containerul");
@@ -87,11 +87,14 @@ function addOption(option, index, id_intrebare){
 
     const textOptiune = encodeHTML(option.textul_optiunii);
     const div = document.createElement('div');
+    div.className = "option_field";
 
     div.innerHTML = `
-        <div class="option_field">
-            <input type="checkbox" name="alegeri_test[${index}]" id="alegeri_test_${index}">${textOptiune}<br>
-        </div>
+            <input type="checkbox" 
+            name="optiune_aleasa[${index_intrebare}][${index_optiune}]" 
+            id="alegeri_test_${index_intrebare}_${index_optiune}"
+            value = ${option.id}
+            >${textOptiune}<br>
         `;
     container.appendChild(div);
 

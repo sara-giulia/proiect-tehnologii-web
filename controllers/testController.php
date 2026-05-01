@@ -7,18 +7,24 @@ class TestController extends Controller{
     private $userModel;
     private $user;
 
-    function __construct($action, $test_id){
+    private $test_attempt;
+
+    function __construct($action, $id){
         parent::__construct();
     $this->userModel = new UserModel();
     $this->requireNormalUser();
-    $this->verifyTest($test_id);
     if($action == "startTest"){
-        $this->startTest($test_id);
+        $this->verifyTest($id);
+        $this->startTest($id);
+        
     }
     if($action == "renderTemplate"){
-        $this->renderTemplate($test_id);
-
+        $this->verifyTest($id);
+        $this->renderTemplate($id);
     }
+    if($action == "submitTest"){
+        $this->submitTest($id);
+        }
     }
 
     private function requireNormalUser(){
@@ -32,15 +38,15 @@ class TestController extends Controller{
     private function verifyTest($test_id){
         if($this->model->userFirstTest($test_id, $this->user)==false){
             echo 'NOT YOUR FIRST TEST BOY';
-            //header("Location: index.php");
+            header("Location: " . DIRECTORY_SITE . "index.php");
             exit();
         }
     }
 
     private function startTest($test_id){
         $data = $this->model->getTestData($test_id);
-        $test_attempt = $this->startAttempt($test_id);
-        $data['test_attempt'] = $test_attempt;
+        $this->test_attempt = $this->startAttempt($test_id);
+        $data['test_attempt'] = $this->test_attempt;
         $this->view->sendJson($data);
     }
 
@@ -49,11 +55,33 @@ class TestController extends Controller{
     }
 
     private function renderTemplate($test_id){
+        $this->test_attempt = $this->startAttempt($test_id);
+
         $data = [
-            'titlu_lectie' => $this->model->getTestLesson($test_id)['titlu']
+            'titlu_lectie' => $this->model->getTestLesson($test_id)['titlu'],
+            'timp_total' => $this->model->getTestData($test_id)['timp_limita'],
+            'id_test' => $test_id,
+            'test_attempt' => $this->test_attempt,
         ];
 
         echo $this->view->renderTemplate(__DIR__. "/../templates/test.tpl" ,$data);
+    }
+
+    private function submitTest($test_attempt){
+        $curent_time = date('Y-m-d H:i:s');
+        if(!$this->model->verifyAttempt($test_attempt, $this->user)){
+            echo 'NOT YOUR ATTEMPT!';
+            header("Location: " . DIRECTORY_SITE . "index.php");
+            exit();
+        }
+
+        $attemptData = $this->model->getTestAttemptData($test_attempt);
+        $passingScore = $this->model->getPassingScore($test_attempt);
+        echo '<br> Scorul de trecere este : '. $passingScore . '<br>';
+        $score = $this->model->computeScore($attemptData['groupedQuestions'], $attemptData['alegeri']);
+        echo 'submitted! ' . $test_attempt;
+        $this->model->computeResult($test_attempt, $passingScore, $score, $curent_time);
+        exit();
     }
 
 }
