@@ -41,24 +41,6 @@ CREATE TABLE test_attempt(
     UNIQUE(id_utilizator, id_test)
 );
 
-CREATE TABLE answer_attempt(
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_attempt INT NOT NULL,
-    id_intrebare INT NOT NULL,
-    is_correct BOOLEAN DEFAULT FALSE,
-    FOREIGN KEY (id_attempt) REFERENCES test_attempt(id) ON DELETE CASCADE,
-    FOREIGN KEY (id_intrebare) REFERENCES intrebare(id) ON DELETE CASCADE
-);
-
-CREATE TABLE option_attempt(
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_optiune INT NOT NULL,
-    id_answer INT NOT NULL,
-
-    FOREIGN KEY (id_optiune) REFERENCES optiuni_intrebare(id) ON DELETE CASCADE,
-    FOREIGN KEY (id_answer) REFERENCES answer_attempt(id) ON DELETE CASCADE
-);
-
 --Modifica cand te apuci iar de lucru
 
 ALTER TABLE intrebare
