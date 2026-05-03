@@ -9,7 +9,13 @@
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/test.css">
 </head>
 <body>
-    {{navigation}}
+    <nav>
+    <a href="/Proiect-Tehnologii-Web/index.php">Gardening Tutor</a>
+    <a href="/Proiect-Tehnologii-Web/index.php#categorii">Lecții</a>
+    <a href="/Proiect-Tehnologii-Web/gradina.php">Grădina mea</a>
+    <a href="/Proiect-Tehnologii-Web/clasament.php">Clasament</a>
+    <a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: {{username}}</a>
+    </nav>
 
     <div class="editor-layout">
         <div class="formular">

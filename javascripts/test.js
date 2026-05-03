@@ -53,15 +53,29 @@ function addQuestion(question, index){
     const div = document.createElement('div');
     div.className = 'question_field';
 
+    if(imagine_intrebare!=null){
     div.innerHTML = `
             <label>Intrebarea ${index+1}:
             <div class="question_content">
-                <img src=${imagine_intrebare} class="premiu_img" alt="prize_icon">
+                <div class = "imagine_intrebare_container">
+                    <img src=${imagine_intrebare} class="imagine_intrebare" alt="prize_icon">
+                </div>
                 <p>${text_intrebare}</p>
                 <div class = "option_field" id = "option_field_${index}"></div>
             </div>
             </label>
             `;
+    }
+    else{
+        div.innerHTML = `
+        <label>Intrebarea ${index+1}:
+        <div class="question_content">
+            <p>${text_intrebare}</p>
+            <div class = "option_field" id = "option_field_${index}"></div>
+        </div>
+        </label>
+        `;
+    }
     container.appendChild(div);
 
     let index_optiune = 0;

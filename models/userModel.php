@@ -33,6 +33,11 @@
             }
             return true;
     }
+        public function getUsername($user_id){
+            $userQuery = 'SELECT username from utilizatori WHERE id = ?';
+            return DB::getRow($userQuery, [$user_id])['username'];
+
+        }
         
 
 

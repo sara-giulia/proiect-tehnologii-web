@@ -59,11 +59,11 @@ class CreateTestController extends Controller{
         $lectii = $this->model->getLectii();
         $data = [
             'lectie' => $this->buildOptions($lectii),
-            'navigation' => file_get_contents(__DIR__ . '/../includes/nav.php'),
             'eroare' =>  $this->error,
             'display_eroare' => $this->display_eroare,
             'succes' =>  $this->success,
-            'display_succes' => $this->display_succes
+            'display_succes' => $this->display_succes,
+            'username' => htmlspecialchars($this->userModel->getUsername($this->user))
         ];
 
         echo $this->view->renderTemplate(__DIR__. "/../templates/create_test.tpl" ,$data);
