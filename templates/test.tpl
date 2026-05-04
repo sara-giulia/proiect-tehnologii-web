@@ -16,17 +16,11 @@
     <a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: {{username}}</a>
     </nav>
 
-
-
-        <h1>Test {{titlu_lectie}}</h1>
-        <div id="prize_container" class = "prize-container"></div>
-        <button type="button" onclick="previousQuestion()">←</button>
-        <button type="button" onclick="nextQuestion()">→</button>
-        <div id="test_container"></div>
+        <div id="test_container" class="test_container"></div>
         <div id="submitButton"></div>
         <div class="timer">
             <p>TIMP RAMAS: </p>
-            <div class="time_left">{{timp_total}}</div>
+            <div class="time_left"><span id="timer"></span></div>
         </div>
     <script src="/Proiect-Tehnologii-Web/javascripts/test.js"></script>
 </body>

@@ -56,6 +56,11 @@ class TestModel{
         }
     }
 
+    public function getTestStart($test_attempt){
+        $getTimeQuery = 'SELECT started_at FROM test_attempt where id = ?';
+        return DB::getRow($getTimeQuery, [$test_attempt])['started_at'];
+    }
+
     public function verifyAttempt($test_attempt, $user){
         $verifyQuery = 'SELECT id FROM test_attempt ta WHERE ta.id = ? AND ta.id_utilizator = ?';
         $verification = DB::getRow($verifyQuery, [$test_attempt, $user]);

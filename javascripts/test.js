@@ -9,6 +9,26 @@ let questionCount;
 let currQuestion = 0;
 let testData;
 let raspunsuri = {};
+const currentDate = new Date();
+let timestamp = currentDate.getTime();
+
+function startTimer(duration, time_of_start) {
+  let elapsed = Math.floor((Date.now() - time_of_start)/1000);
+  let timeLeft = duration - elapsed;
+  console.log(Date.now());
+  const timerEl = document.getElementById("timer");
+
+  const interval = setInterval(() => {
+    timerEl.textContent = timeLeft;
+
+    timeLeft--;
+
+    if (timeLeft < 0) {
+      clearInterval(interval);
+      submitTest();
+    }
+  }, 1000);
+}
 
 async function fetchData() {
     console.log('testFetch');
@@ -29,6 +49,7 @@ async function fetchData() {
     setQuestionData(testData);
     //renderPage(testData);
     renderQuestion(testData['question-field'][currQuestion], currQuestion);
+    startTimer(testData.timp_limita, new Date(testData.time_of_start.replace(" ", "T")).getTime()); // Transforma formatul primit din baza de date in unix time
 }
 
 function setQuestionData(testData){
@@ -76,24 +97,37 @@ function renderQuestion(question, index){
     const div = document.createElement('div');
     div.className = 'question_field';
 
-    if(imagine_intrebare!=null){
+    if(imagine_intrebare.length>0){
     container.innerHTML = `
-            <p>Intrebarea ${index+1}:</p>
+            <p class="question_counter">Intrebarea ${index+1}</p>
             <div class="question_content">
+                <div class="question_display">
+                    <button type="button" onclick="previousQuestion()">←</button>
+                    <div class="question_box">
+                    <p>${text_intrebare}</p>
+                    </div>
+                    <button type="button" onclick="nextQuestion()">→</button>
+                </div>
                 <div class = "imagine_intrebare_container">
                     <img src=${imagine_intrebare} class="imagine_intrebare" alt="prize_icon">
                 </div>
-                <p>${text_intrebare}</p>
                 <div class = "option_container" id = "option_field_${index}"></div>
             </div>
             </label>
             `;
+    console.log(imagine_intrebare);
     }
     else{
         container.innerHTML = `
-        <p>Intrebarea ${index+1}:</p>
-        <div class="question_content">
-            <p>${text_intrebare}</p>
+        <p class="question_counter">Intrebarea ${index+1}</p>
+        <div class="no_image_question_content">
+            <div class="question_display">
+                <button type="button" onclick="previousQuestion()">←</button>
+                <div class="question_box">
+                <p>${text_intrebare}</p>
+                </div>
+                <button type="button" onclick="nextQuestion()">→</button>
+            </div>
             <div class = "option_container" id = "option_field_${index}"></div>
         </div>
         </label>
@@ -157,7 +191,9 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
 
     input.addEventListener('change', () => {
         if(isMultiChoice == 1){
-            if(!raspunsuri[index_intrebare]) raspunsuri[index_intrebare] = [];
+            if(!raspunsuri[index_intrebare]){
+                    raspunsuri[index_intrebare] = [];
+                }
             if(input.checked){
                 raspunsuri[index_intrebare].push(option.id);
             } else {
@@ -181,7 +217,7 @@ function renderSubmitButton(){
 
 }
 
-async function submitTest(){
+function submitTest(){
 
     const form = document.createElement("form");
     form.method = "POST";

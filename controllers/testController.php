@@ -47,6 +47,7 @@ class TestController extends Controller{
         $data = $this->model->getTestData($test_id);
         $this->test_attempt = $this->startAttempt($test_id);
         $data['test_attempt'] = $this->test_attempt;
+        $data['time_of_start'] = $this->model->getTestStart($this->test_attempt);
         $this->view->sendJson($data);
     }
 
@@ -69,6 +70,7 @@ class TestController extends Controller{
     }
 
     private function submitTest($test_attempt){
+        date_default_timezone_set('Europe/Bucharest');
         $curent_time = date('Y-m-d H:i:s');
         if(!$this->model->verifyAttempt($test_attempt, $this->user)){
             echo 'NOT YOUR ATTEMPT!';
