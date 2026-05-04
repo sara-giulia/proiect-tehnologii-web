@@ -9,8 +9,8 @@ if(!isset($_GET['id'])){
     header("Location: " . DIRECTORY_SITE . "index.php");
     exit();
 }
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    new TestController('submitTest', $_GET['id']);
-} else {
-     new TestController('renderTemplate', $_GET['id']);
-}
+
+$action = $_REQUEST['action'] ?? 'renderTemplate';
+
+new TestController($action, $_GET['id']);
+

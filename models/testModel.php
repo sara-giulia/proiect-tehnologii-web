@@ -73,8 +73,8 @@ class TestModel{
         $test_id = DB::getRow($getTestIdQuery, [$test_attempt])['id_test'];
         $questionData = DB::getData($questionDataQuery, [$test_id]);
 
-        
-        var_dump($alegeri);
+        echo 'alegeri:<br>';
+        print_r($alegeri);
         //var_dump($questionData);
 
         $groupedQuestion = [];
@@ -107,11 +107,11 @@ class TestModel{
             $optiune_aleasa = isset($alegeri[$id_intrebare][$id_optiune]) ? 1 : 0;
             echo 'Am ales: '. $optiune_aleasa. '<br>';
                 if($optiune['valoare_adevar']!=$optiune_aleasa){
-                    echo 'GRESIT! <br>';
+                    echo 'ALEGERE GRESITA! <br>';
                     $corecta = false;
                     break;
                 }
-                echo 'CORRECT! <br>';
+                echo 'ALEGERE CORECTA! <br>';
                 $id_optiune++;
         } 
         return $corecta;
@@ -149,7 +149,7 @@ class TestModel{
                 $corecta = $this->computeMultiChoice($options, $id_intrebare, $alegeri);
             }
             else{
-                $optiune_aleasa = isset($alegeri[$id_intrebare]) ? $alegeri[$id_intrebare] : 0;
+                $optiune_aleasa = isset($alegeri[$id_intrebare][0]) ? $alegeri[$id_intrebare][0] : 0;
                 $corecta = $this->computeSingleChoice($options, $optiune_aleasa);
             }
             $id_intrebare++;

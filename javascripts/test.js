@@ -1,6 +1,14 @@
 const base_path = window.location.pathname.split('/').slice(0, 2).join('/');  //Ia locatia curenta, o desparte la /, pastreaza doar primele doua cuvinte, si le uneste cu /
 //Primul element va fi gol deoarece il ia ca fiind /, care este eliminat.
-const apiPath = base_path + "/api/"
+const apiPath = base_path + "/api/";
+
+const testPath = base_path + "/test.php";
+
+let firstQuestionId;
+let questionCount;
+let currQuestion = 0;
+let testData;
+let raspunsuri = {};
 
 async function fetchData() {
     console.log('testFetch');
@@ -14,27 +22,42 @@ async function fetchData() {
         console.error(testResponse.statusText);
         return;
     }
-    let testData = await testResponse.json();
+    testData = await testResponse.json();
 
     console.log(testData);
 
-    renderPage(testData);
-    
+    setQuestionData(testData);
+    //renderPage(testData);
+    renderQuestion(testData['question-field'][currQuestion], currQuestion);
 }
 
-function renderPage(testData){
-    console.log('test');
-    console.log(testData['question-field']);
-    console.log(testData['question-field'][0].id_test);
-    addPrize(testData.premiu);
-    let index = 0;
-    testData['question-field'].forEach(question => {
-        addQuestion(question, index);
-        index++;
-    });
+function setQuestionData(testData){
+    firstQuestionId = testData['question-field'][0].id;
+    questionCount = testData['question-field'].length;
+    console.log(firstQuestionId);
+    console.log(questionCount);
 }
 
-function addQuestion(question, index){
+
+function nextQuestion(){
+    if(currQuestion>=questionCount-1){
+        return;
+    }
+    currQuestion++;
+    let question = testData['question-field'][currQuestion]
+    renderQuestion(question, currQuestion);
+}
+
+function previousQuestion(){
+    if(currQuestion==0){
+        return;
+    }
+    currQuestion--;
+    let question = testData['question-field'][currQuestion]
+    renderQuestion(question, currQuestion);
+}
+
+function renderQuestion(question, index){
     if(question==null){
         console.log("No question");
         return;
@@ -54,7 +77,7 @@ function addQuestion(question, index){
     div.className = 'question_field';
 
     if(imagine_intrebare!=null){
-    div.innerHTML = `
+    container.innerHTML = `
             <p>Intrebarea ${index+1}:</p>
             <div class="question_content">
                 <div class = "imagine_intrebare_container">
@@ -67,7 +90,7 @@ function addQuestion(question, index){
             `;
     }
     else{
-        div.innerHTML = `
+        container.innerHTML = `
         <p>Intrebarea ${index+1}:</p>
         <div class="question_content">
             <p>${text_intrebare}</p>
@@ -76,14 +99,13 @@ function addQuestion(question, index){
         </label>
         `;
     }
-    container.appendChild(div);
 
     let index_optiune = 0;
     question['option-field'].forEach(option => {
-        addOption(option, index, index_optiune, isMultiChoice);
+        addOption(option, index, index_optiune, isMultiChoice, question.id);
         index_optiune++;
     });
-
+    renderSubmitButton();
 }
 
 function addOption(option, index_intrebare, index_optiune, isMultiChoice){
@@ -128,7 +150,59 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
     }
     container.appendChild(div);
 
+    const input = div.querySelector('input');
+    if(raspunsuri[index_intrebare] && raspunsuri[index_intrebare].includes(option.id)){
+        input.checked = true;
+    }
+
+    input.addEventListener('change', () => {
+        if(isMultiChoice == 1){
+            if(!raspunsuri[index_intrebare]) raspunsuri[index_intrebare] = [];
+            if(input.checked){
+                raspunsuri[index_intrebare].push(option.id);
+            } else {
+                raspunsuri[index_intrebare] = raspunsuri[index_intrebare].filter(id => id !== option.id);
+            }
+        } else {
+            raspunsuri[index_intrebare] = [option.id];
+        }
+        console.log(raspunsuri);
+    });
+
 }
+
+function renderSubmitButton(){
+    const container = document.getElementById("submitButton");
+    if(currQuestion!=questionCount-1){
+        container.innerHTML = ``;
+        return;
+    }
+    container.innerHTML = `<button type="button" onclick="submitTest()">Finalizeaza test</button>`;
+
+}
+
+async function submitTest(){
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = testPath + "?action=submitTest&id=" + testData['test_attempt'];
+
+    for (let index_intrebare in raspunsuri) {
+        raspunsuri[index_intrebare].forEach(val => {
+            let input = document.createElement("input");
+            input.type = "hidden";
+            input.name = `optiune_aleasa[${index_intrebare}][]`;
+            input.value = val;
+            form.appendChild(input);
+        });
+    }
+
+    document.body.appendChild(form);
+    form.submit();
+}
+
+
+
 
 function addPrize(prize){
     if(prize==null){

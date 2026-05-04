@@ -195,9 +195,9 @@ nav a {
 
 .imagine_intrebare_container{
     position: relative;
-    margin-right: 20vw;
-    margin-left: 20vw;
-    height: 60vh;
+    margin-right: 30vw;
+    margin-left: 30vw;
+    height: 45vh;
     overflow: hidden;
 }
 
@@ -217,13 +217,13 @@ nav a {
 
 .option_field_label{
     width: 44vw;
-    height: 10vh;
+    height: 6vh;
     border:  #275c27 solid 3px;
     background-color:  #2d6a2d;
     display: flex;
     align-items: flex-start;
     padding-left: 1vw;
-    padding-top: 4vh;
+    padding-top: 0.5vh;
     overflow: hidden;
     color: white;
     font-size: 1.5vw;

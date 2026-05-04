@@ -16,25 +16,18 @@
     <a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: {{username}}</a>
     </nav>
 
-    <main>
-        <div class="badges">
-            <span class="badge-categorie"><?= htmlspecialchars($lectie['categorie']) ?></span>
-            <span class="badge-dificultate"><?= htmlspecialchars($lectie['dificultate']) ?></span>
-        </div>
+
 
         <h1>Test {{titlu_lectie}}</h1>
         <div id="prize_container" class = "prize-container"></div>
-        
-        <form method="POST" autocomplete="off" id="takeTestForm" action="test.php?action=submitTest&id={{test_attempt}}">
-
-            <div id="test_container"></div>
-            <button type="submit">Finalizeaza test</button>
-        </form>
+        <button type="button" onclick="previousQuestion()">←</button>
+        <button type="button" onclick="nextQuestion()">→</button>
+        <div id="test_container"></div>
+        <div id="submitButton"></div>
         <div class="timer">
             <p>TIMP RAMAS: </p>
             <div class="time_left">{{timp_total}}</div>
         </div>
-    </main>
     <script src="/Proiect-Tehnologii-Web/javascripts/test.js"></script>
 </body>
 </html>
