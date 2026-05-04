@@ -64,7 +64,8 @@ class TestModel{
 
     public function getTestAttemptData($test_attempt){
         $alegeri = $_POST['optiune_aleasa'];
-        $questionDataQuery = 'SELECT q.id as id_intrebare, q.punctaj as scor, o.id as id_optiune, o.este_corecta as valoare_adevar
+        $questionDataQuery = 'SELECT q.id as id_intrebare, q.punctaj as scor, q.alegeri_multiple as isMultiChoice, 
+                                o.id as id_optiune, o.este_corecta as valoare_adevar
                                 FROM intrebare q JOIN optiuni_intrebare o ON q.id = o.id_intrebare
                                 WHERE q.id_test = ?'; 
 
@@ -82,7 +83,8 @@ class TestModel{
             $groupedQuestion[$id_intrebare][] = [
                 'scor' => $question['scor'],
                 'id_optiune' => $question['id_optiune'],
-                'valoare_adevar' => $question['valoare_adevar']
+                'valoare_adevar' => $question['valoare_adevar'],
+                'isMultiChoice' => $question['isMultiChoice']
             ];
         }
 
@@ -97,23 +99,58 @@ class TestModel{
         return DB::getRow($getTestPassingScore, [$test_attempt])['punctaj_minim'];
     }
 
-    public function computeScore($groupedQuestion, $alegeri){
-        $score = 0;
-        $id_intrebare = 0;
-        var_dump($groupedQuestion);
-        foreach($groupedQuestion as $question => $options){
-            $id_optiune = 0;
-            $corecta = true;
-            foreach($options as $optiune){
-                $optiune_aleasa = isset($alegeri[$id_intrebare][$id_optiune]) ? 1 : 0;
-                echo 'Am ales: '. $optiune_aleasa. '<br>';
+    public function computeMultiChoice($options, $id_intrebare, $alegeri){
+        $corecta = true;
+        $id_optiune = 0;
+
+        foreach($options as $optiune){
+            $optiune_aleasa = isset($alegeri[$id_intrebare][$id_optiune]) ? 1 : 0;
+            echo 'Am ales: '. $optiune_aleasa. '<br>';
                 if($optiune['valoare_adevar']!=$optiune_aleasa){
                     echo 'GRESIT! <br>';
                     $corecta = false;
                     break;
                 }
-                 echo 'CORRECT! <br>';
-                 $id_optiune++;
+                echo 'CORRECT! <br>';
+                $id_optiune++;
+        } 
+        return $corecta;
+    }
+
+    public function computeSingleChoice($options, $optiune_aleasa){
+        if($optiune_aleasa==0){
+            return false;
+        }
+        foreach($options as $optiune){
+            if($optiune['valoare_adevar']==1){
+                if($optiune['id_optiune']==$optiune_aleasa){
+                    echo 'CORRECT! <br>';
+                    return true;
+                    
+                }
+                else{
+                    echo 'GRESIT! <br>';
+                    return false;
+                }
+            }
+        }
+        echo 'GRESIT! <br>';
+        return false;
+    }
+
+    public function computeScore($groupedQuestion, $alegeri){
+        $score = 0;
+        $id_intrebare = 0;
+        var_dump($groupedQuestion);
+        foreach($groupedQuestion as $question => $options){
+            $corecta = true;
+            $isMultiChoice = $options[0]['isMultiChoice'];
+            if($isMultiChoice){
+                $corecta = $this->computeMultiChoice($options, $id_intrebare, $alegeri);
+            }
+            else{
+                $optiune_aleasa = isset($alegeri[$id_intrebare]) ? $alegeri[$id_intrebare] : 0;
+                $corecta = $this->computeSingleChoice($options, $optiune_aleasa);
             }
             $id_intrebare++;
             if($corecta){

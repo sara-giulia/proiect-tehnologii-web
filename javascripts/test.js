@@ -48,30 +48,30 @@ function addQuestion(question, index){
 
     const text_intrebare = encodeHTML(question.textul_intrebarii);
     const imagine_intrebare = encodeHTML(question.imagine_asociata);
-    const alegeri_multiple = question.alegeri_multiple;
+    const isMultiChoice = question.alegeri_multiple;
 
     const div = document.createElement('div');
     div.className = 'question_field';
 
     if(imagine_intrebare!=null){
     div.innerHTML = `
-            <label>Intrebarea ${index+1}:
+            <p>Intrebarea ${index+1}:</p>
             <div class="question_content">
                 <div class = "imagine_intrebare_container">
                     <img src=${imagine_intrebare} class="imagine_intrebare" alt="prize_icon">
                 </div>
                 <p>${text_intrebare}</p>
-                <div class = "option_field" id = "option_field_${index}"></div>
+                <div class = "option_container" id = "option_field_${index}"></div>
             </div>
             </label>
             `;
     }
     else{
         div.innerHTML = `
-        <label>Intrebarea ${index+1}:
+        <p>Intrebarea ${index+1}:</p>
         <div class="question_content">
             <p>${text_intrebare}</p>
-            <div class = "option_field" id = "option_field_${index}"></div>
+            <div class = "option_container" id = "option_field_${index}"></div>
         </div>
         </label>
         `;
@@ -80,17 +80,18 @@ function addQuestion(question, index){
 
     let index_optiune = 0;
     question['option-field'].forEach(option => {
-        addOption(option, index, index_optiune);
+        addOption(option, index, index_optiune, isMultiChoice);
         index_optiune++;
     });
 
 }
 
-function addOption(option, index_intrebare, index_optiune){
+function addOption(option, index_intrebare, index_optiune, isMultiChoice){
     if(option==null){
         console.log("No option");
         return;
     }
+    console.log("Multichoice: " + isMultiChoice);
 
     const container = document.getElementById('option_field_' + index_intrebare);
 
@@ -103,13 +104,28 @@ function addOption(option, index_intrebare, index_optiune){
     const div = document.createElement('div');
     div.className = "option_field";
 
+    if(isMultiChoice==1){
     div.innerHTML = `
+        <label class = "option_field_label">
             <input type="checkbox" 
             name="optiune_aleasa[${index_intrebare}][${index_optiune}]" 
             id="alegeri_test_${index_intrebare}_${index_optiune}"
             value = ${option.id}
-            >${textOptiune}<br>
+            >${textOptiune}
+         </label>
         `;
+    }
+    else{
+    div.innerHTML = `
+        <label class = "option_field_label">
+            <input type="radio" 
+            name="optiune_aleasa[${index_intrebare}]" 
+            id="alegeri_test_${index_intrebare}_${index_optiune}"
+            value = ${option.id}
+            >${textOptiune}
+        </label>
+        `;
+    }
     container.appendChild(div);
 
 }
