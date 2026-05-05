@@ -12,6 +12,19 @@ let raspunsuri = {};
 const currentDate = new Date();
 let timestamp = currentDate.getTime();
 
+function timerString(timeLeft){
+    console.log(timeLeft);
+    let minutes = Math.floor(timeLeft/60);
+    let seconds = timeLeft%60;
+    if(minutes<10){
+        minutes = "0" + minutes;
+    }
+    if(seconds<10){
+        seconds = "0" + seconds;
+    }
+    return minutes+ " : " + seconds
+}
+
 function startTimer(duration, time_of_start) {
   let elapsed = Math.floor((Date.now() - time_of_start)/1000);
   let timeLeft = duration - elapsed;
@@ -19,7 +32,7 @@ function startTimer(duration, time_of_start) {
   const timerEl = document.getElementById("timer");
 
   const interval = setInterval(() => {
-    timerEl.textContent = timeLeft;
+    timerEl.textContent = timerString(timeLeft);
 
     timeLeft--;
 
@@ -47,7 +60,6 @@ async function fetchData() {
     console.log(testData);
 
     setQuestionData(testData);
-    //renderPage(testData);
     renderQuestion(testData['question-field'][currQuestion], currQuestion);
     startTimer(testData.timp_limita, new Date(testData.time_of_start.replace(" ", "T")).getTime()); // Transforma formatul primit din baza de date in unix time
 }
