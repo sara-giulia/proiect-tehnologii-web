@@ -111,7 +111,7 @@ function renderQuestion(question, index){
 
     if(imagine_intrebare.length>0){
     container.innerHTML = `
-            <p class="question_counter">Intrebarea ${index+1}</p>
+            <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
             <div class="question_content">
                 <div class="question_display">
                     <button type="button" onclick="previousQuestion()">←</button>
@@ -131,7 +131,7 @@ function renderQuestion(question, index){
     }
     else{
         container.innerHTML = `
-        <p class="question_counter">Intrebarea ${index+1}</p>
+        <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
         <div class="no_image_question_content">
             <div class="question_display">
                 <button type="button" onclick="previousQuestion()">←</button>
@@ -170,7 +170,7 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
 
     const textOptiune = encodeHTML(option.textul_optiunii);
     const div = document.createElement('div');
-    div.className = "option_field";
+    div.className = "option_field_test";
 
     if(isMultiChoice==1){
     div.innerHTML = `

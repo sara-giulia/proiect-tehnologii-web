@@ -72,7 +72,7 @@
         }
 
 
-        public function verifyTestData($timp_limita, $punctaj_maxim, $punctaj_minim, $nr_intrebari, $punctaj_intrebare, $optiuni, $lectie, $session_user){
+        public function verifyTestData($timp_limita, $punctaj_maxim, $punctaj_minim, $nr_intrebari, $punctaj_intrebare, $optiuni, $lectie, $session_user, $alegeri, $valoare_adevar){
             
             $message = '';
             $success = false;
@@ -108,6 +108,22 @@
                     
                     return ['message' => $message, 'success' => $success];
                 }
+                $alegeri_multiple = isset($alegeri[$i]) ? 1 : 0;
+                $countCorrectOptions = 0;
+                for($j=0;$j<count($optiuniIntrebare);$j++){
+                    if(isset($valoare_adevar[$i][$j])){
+                        $countCorrectOptions++;
+                    }
+                    if(!$alegeri_multiple && $countCorrectOptions>1){
+                         $message = 'Intrebarea ' . $i+1 . ' nu suporta alegeri multiple!';
+                         return ['message' => $message, 'success' => $success];
+                    }
+                }
+                if($countCorrectOptions==0){
+                    $message = 'Intrebarea ' . $i+1 . ' necesita cel putin un raspuns corect!';
+                    return ['message' => $message, 'success' => $success];
+                }
+
             }
 
             if($sumPunctaj != $punctaj_maxim){

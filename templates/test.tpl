@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/test.css">
 </head>
-<body>
+<body id="test_body">
     <nav>
     <a href="/Proiect-Tehnologii-Web/index.php">Gardening Tutor</a>
     <a href="/Proiect-Tehnologii-Web/index.php#categorii">Lecții</a>

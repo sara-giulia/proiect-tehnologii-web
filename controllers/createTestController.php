@@ -125,7 +125,7 @@ class CreateTestController extends Controller{
 
 
 
-        $submitTest = $this->model->verifyTestData($timp_limita, $punctaj_maxim, $punctaj_minim, count($intrebari), $punctaj_intrebare, $optiuni, $lectie, $this->user);
+        $submitTest = $this->model->verifyTestData($timp_limita, $punctaj_maxim, $punctaj_minim, count($intrebari), $punctaj_intrebare, $optiuni, $lectie, $this->user, $alegeri, $valoare_adevar);
         if($submitTest['success'] == true){
             $this->model->createFullTest($lectie,
                                         $premiu,
