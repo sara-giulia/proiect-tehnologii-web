@@ -71,7 +71,7 @@
     container.innerHTML = '';
 
     if (!testData['question-field'] || testData['question-field'].length === 0) {
-        container.innerHTML = '<p class="preview-placeholder">Adaugă întrebări...</p>';
+        container.innerHTML = '<p class="preview-placeholder">Adauga intrebari...</p>';
         return;
     }
     setQuestionData(testData);
