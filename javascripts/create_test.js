@@ -119,7 +119,7 @@
                 <input type="checkbox" name="valoare_adevar[${q_index}][${index}]" value="1">Raspuns corect?<br>
             </label>
             <input type="hidden" name="numar_campuri[]" value="4">
-            <button type="button" onclick="stergeCamp(this)">Șterge optiune</button>
+            <button type="button" onclick="stergeOptiune(this, ${q_index})">Șterge optiune</button>
             </div>
         `;
 
@@ -153,7 +153,7 @@
             </label>
             <div class="question-container"></div>
             <input type="hidden" name="numar_campuri[]" value="3">
-            <button type="button" onclick="stergeCamp(this)">Șterge Intrebare</button>
+            <button type="button" onclick="stergeIntrebare(this)">Șterge Intrebare</button>
             <button type="button" id="btnAdaugaImagine_${index}" onclick="adaugaImagineIntrebare(this, ${index})">Adauga imagine</button>
             <button type="button" id="stergeImagineIntrebare_${index}" onclick="stergeImagineIntrebare(this, ${index})" style="display:none;">Elimina imagine</button>
             <button type="button" onclick="adaugaOptiuni(this, ${index})">Adauga optiuni</button>
@@ -181,7 +181,20 @@
         deleteButton.style.display = 'inline';
 
         question_has_image[q_index] = true;
-        container.appendChild(div);
+        actualizeazaPreview();
+    }
+
+    function stergeIntrebare(btn){
+        btn.closest('.field').remove();
+        renumeroteazaIntrebari();
+        actualizeazaPreview();
+    }
+
+    function stergeOptiune(btn, q_index){
+        const optionField = btn.closest('.field');
+        const questionField = optionField.parentElement.closest('.field');
+        optionField.remove();
+        renumeroteazaOptiuni(questionField, q_index);
         actualizeazaPreview();
     }
 
@@ -209,6 +222,38 @@
         document.getElementById('btnAdaugaPremiu').style.display = 'inline-block';
     }
 
+function renumeroteazaIntrebari() {
+    document.querySelectorAll('#fields-container > .field').forEach((field, i) => {
+        const label = field.querySelector('label');
+        if (label){
+            label.childNodes[0].textContent = `Intrebarea ${i + 1}`;
+        }
+        field.querySelector('textarea[name^="intrebari"]')
+            ?.setAttribute('name', `intrebari[${i}]`); //optional chaining, inlocuieste if not null 
+        field.querySelector('input[name^="punctaj_intrebare"]')
+            ?.setAttribute('name', `punctaj_intrebare[${i}]`);
+        field.querySelector('input[name^="alegeri"]')
+            ?.setAttribute('name', `alegeri[${i}]`);
+        field.querySelector('input[name^="alegeri"]')
+            ?.setAttribute('id', `alegeri_${i}`);
+        renumeroteazaOptiuni(field, i);
+    });
+}
+
+function renumeroteazaOptiuni(questionField, q_index) {
+    questionField.querySelectorAll('.question-container > .field').forEach((field, j) => {
+        const label = field.querySelector('label');
+        if (label){
+            label.childNodes[0].textContent = `Optiunea ${j + 1}`;
+        }
+
+        field.querySelector('textarea[name^="optiuni"]')
+            ?.setAttribute('name', `optiuni[${q_index}][${j}]`);
+        field.querySelector('input[name^="valoare_adevar"]')
+            ?.setAttribute('name', `valoare_adevar[${q_index}][${j}]`);
+    });
+}
+
     function adaugaListener(div) {
         div.querySelectorAll('textarea').forEach(el => {
             el.addEventListener('input', actualizeazaPreview);
@@ -225,6 +270,13 @@
                 }
                 actualizeazaPreview();
             });
+        });
+
+        div.querySelectorAll('input[type="checkbox"]').forEach(el => {
+            el.addEventListener('change', actualizeazaPreview);
+        });
+        div.querySelectorAll('input[type="number"]').forEach(el => {
+            el.addEventListener('input', actualizeazaPreview);
         });
     }
 
@@ -270,7 +322,7 @@ function renderQuestion(question, index){
     }
 
     const text_intrebare = encodeHTML(question.textul_intrebarii);
-    const imagine_intrebare = encodeHTML(question.imagine_asociata);
+    const imagine_intrebare = question.imagine_asociata ?? '';
     const isMultiChoice = question.alegeri_multiple;
 
     const div = document.createElement('div');
@@ -280,17 +332,17 @@ function renderQuestion(question, index){
     container.innerHTML = `
             <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
             <div class="question_content">
-                <div class="question_display">
+                <div class="preview_question_display">
                     <button type="button" onclick="previousQuestion()">←</button>
                     <div class="question_box">
                     <p>${text_intrebare}</p>
                     </div>
                     <button type="button" onclick="nextQuestion()">→</button>
                 </div>
-                <div class = "imagine_intrebare_container">
-                    <img src=${imagine_intrebare} class="imagine_intrebare" alt="prize_icon">
+                <div class = "preview_imagine_intrebare_container">
+                    <img src="${imagine_intrebare}" class="imagine_intrebare" alt="prize_icon">
                 </div>
-                <div class = "option_container" id = "option_field_${index}"></div>
+                <div class = "preview_option_container" id = "option_field_${index}"></div>
             </div>
             </label>
             `;
@@ -300,14 +352,14 @@ function renderQuestion(question, index){
         container.innerHTML = `
         <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
         <div class="no_image_question_content">
-            <div class="question_display">
+            <div class="preview_question_display">
                 <button type="button" onclick="previousQuestion()">←</button>
                 <div class="question_box">
                 <p>${text_intrebare}</p>
                 </div>
                 <button type="button" onclick="nextQuestion()">→</button>
             </div>
-            <div class = "option_container" id = "option_field_${index}"></div>
+            <div class = "preview_option_container" id = "option_field_${index}"></div>
         </div>
         </label>
         `;
@@ -339,7 +391,7 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
 
     if(isMultiChoice==1){
     div.innerHTML = `
-        <label class = "option_field_label">
+        <label class = "preview_option_field_label">
             <input type="checkbox" 
             name="optiune_aleasa[${index_intrebare}][${index_optiune}]" 
             id="alegeri_test_${index_intrebare}_${index_optiune}"
@@ -350,7 +402,7 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
     }
     else{
     div.innerHTML = `
-        <label class = "option_field_label">
+        <label class = "preview_option_field_label">
             <input type="radio" 
             name="optiune_aleasa[${index_intrebare}]" 
             id="alegeri_test_${index_intrebare}_${index_optiune}"

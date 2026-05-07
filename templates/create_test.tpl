@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/create_test.css">    
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/test.css">
+    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/preview_test.css">
 </head>
 <body>
     <nav>
