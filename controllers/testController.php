@@ -25,7 +25,9 @@ class TestController extends Controller{
     if($action == "submitTest"){
         $this->submitTest($id);
         }
-    }
+    
+
+}
 
     private function requireNormalUser(){
         if($this->userModel->verifyIfNormalUser()==false){

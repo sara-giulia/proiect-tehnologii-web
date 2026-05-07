@@ -9,20 +9,20 @@
         }
 
 
-        public function createFullTest($lectie,
-                                        $premiu,
-                                        $timp_limita,
-                                         $punctaj_minim,
-                                          $punctaj_maxim,
-                                           $intrebari,
-                                            $valoare_adevar,
-                                             $imagine_asociata,
-                                              $alegeri,
-                                              $punctaj_intrebare,
-                                              $optiuni
-                                              ){
-            
+        public function createFullTest($data){ 
             try{
+            $timp_limita = $data['timp_limita'];
+            $punctaj_maxim = $data['punctaj_maxim'];
+            $punctaj_minim = $data['punctaj_minim'];
+            $intrebari = $data['intrebari'];
+            $punctaj_intrebare = $data['punctaj_intrebare'];
+            $optiuni = $data['optiuni'];
+            $lectie = $data['lectie'];
+            $alegeri = $data['alegeri'];
+            $valoare_adevar = $data['valoare_adevar'];
+            $imagine_asociata = $data['imagini_salvate'];
+            $premiu = $data['premiu'];
+
             DB::beginTransaction();
             $test_id = $this->insertTest($lectie, $premiu, $timp_limita, $punctaj_minim, $punctaj_maxim);
             for($i=0;$i<count($intrebari);$i++){
@@ -72,8 +72,17 @@
         }
 
 
-        public function verifyTestData($timp_limita, $punctaj_maxim, $punctaj_minim, $nr_intrebari, $punctaj_intrebare, $optiuni, $lectie, $session_user, $alegeri, $valoare_adevar){
-            
+        public function verifyTestData($data, $session_user){
+            $timp_limita = $data['timp_limita'];
+            $punctaj_maxim = $data['punctaj_maxim'];
+            $punctaj_minim = $data['punctaj_minim'];
+            $nr_intrebari = count($data['intrebari']);
+            $punctaj_intrebare = $data['punctaj_intrebare'];
+            $optiuni = $data['optiuni'];
+            $lectie = $data['lectie'];
+            $alegeri = $data['alegeri'];
+            $valoare_adevar = $data['valoare_adevar'];
+
             $message = '';
             $success = false;
 
@@ -149,4 +158,74 @@
             return ['message' => $message, 'success' => $success];
         }
 
+
+    public function getTestData(){
+        $lectie = $_POST['lectie'];
+        $timp_limita = $_POST['timp_limita'];
+        $punctaj_maxim = $_POST['punctaj_maxim'];
+        $punctaj_minim = $_POST['punctaj_minim'];
+        
+
+
+        $intrebari = $_POST['intrebari'] ?? [];      
+        $valoare_adevar = $_POST['valoare_adevar'] ?? [];
+        $alegeri = $_POST['alegeri'] ?? [];
+        $punctaj_intrebare = $_POST['punctaj_intrebare'] ?? [];
+
+        $optiuni = $_POST['optiuni'] ?? [];
+
+            
+
+        $premiu = null;
+        if(isset($_FILES['premiu']) && $_FILES['premiu']['error'] === 0 && $_FILES['premiu']['size'] > 0){
+            // if ul verifica daca exista premiu, daca nu a fost eroare la upload si daca fisierul nu e gol
+            $ext = strtolower(pathinfo($_FILES['premiu']['name'], PATHINFO_EXTENSION));  // ia extensia gen png si asa
+            if(in_array($ext, ['jpg','jpeg','png','webp'])){ // daca e din astea pe care le acceptamn noi
+                $nume = uniqid() . '.' . $ext; // genereaza un numeunic.extensie
+                $premiu = 'images/premii/' . $nume;  // pune calea 
+                move_uploaded_file($_FILES['premiu']['tmp_name'], $premiu); // si muta fisierul in folder
+            }
+        }
+
+        $imagini_salvate = [];
+        for($i=0;$i<count($intrebari);$i++){
+            if(!isset($_FILES['imagine_asociata']['error'][$i])){
+                $imagini_salvate[$i] = null;
+                continue;
+            }
+
+            $error = $_FILES['imagine_asociata']['error'][$i];
+            $size = $_FILES['imagine_asociata']['size'][$i];
+            if($error == 0 && $size >0){
+                $ext = strtolower(pathinfo($_FILES['imagine_asociata']['name'][$i], PATHINFO_EXTENSION));
+                if(in_array($ext, ['jpg','jpeg','png','webp'])){ // daca e din astea pe care le acceptamn noi
+                    $nume = uniqid() . '.' . $ext; // genereaza un numeunic.extensie
+                    $cale = 'images/teste/' . $nume;  // pune calea 
+                    move_uploaded_file($_FILES['imagine_asociata']['tmp_name'][$i], $cale); // si muta fisierul in folder
+                    $imagini_salvate[$i] = $cale;
+                }
+                else{ $imagini_salvate[$i] = null; }
+            }
+            else{
+                $imagini_salvate[$i] = null;
+            }
+        }
+
+        return [
+            'lectie' => $lectie,
+            'timp_limita' => $timp_limita,
+            'punctaj_maxim' => $punctaj_maxim,
+            'punctaj_minim' => $punctaj_minim,
+            'intrebari' => $intrebari,
+            'valoare_adevar' => $valoare_adevar,
+            'alegeri' => $alegeri,
+            'punctaj_intrebare' => $punctaj_intrebare,
+            'optiuni' => $optiuni,
+            'premiu' => $premiu,
+            'imagini_salvate' => $imagini_salvate
+        ];
     }
+
+    }
+
+
