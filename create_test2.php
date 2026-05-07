@@ -5,9 +5,6 @@ define ('SLASH', DIRECTORY_SEPARATOR);
 
 require_once __DIR__ . SLASH . 'includes' . SLASH . 'config' . SLASH . 'autoload.php';
 
+$action = $_REQUEST['action'] ?? 'renderTemplate';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    new CreateTestController("storeData", []);
-} else {
-    new CreateTestController("renderTemplate", []);
-}
+new CreateTestController($action, []);
