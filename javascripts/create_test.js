@@ -6,6 +6,10 @@
     let prize_exists = false;
     let question_has_image = [];
     let questionIndex = 0;
+    let firstQuestionId;
+    let questionCount;
+    let currQuestion = 0;
+    let testData = null;
 
     document.querySelectorAll('input[type="file"]').forEach(input => {
         input.addEventListener('change', function() {
@@ -18,37 +22,62 @@
 
     document.querySelectorAll('#formTest input[type="checkbox"]').forEach(input => {
     if (input.checked) {
-        date.append(input.name, input.value);
+        data.append(input.name, input.value);
         }
     });
 
     function actualizeazaPreview() {
-        const date = new FormData();
-        document.querySelectorAll('#formTest input[type="text"], #formTest textarea, #formTest select').forEach(input => {
-            date.append(input.name, input.value);
-        });
+        const data = new FormData();
+        document.querySelectorAll('#formTest input[type="text"], input[type="number"], #formTest textarea, #formTest select')
+        .forEach(input => data.append(input.name, input.value));
 
-        document.querySelectorAll('#formTest input[type="hidden"]').forEach(input => {
-            date.append(input.name, input.value);
-        });
+        document.querySelectorAll('#formTest input[type="hidden"]')
+        .forEach(input => data.append(input.name, input.value));
+
+        document.querySelectorAll('#formTest input[type="checkbox"]')
+        .forEach(input => {
+                if (input.checked){
+                    data.append(input.name, input.value);
+            }
+            });
     
         let imgIdx = 0;
-        document.querySelectorAll('#formTest input[type="file"]').forEach((input) => {
+        document.querySelectorAll('input[name="imagine_asociata[]"]').forEach(input => {
             if (input.dataset.previewUrl) {
-                date.append('img_preview_' + imgIdx, input.dataset.previewUrl);
+                data.append('img_preview_' + imgIdx, input.dataset.previewUrl);
             }
-        imgIdx++; 
+            imgIdx++;
         });
+
+        const premiuInput = document.querySelector('input[name="premiu"]');
+        if (premiuInput && premiuInput.dataset.previewUrl) {
+        data.append('premiu_preview', premiuInput.dataset.previewUrl);
+        }
     
-        fetch('/Proiect-Tehnologii-Web/preview_test.php', {
+        fetch('/Proiect-Tehnologii-Web/create_test2.php?action=preview', {
             method: 'POST',
-            body: date
+            body: data
         })
-        .then(r => r.text())
-        .then(html => {
-            document.getElementById('preview-continut').innerHTML = html;
+        .then(response => response.json()) 
+        .then(responseJson => {
+            testData = responseJson;
+            console.log(testData);
+            renderPreview(testData);
         });
     }
+
+    function renderPreview(testData) {
+    const container = document.getElementById('preview-continut');
+    container.innerHTML = '';
+
+    if (!testData['question-field'] || testData['question-field'].length === 0) {
+        container.innerHTML = '<p class="preview-placeholder">Adaugă întrebări...</p>';
+        return;
+    }
+    setQuestionData(testData);
+    renderQuestion(testData['question-field'][currQuestion], currQuestion);
+    
+}
 
     function adaugaPremiu() {
         if(prize_exists){
@@ -153,7 +182,6 @@
 
         question_has_image[q_index] = true;
         container.appendChild(div);
-        adaugaListener(div);
         actualizeazaPreview();
     }
 
@@ -199,3 +227,154 @@
             });
         });
     }
+
+function setQuestionData(testData){
+    firstQuestionId = testData['question-field'][0].id;
+    questionCount = testData['question-field'].length;
+    if(currQuestion>questionCount){
+        currQuestion=0;
+    }
+    console.log(firstQuestionId);
+    console.log(questionCount);
+}
+
+
+function nextQuestion(){
+    if(currQuestion>=questionCount-1){
+        return;
+    }
+    currQuestion++;
+    let question = testData['question-field'][currQuestion]
+    renderQuestion(question, currQuestion);
+}
+
+function previousQuestion(){
+    if(currQuestion==0){
+        return;
+    }
+    currQuestion--;
+    let question = testData['question-field'][currQuestion]
+    renderQuestion(question, currQuestion);
+}
+
+function renderQuestion(question, index){
+    if(question==null){
+        console.log("No question");
+        return;
+    }
+
+    const container = document.getElementById('preview-continut');
+    if(!container){
+        console.log("ERROR! Nu exista containerul");
+        return;
+    }
+
+    const text_intrebare = encodeHTML(question.textul_intrebarii);
+    const imagine_intrebare = encodeHTML(question.imagine_asociata);
+    const isMultiChoice = question.alegeri_multiple;
+
+    const div = document.createElement('div');
+    div.className = 'question_field';
+
+    if(imagine_intrebare.length>0){
+    container.innerHTML = `
+            <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
+            <div class="question_content">
+                <div class="question_display">
+                    <button type="button" onclick="previousQuestion()">←</button>
+                    <div class="question_box">
+                    <p>${text_intrebare}</p>
+                    </div>
+                    <button type="button" onclick="nextQuestion()">→</button>
+                </div>
+                <div class = "imagine_intrebare_container">
+                    <img src=${imagine_intrebare} class="imagine_intrebare" alt="prize_icon">
+                </div>
+                <div class = "option_container" id = "option_field_${index}"></div>
+            </div>
+            </label>
+            `;
+    console.log(imagine_intrebare);
+    }
+    else{
+        container.innerHTML = `
+        <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
+        <div class="no_image_question_content">
+            <div class="question_display">
+                <button type="button" onclick="previousQuestion()">←</button>
+                <div class="question_box">
+                <p>${text_intrebare}</p>
+                </div>
+                <button type="button" onclick="nextQuestion()">→</button>
+            </div>
+            <div class = "option_container" id = "option_field_${index}"></div>
+        </div>
+        </label>
+        `;
+    }
+    let index_optiune = 0;
+    question['option-field'].forEach(option => {
+        addOption(option, index, index_optiune, isMultiChoice, question.id);
+        index_optiune++;
+    });
+}
+
+function addOption(option, index_intrebare, index_optiune, isMultiChoice){
+    if(option==null){
+        console.log("No option");
+        return;
+    }
+    console.log("Multichoice: " + isMultiChoice);
+
+    const container = document.getElementById('option_field_' + index_intrebare);
+
+    if(!container){
+        console.log("ERROR! Nu exista containerul");
+        return;
+    }
+
+    const textOptiune = encodeHTML(option.textul_optiunii);
+    const div = document.createElement('div');
+    div.className = "option_field_test";
+
+    if(isMultiChoice==1){
+    div.innerHTML = `
+        <label class = "option_field_label">
+            <input type="checkbox" 
+            name="optiune_aleasa[${index_intrebare}][${index_optiune}]" 
+            id="alegeri_test_${index_intrebare}_${index_optiune}"
+            value = ${option.id}
+            >${textOptiune}
+         </label>
+        `;
+    }
+    else{
+    div.innerHTML = `
+        <label class = "option_field_label">
+            <input type="radio" 
+            name="optiune_aleasa[${index_intrebare}]" 
+            id="alegeri_test_${index_intrebare}_${index_optiune}"
+            value = ${option.id}
+            >${textOptiune}
+        </label>
+        `;
+    }
+    container.appendChild(div);
+}
+
+function encodeHTML(str) {
+    if(str==null){
+        return "";
+    }
+    //Construieste un dictionar care traduce caracterele special HTML in forma lor special encodata
+  const encodedCharacters = {
+    '&': '&amp;',
+    '<': '&lt;',    
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+
+  //inlocuieste caracterele specifice la nivel (g)lobal cu echivalentul din map
+  return str.replace(/[&<>"']/g, function(character) { return encodedCharacters [character]; });
+}

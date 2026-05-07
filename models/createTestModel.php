@@ -226,6 +226,37 @@
         ];
     }
 
+    public function getPreviewData() {
+        $intrebari = $_POST['intrebari'] ?? [];
+        $imagini_preview = $this->createImagePreview(count($intrebari));
+
+        return [
+            'lectie' => $_POST['lectie'] ?? '',
+            'timp_limita' => $_POST['timp_limita'] ?? '',
+            'punctaj_maxim' => $_POST['punctaj_maxim'] ?? '',
+            'punctaj_minim' => $_POST['punctaj_minim'] ?? '',
+            'intrebari' => $intrebari,
+            'valoare_adevar' => $_POST['valoare_adevar'] ?? [],
+            'alegeri' => $_POST['alegeri'] ?? [],
+            'punctaj_intrebare' => $_POST['punctaj_intrebare'] ?? [],
+            'optiuni' => $_POST['optiuni'] ?? [],
+            'imagine_asociata' => $imagini_preview,
+            'premiu' => $_POST['premiu_preview'] ?? ''
+        ];
     }
+
+    private function createImagePreview($question_count){
+        $imagini_preview = [];
+        for($index_intrebare = 0; $index_intrebare<$question_count; $index_intrebare++){
+            $imagini_preview[$index_intrebare] = $_POST['img_preview_'.$index_intrebare] ?? '';
+        }
+        return $imagini_preview;
+    }
+
+
+
+}
+
+
 
 

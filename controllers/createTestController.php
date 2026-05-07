@@ -40,6 +40,10 @@ class CreateTestController extends Controller{
         $this->previewTest();
     }
 
+    if($action == "loadPreviewData"){
+        $this->loadPreviewData();
+    }
+
 }
 
 
@@ -94,10 +98,19 @@ class CreateTestController extends Controller{
     }
 
     private function previewTest(){
-       $data = $this->model->getPreviewData();
+        $data = $this->model->getPreviewData();
+        $this->view->sendJson($data);
     }
 
-
+    private function loadPreviewData(){
+        if(!isset($_SESSION['preview_data'])){
+            http_response_code(404);
+            echo json_encode(['error' => 'No preview data in session']);
+        exit;
+        }
+        $data = $_SESSION['preview_data'];
+        $this->view->sendJson($data);
+    }
 
     
 }
