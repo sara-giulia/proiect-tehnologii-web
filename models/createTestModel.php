@@ -253,6 +253,20 @@
         return $imagini_preview;
     }
 
+    public function getFormData(){
+        $data = $this->getPreviewData();
+        $punctaj_maxim =  $_POST['punctaj_maxim'] <= Config::PUNCTAJ_MAXIM_TEST 
+                                && $_POST['punctaj_maxim'] >= Config::PUNCTAJ_MINIM_TEST ? $_POST['punctaj_maxim'] : '';
+        $data['punctaj_maxim'] = $punctaj_maxim;
+        $data['punctaj_minim'] = $_POST['punctaj_minim'] >= Config::PUNCTAJ_MINIM_TRECERE && $_POST['punctaj_minim'] <= $punctaj_maxim
+                                ? $_POST['punctaj_minim'] : '';
+        $data['timp_limita'] = $_POST['timp_limita'] >= Config::TIMP_LIMITA_MINIM ? $_POST['timp_limita'] : '';
+        $data['lectie'] = isset($_POST['lectie']) ? $_POST['lectie'] : '';
+
+        return $data;
+
+    }
+
 
 
 }

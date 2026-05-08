@@ -26,22 +26,22 @@
             <div class="mesaj_eroare" id = "mesaj_eroare" style="display: {{display_eroare}}"><p>{{eroare}}</p></div>
             
 
-            <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data" action="create_test2.php?action=storeData">
+            <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data" action="create_test.php?action=storeData">
 
                 <!-- selecteaza lectia pentru care se creeaza testul -->
                 <label>Lecția</label>
-                <select name="lectie" id="lectie">
-                    {{lectie}}
+                <select name="lectie" id="lectie" value={{lectie}}>
+                    {{lectii}}
                 </select>
 
                 <label>Punctaj maxim</label>
-                <input type="number" name="punctaj_maxim" id="punctaj_maxim" placeholder="Punctaj maxim (35-100)">
+                <input type="number" name="punctaj_maxim" id="punctaj_maxim" placeholder="Punctaj maxim (35-100)" value={{punctaj_maxim}}>
 
                 <label>Punctaj minim de trecere</label>
-                <input type="number" name="punctaj_minim" id="punctaj_minim" placeholder="Punctaj minim de trecere">
+                <input type="number" name="punctaj_minim" id="punctaj_minim" placeholder="Punctaj minim de trecere" value={{punctaj_minim}}>
 
                 <label>Timp limită (secunde)</label>
-                <input type="number" name="timp_limita" placeholder="ex: 120">
+                <input type="number" name="timp_limita" placeholder="ex: 120" value={{timp_limita}}>
 
                 <!-- campurile dinamice pentru intrebari si premiu -->
                 <div id="fields-container"></div>
@@ -58,7 +58,7 @@
         <div class="preview" id="preview">
             <h2>Preview</h2>
             <div id="preview-continut">
-                <p class="preview-placeholder">Începe să scrii pentru a vedea preview-ul...</p>
+                <p class="preview-placeholder">Adauga intrebari pentru a putea vedea preview-ul...</p>
             </div>
         </div>
     </div>

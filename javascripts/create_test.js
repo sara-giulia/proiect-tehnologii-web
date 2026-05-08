@@ -1,4 +1,10 @@
-        document.querySelectorAll('#formTest input[type="text"], #formTest textarea, #formTest select').forEach(el => {
+const base_path = window.location.pathname.split('/').slice(0, 2).join('/'); 
+const apiPath = base_path + "/api/";
+
+const testPath = base_path + "/create_test.php";
+    
+    
+    document.querySelectorAll('#formTest input[type="text"], #formTest textarea, #formTest select').forEach(el => {
         el.addEventListener('input', actualizeazaPreview);
         el.addEventListener('change', actualizeazaPreview);
     });
@@ -25,6 +31,109 @@
         data.append(input.name, input.value);
         }
     });
+
+    window.onload = fetchFormData;
+
+    async function fetchFormData() {
+
+        let createTestResponse = await fetch(apiPath + "sendData.php?page=create_test&action=loadData");
+
+        if(!createTestResponse.ok){
+            console.error(createTestResponse.status);
+            console.error(createTestResponse.statusText);
+            return;
+        }
+        formData = await createTestResponse.json();
+
+        if(formData==null){
+            console.log("No data");
+            return;
+        }
+        reloadData(formData)
+
+    }
+
+function reloadData(formData){
+
+    const intrebari = formData['question-field'] ?? [];
+
+    document.getElementById('fields-container').innerHTML = '';
+    questionIndex = 0;
+    question_has_image = [];
+
+    intrebari.forEach((intrebare, index_intrebare) => {
+
+        adaugaIntrebari();
+
+        const questionFields = document.querySelectorAll('textarea[name^="intrebari["]');
+        const currentQuestionField = questionFields[questionFields.length - 1];
+
+        currentQuestionField.value = intrebare.textul_intrebarii ?? '';
+
+        const punctajeFields = document.querySelectorAll('input[name^="punctaj_intrebare["]');
+        const currentPunctajField = punctajeFields[punctajeFields.length - 1];
+
+        if(currentPunctajField){
+            currentPunctajField.value = intrebare.punctaj ?? '';
+        }
+
+        if(parseInt(intrebare.alegeri_multiple) === 1){
+
+            const checkboxAlegeri = document.getElementById(`alegeri_${index_intrebare}`);
+
+            if(checkboxAlegeri){
+                checkboxAlegeri.checked = true;
+            }
+        }
+        if(intrebare.imagine_asociata){
+
+            const questionBlock = currentQuestionField.closest('.field');
+            const addImageButton = questionBlock.querySelector(`#btnAdaugaImagine_${index_intrebare}`);
+
+            if(addImageButton){
+
+                adaugaImagineIntrebare(addImageButton, index_intrebare);
+                const fileInput = questionBlock.querySelector('input[type="file"]');
+                if(fileInput){
+                    fileInput.dataset.previewUrl = intrebare.imagine_asociata;
+                }
+                
+            }
+        }
+
+        const optiuni = intrebare['option-field'] ?? [];
+        optiuni.forEach((optiune, index_optiune) => {
+            const buttonsOptiuni = document.querySelectorAll('button[onclick^="adaugaOptiuni"]');
+            const currentButton = buttonsOptiuni[buttonsOptiuni.length - 1];
+            if(currentButton){
+                adaugaOptiuni(currentButton, index_intrebare);
+            }
+
+
+            const optionFields = document.querySelectorAll(`textarea[name^="optiuni[${index_intrebare}]"]`);
+
+            const currentOptionField = optionFields[optionFields.length - 1];
+
+            if(currentOptionField){
+                currentOptionField.value = optiune.textul_optiunii ?? '';
+            }
+
+
+            if(parseInt(optiune.este_corecta) === 1){
+                const checkboxCorect = document.querySelector(
+                    `input[name="valoare_adevar[${index_intrebare}][${index_optiune}]"]`
+                );
+
+                if(checkboxCorect){
+                    checkboxCorect.checked = true;
+                }
+            }
+        });
+    });
+
+    actualizeazaPreview();
+}
+    
 
     function actualizeazaPreview() {
         const data = new FormData();
@@ -54,7 +163,7 @@
         data.append('premiu_preview', premiuInput.dataset.previewUrl);
         }
     
-        fetch('/Proiect-Tehnologii-Web/create_test2.php?action=preview', {
+        fetch('/Proiect-Tehnologii-Web/create_test.php?action=preview', {
             method: 'POST',
             body: data
         })
@@ -71,7 +180,7 @@
     container.innerHTML = '';
 
     if (!testData['question-field'] || testData['question-field'].length === 0) {
-        container.innerHTML = '<p class="preview-placeholder">Adauga intrebari...</p>';
+        container.innerHTML = '<p class="preview-placeholder">Adauga intrebari pentru a putea vedea preview-ul...</p>';
         return;
     }
     setQuestionData(testData);

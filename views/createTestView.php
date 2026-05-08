@@ -33,6 +33,9 @@
     $testDataJson = [
         'question-field' => $questions,
         'timp_limita'    => $data['timp_limita'] ?? 0,
+        'punctaj_minim'  => $data['punctaj_minim'] ?? '',
+        'punctaj_maxim'  => $data['punctaj_maxim'] ?? '',
+        'lectie'         => $data['lectie'],
         'premiu'         => $data['premiu'] ?? ''
         ];
 

@@ -40,8 +40,8 @@ class CreateTestController extends Controller{
         $this->previewTest();
     }
 
-    if($action == "loadPreviewData"){
-        $this->loadPreviewData();
+    if($action == "loadData"){
+        $this->loadData();
     }
 
 }
@@ -67,12 +67,16 @@ class CreateTestController extends Controller{
     private function renderTemplate(){
         $lectii = $this->model->getLectii();
         $data = [
-            'lectie' => $this->buildOptions($lectii),
+            'lectii' => $this->buildOptions($lectii),
             'eroare' =>  $this->error,
             'display_eroare' => $this->display_eroare,
             'succes' =>  $this->success,
             'display_succes' => $this->display_succes,
-            'username' => htmlspecialchars($this->userModel->getUsername($this->user))
+            'username' => htmlspecialchars($this->userModel->getUsername($this->user)),
+            'punctaj_maxim' => isset($_SESSION['form_data']['punctaj_maxim']) ? $_SESSION['form_data']['punctaj_maxim'] : '',
+            'punctaj_minim' => isset($_SESSION['form_data']['punctaj_minim']) ? $_SESSION['form_data']['punctaj_minim'] : '',
+            'timp_limita' => isset($_SESSION['form_data']['timp_limita']) ? $_SESSION['form_data']['timp_limita'] : '',
+            'lectie' => isset($_SESSION['form_data']['lectie']) ? $_SESSION['form_data']['lectie'] : ''
         ];
 
         echo $this->view->renderTemplate(__DIR__. "/../templates/create_test.tpl" ,$data);
@@ -86,13 +90,15 @@ class CreateTestController extends Controller{
             $this->model->createFullTest($data);
             $_SESSION['success_message'] = "Test creat cu succes";
             $_SESSION['display_success'] = "inline";
-            header("Location: create_test2.php");
+            unset($_SESSION["form_data"]);
+            header("Location: create_test.php");
             exit();
         }
         else{
             $_SESSION['error_message'] = $submitTest['message'];
             $_SESSION['display_eroare'] = "inline";
-            header("Location: create_test2.php");
+            $_SESSION['form_data'] = $this->model->getFormData();
+            header("Location: create_test.php");
             exit();
         }
     }
@@ -102,13 +108,13 @@ class CreateTestController extends Controller{
         $this->view->sendJson($data);
     }
 
-    private function loadPreviewData(){
-        if(!isset($_SESSION['preview_data'])){
+    private function loadData(){
+        if(!isset($_SESSION['form_data'])){
             http_response_code(404);
             echo json_encode(['error' => 'No preview data in session']);
         exit;
         }
-        $data = $_SESSION['preview_data'];
+        $data = $_SESSION['form_data'];
         $this->view->sendJson($data);
     }
 
