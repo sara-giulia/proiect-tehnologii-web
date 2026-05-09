@@ -172,21 +172,45 @@ class TestModel{
         return $finalizat!=null;
     }
 
+    private function updateGarden($test_attempt, $curent_time){
+        $getLessonQuery = 'SELECT l.id as lectie FROM test_attempt ta JOIN teste t on t.id = ta.id_test JOIN lectii l ON l.id = t.id_lectie 
+                            WHERE ta.id = ?';
+        $lectie = DB::getRow($getLessonQuery, [$test_attempt])['lectie'];
+        $insertQuery = 'INSERT INTO gradina(id_utilizator, id_lectie, data_castig) VALUES (?, ?, ?)';
+        try{
+        DB::execute($insertQuery, [$_SESSION['user_id'], $lectie, $curent_time]);
+        }catch(Exception $e){
+            DB::rollBack();
+            exit();
+        }
+
+    }
+
     public function computeResult($test_attempt, $passingScore, $score, $curent_time){
         if($this->isAlreadyFinalizat($test_attempt)){
             echo 'DEJA AI DAT TESTUL!';
             return;
         }
+        DB::beginTransaction();
         $passed = $passingScore <= $score;
+        try{
         $updateQuery = 'UPDATE test_attempt
                          SET score = ?,
                          passed = ?,
                          completed_at = ?,
                          attempt_status = ?
                          WHERE id = ?';
+        }catch(Exception $e){
+            DB::rollBack();
+            exit();
+        }
 
         $params = [$score, $passed, $curent_time, 'FINALIZAT', $test_attempt];
         DB::execute($updateQuery, $params);
+        if($passed){
+            $this->updateGarden($test_attempt, $curent_time);
+        }
+        DB::commit();
         echo 'GATA!';
     }
 
