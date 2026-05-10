@@ -33,7 +33,7 @@ class CreateLessonModel {
             if(!in_array('1', $tipuri)) {
                 return ['success' => false, 'message' => 'Lecția trebuie să aibă cel puțin un paragraf!'];
             }
-            if(!in_array('2', $tipuri)) {
+            if(!in_array('2', $tipuri) && !in_array('4', $tipuri)) {
                 return ['success' => false, 'message' => 'Lecția trebuie să aibă cel puțin o imagine!'];
             }
             if(!in_array('3', $tipuri)) {

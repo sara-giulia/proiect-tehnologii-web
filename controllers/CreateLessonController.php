@@ -28,6 +28,10 @@ class CreateLessonController extends Controller {
         if($action === 'preview') {
             $this->previewLectie();
         }
+
+        if($action === 'loadData') {
+            $this->loadData();
+        }
     }
 
     // verifica daca utilizatorul e admin
@@ -74,14 +78,19 @@ class CreateLessonController extends Controller {
             }, $this->campuri_editare)
         );
 
+        $form_data = $_SESSION['form_data'] ?? null;
+        unset($_SESSION['form_data']);
+
         $data = [
             'titlu_pagina' => $this->lectie_editata ? 'Editează lecția' : 'Creează o lecție nouă',
             'username' => htmlspecialchars($this->userModel->getUsername($this->user_id)),
-            'categorii' => $this->view->buildCategoriiOptions($categorii, $this->lectie_editata['id_categorie'] ?? 0),
-            'dificultate' => $this->view->buildDificultateOptions($this->lectie_editata['dificultate'] ?? 'Începător'),
-            'titlu_val' => htmlspecialchars($this->lectie_editata['titlu'] ?? ''),
-            'descriere_val' => htmlspecialchars($this->lectie_editata['descriere'] ?? ''),
-            'moment_propice_val' => htmlspecialchars($this->lectie_editata['moment_propice'] ?? ''),
+            'categorii' => $this->view->buildCategoriiOptions($categorii, 
+                $form_data['tag'] ?? ($this->lectie_editata['id_categorie'] ?? 0)),
+            'dificultate' => $this->view->buildDificultateOptions(
+                $form_data['difficulty'] ?? ($this->lectie_editata['dificultate'] ?? 'Începător')),
+            'titlu_val' => htmlspecialchars($form_data['title'] ?? ($this->lectie_editata['titlu'] ?? '')),
+            'descriere_val' => htmlspecialchars($form_data['descriere'] ?? ($this->lectie_editata['descriere'] ?? '')),
+            'moment_propice_val' => htmlspecialchars($form_data['moment_propice'] ?? ($this->lectie_editata['moment_propice'] ?? '')),
             'campuri_json' => $campuriJson,
             'eroare' => $eroare,
             'display_eroare' => $display_eroare
@@ -100,9 +109,10 @@ class CreateLessonController extends Controller {
         $result = $this->model->verifyLessonData($data);
 
         if(!$result['success']) {
-            // salveaza campurile in sesiune ca sa le restauram
             $_SESSION['error_message'] = $result['message'];
             $_SESSION['display_eroare'] = 'inline';
+            // salveaza tot POST ul in sesiune
+            $_SESSION['form_data'] = $_POST;
             $_SESSION['campuri_salvate'] = $this->model->getCampuriSalvate($data['tipuri']);
             $redirect = isset($_GET['id']) ? 'create_lesson.php?id=' . $_GET['id'] : 'create_lesson.php';
             header("Location: /Proiect-Tehnologii-Web/" . $redirect);
@@ -111,7 +121,6 @@ class CreateLessonController extends Controller {
 
         $lesson_id = $this->model->saveLectie($data, $this->user_id, $this->lectie_editata);
 
-        // redirect dupa salvare
         if($this->lectie_editata || $data['status'] === 'draft') {
             header("Location: /Proiect-Tehnologii-Web/drafts.php");
         } else {
@@ -120,9 +129,22 @@ class CreateLessonController extends Controller {
         exit();
     }
 
+    private function loadData() {
+        if(!isset($_SESSION['campuri_salvate'])) {
+            http_response_code(404);
+            echo json_encode(['error' => 'No data']);
+            exit();
+        }
+        $this->view->sendJson($_SESSION['campuri_salvate']);
+        unset($_SESSION['campuri_salvate']);
+        unset($_SESSION['form_data']);
+    }
+
     // preview Ajax pentru lectie
     private function previewLectie() {
-        $this->view->sendJson($_POST);
+        header('Content-Type: application/json');
+        echo json_encode($_POST);
+        exit();
     }
 }
 

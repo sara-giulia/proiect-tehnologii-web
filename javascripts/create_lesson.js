@@ -17,21 +17,16 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea, #formLectie select').forEach(input => {
             date.append(input.name, input.value);
         });
-
         document.querySelectorAll('#formLectie input[type="hidden"]').forEach(input => {
             date.append(input.name, input.value);
         });
-    
+
         let imgIdx = 0;
         document.querySelectorAll('#formLectie input[type="file"]').forEach((input) => {
             if (input.dataset.previewUrl) {
                 date.append('img_preview_' + imgIdx, input.dataset.previewUrl);
             }
-        imgIdx++; 
-        });
-
-        document.querySelectorAll('input[name^="imagine_existenta_"]').forEach(input => {
-            date.append(input.name, input.value);
+            imgIdx++;
         });
 
         let colIdx = 0;
@@ -45,15 +40,13 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             });
             colIdx++;
         });
-    
-        fetch('/Proiect-Tehnologii-Web/preview_lectie.php', {
+
+        fetch('/Proiect-Tehnologii-Web/create_lesson.php?action=preview', {
             method: 'POST',
             body: date
         })
-        .then(r => r.text())
-        .then(html => {
-            document.getElementById('preview-continut').innerHTML = html;
-        });
+        .then(r => r.json())
+        .then(data => renderPreview(data));
     }
 
     function adaugaListener(div) {
@@ -153,59 +146,32 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         actualizeazaPreview()
     }
 
-    window.onload = function() {
-        if (campuriSalvate.length > 0) {
-            campuriSalvate.forEach(camp => {
-                if (camp.tip == 1) {
-                    adaugaParagraf();
-                    const toate = document.querySelectorAll('textarea[name="paragrafe[]"]');
-                    toate[toate.length - 1].value = camp.valoare;
-                } else if (camp.tip == 2) {
-                    adaugaImagine();
-                    if (camp.imagine_existenta) {
-                        const campuri = document.querySelectorAll('.image_field');
-                        const ultimul = campuri[campuri.length - 1];
-                        
-                        const text = document.createElement('p');
-                        text.textContent = 'Imagine salvată: ' + camp.imagine_existenta;
-                        ultimul.appendChild(text);
-                        
-                        const hidden = document.createElement('input');
-                        hidden.type = 'hidden';
-                        hidden.name = 'imagine_existenta_' + (document.querySelectorAll('.image_field').length - 1);
-                        hidden.value = camp.imagine_existenta;
-                        ultimul.appendChild(hidden);
-                    }
-                } else if (camp.tip == 3) {
-                    adaugaSfat();
-                    const toate = document.querySelectorAll('textarea[name="sfaturi[]"]');
-                    toate[toate.length - 1].value = camp.valoare;
-                } else if (camp.tip == 4) {
-                    adaugaSectiune2Col();
-                    const sectiuni = document.querySelectorAll('.sectiune-2col');
-                    const sectiune = sectiuni[sectiuni.length - 1];
-                    const coloane = sectiune.querySelectorAll('.coloana');
-                    
-                    const selectStanga = coloane[0].querySelector('select');
-                    selectStanga.value = camp.tip_stanga;
-                    schimbaTip(selectStanga);
-                    if (camp.tip_stanga === 'text') {
-                        coloane[0].querySelector('textarea').value = camp.text_stanga;
-                    }
-                    
-                    const selectDreapta = coloane[1].querySelector('select');
-                    selectDreapta.value = camp.tip_dreapta;
-                    schimbaTip(selectDreapta);
-                    if (camp.tip_dreapta === 'text') {
-                        coloane[1].querySelector('textarea').value = camp.text_dreapta;
-                    }
-                }
-            });
-            actualizeazaPreview(); 
-        } else {
-            adaugaParagraf();
+    window.onload = fetchFormData;
+
+    async function fetchFormData() {
+        let response = await fetch('/Proiect-Tehnologii-Web/create_lesson.php?action=loadData');
+        
+        if(!response.ok) {
+            // nu exista date salvate - adauga un paragraf gol
+            if(campuriSalvate && campuriSalvate.length > 0) {
+                reloadData(campuriSalvate);
+            } else {
+                adaugaParagraf();
+            }
+            return;
         }
-    };
+        
+        const data = await response.json();
+        if(data && !data.error) {
+            reloadData(data);
+        } else {
+            if(campuriSalvate && campuriSalvate.length > 0) {
+                reloadData(campuriSalvate);
+            } else {
+                adaugaParagraf();
+            }
+        }
+    }
 
     function adaugaSectiune2Col() {
         const container = document.getElementById('fields-container');
@@ -276,3 +242,147 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         hiddenTip.value = tip;
         actualizeazaPreview();
     }
+
+    function renderPreview(data) {
+        const container = document.getElementById('preview-continut');
+        let html = '';
+
+        const titlu = encodeHTML(data.title || '');
+        const descriere = encodeHTML(data.descriere || '');
+        const dificultate = encodeHTML(data.difficulty || '');
+
+        if(titlu) html += `<h1>${titlu}</h1>`;
+        if(descriere) html += `<p class="descriere">${descriere}</p>`;
+        if(dificultate) html += `<span class="badge-dificultate">${dificultate}</span>`;
+
+        const tipuri = data['numar_campuri[]'] || data.numar_campuri || [];
+        const tipuriArr = Array.isArray(tipuri) ? tipuri : [tipuri];
+
+        let p_idx = 0, s_idx = 0, img_idx = 0, col_idx = 0;
+
+        tipuriArr.forEach(tip => {
+            if(tip == 1) {
+                const paragrafe = Array.isArray(data['paragrafe[]']) ? data['paragrafe[]'] : [data['paragrafe[]']];
+                const text = encodeHTML(paragrafe[p_idx] || '');
+                html += text ? `<p>${text.replace(/\n/g, '<br>')}</p>` : `<p>Paragraful ${p_idx + 1}</p>`;
+                p_idx++;
+
+            } else if(tip == 2) {
+                const url = data['img_preview_' + img_idx] || '';
+                html += url
+                    ? `<img src="${url}" class="imagine-mijloc">`
+                    : `<div class="imagine-placeholder">Imagine ${img_idx + 1}</div>`;
+                img_idx++;
+
+            } else if(tip == 3) {
+                const sfaturi = Array.isArray(data['sfaturi[]']) ? data['sfaturi[]'] : [data['sfaturi[]']];
+                const text = encodeHTML(sfaturi[s_idx] || '');
+                html += `
+                <div class="sfat-practic">
+                    <p class="sfat-titlu">Sfat practic ${s_idx + 1}</p>
+                    <p>${text}</p>
+                </div>`;
+                s_idx++;
+
+            } else if(tip == 4) {
+                const tipStanga = data['col_stanga_tip[]'] 
+                    ? (Array.isArray(data['col_stanga_tip[]']) ? data['col_stanga_tip[]'][col_idx] : data['col_stanga_tip[]']) 
+                    : 'text';
+                const tipDreapta = data['col_dreapta_tip[]']
+                    ? (Array.isArray(data['col_dreapta_tip[]']) ? data['col_dreapta_tip[]'][col_idx] : data['col_dreapta_tip[]'])
+                    : 'text';
+                const textStanga = encodeHTML(
+                    Array.isArray(data['col_stanga_text[]']) ? data['col_stanga_text[]'][col_idx] : (data['col_stanga_text[]'] || '')
+                );
+                const textDreapta = encodeHTML(
+                    Array.isArray(data['col_dreapta_text[]']) ? data['col_dreapta_text[]'][col_idx] : (data['col_dreapta_text[]'] || '')
+                );
+                const imgStanga = data['col_stanga_imagine_preview_' + col_idx] || '';
+                const imgDreapta = data['col_dreapta_imagine_preview_' + col_idx] || '';
+
+                const colStanga = tipStanga === 'text'
+                    ? `<p>${textStanga || '<span class="text-placeholder">Text stânga...</span>'}</p>`
+                    : (imgStanga ? `<img src="${imgStanga}" class="imagine-lateral">` : `<div class="imagine-placeholder">Imagine stânga</div>`);
+
+                const colDreapta = tipDreapta === 'text'
+                    ? `<p>${textDreapta || '<span class="text-placeholder">Text dreapta...</span>'}</p>`
+                    : (imgDreapta ? `<img src="${imgDreapta}" class="imagine-lateral">` : `<div class="imagine-placeholder">Imagine dreapta</div>`);
+
+                html += `
+                <div class="sectiune-2col-preview">
+                    <div class="coloana-preview">${colStanga}</div>
+                    <div class="coloana-preview">${colDreapta}</div>
+                </div>`;
+                col_idx++;
+            }
+        });
+
+        if(data.moment_propice) {
+            html += `
+            <div class="moment-propice">
+                <p class="moment-titlu">Momentul propice</p>
+                <p>${encodeHTML(data.moment_propice)}</p>
+            </div>`;
+        }
+
+        container.innerHTML = html || '<p class="preview-placeholder">Începe să scrii pentru a vedea preview-ul...</p>';
+    }
+
+    function encodeHTML(str) {
+        if(!str) return '';
+        const encodedCharacters = {
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+        };
+        return str.replace(/[&<>"']/g, c => encodedCharacters[c]);
+    }
+
+    function reloadData(campuri) {
+    document.getElementById('fields-container').innerHTML = '';
+    
+    campuri.forEach(camp => {
+        if(camp.tip == 1) {
+            adaugaParagraf();
+            const toate = document.querySelectorAll('textarea[name="paragrafe[]"]');
+            toate[toate.length - 1].value = camp.valoare || '';
+        } else if(camp.tip == 2) {
+            adaugaImagine();
+            if(camp.imagine_existenta) {
+                const campuri_img = document.querySelectorAll('.image_field');
+                const ultimul = campuri_img[campuri_img.length - 1];
+                const text = document.createElement('p');
+                text.textContent = 'Imagine salvată: ' + camp.imagine_existenta;
+                ultimul.appendChild(text);
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = 'imagine_existenta_' + (document.querySelectorAll('.image_field').length - 1);
+                hidden.value = camp.imagine_existenta;
+                ultimul.appendChild(hidden);
+            }
+        } else if(camp.tip == 3) {
+            adaugaSfat();
+            const toate = document.querySelectorAll('textarea[name="sfaturi[]"]');
+            toate[toate.length - 1].value = camp.valoare || '';
+        } else if(camp.tip == 4) {
+            adaugaSectiune2Col();
+            const sectiuni = document.querySelectorAll('.sectiune-2col');
+            const sectiune = sectiuni[sectiuni.length - 1];
+            const coloane = sectiune.querySelectorAll('.coloana');
+            
+            const selectStanga = coloane[0].querySelector('select');
+            selectStanga.value = camp.tip_stanga || 'text';
+            schimbaTip(selectStanga);
+            if(camp.tip_stanga === 'text') {
+                coloane[0].querySelector('textarea').value = camp.text_stanga || '';
+            }
+            
+            const selectDreapta = coloane[1].querySelector('select');
+            selectDreapta.value = camp.tip_dreapta || 'text';
+            schimbaTip(selectDreapta);
+            if(camp.tip_dreapta === 'text') {
+                coloane[1].querySelector('textarea').value = camp.text_dreapta || '';
+            }
+        }
+    });
+    actualizeazaPreview();
+}
+
