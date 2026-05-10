@@ -62,12 +62,3 @@ CREATE TABLE progres(
 
 );
 
-CREATE TABLE gradina (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_utilizator INT,
-    id_lectie INT,
-    data_castig DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
-    FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE,
-    UNIQUE(id_utilizator, id_lectie)
-);

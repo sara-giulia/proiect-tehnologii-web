@@ -105,7 +105,7 @@ class ProfilController extends Controller {
         // statistici doar pentru utilizatori normali
         if(!$this->isAdmin) {
             $data['lectii_completate'] = $this->model->getLectiiCompletate($this->user_id);
-            $data['plante_castigate'] = $this->model->getPlanteCAștigate($this->user_id);
+            $data['plante_castigate'] = $this->model->getPlanteCastigate($this->user_id);
             $data['pozitie'] = $this->model->getPozitie($this->user_id);
             $data['activitate'] = $this->model->getActivitate($this->user_id);
             $data['progres_categorii'] = $this->model->getProgresCategori($this->user_id);

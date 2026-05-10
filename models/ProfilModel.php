@@ -24,9 +24,12 @@ class ProfilModel {
     }
 
     // numara plantele castigate
-    public function getPlanteCAștigate($user_id) {
-        return DB::getRow("SELECT COUNT(*) AS total FROM gradina 
-            WHERE id_utilizator = ?", 
+    public function getPlanteCastigate($user_id) {
+        return DB::getRow("SELECT COUNT(*) AS total FROM progres p
+            JOIN lectii l ON p.id_lectie = l.id
+            JOIN teste t ON t.id_lectie = l.id
+            WHERE p.id_utilizator = ? AND p.finalizat = 1
+            AND t.premiu IS NOT NULL AND t.premiu != ''", 
             [$user_id])['total'];
     }
 
