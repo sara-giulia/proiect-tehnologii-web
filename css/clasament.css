@@ -102,14 +102,22 @@ h1 {
     color: #2d6a2d;
 }
 
-.rss-link {
-    display: inline-block;
+.export-butoane {
+    display: flex;
+    gap: 10px;
     margin-top: 20px;
-    font-size: 13px;
-    color: #666;
-    text-decoration: none;
 }
 
-.rss-link:hover {
+.btn-export {
+    font-size: 13px;
+    padding: 8px 16px;
+    border: 0.5px solid #2d6a2d;
+    border-radius: 6px;
     color: #2d6a2d;
+    text-decoration: none;
+    background: white;
+}
+
+.btn-export:hover {
+    background: #eaf3de;
 }

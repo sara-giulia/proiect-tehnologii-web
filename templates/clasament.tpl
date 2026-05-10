@@ -34,7 +34,12 @@
             </tbody>
         </table>
 
-        <a href="/Proiect-Tehnologii-Web/rss.php" class="rss-link">Abonare RSS</a>
+
+        <div class="export-butoane">
+            <a href="/Proiect-Tehnologii-Web/clasament.php?action=exportCSV" class="btn-export">Export CSV</a>
+            <a href="/Proiect-Tehnologii-Web/clasament.php?action=exportJSON" class="btn-export">Export JSON</a>
+            <a href="/Proiect-Tehnologii-Web/rss.php" class="btn-export">Abonare RSS</a>
+        </div>
     </main>
 </body>
 </html>
