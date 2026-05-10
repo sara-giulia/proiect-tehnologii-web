@@ -11,12 +11,13 @@ class ProfilController extends Controller {
     private $eroare = null;
     private $succes = null;
 
+    private $userModel;
+
     public function __construct() {
         parent::__construct();
+        $this->userModel = new UserModel();
 
-        // doar utilizatorii autentificati pot vedea profilul
-        if(!isset($_SESSION['user_id'])) {
-            header("Location: " . DIRECTORY_SITE . "/login.php");
+        if(!$this->userModel->verifyIfConnected()) {
             exit();
         }
 

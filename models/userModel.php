@@ -4,7 +4,8 @@
         }
         public function verifyIfConnected(){
             if(!isset($_SESSION['user_id'])) {
-            header("Location: " . DIRECTORY_SITE . "login.php");
+            header("Location: /Proiect-Tehnologii-Web/login.php");
+            exit();
             return false;
             }
             return true;
