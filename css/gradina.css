@@ -143,3 +143,40 @@ h1 {
     color: #7a5c3f;
     font-size: 14px;
 }
+
+@media (max-width: 768px) {
+    main {
+        padding: 24px 16px;
+    }
+
+    .gradina-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 12px;
+    }
+
+    .gradina-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .statistici {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 480px) {
+    .gradina-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .planta-imagine {
+        height: 90px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}

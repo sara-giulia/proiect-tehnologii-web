@@ -297,3 +297,90 @@ main {
     color: #666;
     margin: -12px 0 16px;
 }
+
+@media (max-width: 768px) {
+    main {
+        padding: 20px 16px;
+    }
+
+    .profil-layout {
+        grid-template-columns: 180px 1fr;
+        gap: 16px;
+    }
+
+    .statistici-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .profil-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-stanga {
+        border-right: none;
+        border-bottom: 0.5px solid #d0d0d0;
+        padding: 16px;
+    }
+
+    .profil-butoane {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .btn-actiune {
+        width: auto;
+    }
+
+    .statistici-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .profil-dreapta {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .profil-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-stanga {
+        border-right: none;
+        border-bottom: 0.5px solid #d0d0d0;
+        padding: 16px;
+    }
+
+    .profil-butoane {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn-actiune {
+        width: auto;
+    }
+
+    .profil-dreapta {
+        padding: 16px;
+    }
+
+    .statistici-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

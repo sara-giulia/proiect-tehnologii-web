@@ -145,3 +145,46 @@ main {
     border-radius: 6px;
     margin-top: 6px;
 }
+
+@media (max-width: 768px) {
+    main {
+        padding: 24px 16px;
+    }
+
+    .sectiune-2col-preview {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .imagine-mijloc {
+        max-height: 220px;
+    }
+
+    .buton-test {
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 20px;
+    }
+
+    .info-lectie {
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+
+    .badges {
+        flex-wrap: wrap;
+    }
+
+    .sfat-practic {
+        padding: 12px 14px;
+    }
+
+    .imagine-lateral {
+        max-height: 160px;
+    }
+}

@@ -75,3 +75,44 @@ nav a {
     color: #2d6a2d;
 }
 
+@media (max-width: 900px) {
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .preview {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .formular {
+        padding: 16px;
+    }
+
+    .buttons {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .buttons button {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .formular h2 {
+        font-size: 18px;
+    }
+
+    .formular input,
+    .formular textarea,
+    .formular select {
+        font-size: 14px;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+}

@@ -49,3 +49,29 @@ input, button {
     border-radius: 6px;
     margin-bottom: 8px;
 }
+
+@media (max-width: 768px) {
+    .login, .inregistrare {
+        width: 70%;
+    }
+}
+
+@media (max-width: 480px) {
+    .login, .inregistrare {
+        width: 90%;
+        padding: 24px 20px;
+    }
+
+    .login h1, .inregistrare h1 {
+        font-size: 22px;
+    }
+
+    .login input, .inregistrare input {
+        font-size: 14px;
+    }
+
+    .login button, .inregistrare button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

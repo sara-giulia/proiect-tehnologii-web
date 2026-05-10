@@ -121,3 +121,44 @@ h1 {
 .btn-export:hover {
     background: #eaf3de;
 }
+
+@media (max-width: 768px) {
+    main {
+        padding: 24px 16px;
+    }
+
+    .tabel-clasament th,
+    .tabel-clasament td {
+        padding: 10px 10px;
+        font-size: 13px;
+    }
+
+    .poza-mica,
+    .poza-mica-placeholder {
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tabel-clasament th:nth-child(3),
+    .tabel-clasament td:nth-child(3) {
+        display: none;
+    }
+
+    .tabel-clasament th,
+    .tabel-clasament td {
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+
+    .export-butoane {
+        flex-wrap: wrap;
+    }
+
+    .btn-export {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
