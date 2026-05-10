@@ -71,7 +71,6 @@ class AuthController extends Controller {
             } else {
                 $parola_criptata = password_hash($parola, PASSWORD_DEFAULT);
                 $user_id = $this->model->createUser($username, $parola_criptata, $email);
-                $this->model->createNormalUser($user_id);
 
                 $_SESSION['user_id'] = $user_id;
                 $_SESSION['username'] = $username;

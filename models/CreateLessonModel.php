@@ -46,28 +46,33 @@ class CreateLessonModel {
 
     // salveaza sau actualizeaza lectia
     public function saveLectie($data, $user_id, $lectie_editata) {
-        $banner = $this->uploadBanner($lectie_editata);
+        try {
+            DB::beginTransaction();
+            
+            $banner = $this->uploadBanner($lectie_editata);
 
-        if($lectie_editata) {
-            // actualizeaza lectia existenta
-            DB::execute("UPDATE lectii SET titlu=?, descriere=?, dificultate=?, id_categorie=?, moment_propice=?, status=?, imagine_banner=? WHERE id=?",
-                [$data['titlu'], $data['descriere'], $data['dificultate'], $data['categorie'],
-                 $data['moment_propice'], $data['status'], $banner, $lectie_editata['id']]);
-            $lesson_id = $lectie_editata['id'];
-            // sterge campurile vechi pentru a le reinserata
-            DB::execute("DELETE FROM campuri_lectie WHERE id_lectie = ?", [$lesson_id]);
-        } else {
-            // creeaza lectia noua
-            DB::execute("INSERT INTO lectii (titlu, descriere, dificultate, id_categorie, id_autor, moment_propice, status, imagine_banner) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                [$data['titlu'], $data['descriere'], $data['dificultate'], $data['categorie'],
-                 $user_id, $data['moment_propice'], $data['status'], $banner]);
-            $lesson_id = DB::lastInsertId();
+            if($lectie_editata) {
+                DB::execute("UPDATE lectii SET titlu=?, descriere=?, dificultate=?, id_categorie=?, moment_propice=?, status=?, imagine_banner=? WHERE id=?",
+                    [$data['titlu'], $data['descriere'], $data['dificultate'], $data['categorie'],
+                    $data['moment_propice'], $data['status'], $banner, $lectie_editata['id']]);
+                $lesson_id = $lectie_editata['id'];
+                DB::execute("DELETE FROM campuri_lectie WHERE id_lectie = ?", [$lesson_id]);
+            } else {
+                DB::execute("INSERT INTO lectii (titlu, descriere, dificultate, id_categorie, id_autor, moment_propice, status, imagine_banner) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    [$data['titlu'], $data['descriere'], $data['dificultate'], $data['categorie'],
+                    $user_id, $data['moment_propice'], $data['status'], $banner]);
+                $lesson_id = DB::lastInsertId();
+            }
+
+            $this->saveCampuri($data['tipuri'], $lesson_id, $data);
+            
+            DB::commit();
+            return $lesson_id;
+            
+        } catch(Exception $e) {
+            DB::rollBack();
+            throw $e;
         }
-
-        // salveaza campurile lectiei
-        $this->saveCampuri($data['tipuri'], $lesson_id, $data);
-
-        return $lesson_id;
     }
 
     // upload banner lectie
