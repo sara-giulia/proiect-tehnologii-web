@@ -7,6 +7,8 @@ class TestController extends Controller{
     private $userModel;
     private $user;
 
+    private $isAdmin=0;
+
     private $test_attempt;
 
     function __construct($action, $id){
@@ -31,8 +33,15 @@ class TestController extends Controller{
 
     private function requireNormalUser(){
         if($this->userModel->verifyIfNormalUser()==false){
-            header("Location: " . DIRECTORY_SITE . "index.php");
-            exit();
+                //echo 'NU SUNT UTILIZATOR NORMAL!' . '<br>';
+                if($this->userModel->verifyIfAdmin()==true){
+                    $this->isAdmin = 1;
+                    //echo 'SUNT ADMIN!' . '<br>';
+                }
+                else{
+                    header("Location: " . DIRECTORY_SITE . "index.php");
+                    exit();
+                }
         }
         $this->user = $_SESSION['user_id'];
     }
@@ -50,6 +59,9 @@ class TestController extends Controller{
         $this->test_attempt = $this->startAttempt($test_id);
         $data['test_attempt'] = $this->test_attempt;
         $data['time_of_start'] = $this->model->getTestStart($this->test_attempt);
+        if($this->isAdmin){
+            $data['timp_limita'] = -1;
+        }
         $this->view->sendJson($data);
     }
 
@@ -85,7 +97,9 @@ class TestController extends Controller{
         echo '<br> Scorul de trecere este : '. $passingScore . '<br>';
         $score = $this->model->computeScore($attemptData['groupedQuestions'], $attemptData['alegeri']);
         echo 'submitted! ' . $test_attempt;
+        if($this->isAdmin==0){
         $this->model->computeResult($test_attempt, $passingScore, $score, $curent_time);
+        }
         exit();
     }
 

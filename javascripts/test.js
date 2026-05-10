@@ -26,10 +26,17 @@ function timerString(timeLeft){
 }
 
 function startTimer(duration, time_of_start) {
+
+  const timerEl = document.getElementById("timer");
+  if(duration<0){
+        timerEl.textContent = "Nelimitat";
+        return;
+    }
   let elapsed = Math.floor((Date.now() - time_of_start)/1000);
   let timeLeft = duration - elapsed;
   console.log(Date.now());
-  const timerEl = document.getElementById("timer");
+  
+  
 
   const interval = setInterval(() => {
     timerEl.textContent = timerString(timeLeft);

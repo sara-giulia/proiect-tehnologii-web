@@ -4,14 +4,14 @@
         }
         public function verifyIfConnected(){
             if(!isset($_SESSION['user_id'])) {
-            header("Location: login.php");
+            header("Location: " . DIRECTORY_SITE . "login.php");
             return false;
             }
             return true;
         }
 
         public function verifyIfNormalUser(){
-            if(!$this->verifyIfConnected()){
+            if(!$this->verifyIfConnected() || $this->verifyIfAdmin()){
                 return false;
             }
             $userQuery = "SELECT u.* FROM utilizatori u JOIN utilizatori_normali un ON u.id = un.id_utilizator WHERE u.id = ?";

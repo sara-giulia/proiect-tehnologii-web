@@ -172,16 +172,16 @@ class TestModel{
         return $finalizat!=null;
     }
 
-    private function updateGarden($test_attempt, $curent_time){
+    private function updateProgress($test_attempt, $curent_time, $scor, $passed){
         $getLessonQuery = 'SELECT l.id as lectie FROM test_attempt ta JOIN teste t on t.id = ta.id_test JOIN lectii l ON l.id = t.id_lectie 
                             WHERE ta.id = ?';
         $lectie = DB::getRow($getLessonQuery, [$test_attempt])['lectie'];
-        $insertQuery = 'INSERT INTO gradina(id_utilizator, id_lectie, data_castig) VALUES (?, ?, ?)';
+        $insertQuery = 'INSERT INTO progres(id_utilizator, id_lectie, data_ultima_actualizare, scor, finalizat) VALUES (?, ?, ?, ?, ?)';
         try{
-        DB::execute($insertQuery, [$_SESSION['user_id'], $lectie, $curent_time]);
+        DB::execute($insertQuery, [$_SESSION['user_id'], $lectie, $curent_time, $scor, $passed]);
         }catch(Exception $e){
             DB::rollBack();
-            exit();
+            throw $e;
         }
 
     }
@@ -202,14 +202,16 @@ class TestModel{
                          WHERE id = ?';
         }catch(Exception $e){
             DB::rollBack();
-            exit();
+            throw $e;
         }
 
         $params = [$score, $passed, $curent_time, 'FINALIZAT', $test_attempt];
         DB::execute($updateQuery, $params);
-        if($passed){
-            $this->updateGarden($test_attempt, $curent_time);
+        $progress_score = $score;
+        if($passed==0){
+            $progress_score = 0;
         }
+        $this->updateProgress($test_attempt, $curent_time, $progress_score, $passed);
         DB::commit();
         echo 'GATA!';
     }
