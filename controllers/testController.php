@@ -63,6 +63,7 @@ class TestController extends Controller{
             $data['timp_limita'] = -1;
         }
         $this->view->sendJson($data);
+
     }
 
     private function startAttempt($test_id){
@@ -98,7 +99,7 @@ class TestController extends Controller{
         $score = $this->model->computeScore($attemptData['groupedQuestions'], $attemptData['alegeri']);
         echo 'submitted! ' . $test_attempt;
         if($this->isAdmin==0){
-        $this->model->computeResult($test_attempt, $passingScore, $score, $curent_time);
+            $this->model->computeResult($test_attempt, $passingScore, $score, $curent_time);
         }
         exit();
     }

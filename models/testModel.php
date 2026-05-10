@@ -166,6 +166,20 @@ class TestModel{
         return $score;
     }
 
+    private function verifyIfTimePassed($test_attempt, $curent_time){
+        $getTimesQuery= 'SELECT ta.started_at as time_start, t.timp_limita as timer FROM test_attempt ta
+                         JOIN teste t ON ta.id_test = t.id 
+                         WHERE ta.id = ?';
+        $timeRows = DB::getRow($getTimesQuery, [$test_attempt]);
+        $startTime = $timeRows['time_start'];
+        $timer = $timeRows['timer'];
+        if($startTime ==null){
+            return true;
+        }
+            $timpLimitaPermis = date('Y-m-d H:i:s', strtotime($startTime) + $timer + Config::MARGINE_DE_EROARE_TIMP);
+            return strtotime($timpLimitaPermis) < strtotime($curent_time);
+    }
+
     public function isAlreadyFinalizat($test_attempt){
         $safetyCheckQuery = 'SELECT * FROM test_attempt WHERE id = ? AND attempt_status = ?';
         $finalizat = DB::getRow($safetyCheckQuery, [$test_attempt, 'FINALIZAT']);
@@ -189,7 +203,11 @@ class TestModel{
     public function computeResult($test_attempt, $passingScore, $score, $curent_time){
         if($this->isAlreadyFinalizat($test_attempt)){
             echo 'DEJA AI DAT TESTUL!';
-            return;
+            exit();
+        }
+        if($this->verifyIfTimePassed($test_attempt, $curent_time)){
+            echo 'TIMPUL LIMITA A EXPIRAT!';
+            exit();
         }
         DB::beginTransaction();
         $passed = $passingScore <= $score;
