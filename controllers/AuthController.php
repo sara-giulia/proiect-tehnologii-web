@@ -43,7 +43,7 @@ class AuthController extends Controller {
                 } else {
                     $_SESSION['user_id'] = $user['id'];
                     $_SESSION['username'] = $user['username'];
-                    header("Location: " . DIRECTORY_SITE . "/index.php");
+                    header("Location: /Proiect-Tehnologii-Web/index.php");
                     exit();
                 }
             }
@@ -75,7 +75,7 @@ class AuthController extends Controller {
 
                 $_SESSION['user_id'] = $user_id;
                 $_SESSION['username'] = $username;
-                header("Location: " . DIRECTORY_SITE . "/index.php");
+                header("Location: /Proiect-Tehnologii-Web/index.php");
                 exit();
             }
         }
