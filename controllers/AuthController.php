@@ -11,6 +11,11 @@ class AuthController extends Controller {
         parent::__construct();
         $this->action = $action;
 
+        if($action === 'logout') {
+            $this->handleLogout();
+            return;
+        }
+
         // daca e deja logat redirecteaza la index
         if(isset($_SESSION['user_id'])) {
             header("Location: /Proiect-Tehnologii-Web/index.php");
@@ -22,6 +27,13 @@ class AuthController extends Controller {
         } else {
             $this->handleRegister();
         }
+    }
+
+    // proceseaza logout
+    private function handleLogout() {
+        session_destroy();
+        header("Location: /Proiect-Tehnologii-Web/index.php");
+        exit();
     }
 
     // proceseaza formularul de login
