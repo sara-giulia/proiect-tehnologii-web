@@ -75,6 +75,25 @@ nav a {
     color: #2d6a2d;
 }
 
+.doua-coloane {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border: 1px dashed #a3c97a;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.coloana {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.coloana select {
+    width: 100%;
+}
+
 @media (max-width: 900px) {
     .editor-layout {
         grid-template-columns: 1fr;

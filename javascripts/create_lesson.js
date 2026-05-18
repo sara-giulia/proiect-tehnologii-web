@@ -285,18 +285,16 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                 s_idx++;
 
             } else if(tip == 4) {
-                const tipStanga = data['col_stanga_tip[]'] 
-                    ? (Array.isArray(data['col_stanga_tip[]']) ? data['col_stanga_tip[]'][col_idx] : data['col_stanga_tip[]']) 
-                    : 'text';
-                const tipDreapta = data['col_dreapta_tip[]']
-                    ? (Array.isArray(data['col_dreapta_tip[]']) ? data['col_dreapta_tip[]'][col_idx] : data['col_dreapta_tip[]'])
-                    : 'text';
-                const textStanga = encodeHTML(
-                    Array.isArray(data['col_stanga_text[]']) ? data['col_stanga_text[]'][col_idx] : (data['col_stanga_text[]'] || '')
-                );
-                const textDreapta = encodeHTML(
-                    Array.isArray(data['col_dreapta_text[]']) ? data['col_dreapta_text[]'][col_idx] : (data['col_dreapta_text[]'] || '')
-                );
+                const rawTipStanga = data['col_stanga_tip[]'] || data['col_stanga_tip'];
+                const rawTipDreapta = data['col_dreapta_tip[]'] || data['col_dreapta_tip'];
+                const tipStanga = (Array.isArray(rawTipStanga) ? rawTipStanga[col_idx] : rawTipStanga) || 'text';
+                const tipDreapta = (Array.isArray(rawTipDreapta) ? rawTipDreapta[col_idx] : rawTipDreapta) || 'text';
+
+                const rawTextStanga = data['col_stanga_text[]'] || data['col_stanga_text'];
+                const rawTextDreapta = data['col_dreapta_text[]'] || data['col_dreapta_text'];
+                const textStanga = encodeHTML((Array.isArray(rawTextStanga) ? rawTextStanga[col_idx] : rawTextStanga) || '');
+                const textDreapta = encodeHTML((Array.isArray(rawTextDreapta) ? rawTextDreapta[col_idx] : rawTextDreapta) || '');
+
                 const imgStanga = data['col_stanga_imagine_preview_' + col_idx] || '';
                 const imgDreapta = data['col_dreapta_imagine_preview_' + col_idx] || '';
 
