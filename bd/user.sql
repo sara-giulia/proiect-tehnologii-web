@@ -4,7 +4,8 @@ CREATE TABLE utilizatori (
     parola VARCHAR(255) NOT NULL,
     email VARCHAR(100) NOT NULL,
     poza_profil VARCHAR(200),
-    data_inregistrare DATETIME DEFAULT CURRENT_TIMESTAMP
+    data_inregistrare DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status_cont ENUM('Activ', 'Banned') DEFAULT 'Activ'
 );
 
 -- Initial doream sa includ si o tabela de tip leaderboard, dar ar fi redudanta, intrucat
@@ -18,7 +19,7 @@ CREATE TABLE utilizatori_normali (
 CREATE TABLE admin (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_utilizator INT, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
-    rank INT DEFAULT 1 -- 1 - admin de baza, 2 - super admin
+    rank INT DEFAULT 1 -- 1 - creator de lectii, 2 - admin, 3 - admin cu drepturi maxime
 );
 
 CREATE TABLE permisiuni (
