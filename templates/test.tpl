@@ -9,11 +9,11 @@
 </head>
 <body id="test_body">
     <nav>
-    <a href="/Proiect-Tehnologii-Web/index.php">Gardening Tutor</a>
-    <a href="/Proiect-Tehnologii-Web/index.php#categorii">Lecții</a>
-    <a href="/Proiect-Tehnologii-Web/gradina.php">Grădina mea</a>
-    <a href="/Proiect-Tehnologii-Web/clasament.php">Clasament</a>
-    <a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: {{username}}</a>
+    <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+        <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+        <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+        <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
+    <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
     </nav>
 
         <div id="test_container" class="test_container"></div>

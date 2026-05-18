@@ -37,7 +37,7 @@ class CreateLessonController extends Controller {
     // verifica daca utilizatorul e admin
     private function requiresAdmin() {
         if(!$this->userModel->verifyIfAdmin()) {
-            header("Location: /Proiect-Tehnologii-Web/index.php");
+            header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
         $this->user_id = $_SESSION['user_id'];
@@ -114,17 +114,17 @@ class CreateLessonController extends Controller {
             // salveaza tot POST ul in sesiune
             $_SESSION['form_data'] = $_POST;
             $_SESSION['campuri_salvate'] = $this->model->getCampuriSalvate($data['tipuri']);
-            $redirect = isset($_GET['id']) ? 'create_lesson.php?id=' . $_GET['id'] : 'create_lesson.php';
+            $redirect = isset($_GET['id']) ? 'create-lesson?id=' . $_GET['id'] : 'create-lesson';
             header("Location: /Proiect-Tehnologii-Web/" . $redirect);
             exit();
         }
 
-        $lesson_id = $this->model->saveLectie($data, $this->user_id, $this->lectie_editata);
+        $saved = $this->model->saveLectie($data, $this->user_id, $this->lectie_editata);
 
         if($this->lectie_editata || $data['status'] === 'draft') {
-            header("Location: /Proiect-Tehnologii-Web/drafts.php");
+            header("Location: /Proiect-Tehnologii-Web/drafts");
         } else {
-            header("Location: /Proiect-Tehnologii-Web/lectie.php?id=" . $lesson_id);
+            header("Location: /Proiect-Tehnologii-Web/lectie/" . $saved['slug']);
         }
         exit();
     }

@@ -10,7 +10,7 @@ class ListaLectiiView {
         if($categorie['imagine_banner']) {
             $bannerHtml = '
             <div class="banner-categorie">
-                <img src="' . htmlspecialchars($categorie['imagine_banner']) . '" alt="' . htmlspecialchars($categorie['categorie']) . '">
+                <img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($categorie['imagine_banner']) . '" alt="' . htmlspecialchars($categorie['categorie']) . '">
                 <div class="banner-text">
                     <h1>' . htmlspecialchars($categorie['categorie']) . '</h1>
                     <p>' . htmlspecialchars($categorie['descriere']) . '</p>
@@ -19,8 +19,8 @@ class ListaLectiiView {
         }
 
         $navUser = $user_id 
-            ? '<a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: ' . htmlspecialchars($username) . '</a>'
-            : '<a href="/Proiect-Tehnologii-Web/login.php">Intră în cont</a>';
+            ? '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($username) . '</a>'
+            : '<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>';
 
         $data = [
             'titlu' => htmlspecialchars($categorie['categorie']),
@@ -42,11 +42,11 @@ class ListaLectiiView {
         $html = '';
         foreach($lectii as $lectie) {
             $poza = $lectie['poza_card'] 
-                ? '<img src="' . htmlspecialchars($lectie['poza_card']) . '" alt="' . htmlspecialchars($lectie['titlu']) . '">'
+                ? '<img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($lectie['poza_card']) . '" alt="' . htmlspecialchars($lectie['titlu']) . '">'
                 : '<div class="imagine-placeholder-card"></div>';
 
             $html .= '
-            <a href="/Proiect-Tehnologii-Web/lectie.php?id=' . $lectie['id'] . '" class="card-lectie">
+            <a href="/Proiect-Tehnologii-Web/lectie/' . $lectie['slug'] . '" class="card-lectie">
                 <div class="card-lectie-imagine">' . $poza . '</div>
                 <div class="card-lectie-info">
                     <h2>' . htmlspecialchars($lectie['titlu']) . '</h2>

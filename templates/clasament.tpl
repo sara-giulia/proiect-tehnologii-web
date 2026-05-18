@@ -9,10 +9,10 @@
 </head>
 <body>
     <nav>
-        <a href="/Proiect-Tehnologii-Web/index.php">Gardening Tutor</a>
-        <a href="/Proiect-Tehnologii-Web/index.php#categorii">Lecții</a>
-        <a href="/Proiect-Tehnologii-Web/gradina.php">Grădina mea</a>
-        <a href="/Proiect-Tehnologii-Web/clasament.php">Clasament</a>
+        <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+        <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+        <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+        <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
         {{nav_user}}
     </nav>
 
@@ -36,9 +36,9 @@
 
 
         <div class="export-butoane">
-            <a href="/Proiect-Tehnologii-Web/clasament.php?action=exportCSV" class="btn-export">Export CSV</a>
-            <a href="/Proiect-Tehnologii-Web/clasament.php?action=exportJSON" class="btn-export">Export JSON</a>
-            <a href="/Proiect-Tehnologii-Web/rss.php" class="btn-export">Abonare RSS</a>
+            <a href="/Proiect-Tehnologii-Web/clasament?action=exportCSV" class="btn-export">Export CSV</a>
+            <a href="/Proiect-Tehnologii-Web/clasament?action=exportJSON" class="btn-export">Export JSON</a>
+            <a href="/Proiect-Tehnologii-Web/rss" class="btn-export">Abonare RSS</a>
         </div>
     </main>
 </body>

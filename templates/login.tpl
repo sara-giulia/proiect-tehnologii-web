@@ -15,7 +15,7 @@
             <input type="text" name="username" placeholder="Username sau Email">
             <input type="password" name="parola" placeholder="Parolă">
             <button type="submit">Autentifică-te</button>
-            <p class="textul-meu">Nu ai cont? <a href="/Proiect-Tehnologii-Web/register.php">Înregistrează-te</a></p>
+            <p class="textul-meu">Nu ai cont? <a href="/Proiect-Tehnologii-Web/register">Înregistrează-te</a></p>
         </form>
     </div>
 </body>

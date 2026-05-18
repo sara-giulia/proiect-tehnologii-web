@@ -6,8 +6,8 @@ class ClasamentView {
         $randuriHtml = $this->buildRanduri($rezultat, $username);
 
         $navUser = $user_id
-            ? '<a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: ' . htmlspecialchars($username) . '</a>'
-            : '<a href="/Proiect-Tehnologii-Web/login.php">Intră în cont</a>';
+            ? '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($username) . '</a>'
+            : '<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>';
 
         $data = [
             'randuri' => $randuriHtml,
@@ -39,7 +39,7 @@ class ClasamentView {
 
             // poza profil sau placeholder cu initiala
             $poza = $row['poza_profil']
-                ? '<img src="' . htmlspecialchars($row['poza_profil']) . '" alt="poza" class="poza-mica">'
+                ? '<img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($row['poza_profil']) . '" alt="poza" class="poza-mica">'
                 : '<div class="poza-mica-placeholder">' . strtoupper(substr($row['username'], 0, 1)) . '</div>';
 
             $html .= '

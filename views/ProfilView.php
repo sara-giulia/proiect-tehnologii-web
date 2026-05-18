@@ -9,7 +9,7 @@ class ProfilView {
 
         // poza profil sau placeholder cu initiala
         $poza = $user['poza_profil']
-            ? '<img src="' . htmlspecialchars($user['poza_profil']) . '" alt="Poza profil" class="poza-profil">'
+            ? '<img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($user['poza_profil']) . '" alt="Poza profil" class="poza-profil">'
             : '<div class="poza-placeholder">' . strtoupper(substr($user['username'], 0, 1)) . '</div>';
 
         // statistici doar pentru utilizatori normali
@@ -43,7 +43,7 @@ class ProfilView {
             foreach($data['activitate'] as $act) {
                 $activitate .= '
                 <div class="activitate-rand">
-                    <a href="/Proiect-Tehnologii-Web/lectie.php?id=' . $act['id'] . '" class="activitate-lectie">
+                    <a href="/Proiect-Tehnologii-Web/lectie/' . $act['slug'] . '" class="activitate-lectie">
                         ' . htmlspecialchars($act['titlu']) . '
                     </a>
                     <span class="activitate-data">
@@ -77,16 +77,16 @@ class ProfilView {
         }
 
         // gradina disponibila pentru toti
-        $butonGradina = '<a href="/Proiect-Tehnologii-Web/gradina.php" class="btn-actiune">Grădina mea</a>';
+        $butonGradina = '<a href="/Proiect-Tehnologii-Web/gradina" class="btn-actiune">Grădina mea</a>';
 
         // butoane specifice adminilor
         $butoaneAdmin = '';
         if($isAdmin) {
-            $butoaneAdmin .= '<a href="/Proiect-Tehnologii-Web/create_lesson.php" class="btn-actiune">Panou de administrare</a>';
-            $butoaneAdmin .= '<a href="/Proiect-Tehnologii-Web/drafts.php" class="btn-actiune">Drafturi</a>';
+            $butoaneAdmin .= '<a href="/Proiect-Tehnologii-Web/create-lesson" class="btn-actiune">Panou de administrare</a>';
+            $butoaneAdmin .= '<a href="/Proiect-Tehnologii-Web/drafts" class="btn-actiune">Drafturi</a>';
             // doar super adminul poate gestiona admini
             if($rank == 2) {
-                $butoaneAdmin .= '<a href="/Proiect-Tehnologii-Web/admin.php" class="btn-actiune">Gestionare admini</a>';
+                $butoaneAdmin .= '<a href="/Proiect-Tehnologii-Web/admin" class="btn-actiune">Gestionare admini</a>';
             }
         }
 
@@ -99,7 +99,7 @@ class ProfilView {
             $mesaje .= '<div class="succes">' . htmlspecialchars($data['succes']) . '</div>';
         }
 
-        $navUser = '<a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: ' . htmlspecialchars($user['username']) . '</a>';
+        $navUser = '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($user['username']) . '</a>';
 
         $templateData = [
             'nav_user' => $navUser,

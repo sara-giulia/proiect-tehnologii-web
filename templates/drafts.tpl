@@ -9,10 +9,10 @@
 </head>
 <body>
     <nav>
-        <a href="/Proiect-Tehnologii-Web/index.php">Gardening Tutor</a>
-        <a href="/Proiect-Tehnologii-Web/index.php#categorii">Lecții</a>
-        <a href="/Proiect-Tehnologii-Web/gradina.php">Grădina mea</a>
-        <a href="/Proiect-Tehnologii-Web/clasament.php">Clasament</a>
+        <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+        <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+        <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+        <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
         {{nav_user}}
     </nav>
 

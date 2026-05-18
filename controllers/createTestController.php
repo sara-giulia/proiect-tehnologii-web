@@ -50,7 +50,7 @@ class CreateTestController extends Controller{
 
     private function requiresAdmin(){
         if($this->userModel->verifyIfAdmin()==false){
-            header("Location: index.php");
+            header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
         $this->user = $_SESSION['user_id'];
@@ -91,14 +91,14 @@ class CreateTestController extends Controller{
             $_SESSION['success_message'] = "Test creat cu succes";
             $_SESSION['display_success'] = "inline";
             unset($_SESSION["form_data"]);
-            header("Location: create_test.php");
+            header("Location: /Proiect-Tehnologii-Web/create-test");
             exit();
         }
         else{
             $_SESSION['error_message'] = $submitTest['message'];
             $_SESSION['display_eroare'] = "inline";
             $_SESSION['form_data'] = $this->model->getFormData();
-            header("Location: create_test.php");
+            header("Location: /Proiect-Tehnologii-Web/create-test");
             exit();
         }
     }

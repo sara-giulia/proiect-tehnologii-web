@@ -16,17 +16,18 @@ class LectieView {
 
         $butonTest = '';
         if($user_id && $test) {
-            $butonTest = '<a href="/Proiect-Tehnologii-Web/test.php?id=' . $test['id'] . '" class="buton-test">Mergi la test</a>';
+            $butonTest = '<a href="/Proiect-Tehnologii-Web/test/' . $test['id'] . '" class="buton-test">Mergi la test</a>';
         }
 
         $navUser = $user_id
-            ? '<a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: ' . htmlspecialchars($username) . '</a>'
-            : '<a href="/Proiect-Tehnologii-Web/login.php">Intră în cont</a>';
+            ? '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($username) . '</a>'
+            : '<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>';
 
         $data = [
             'titlu' => htmlspecialchars($lectie['titlu']),
             'categorie' => htmlspecialchars($lectie['categorie']),
             'id_categorie' => $lectie['id_categorie'],
+            'slug_categorie' => $lectie['slug_categorie'],
             'dificultate' => htmlspecialchars($lectie['dificultate']),
             'descriere' => htmlspecialchars($lectie['descriere']),
             'continut' => $continutHtml,
@@ -50,7 +51,7 @@ class LectieView {
             } elseif($camp['tip'] == 2) {
                 // imagine
                 if($camp['imagine']) {
-                    $html .= '<img src="' . htmlspecialchars($camp['imagine']) . '" class="imagine-mijloc" alt="Imagine lectie">';
+                    $html .= '<img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($camp['imagine']) . '" class="imagine-mijloc" alt="Imagine lectie">';
                 }
 
             } elseif($camp['tip'] == 3) {
@@ -66,10 +67,10 @@ class LectieView {
                 $col = json_decode($camp['continut'], true);
                 $stanga = $col['tip_stanga'] === 'text'
                     ? '<p>' . nl2br(htmlspecialchars($col['text_stanga'])) . '</p>'
-                    : ($col['img_stanga'] ? '<img src="' . htmlspecialchars($col['img_stanga']) . '" class="imagine-lateral" alt="Imagine">' : '');
+                    : ($col['img_stanga'] ? '<img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($col['img_stanga']) . '" class="imagine-lateral" alt="Imagine">' : '');
                 $dreapta = $col['tip_dreapta'] === 'text'
                     ? '<p>' . nl2br(htmlspecialchars($col['text_dreapta'])) . '</p>'
-                    : ($col['img_dreapta'] ? '<img src="' . htmlspecialchars($col['img_dreapta']) . '" class="imagine-lateral" alt="Imagine">' : '');
+                    : ($col['img_dreapta'] ? '<img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($col['img_dreapta']) . '" class="imagine-lateral" alt="Imagine">' : '');
 
                 $html .= '
                 <div class="sectiune-2col-preview">

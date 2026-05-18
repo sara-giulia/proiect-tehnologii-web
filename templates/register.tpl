@@ -17,7 +17,7 @@
             <input type="password" name="parola" placeholder="Parolă">
             <input type="password" name="parola_confirmare" placeholder="Confirmă parola">
             <button type="submit">Creează cont</button>
-            <p class="textul-meu">Ai deja cont? <a href="/Proiect-Tehnologii-Web/login.php">Autentifică-te</a></p>
+            <p class="textul-meu">Ai deja cont? <a href="/Proiect-Tehnologii-Web/login">Autentifică-te</a></p>
         </form>
     </div>
 </body>

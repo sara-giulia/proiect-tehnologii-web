@@ -9,7 +9,7 @@ class ListaLectiiController extends Controller {
 
         // verifica daca exista id categorie in URL
         if(!isset($_GET['categorie'])) {
-            header("Location: " . DIRECTORY_SITE . "/index.php");
+            header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 
@@ -19,7 +19,7 @@ class ListaLectiiController extends Controller {
         $categorie = $this->model->getCategorie($id_categorie);
 
         if(!$categorie) {
-            header("Location: " . DIRECTORY_SITE . "/index.php");
+            header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 

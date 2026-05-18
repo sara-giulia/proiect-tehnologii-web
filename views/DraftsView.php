@@ -7,7 +7,7 @@ class DraftsView {
 
         $data = [
             'carduri' => $carduriHtml,
-            'nav_user' => '<a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: ' . htmlspecialchars($username) . '</a>'
+            'nav_user' => '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($username) . '</a>'
         ];
 
         $templateFile = DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'drafts.tpl';
@@ -23,7 +23,7 @@ class DraftsView {
         $html = '';
         foreach($drafts as $lectie) {
             $html .= '
-            <a href="/Proiect-Tehnologii-Web/create_lesson.php?id=' . $lectie['id'] . '" class="card-lectie">
+            <a href="/Proiect-Tehnologii-Web/create-lesson?id=' . $lectie['id'] . '" class="card-lectie">
                 <div class="card-lectie-info">
                     <h2>' . htmlspecialchars($lectie['titlu']) . '</h2>
                     <p>' . htmlspecialchars($lectie['descriere']) . '</p>

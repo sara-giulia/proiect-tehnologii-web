@@ -18,7 +18,7 @@ class AuthController extends Controller {
 
         // daca e deja logat redirecteaza la index
         if(isset($_SESSION['user_id'])) {
-            header("Location: /Proiect-Tehnologii-Web/index.php");
+            header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 
@@ -32,7 +32,7 @@ class AuthController extends Controller {
     // proceseaza logout
     private function handleLogout() {
         session_destroy();
-        header("Location: /Proiect-Tehnologii-Web/index.php");
+        header("Location: /Proiect-Tehnologii-Web/");
         exit();
     }
 
@@ -55,7 +55,7 @@ class AuthController extends Controller {
                 } else {
                     $_SESSION['user_id'] = $user['id'];
                     $_SESSION['username'] = $user['username'];
-                    header("Location: /Proiect-Tehnologii-Web/index.php");
+                    header("Location: /Proiect-Tehnologii-Web/");
                     exit();
                 }
             }
@@ -86,7 +86,7 @@ class AuthController extends Controller {
 
                 $_SESSION['user_id'] = $user_id;
                 $_SESSION['username'] = $username;
-                header("Location: /Proiect-Tehnologii-Web/index.php");
+                header("Location: /Proiect-Tehnologii-Web/");
                 exit();
             }
         }

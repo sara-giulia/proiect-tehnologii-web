@@ -9,8 +9,8 @@ class GradinaView {
         $procent = $total > 0 ? round(($castigate / $total) * 100) : 0;
 
         $navUser = $user_id
-            ? '<a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: ' . htmlspecialchars($username) . '</a>'
-            : '<a href="/Proiect-Tehnologii-Web/login.php">Intră în cont</a>';
+            ? '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($username) . '</a>'
+            : '<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>';
 
         $data = [
             'sectiuni' => $sectiuniHtml,
@@ -42,9 +42,9 @@ class GradinaView {
                 $grayscale = !$planta['castigat'] ? 'filter: grayscale(100%)' : '';
 
                 $html .= '
-                <a href="/Proiect-Tehnologii-Web/lectie.php?id=' . $planta['id'] . '" class="planta ' . $clasa . '">
+                <a href="/Proiect-Tehnologii-Web/lectie/' . $planta['slug'] . '" class="planta ' . $clasa . '">
                     <div class="planta-imagine">
-                        <img src="' . htmlspecialchars($planta['premiu']) . '" alt="' . htmlspecialchars($planta['titlu']) . '">
+                        <img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($planta['premiu']) . '" alt="' . htmlspecialchars($planta['titlu']) . '">
                         ' . $lacat . '
                     </div>
                     <p class="planta-nume">' . htmlspecialchars($planta['titlu']) . '</p>

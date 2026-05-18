@@ -9,7 +9,7 @@
 
         private function verifyIfAdmin($parameters){
             if($this->model->verifyIfAdmin() == false){
-                header("Location: index.php");
+                header("Location: /Proiect-Tehnologii-Web/");
                 exit();
             }
             return $_SESSION['user_id'];

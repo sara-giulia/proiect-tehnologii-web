@@ -9,18 +9,18 @@
 </head>
 <body>
     <nav>
-        <a href="/Proiect-Tehnologii-Web/index.php">Gardening Tutor</a>
-        <a href="/Proiect-Tehnologii-Web/index.php#categorii">Lecții</a>
-        <a href="/Proiect-Tehnologii-Web/gradina.php">Grădina mea</a>
-        <a href="/Proiect-Tehnologii-Web/clasament.php">Clasament</a>
+        <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+        <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+        <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+        <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
         {{nav_user}}
     </nav>
 
     <main>
         <!-- breadcrumb: Lectii > Categorie > Titlu -->
         <div class="info-lectie">
-            <a href="/Proiect-Tehnologii-Web/index.php">Lecții</a> ›
-            <a href="/Proiect-Tehnologii-Web/lista_lectii.php?categorie={{id_categorie}}">{{categorie}}</a> ›
+            <a href="/Proiect-Tehnologii-Web/">Lecții</a> ›
+            <a href="/Proiect-Tehnologii-Web/categorie/{{slug_categorie}}">{{categorie}}</a> ›
             <span>{{titlu}}</span>
         </div>
 

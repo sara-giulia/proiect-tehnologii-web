@@ -39,7 +39,7 @@ class TestController extends Controller{
                     //echo 'SUNT ADMIN!' . '<br>';
                 }
                 else{
-                    header("Location: " . DIRECTORY_SITE . "index.php");
+                    header("Location: /Proiect-Tehnologii-Web/");
                     exit();
                 }
         }
@@ -49,7 +49,7 @@ class TestController extends Controller{
     private function verifyTest($test_id){
         if($this->model->userFirstTest($test_id, $this->user)==false){
             echo 'NOT YOUR FIRST TEST BOY';
-            header("Location: " . DIRECTORY_SITE . "index.php");
+            header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
     }
@@ -89,7 +89,7 @@ class TestController extends Controller{
         $curent_time = date('Y-m-d H:i:s');
         if(!$this->model->verifyAttempt($test_attempt, $this->user)){
             echo 'NOT YOUR ATTEMPT!';
-            header("Location: " . DIRECTORY_SITE . "index.php");
+            header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 

@@ -7,15 +7,15 @@ class IndexView {
         $carduriHtml = '';
         foreach($categorii as $categorie) {
             $carduriHtml .= '
-            <a href="/Proiect-Tehnologii-Web/lista_lectii.php?categorie=' . $categorie['id'] . '" class="card">
-                <img src="' . htmlspecialchars($categorie['imagine']) . '" alt="' . htmlspecialchars($categorie['nume']) . '">
+            <a href="/Proiect-Tehnologii-Web/categorie/' . $categorie['slug'] . '" class="card">
+                <img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($categorie['imagine']) . '" alt="' . htmlspecialchars($categorie['nume']) . '">
                 <span>' . htmlspecialchars($categorie['nume']) . '</span>
             </a>';
         }
 
         $navUser = $user_id
-            ? '<a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: ' . htmlspecialchars($username) . '</a>'
-            : '<a href="/Proiect-Tehnologii-Web/login.php">Intră în cont</a>';
+            ? '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($username) . '</a>'
+            : '<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>';
 
         $data = [
             'carduri' => $carduriHtml,

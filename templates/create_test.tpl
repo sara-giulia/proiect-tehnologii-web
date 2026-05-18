@@ -11,11 +11,11 @@
 </head>
 <body>
     <nav>
-    <a href="/Proiect-Tehnologii-Web/index.php">Gardening Tutor</a>
-    <a href="/Proiect-Tehnologii-Web/index.php#categorii">Lecții</a>
-    <a href="/Proiect-Tehnologii-Web/gradina.php">Grădina mea</a>
-    <a href="/Proiect-Tehnologii-Web/clasament.php">Clasament</a>
-    <a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: {{username}}</a>
+    <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+        <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+        <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+        <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
+    <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
     </nav>
 
     <div class="editor-layout">
@@ -26,7 +26,7 @@
             <div class="mesaj_eroare" id = "mesaj_eroare" style="display: {{display_eroare}}"><p>{{eroare}}</p></div>
             
 
-            <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data" action="create_test.php?action=storeData">
+            <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data" action="/Proiect-Tehnologii-Web/create-test?action=storeData">
 
                 <!-- selecteaza lectia pentru care se creeaza testul -->
                 <label>Lecția</label>

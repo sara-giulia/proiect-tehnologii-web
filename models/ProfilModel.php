@@ -42,7 +42,7 @@ class ProfilModel {
 
     // ia ultimele 3 lectii completate
     public function getActivitate($user_id) {
-        return DB::getData("SELECT l.titlu, l.id, p.data_ultima_actualizare 
+        return DB::getData("SELECT l.titlu, l.id, l.slug, p.data_ultima_actualizare
             FROM progres p JOIN lectii l ON p.id_lectie = l.id
             WHERE p.id_utilizator = ? AND p.finalizat = 1
             ORDER BY p.data_ultima_actualizare DESC

@@ -9,7 +9,7 @@ class LectieController extends Controller {
 
         // verifica daca exista id in URL
         if(!isset($_GET['id'])) {
-            header("Location: " . DIRECTORY_SITE . "/index.php");
+            header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 
@@ -19,7 +19,7 @@ class LectieController extends Controller {
         $lectie = $this->model->getLectie($id);
 
         if(!$lectie) {
-            header("Location: " . DIRECTORY_SITE . "/index.php");
+            header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 

@@ -1,0 +1,115 @@
+<?php
+session_start();
+define('DIRECTORY_SITE', dirname(__FILE__));
+define('SLASH', DIRECTORY_SEPARATOR);
+require_once __DIR__ . SLASH . 'includes' . SLASH . 'config' . SLASH . 'autoload.php';
+require_once __DIR__ . SLASH . 'includes' . SLASH . 'helpers.php';
+
+// ia URL ul curent fara base path
+$request = $_SERVER['REQUEST_URI'];
+$base = '/Proiect-Tehnologii-Web/';
+$path = substr($request, strlen($base));
+$path = strtok($path, '?'); // elimina query string
+$path = trim($path, '/');
+
+// imparte path ul in segmente
+$segments = explode('/', $path);
+$route = $segments[0] ?? '';
+$param = $segments[1] ?? null;
+$action = $_REQUEST['action'] ?? 'renderTemplate';
+
+// rutare
+switch($route) {
+    case '':
+    case 'index':
+        new IndexController();
+        break;
+
+    case 'login':
+        new AuthController('login');
+        break;
+
+    case 'register':
+        new AuthController('register');
+        break;
+
+    case 'logout':
+        new AuthController('logout');
+        break;
+
+    case 'profil':
+        new ProfilController();
+        break;
+
+    case 'clasament':
+        new ClasamentController($action);
+        break;
+
+    case 'gradina':
+        new GradinaController();
+        break;
+
+    case 'drafts':
+        new DraftsController();
+        break;
+
+    case 'lectie':
+        // /lectie/slug-lectie
+        if($param) {
+            $lectie = DB::getRow("SELECT id FROM lectii WHERE slug = ?", [$param]);
+            if($lectie) {
+                $_GET['id'] = $lectie['id'];
+                new LectieController();
+            } else {
+                http_response_code(404);
+                echo '404 - Lecția nu a fost găsită';
+            }
+        } else {
+            header("Location: /Proiect-Tehnologii-Web/");
+            exit();
+        }
+        break;
+
+    case 'categorie':
+        // /categorie/slug-categorie
+        if($param) {
+            $categorie = DB::getRow("SELECT id FROM categorii WHERE slug = ?", [$param]);
+            if($categorie) {
+                $_GET['categorie'] = $categorie['id'];
+                new ListaLectiiController();
+            } else {
+                http_response_code(404);
+                echo '404 - Categoria nu a fost găsită';
+            }
+        } else {
+            header("Location: /Proiect-Tehnologii-Web/");
+            exit();
+        }
+        break;
+
+    case 'test':
+        // /test/id
+        if($param) {
+            $_GET['id'] = $param;
+            new TestController($action, $param);
+        }
+        break;
+
+    case 'create-lesson':
+        new CreateLessonController($action);
+        break;
+
+    case 'create-test':
+        new CreateTestController($action, []);
+        break;
+
+    case 'rss':
+        new RssController();
+        break;
+
+    default:
+        http_response_code(404);
+        echo '404 - Pagina nu a fost găsită';
+        break;
+}
+

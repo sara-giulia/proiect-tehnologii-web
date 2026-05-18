@@ -51,23 +51,40 @@ class CreateLessonModel {
             
             $banner = $this->uploadBanner($lectie_editata);
 
+            // genereaza slug din titlu
+            $slug = mb_strtolower($data['titlu']);
+            $diacritice = [
+                'ă'=>'a', 'â'=>'a', 'î'=>'i', 'ș'=>'s', 'ț'=>'t',
+                'Ă'=>'a', 'Â'=>'a', 'Î'=>'i', 'Ș'=>'s', 'Ț'=>'t',
+                'ş'=>'s', 'ţ'=>'t', 'Ş'=>'s', 'Ţ'=>'t'
+            ];
+            $slug = strtr($slug, $diacritice);
+            $slug = preg_replace('/[^a-z0-9]+/', '-', $slug);
+            $slug = trim($slug, '-');
+
+            // verifica unicitatea slugului
+            $exists = DB::getRow("SELECT id FROM lectii WHERE slug = ?", [$slug]);
+            if($exists && (!$lectie_editata || $exists['id'] != $lectie_editata['id'])) {
+                $slug = $slug . '-' . time();
+            }
+
             if($lectie_editata) {
-                DB::execute("UPDATE lectii SET titlu=?, descriere=?, dificultate=?, id_categorie=?, moment_propice=?, status=?, imagine_banner=? WHERE id=?",
+                DB::execute("UPDATE lectii SET titlu=?, descriere=?, dificultate=?, id_categorie=?, moment_propice=?, status=?, imagine_banner=?, slug=? WHERE id=?",
                     [$data['titlu'], $data['descriere'], $data['dificultate'], $data['categorie'],
-                    $data['moment_propice'], $data['status'], $banner, $lectie_editata['id']]);
+                    $data['moment_propice'], $data['status'], $banner, $slug, $lectie_editata['id']]);
                 $lesson_id = $lectie_editata['id'];
                 DB::execute("DELETE FROM campuri_lectie WHERE id_lectie = ?", [$lesson_id]);
             } else {
-                DB::execute("INSERT INTO lectii (titlu, descriere, dificultate, id_categorie, id_autor, moment_propice, status, imagine_banner) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                DB::execute("INSERT INTO lectii (titlu, descriere, dificultate, id_categorie, id_autor, moment_propice, status, imagine_banner, slug) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     [$data['titlu'], $data['descriere'], $data['dificultate'], $data['categorie'],
-                    $user_id, $data['moment_propice'], $data['status'], $banner]);
+                    $user_id, $data['moment_propice'], $data['status'], $banner, $slug]);
                 $lesson_id = DB::lastInsertId();
             }
 
             $this->saveCampuri($data['tipuri'], $lesson_id, $data);
-            
+
             DB::commit();
-            return $lesson_id;
+            return ['id' => $lesson_id, 'slug' => $slug];
             
         } catch(Exception $e) {
             DB::rollBack();

@@ -10,11 +10,11 @@
 </head>
 <body>
     <nav>
-        <a href="/Proiect-Tehnologii-Web/index.php">Gardening Tutor</a>
-        <a href="/Proiect-Tehnologii-Web/index.php#categorii">Lecții</a>
-        <a href="/Proiect-Tehnologii-Web/gradina.php">Grădina mea</a>
-        <a href="/Proiect-Tehnologii-Web/clasament.php">Clasament</a>
-        <a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: {{username}}</a>
+        <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+        <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+        <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+        <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
+        <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
     </nav>
 
     <div class="editor-layout">
@@ -23,7 +23,7 @@
 
             <span style="display:{{display_eroare}}; color:red;">{{eroare}}</span>
 
-            <form method="POST" action="create_lesson.php?action=storeData" autocomplete="off" id="formLectie" enctype="multipart/form-data">
+            <form method="POST" action="/Proiect-Tehnologii-Web/create-lesson?action=storeData" autocomplete="off" id="formLectie" enctype="multipart/form-data">
 
                 <input type="text" name="title" id="title" placeholder="Titlu lecție"
                     value="{{titlu_val}}">

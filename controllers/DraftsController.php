@@ -11,12 +11,12 @@ class DraftsController extends Controller {
         $this->userModel = new UserModel();
 
         if(!isset($_SESSION['user_id'])) {
-            header("Location: /Proiect-Tehnologii-Web/login.php");
+            header("Location: /Proiect-Tehnologii-Web/login");
             exit();
         }
 
         if(!$this->userModel->verifyIfAdmin()) {
-            header("Location: /Proiect-Tehnologii-Web/index.php");
+            header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 

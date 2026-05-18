@@ -9,10 +9,10 @@
 </head>
 <body>
     <nav>
-        <a href="/Proiect-Tehnologii-Web/index.php">Gardening Tutor</a>
-        <a href="/Proiect-Tehnologii-Web/index.php#categorii">Lecții</a>
-        <a href="/Proiect-Tehnologii-Web/gradina.php">Grădina mea</a>
-        <a href="/Proiect-Tehnologii-Web/clasament.php">Clasament</a>
+        <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+        <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+        <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+        <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
         {{nav_user}}
     </nav>
 
@@ -30,9 +30,9 @@
                 <div class="profil-butoane">
                     <button onclick="arataFormular()" class="btn-actiune">Modifică profilul</button>
                     {{buton_gradina}}
-                    <a href="/Proiect-Tehnologii-Web/rss.php" class="btn-actiune">Abonare RSS</a>
+                    <a href="/Proiect-Tehnologii-Web/rss" class="btn-actiune">Abonare RSS</a>
                     {{butoane_admin}}
-                    <a href="/Proiect-Tehnologii-Web/logout.php" class="btn-actiune btn-logout">Ieșire din cont</a>
+                    <a href="/Proiect-Tehnologii-Web/logout" class="btn-actiune btn-logout">Ieșire din cont</a>
                 </div>
             </div>
 

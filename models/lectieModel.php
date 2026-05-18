@@ -4,9 +4,9 @@ class LectieModel {
 
     // ia lectia cu categoria ei
     public function getLectie($id) {
-        return DB::getRow("SELECT l.*, c.nume AS categorie, c.id AS id_categorie
-            FROM lectii l 
-            JOIN categorii c ON l.id_categorie = c.id 
+        return DB::getRow("SELECT l.*, c.nume AS categorie, c.id AS id_categorie, c.slug AS slug_categorie
+            FROM lectii l
+            JOIN categorii c ON l.id_categorie = c.id
             WHERE l.id = ? AND l.status = 'publicata'", [$id]);
     }
 

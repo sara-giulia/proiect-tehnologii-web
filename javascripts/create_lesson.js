@@ -41,7 +41,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             colIdx++;
         });
 
-        fetch('/Proiect-Tehnologii-Web/create_lesson.php?action=preview', {
+        fetch('/Proiect-Tehnologii-Web/create-lesson?action=preview', {
             method: 'POST',
             body: date
         })
@@ -149,7 +149,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
     window.onload = fetchFormData;
 
     async function fetchFormData() {
-        let response = await fetch('/Proiect-Tehnologii-Web/create_lesson.php?action=loadData');
+        let response = await fetch('/Proiect-Tehnologii-Web/create-lesson?action=loadData');
         
         if(!response.ok) {
             // nu exista date salvate - adauga un paragraf gol

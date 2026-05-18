@@ -3,15 +3,10 @@ CREATE TABLE categorii (
     nume VARCHAR(100) NOT NULL,
     descriere TEXT,
     imagine VARCHAR(200),
-    imagine_banner VARCHAR(200)
+    imagine_banner VARCHAR(200),
+    s
+    lug VARCHAR(100) UNIQUE
 );
-
-INSERT INTO categorii (nume, descriere, imagine, imagine_banner) VALUES
-('Semănat', 'Totul despre semințe și răsaduri', 'images/index/semanat.png', 'images/categorii/semanat.jpg'),
-('Irigare', 'Tehnici pentru udarea corectă', 'images/index/irigare.png', 'images/categorii/irigat.jpg'),
-('Îngrijire', 'Tăiere, tutorare și protecție', 'images/index/ingrijire.png', 'images/categorii/ingrijire.jpg'),
-('Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/index/sol.png', 'images/categorii/sol.jpg'),
-('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.jpg');
 
 CREATE TABLE lectii (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -23,7 +18,8 @@ CREATE TABLE lectii (
     moment_propice VARCHAR(100),
     data_publicare DATETIME DEFAULT CURRENT_TIMESTAMP,
     status ENUM('draft', 'publicata') DEFAULT 'draft',
-    imagine_banner VARCHAR(200)
+    imagine_banner VARCHAR(200),
+    slug VARCHAR(150) UNIQUE
 );
 
 CREATE TABLE campuri_lectie(
