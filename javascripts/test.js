@@ -56,15 +56,15 @@ async function fetchData() {
     let testId = params.get("id");
 
     if (!testId) {
-        const pathParts = window.location.pathname.split('/').filter(Boolean);
-        const testIndex = pathParts.indexOf('test');
-        if (testIndex !== -1 && pathParts.length > testIndex + 1) {
-            testId = pathParts[testIndex + 1];
+        const pathMatch = window.location.pathname.match(/\/test\/([^\/\?#]+)/);
+        if (pathMatch) {
+            testId = pathMatch[1];
         }
     }
 
     if (!testId) {
         console.error('Missing test id in URL');
+        console.error('Current pathname:', window.location.pathname);
         return;
     }
 
@@ -252,7 +252,9 @@ function submitTest(){
 
     const form = document.createElement("form");
     form.method = "POST";
-    form.action = testPath + "?action=submitTest&id=" + testData['test_attempt'];
+    const currentPath = window.location.pathname.replace(/\/$/, '');
+    form.action = currentPath + "?action=submitTest&id="
+                                     + encodeURIComponent(testData['test_attempt']);
 
     for (let index_intrebare in raspunsuri) {
         raspunsuri[index_intrebare].forEach(val => {

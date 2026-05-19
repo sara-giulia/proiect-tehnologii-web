@@ -25,9 +25,9 @@ class TestController extends Controller{
         $this->renderTemplate($id);
     }
     if($action == "submitTest"){
-        $this->submitTest($id);
-        }
-    
+        $attemptId = $_REQUEST['id'] ?? $id;
+        $this->submitTest($attemptId);
+    }
 
 }
 
