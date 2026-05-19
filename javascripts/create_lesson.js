@@ -262,7 +262,9 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
 
         tipuriArr.forEach(tip => {
             if(tip == 1) {
-                const paragrafe = Array.isArray(data['paragrafe[]']) ? data['paragrafe[]'] : [data['paragrafe[]']];
+                const paragrafe = Array.isArray(data['paragrafe[]']) ? data['paragrafe[]'] :
+                    Array.isArray(data.paragrafe) ? data.paragrafe :
+                    [data['paragrafe[]'] || data.paragrafe || ''];
                 const text = encodeHTML(paragrafe[p_idx] || '');
                 html += text ? `<p>${text.replace(/\n/g, '<br>')}</p>` : `<p>Paragraful ${p_idx + 1}</p>`;
                 p_idx++;
@@ -275,7 +277,9 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                 img_idx++;
 
             } else if(tip == 3) {
-                const sfaturi = Array.isArray(data['sfaturi[]']) ? data['sfaturi[]'] : [data['sfaturi[]']];
+                const sfaturi = Array.isArray(data['sfaturi[]']) ? data['sfaturi[]'] :
+                    Array.isArray(data.sfaturi) ? data.sfaturi :
+                    [data['sfaturi[]'] || data.sfaturi || ''];
                 const text = encodeHTML(sfaturi[s_idx] || '');
                 html += `
                 <div class="sfat-practic">
