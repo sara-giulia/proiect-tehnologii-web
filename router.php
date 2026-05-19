@@ -103,6 +103,10 @@ switch($route) {
         new CreateTestController($action, []);
         break;
 
+    case 'api':
+        new ApiController($param, $segments[2] ?? null, $segments[3] ?? null);
+        break;
+
     case 'rss':
         new RssController();
         break;

@@ -9,11 +9,11 @@
 </head>
 <body>
     <nav>
-    <a href="/Proiect-Tehnologii-Web/index.php">Gardening Tutor</a>
-    <a href="/Proiect-Tehnologii-Web/index.php#categorii">Lecții</a>
-    <a href="/Proiect-Tehnologii-Web/gradina.php">Grădina mea</a>
-    <a href="/Proiect-Tehnologii-Web/clasament.php">Clasament</a>
-    <a href="/Proiect-Tehnologii-Web/profil.php">Contul meu: {{username}}</a>
+    <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+    <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+    <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+    <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
+    <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
     </nav>
 
     <main>
@@ -26,8 +26,8 @@
         <section class="sectiune">
             <div class="sectiune-header">
                 <h2>Lecțiile mele</h2>
-                <a href="/Proiect-Tehnologii-Web/create_lesson.php" class="btn-nou">+ Lecție nouă</a>
-                <a href="/Proiect-Tehnologii-Web/create_test.php" class="btn-nou">+ Test nou</a>
+                <a href="/Proiect-Tehnologii-Web/create-lesson" class="btn-nou">+ Lecție nouă</a>
+                <a href="/Proiect-Tehnologii-Web/create-test" class="btn-nou">+ Test nou</a>
             </div>
             <div id="tabel-lectii" class="tabel">
                 <p class="loading">Se încarcă...</p>

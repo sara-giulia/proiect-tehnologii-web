@@ -20,14 +20,16 @@ INSERT INTO categorii (id, nume, descriere, imagine, imagine_banner, slug) VALUE
 (5, 'Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.jpg', 'unelte');
 
 INSERT INTO utilizatori (id, username, parola, email, poza_profil) VALUES
-(1, 'admin', 'admin123', 'admin@gmail.com', NULL),
-(2, 'ion_popescu', 'ion123', 'ion@gmail.com', NULL),
-(3, 'maria_ionescu', 'maria123', 'maria@gmail.com', NULL),
-(4, 'andrei_popa', 'andrei123', 'andrei@gmail.com', NULL),
-(5, 'elena_dumitrescu', 'elena123', 'elena@gmail.com', NULL),
-(6, 'mihai_constantin', 'mihai123', 'mihai@gmail.com', NULL);
+(1, 'admin', '$2y$10$NYpnJrUSiUXacKg7sTI6Nek55y/tYghwj3cS2RUzHHcoI9mYSSS8.', 'admin@gmail.com', NULL),
+(2, 'ion_popescu', '$2y$10$wZw1LsaI6i1DDD/AaZ0jDedkYkeyLtZ28UVIuYnKIasJJcCWQURa.', 'ion@gmail.com', NULL),
+(3, 'maria_ionescu', '$2y$10$T/7fXVrwz5K5QuKpJ/ENFOjxPZ4CR2/TiP03T3MlNCFw6EyoP6cRW', 'maria@gmail.com', NULL),
+(4, 'andrei_popa', '$2y$10$rxmGz/gtKIbxcUfcJuRqvOlFXQMLKjKdJFa2YsAsQNeAl7d951XQq', 'andrei@gmail.com', NULL),
+(5, 'elena_dumitrescu', '$2y$10$9xUZuG3u3lf7w9fz1xIF7.qGGUfHuchK/CUMHpmDPDMTJ8efCUPda', 'elena@gmail.com', NULL),
+(6, 'mihai_constantin', '$2y$10$1wSv3Oh7qasQN1ta8dnu/uBPpHJwgq9r9YDtfv3olwkETcajlobbK', 'mihai@gmail.com', NULL);
 
-INSERT INTO permisiuni (id_admin, can_manage_users, can_manage_content, can_manage_admins) 
+INSERT INTO admin (id_utilizator, rank) VALUES (1, 2);
+
+INSERT INTO permisiuni (id_admin, can_manage_users, can_manage_content, can_manage_admins)
 VALUES (
     (SELECT id FROM admin WHERE id_utilizator = 1),
     TRUE, TRUE, TRUE
@@ -39,13 +41,6 @@ INSERT INTO utilizatori_normali (id_utilizator, puncte) VALUES
 (4, 45),
 (5, 200),
 (6, 30);
-
-INSERT INTO categorii (nume, descriere, imagine, imagine_banner, slug) VALUES
-('Semănat', 'Totul despre semințe și răsaduri', 'images/index/semanat.png', 'images/categorii/semanat.jpg', 'semanat'),
-('Irigare', 'Tehnici pentru udarea corectă', 'images/index/irigare.png', 'images/categorii/irigat.jpg', 'irigare'),
-('Îngrijire', 'Tăiere, tutorare și protecție', 'images/index/ingrijire.png', 'images/categorii/ingrijire.jpg', 'ingrijire'),
-('Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/index/sol.png', 'images/categorii/sol.jpg', 'sol-si-ingrasaminte'),
-('Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.jpg', 'unelte');
 
 INSERT INTO lectii (id, titlu, descriere, dificultate, id_categorie, id_autor, moment_propice, status, imagine_banner, slug) VALUES
 -- Semănat

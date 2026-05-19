@@ -5,7 +5,7 @@ class GradinaModel {
     // ia toate plantele disponibile cu status castigat/blocate
     public function getPlante($user_id) {
     return DB::getData("
-            SELECT l.id, l.titlu, t.premiu, c.nume AS categorie,
+            SELECT l.id, l.titlu, l.slug, t.premiu, c.nume AS categorie,
             (SELECT p.id FROM progres p 
             WHERE p.id_utilizator = ? AND p.id_lectie = l.id AND p.finalizat = 1
             LIMIT 1) AS castigat

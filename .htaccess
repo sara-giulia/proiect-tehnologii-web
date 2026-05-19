@@ -1,8 +1,12 @@
 RewriteEngine On
 RewriteBase /Proiect-Tehnologii-Web/
 
+# Redirecteaza accesul direct la fisiere .php din radacina catre URL curat
+RewriteCond %{REQUEST_URI} !router\.php$
+RewriteRule ^([^/]+)\.php$ $1 [R=301,L]
+
+# Ruteaza totul prin router.php
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-
 RewriteRule ^(.*)$ router.php [QSA,L]
 
