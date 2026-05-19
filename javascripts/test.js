@@ -53,10 +53,22 @@ function startTimer(duration, time_of_start) {
 async function fetchData() {
     console.log('testFetch');
     let params = new URL(document.location.toString()).searchParams;
-
     let testId = params.get("id");
 
-    let testResponse = await fetch(apiPath + "sendData.php?action=startTest&id=" + testId);
+    if (!testId) {
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        const testIndex = pathParts.indexOf('test');
+        if (testIndex !== -1 && pathParts.length > testIndex + 1) {
+            testId = pathParts[testIndex + 1];
+        }
+    }
+
+    if (!testId) {
+        console.error('Missing test id in URL');
+        return;
+    }
+
+    let testResponse = await fetch(apiPath + "sendData.php?action=startTest&id=" + encodeURIComponent(testId));
     if(!testResponse.ok){
         console.error(testResponse.status);
         console.error(testResponse.statusText);

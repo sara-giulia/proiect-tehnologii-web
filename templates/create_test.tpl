@@ -47,9 +47,11 @@
                 <div id="fields-container"></div>
 
                 <div class="buttons">
-                    <button type="button" onclick="adaugaPremiu()">Adaugă premiu</button>
+                    <button type="button" id="btnAdaugaPremiu" onclick="adaugaPremiu()">Adaugă premiu</button>
                     <button type="button" onclick="adaugaIntrebari()">Adaugă întrebare</button>
                 </div>
+
+                <div id="prize_container"></div>
 
                 <button type="submit">Creează test</button>
             </form>

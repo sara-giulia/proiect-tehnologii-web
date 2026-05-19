@@ -4,7 +4,7 @@ const apiPath = base_path + "/api/";
 const testPath = base_path + "/create_test.php";
     
     
-    document.querySelectorAll('#formTest input[type="text"], #formTest textarea, #formTest select').forEach(el => {
+    document.querySelectorAll('#formTest input[type="text"], #formTest input[type="number"], #formTest textarea, #formTest select').forEach(el => {
         el.addEventListener('input', actualizeazaPreview);
         el.addEventListener('change', actualizeazaPreview);
     });
@@ -163,7 +163,7 @@ function reloadData(formData){
         data.append('premiu_preview', premiuInput.dataset.previewUrl);
         }
     
-        fetch('/Proiect-Tehnologii-Web/create_test.php?action=preview', {
+        fetch('/Proiect-Tehnologii-Web/create-test?action=preview', {
             method: 'POST',
             body: data
         })
@@ -172,6 +172,9 @@ function reloadData(formData){
             testData = responseJson;
             console.log(testData);
             renderPreview(testData);
+        })
+        .catch(error => {
+            console.error('Preview fetch failed:', error);
         });
     }
 
