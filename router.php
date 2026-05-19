@@ -48,6 +48,9 @@ switch($route) {
     case 'gradina':
         new GradinaController();
         break;
+    case 'admin-panel':
+        new AdminPanelController($action);
+        break;
 
     case 'drafts':
         new DraftsController();

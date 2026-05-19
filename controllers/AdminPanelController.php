@@ -12,31 +12,49 @@ class AdminPanelController extends Controller {
         $this->userModel = new UserModel();
         $this->requireAdmin();
 
-        match($action) {
-            'renderTemplate' => $this->renderTemplate(),
-
-            // Servicii web — returneaza JSON
-            'getUseriNormali'=> $this->getUseriNormali(),
-            'getAdminiInferiori' => $this->getAdminiInferiori(),
-            'getLectii' => $this->getLectii(),
-            'getDrafturi' => $this->getDrafturi(),
-            'promoveaza' => $this->promoveaza(),
-            'retrogradeaza' => $this->retrogradeaza(),
-            'bana' => $this->bana(),
-
-            default => $this->view->sendError('Actiune invalida', 404)
-        };
+        switch ($action) {
+            case 'renderTemplate':
+                $this->renderTemplate();
+                break;
+            case 'getNormalUsers':
+                $this->getNormalUsers();
+                break;
+            case 'getInferiorAdmins':
+                $this->getInferiorAdmins();
+                break;
+            case 'getLessons':
+                $this->getLessons();
+                break;
+            case 'getDrafts':
+                $this->getDrafts();
+                break;
+            case 'updateRank':
+                $this->updateRank();
+                break;
+            case 'removeAdmin':
+                $this->removeAdmin();
+                break;
+            case 'banUser':
+                $this->banUser();
+                break;
+            case 'unbanUser':
+                $this->unbanUser();
+                break;
+            default : 
+                $this->view->sendError('Actiune invalida', 404);
+                break;
+        }
     }
 
     private function requireAdmin(){
         if(!isset($_SESSION['user_id'])) {
-            header('Location: /Proiect-Tehnologii-Web/');
+            header('Location: /Proiect-Tehnologii-Web/index.php');
             exit();
         }
 
         $rank = $this->model->getAdminRank($_SESSION['user_id']);
         if($rank = null) {
-            header('Location: /Proiect-Tehnologii-Web/');
+            header('Location: /Proiect-Tehnologii-Web/index.php');
             exit();
         }
 
@@ -49,8 +67,8 @@ class AdminPanelController extends Controller {
         $data = [
             'username' => htmlspecialchars($this->userModel->getUsername($this->user)),
             'rank'=> $this->adminRank,
-            'show_useri'  => $this->permisiuni['can_manage_users'] ? 'block' : 'none',
-            'show_admini' => $this->permisiuni['can_manage_admins'] ? 'block' : 'none',
+            'show_users'  => $this->adminRank > 1 ? 'block' : 'none',
+            'show_admins' => $this->adminRank > 1 ? 'block' : 'none',
         ];
         echo $this->view->renderTemplate(
             __DIR__ . '/../templates/admin_panel.tpl',
@@ -59,17 +77,17 @@ class AdminPanelController extends Controller {
     }
 
 
-    private function getUseriNormali(){
-        if(!$this->permisiuni['can_manage_users']) {
+    private function getNormalUsers(){
+        if($this->adminRank<2) {
             $this->view->sendError('Acces interzis', 403);
             return;
         }
-        $users = $this->model->getUseriNormali();
+        $users = $this->model->getNormalUsers();
         $this->view->sendJson($users);
     }
 
-    private function getAdminiInferiori(){
-        if(!$this->permisiuni['can_manage_admins']) {
+    private function getInferiorAdmins(){
+        if($this->adminRank< 2) {
             $this->view->sendError('Acces interzis', 403);
             return;
         }
@@ -78,24 +96,24 @@ class AdminPanelController extends Controller {
     }
 
 
-    private function getLectii(){
-        $lectii = $this->model->getLectiiProprii($this->user);
+    private function getLessons(){
+        $lectii = $this->model->getOwnedLessons($this->user);
         $this->view->sendJson($lectii);
     }
 
 
-    private function getDrafturi(){
-        $drafturi = $this->model->getDrafturi($this->user);
+    private function getDrafts(){
+        $drafturi = $this->model->getDrafts($this->user);
         $this->view->sendJson($drafturi);
     }
 
 
-    private function promoveaza(){
+    private function updateRank(){
         if($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $this->view->sendError('Metoda invalida');
             return;
         }
-        if(!$this->permisiuni['can_manage_users'] && !$this->permisiuni['can_manage_admins']) {
+        if(!$this->adminRank < 2) {
             $this->view->sendError('Acces interzis', 403);
             return;
         }
@@ -103,23 +121,30 @@ class AdminPanelController extends Controller {
         $targetId = $_POST['target_id'] ?? 0;
         $newRank  = $_POST['new_rank']  ?? 0;
 
-        if(!$targetId || $newRank < 1 || $newRank >= $this->adminRank) {
-            $this->view->sendError('Date invalide sau rank insuficient');
+        if(!$targetId){
+            $this->view->sendError('Target id invalid', 400);
             return;
         }
-        if(!$this->model->poateGestiona($this->adminRank, $targetId)) {
-            $this->view->sendError('Nu poti gestiona acest utilizator');
+        if($newRank < 1 || $newRank > $this->adminRank) {
+            $this->view->sendError('Rang invalid', 400);
             return;
         }
 
-        $this->model->promoveazaLaAdmin($targetId, $newRank);
-        $this->view->sendSuccess('Utilizator promovat cu succes');
+        if(!$this->model->targetCanBeManaged($this->adminRank, $targetId)) {
+            $this->view->sendError('Nu aveti permisiunea de a gestiona acest utilizator!', 403);
+            return;
+        }
+
+        $isAdmin = $this->userModel->isAdministrator($_SESSION['user_id']);
+
+        $this->model->updateRank($targetId, $newRank, $isAdmin);
+        $this->view->sendSuccess('Rang actualizat cu success');
     }
 
 
-    private function retrogradeaza(){
+    private function removeAdmin(){
         if($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->view->sendError('Metoda invalida');
+            $this->view->sendError('Metoda invalida', 400);
             return;
         }
         if(!$this->permisiuni['can_manage_admins']) {
@@ -129,40 +154,79 @@ class AdminPanelController extends Controller {
 
         $targetId = $_POST['target_id'] ?? 0;
         if(!$targetId) {
-            $this->view->sendError('Date invalide');
+            $this->view->sendError('Target id invalid', 400);
             return;
         }
-        if(!$this->model->poateGestiona($this->adminRank, $targetId)) {
-            $this->view->sendError('Nu poti gestiona acest utilizator');
+        if(!$this->model->targetCanBeManaged($this->adminRank, $targetId)) {
+            $this->view->sendError('Nu aveti permisiunea de a gestiona acest utilizator!', 403);
             return;
         }
 
-        $this->model->retrogradeaza($targetId);
-        $this->view->sendSuccess('Admin retrogradat la user normal');
+        if(!$this->userModel->isAdministrator($targetId)) {
+            $this->view->sendError('Utilizatorul selectat nu este admin!', 400);
+        }
+
+        $this->model->removeAdmin($targetId);
+        $this->view->sendSuccess('Admin eliminat cu success!');
     }
 
 
-    private function bana(): void {
+    private function banUser(): void {
         if($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $this->view->sendError('Metoda invalida');
             return;
         }
-        if(!$this->permisiuni['can_manage_users']) {
-            $this->view->sendError('Acces interzis', 403);
+        if(!$this->model->canBanUsers($this->adminRank)) {
+            $this->view->sendError('Permisiuni insuficiente', 403);
             return;
         }
 
         $targetId = $_POST['target_id'] ?? 0;
         if(!$targetId) {
-            $this->view->sendError('Date invalide');
+            $this->view->sendError('Target id invalid', 400);
             return;
         }
-        if(!$this->model->poateGestiona($this->adminRank, $targetId)) {
-            $this->view->sendError('Nu poti bana acest utilizator');
+        if($this->userModel->isBanned($targetId)) {
+            $this->view->sendError('Utilizatorul a fost deja banat!', 400);
+            return;
+        }
+        if(!$this->model->targetCanBeManaged($this->adminRank, $targetId)) {
+            $this->view->sendError('Nu poti bana acest utilizator', 403);
             return;
         }
 
-        $this->model->banUser($targetId);
-        $this->view->sendSuccess('Utilizator banat');
+        if(!$this->userModel->isAdministrator($targetId)) {
+            $this->view->sendError('Adminii nu pot fi banati!', 400);
+        }
+        
+        $banned = true;
+
+        $this->model->changeAccountStatus($targetId, $banned);
+        $this->view->sendSuccess('Utilizator banat cu success');
+    }
+
+        private function unbanUser(): void {
+        if($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->view->sendError('Metoda invalida');
+            return;
+        }
+        if(!$this->model->canBanUsers($this->adminRank)) {
+            $this->view->sendError('Permisiuni insuficiente', 403);
+            return;
+        }
+
+        $targetId = $_POST['target_id'] ?? 0;
+        if(!$targetId) {
+            $this->view->sendError('Target id invalid', 400);
+            return;
+        }
+        if(!$this->userModel->isBanned($targetId)) {
+            $this->view->sendError('Utilizatorul nu este banat', 400);
+            return;
+        }
+        $banned = false;
+
+        $this->model->changeAccountStatus($targetId, $banned);
+        $this->view->sendSuccess('Utilizator unbanat cu success');
     }
 }

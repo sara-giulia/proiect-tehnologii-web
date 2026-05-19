@@ -9,8 +9,8 @@ class AdminPanelModel {
     }
 
 
-    // Returnează adminii de rank inferior
-    public function getAdminiInferiori($currentRank){
+
+    public function getInferiorAdmins($currentRank){
         $inferiorAdminsQuery = 'SELECT u.id, u.username, u.email, a.rank 
                   FROM utilizatori u 
                   JOIN admin a ON a.id_utilizator = u.id 
@@ -19,7 +19,7 @@ class AdminPanelModel {
     }
 
 
-    public function getUseriNormali(){
+    public function getNormalUsers(){
         $getAllNormalUsersQuery = 'SELECT u.id, u.username, u.email, un.puncte
                   FROM utilizatori u
                   JOIN utilizatori_normali un ON un.id_utilizator = u.id
@@ -30,6 +30,9 @@ class AdminPanelModel {
 
 
     public function updateRank($targetId, $newRank, $isAdmin){
+        if($newRank < 1){
+            return;
+        }
         try {
             DB::beginTransaction();
 
@@ -55,6 +58,10 @@ class AdminPanelModel {
         }
     }
 
+    public function canBanUsers($rank){
+        return $rank > 1;
+    }
+
 
     public function removeAdmin($targetId){
         try {
@@ -70,7 +77,7 @@ class AdminPanelModel {
     }
 
     
-    public function banUser($targetId, $isBan){
+    public function changeAccountStatus($targetId, $isBan){
         $accountStatus = 'Banned';
         if(!$isBan){
             $accountStatus = 'Active';

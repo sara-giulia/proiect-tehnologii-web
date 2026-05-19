@@ -6,7 +6,7 @@
             if(!isset($_SESSION['user_id'])) {
             header("Location: /Proiect-Tehnologii-Web/login");
             exit();
-            return false;
+
             }
             return true;
         }
@@ -27,17 +27,32 @@
             if(!$this->verifyIfConnected()){
                 return false;
             }
-            $userQuery = "SELECT u.* FROM utilizatori u JOIN admin a ON u.id = a.id_utilizator WHERE u.id = ?";
-            $user = DB::getRow($userQuery, [$_SESSION['user_id']]);
-            if(!$user) {
-                return false;
-            }
-            return true;
+            return $this->isAdministrator($_SESSION['user_id']);
     }
         public function getUsername($user_id){
             $userQuery = 'SELECT username from utilizatori WHERE id = ?';
             return DB::getRow($userQuery, [$user_id])['username'];
 
+        }
+
+        public function isAdministrator($user_id){
+            $userQuery = "SELECT u.* FROM utilizatori u
+                         JOIN admin a ON u.id = a.id_utilizator
+                         WHERE u.id = ?";
+            $user = DB::getRow($userQuery, [$user_id]);
+            if(!$user) {
+                return false;
+            }
+            return true;
+        }
+
+        public function isBanned($user_id){
+            $userQuery = "SELECT * FROM utilizatori WHERE status_cont = ? AND id = ?";
+            $user = DB::getRow($userQuery, ['Banned', $user_id]);
+            if(!$user){
+                return false;
+            }
+            return true;
         }
         
 
