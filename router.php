@@ -91,10 +91,13 @@ switch($route) {
         break;
 
     case 'test':
-        // /test/id
-        if($param) {
-            $_GET['id'] = $param;
-            new TestController($action, $param);
+        $testId = $param ?? ($_GET['id'] ?? null);
+
+        if($testId) {
+            new TestController($action, $testId);
+        } else {
+            header("Location: /Proiect-Tehnologii-Web/");
+            exit();
         }
         break;
 

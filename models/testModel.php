@@ -143,6 +143,12 @@ class TestModel{
         return false;
     }
 
+
+    /*Calculeaza scorul utilizatorului. Daca cel putin o alegere e gresita la intrebarile multichoice,
+    intregul raspuns e considerat ca fiind gresit, asadar, nu exista punctaj partial.
+
+    */
+
     public function computeScore($groupedQuestion, $alegeri){
         $score = 0;
         $id_intrebare = 0;
@@ -166,6 +172,11 @@ class TestModel{
         return $score;
     }
 
+    /* Functia verifica daca timpul alocat testului a fost respectat, prevenind potentiale manipulari ale
+    timer-ului din javascript. Orice test are o marja de eroare care poate fi configurata de cateva secunde,
+    pentru a compensa eventualele cazuri in care apare lag la submiterea testului 
+    */
+
     private function verifyIfTimePassed($test_attempt, $curent_time){
         $getTimesQuery= 'SELECT ta.started_at as time_start, t.timp_limita as timer FROM test_attempt ta
                          JOIN teste t ON ta.id_test = t.id 
@@ -180,12 +191,21 @@ class TestModel{
             return strtotime($timpLimitaPermis) < strtotime($curent_time);
     }
 
+    /* Functie safety check, care previnea manipularea rezultatelor in cazul in utilizatorul ar incerca
+    cumva sa schimbe rezultatul dupa submit, in orice fel;
+
+    */
+
     public function isAlreadyFinalizat($test_attempt){
         $safetyCheckQuery = 'SELECT * FROM test_attempt WHERE id = ? AND attempt_status = ?';
         $finalizat = DB::getRow($safetyCheckQuery, [$test_attempt, 'FINALIZAT']);
         return $finalizat!=null;
     }
 
+    /* Va actualiza progresul utilizatorului, in functie de rezultatele obtinute. Daca un utilizator a picat
+    un test, scorul sau va fi considerat ca fiind 0, intrucat am decis ca testele picate sa nu fie punctate
+
+    */
     private function updateProgress($test_attempt, $curent_time, $scor, $passed){
         $getLessonQuery = 'SELECT l.id as lectie FROM test_attempt ta JOIN teste t on t.id = ta.id_test JOIN lectii l ON l.id = t.id_lectie 
                             WHERE ta.id = ?';
@@ -196,6 +216,29 @@ class TestModel{
         }catch(Exception $e){
             DB::rollBack();
             throw $e;
+        }
+
+    }
+
+    /*  Daca utilizatorul finalizeaza un test cu success, scorul va fi actualizat. Functia va face direct
+    suma scorului din intregul istoric al progresului pe site asociat utilizatorului, pentru a preveni 
+    potiale exploituri 
+    */
+
+    private function updateUserScore(){
+        $getPointsQuery = 'SELECT SUM(scor) AS scor_user FROM progres WHERE id_utilizator = ?';
+        $userScore = DB::getRow($getPointsQuery, [$_SESSION['user_id']])['scor_user'] ?? 0;
+        DB::beginTransaction();
+        try{
+            
+            $updateScoreQuery = 'UPDATE utilizatori_normali
+                                 SET puncte = ?
+                                 WHERE id_utilizator = ?';
+            DB::execute($updateScoreQuery, [$userScore, $_SESSION['user_id']]);
+            DB::commit();
+        }catch(Exception $exception){
+            DB::rollBack();
+            throw $exception;
         }
 
     }
@@ -231,6 +274,9 @@ class TestModel{
         }
         $this->updateProgress($test_attempt, $curent_time, $progress_score, $passed);
         DB::commit();
+        if($passed){
+            $this->updateUserScore();
+        }
         echo 'GATA!';
     }
 

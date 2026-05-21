@@ -11,6 +11,7 @@ let testData;
 let raspunsuri = {};
 const currentDate = new Date();
 let timestamp = currentDate.getTime();
+let testId;
 
 function timerString(timeLeft){
     console.log(timeLeft);
@@ -53,7 +54,7 @@ function startTimer(duration, time_of_start) {
 async function fetchData() {
     console.log('testFetch');
     let params = new URL(document.location.toString()).searchParams;
-    let testId = params.get("id");
+    testId = params.get("id");
 
     if (!testId) {
         const pathMatch = window.location.pathname.match(/\/test\/([^\/\?#]+)/);
@@ -252,9 +253,7 @@ function submitTest(){
 
     const form = document.createElement("form");
     form.method = "POST";
-    const currentPath = window.location.pathname.replace(/\/$/, '');
-    form.action = currentPath + "?action=submitTest&id="
-                                     + encodeURIComponent(testData['test_attempt']);
+    form.action = `${base_path}/test/${encodeURIComponent(testId)}?action=submitTest&id=${encodeURIComponent(testData['test_attempt'])}`;
 
     for (let index_intrebare in raspunsuri) {
         raspunsuri[index_intrebare].forEach(val => {
