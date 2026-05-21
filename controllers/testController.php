@@ -48,7 +48,7 @@ class TestController extends Controller{
 
     private function verifyTest($test_id){
         if($this->model->userFirstTest($test_id, $this->user)==false){
-            echo 'NOT YOUR FIRST TEST BOY';
+            //echo 'NOT YOUR FIRST TEST BOY';
             header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
@@ -88,19 +88,20 @@ class TestController extends Controller{
         date_default_timezone_set('Europe/Bucharest');
         $curent_time = date('Y-m-d H:i:s');
         if(!$this->model->verifyAttempt($test_attempt, $this->user)){
-            echo 'NOT YOUR ATTEMPT!';
+            //echo 'NOT YOUR ATTEMPT!';
             header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 
         $attemptData = $this->model->getTestAttemptData($test_attempt);
         $passingScore = $this->model->getPassingScore($test_attempt);
-        echo '<br> Scorul de trecere este : '. $passingScore . '<br>';
+        //echo '<br> Scorul de trecere este : '. $passingScore . '<br>';
         $score = $this->model->computeScore($attemptData['groupedQuestions'], $attemptData['alegeri']);
-        echo 'submitted! ' . $test_attempt;
+        //echo 'submitted! ' . $test_attempt;
         if($this->isAdmin==0){
             $this->model->computeResult($test_attempt, $passingScore, $score, $curent_time);
         }
+        header("Location: /Proiect-Tehnologii-Web/test-result/" . $test_attempt);
         exit();
     }
 

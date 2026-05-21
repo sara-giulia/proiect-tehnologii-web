@@ -101,6 +101,15 @@ switch($route) {
         }
         break;
 
+    case 'test-result':
+        if($param) {
+            new TestResultController($param);
+        } else {
+            header("Location: /Proiect-Tehnologii-Web/");
+            exit();
+        }
+    break;
+
     case 'create-lesson':
         new CreateLessonController($action);
         break;

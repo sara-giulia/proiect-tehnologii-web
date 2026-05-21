@@ -68,7 +68,7 @@ class TestModel{
     }
 
     public function getTestAttemptData($test_attempt){
-        $alegeri = $_POST['optiune_aleasa'];
+        $alegeri = $_POST['optiune_aleasa']  ?? null;
         $questionDataQuery = 'SELECT q.id as id_intrebare, q.punctaj as scor, q.alegeri_multiple as isMultiChoice, 
                                 o.id as id_optiune, o.este_corecta as valoare_adevar
                                 FROM intrebare q JOIN optiuni_intrebare o ON q.id = o.id_intrebare
@@ -78,8 +78,8 @@ class TestModel{
         $test_id = DB::getRow($getTestIdQuery, [$test_attempt])['id_test'];
         $questionData = DB::getData($questionDataQuery, [$test_id]);
 
-        echo 'alegeri:<br>';
-        print_r($alegeri);
+        //echo 'alegeri:<br>';
+        //print_r($alegeri);
         //var_dump($questionData);
 
         $groupedQuestion = [];
@@ -110,13 +110,13 @@ class TestModel{
 
         foreach($options as $optiune){
             $optiune_aleasa = isset($alegeri[$id_intrebare][$id_optiune]) ? 1 : 0;
-            echo 'Am ales: '. $optiune_aleasa. '<br>';
+           // echo 'Am ales: '. $optiune_aleasa. '<br>';
                 if($optiune['valoare_adevar']!=$optiune_aleasa){
                     echo 'ALEGERE GRESITA! <br>';
                     $corecta = false;
                     break;
                 }
-                echo 'ALEGERE CORECTA! <br>';
+               // echo 'ALEGERE CORECTA! <br>';
                 $id_optiune++;
         } 
         return $corecta;
@@ -129,17 +129,17 @@ class TestModel{
         foreach($options as $optiune){
             if($optiune['valoare_adevar']==1){
                 if($optiune['id_optiune']==$optiune_aleasa){
-                    echo 'CORRECT! <br>';
+                   // echo 'CORRECT! <br>';
                     return true;
                     
                 }
                 else{
-                    echo 'GRESIT! <br>';
+                    //echo 'GRESIT! <br>';
                     return false;
                 }
             }
         }
-        echo 'GRESIT! <br>';
+        //echo 'GRESIT! <br>';
         return false;
     }
 
@@ -152,7 +152,7 @@ class TestModel{
     public function computeScore($groupedQuestion, $alegeri){
         $score = 0;
         $id_intrebare = 0;
-        var_dump($groupedQuestion);
+        //var_dump($groupedQuestion);
         foreach($groupedQuestion as $question => $options){
             $corecta = true;
             $isMultiChoice = $options[0]['isMultiChoice'];
@@ -167,7 +167,7 @@ class TestModel{
             if($corecta){
                 $score += $options[0]['scor'];
             }
-            echo 'TOTAL: ' . $score . ' puncte <br>';
+            //echo 'TOTAL: ' . $score . ' puncte <br>';
         }
         return $score;
     }
@@ -245,11 +245,11 @@ class TestModel{
 
     public function computeResult($test_attempt, $passingScore, $score, $curent_time){
         if($this->isAlreadyFinalizat($test_attempt)){
-            echo 'DEJA AI DAT TESTUL!';
+            //echo 'DEJA AI DAT TESTUL!';
             exit();
         }
         if($this->verifyIfTimePassed($test_attempt, $curent_time)){
-            echo 'TIMPUL LIMITA A EXPIRAT!';
+            //echo 'TIMPUL LIMITA A EXPIRAT!';
             exit();
         }
         DB::beginTransaction();
@@ -277,7 +277,7 @@ class TestModel{
         if($passed){
             $this->updateUserScore();
         }
-        echo 'GATA!';
+        //echo 'GATA!';
     }
 
 
