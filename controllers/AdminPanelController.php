@@ -13,33 +13,19 @@ class AdminPanelController extends Controller {
         $this->requireAdmin();
 
         switch ($action) {
-            case 'renderTemplate':
-                $this->renderTemplate();
-                break;
-            case 'getNormalUsers':
-                $this->getNormalUsers();
-                break;
-            case 'getInferiorAdmins':
-                $this->getInferiorAdmins();
-                break;
-            case 'getLessons':
-                $this->getLessons();
-                break;
-            case 'getDrafts':
-                $this->getDrafts();
-                break;
-            case 'updateRank':
-                $this->updateRank();
-                break;
-            case 'removeAdmin':
-                $this->removeAdmin();
-                break;
-            case 'banUser':
-                $this->banUser();
-                break;
-            case 'unbanUser':
-                $this->unbanUser();
-                break;
+            case 'renderTemplate':      $this->renderTemplate();    break;
+            case 'getNormalUsers':      $this->getNormalUsers();    break;
+            case 'getInferiorAdmins':   $this->getInferiorAdmins(); break;
+            case 'getLessons':          $this->getLessons();        break;
+            case 'getDrafts':           $this->getDrafts();         break;
+            case 'updateRank':          $this->updateRank();        break;
+            case 'removeAdmin':         $this->removeAdmin();       break;
+            case 'banUser':             $this->banUser();           break;
+            case 'unbanUser':           $this->unbanUser();         break;
+            case 'getAdminData':        $this->getAdminData();      break;
+            case 'deleteLesson':        $this->deleteLesson();      break;
+            case 'getBannedUsers':      $this->getBannedUsers();    break;
+            
             default : 
                 $this->view->sendError('Actiune invalida', 404);
                 break;
@@ -53,7 +39,7 @@ class AdminPanelController extends Controller {
         }
 
         $rank = $this->model->getAdminRank($_SESSION['user_id']);
-        if($rank = null) {
+        if($rank == null) {
             header('Location: /Proiect-Tehnologii-Web/index.php');
             exit();
         }
@@ -91,7 +77,7 @@ class AdminPanelController extends Controller {
             $this->view->sendError('Acces interzis', 403);
             return;
         }
-        $admini = $this->model->getAdminiInferiori($this->adminRank);
+        $admini = $this->model->getInferiorAdmins($this->adminRank);
         $this->view->sendJson($admini);
     }
 
@@ -109,11 +95,11 @@ class AdminPanelController extends Controller {
 
 
     private function updateRank(){
-        if($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if($_SERVER['REQUEST_METHOD'] !== 'PATCH') {
             $this->view->sendError('Metoda invalida');
             return;
         }
-        if(!$this->adminRank < 2) {
+        if($this->adminRank < 2) {
             $this->view->sendError('Acces interzis', 403);
             return;
         }
@@ -125,7 +111,7 @@ class AdminPanelController extends Controller {
             $this->view->sendError('Target id invalid', 400);
             return;
         }
-        if($newRank < 1 || $newRank > $this->adminRank) {
+        if($newRank < 1 || $newRank >= $this->adminRank) {
             $this->view->sendError('Rang invalid', 400);
             return;
         }
@@ -135,20 +121,37 @@ class AdminPanelController extends Controller {
             return;
         }
 
-        $isAdmin = $this->userModel->isAdministrator($_SESSION['user_id']);
+        $isAdmin = $this->userModel->isAdministrator($targetId);
 
         $this->model->updateRank($targetId, $newRank, $isAdmin);
         $this->view->sendSuccess('Rang actualizat cu success');
     }
 
-
-    private function removeAdmin(){
-        if($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->view->sendError('Metoda invalida', 400);
+    private function deleteLesson(){
+        if($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
+            $this->view->sendError('Metoda invalida');
             return;
         }
-        if(!$this->permisiuni['can_manage_admins']) {
+        if($this->adminRank == null ) {
             $this->view->sendError('Acces interzis', 403);
+            return;
+        }
+
+        $targetId = $_POST['target_id'] ?? 0;
+
+        if(!$targetId){
+            $this->view->sendError('Target id invalid', 400);
+            return;
+        }
+
+        $this->model->deleteLesson($targetId, $_SESSION['user_id']);
+        $this->view->sendSuccess('Lectie stearsa cu succes');
+    }
+
+
+    private function removeAdmin(){
+        if($_SERVER['REQUEST_METHOD'] !== 'PATCH') {
+            $this->view->sendError('Metoda invalida', 400);
             return;
         }
 
@@ -164,6 +167,7 @@ class AdminPanelController extends Controller {
 
         if(!$this->userModel->isAdministrator($targetId)) {
             $this->view->sendError('Utilizatorul selectat nu este admin!', 400);
+            return;
         }
 
         $this->model->removeAdmin($targetId);
@@ -172,7 +176,7 @@ class AdminPanelController extends Controller {
 
 
     private function banUser(): void {
-        if($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if($_SERVER['REQUEST_METHOD'] !== 'PATCH') {
             $this->view->sendError('Metoda invalida');
             return;
         }
@@ -195,8 +199,9 @@ class AdminPanelController extends Controller {
             return;
         }
 
-        if(!$this->userModel->isAdministrator($targetId)) {
+        if($this->userModel->isAdministrator($targetId)) {
             $this->view->sendError('Adminii nu pot fi banati!', 400);
+            return;
         }
         
         $banned = true;
@@ -205,8 +210,8 @@ class AdminPanelController extends Controller {
         $this->view->sendSuccess('Utilizator banat cu success');
     }
 
-        private function unbanUser(): void {
-        if($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        private function unbanUser(){
+        if($_SERVER['REQUEST_METHOD'] !== 'PATCH') {
             $this->view->sendError('Metoda invalida');
             return;
         }
@@ -229,4 +234,20 @@ class AdminPanelController extends Controller {
         $this->model->changeAccountStatus($targetId, $banned);
         $this->view->sendSuccess('Utilizator unbanat cu success');
     }
+
+    private function getAdminData(){
+        $this->view->sendJson([
+            'rank' => $this->adminRank
+        ]);
+    }
+
+    private function getBannedUsers(){
+        if($this->adminRank<2) {
+            $this->view->sendError('Acces interzis', 403);
+            return;
+        }
+        $users = $this->model->getBannedUsers();
+        $this->view->sendJson($users);
+    }
+
 }

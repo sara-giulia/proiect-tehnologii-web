@@ -19,46 +19,52 @@
     <main>
         <h1>Panou de administrare</h1>
 
-        <!-- Mesaj feedback -->
+
         <div id="mesaj" class="mesaj" style="display:none"></div>
 
-        <!-- Lectiile proprii — vizibil pentru toți adminii -->
-        <section class="sectiune">
+        <div class="sectiune">
+            <h2>Lecții publice</h2>
             <div class="sectiune-header">
-                <h2>Lecțiile mele</h2>
                 <a href="/Proiect-Tehnologii-Web/create-lesson" class="btn-nou">+ Lecție nouă</a>
                 <a href="/Proiect-Tehnologii-Web/create-test" class="btn-nou">+ Test nou</a>
             </div>
             <div id="tabel-lectii" class="tabel">
                 <p class="loading">Se încarcă...</p>
             </div>
-        </section>
+        </div>
 
 
-        <section class="sectiune">
+        <div class="sectiune">
             <h2>Drafturi</h2>
             <div id="tabel-drafturi" class="tabel">
                 <p class="loading">Se încarcă...</p>
             </div>
-        </section>
+        </div>
 
 
-        <section class="sectiune" style="display:{{show_users}}">
+        <div class="sectiune" style="display:{{show_users}}">
             <h2>Utilizatori</h2>
             <div id="tabel-useri" class="tabel">
                 <p class="loading">Se incarca...</p>
             </div>
-        </section>
+        </div>
+
+        <div class="sectiune" style="display:{{show_users}}">
+            <h2>Utilizatori banati</h2>
+            <div id="tabel-bannedUsers" class="tabel">
+                <p class="loading">Se incarca...</p>
+            </div>
+        </div>
 
 
-        <section class="sectiune" style="display:{{show_admins}}">
+        <div class="sectiune" style="display:{{show_admins}}">
             <h2>Admini</h2>
             <div id="tabel-admini" class="tabel">
                 <p class="loading">Se incarca...</p>
             </div>
-        </section>
+        </div>
     </main>
 
-    <script src="/Proiect-Tehnologii-Web/javascripts/admin.js"></script>
+    <script src="/Proiect-Tehnologii-Web/javascripts/admin_panel.js"></script>
 </body>
 </html>

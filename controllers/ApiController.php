@@ -13,7 +13,7 @@ class ApiController {
 
         header('Content-Type: application/json; charset=utf-8');
         header('Access-Control-Allow-Origin: *');
-        header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+        header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
         header('Access-Control-Allow-Headers: Content-Type');
 
         if ($this->method === 'OPTIONS') {
@@ -22,13 +22,14 @@ class ApiController {
         }
 
         switch ($resource) {
-            case 'auth':      $this->handleAuth($id);           break;
-            case 'categorii': $this->handleCategorii($id);      break;
-            case 'lectii':    $this->handleLectii($id);         break;
-            case 'teste':     $this->handleTeste($id, $sub);    break;
-            case 'clasament': $this->handleClasament();         break;
-            case 'profil':    $this->handleProfil($id);         break;
-            case 'gradina':   $this->handleGradina();           break;
+            case 'auth':        $this->handleAuth($id);                 break;
+            case 'categorii':   $this->handleCategorii($id);            break;
+            case 'lectii':      $this->handleLectii($id);               break;
+            case 'teste':       $this->handleTeste($id, $sub);          break;
+            case 'clasament':   $this->handleClasament();               break;
+            case 'profil':      $this->handleProfil($id);               break;
+            case 'gradina':     $this->handleGradina();                 break;
+            case 'admin-panel': $this->handleAdminPanel($id, $sub);     break;
             default:          $this->respond(404, null, 'Resursa nu există');
         }
 
@@ -354,4 +355,75 @@ class ApiController {
         $user_id = $this->requireAuth();
         $this->respond(200, $this->model->getGradina($user_id));
     }
+
+    private function handleAdminPanel($action, $sub=null){
+        $path = $action;
+
+
+        if ($sub !== null) {
+            $path .= '/' . $sub;
+        }
+
+        if ($this->method === 'GET'){
+            
+            switch ($path) {
+                case 'me':
+                    new AdminPanelController('getAdminData');
+                    break;
+                case 'lessons':
+                    new AdminPanelController('getLessons');
+                    break;
+                case 'drafts':
+                    new AdminPanelController('getDrafts');
+                    break;
+                case 'users':
+                    new AdminPanelController('getNormalUsers');
+                    break;
+                case 'users/banned':
+                    new AdminPanelController('getBannedUsers');
+                    break;
+                case 'admins':
+                    new AdminPanelController('getInferiorAdmins');
+                    break;
+                default:
+                    $this->respond(404, null, 'Actiune GET admin inexistenta');
+                }
+            }
+        
+        elseif  ($this->method === 'PATCH'){
+            $_POST = $this->body;
+            
+            switch ($path) {
+                
+                case 'admins/rank':
+                    new AdminPanelController('updateRank');
+                    break;
+                case 'admins/remove':
+                    new AdminPanelController('removeAdmin');
+                    break;
+                case 'users/ban':
+                    new AdminPanelController('banUser');
+                    break;
+                case 'users/unban':
+                    new AdminPanelController('unbanUser');
+                    break;
+
+                default:
+                    $this->respond(404, null, 'Actiune PATCH admin inexistenta');
+                }
+            }
+            elseif ($this->method === 'DELETE'){
+                $_POST = $this->body;
+                switch ($path) {
+                    case 'lessons':
+                        new AdminPanelController('deleteLesson');
+                        break;
+
+                    default:
+                    $this->respond(404, null, 'Actiune DELETE admin inexistenta');
+                }
+            }
+            $this->respond(405, null, 'Metoda nepermisa');
+    }
+    
 }

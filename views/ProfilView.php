@@ -82,7 +82,7 @@ class ProfilView {
         // butoane specifice adminilor
         $butoaneAdmin = '';
         if($isAdmin) {
-            $butoaneAdmin .= '<a href="/Proiect-Tehnologii-Web/create-lesson" class="btn-actiune">Panou de administrare</a>';
+            $butoaneAdmin .= '<a href="/Proiect-Tehnologii-Web/admin-panel" class="btn-actiune">Panou de administrare</a>';
             $butoaneAdmin .= '<a href="/Proiect-Tehnologii-Web/drafts" class="btn-actiune">Drafturi</a>';
             // doar super adminul poate gestiona admini
             if($rank == 2) {

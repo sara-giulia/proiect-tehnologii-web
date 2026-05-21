@@ -23,9 +23,20 @@ class AdminPanelModel {
         $getAllNormalUsersQuery = 'SELECT u.id, u.username, u.email, un.puncte
                   FROM utilizatori u
                   JOIN utilizatori_normali un ON un.id_utilizator = u.id
-                  WHERE u.id NOT IN 
+                  WHERE u.status_cont = ?
+                  AND u.id NOT IN 
                   (SELECT id_utilizator FROM admin)';
-        return DB::getData($getAllNormalUsersQuery, []);
+        return DB::getData($getAllNormalUsersQuery, ['Activ']);
+    }
+
+    public function getBannedUsers(){
+        $getAllBannedUsersQuery = 'SELECT u.id, u.username, u.email, un.puncte
+                  FROM utilizatori u
+                  JOIN utilizatori_normali un ON un.id_utilizator = u.id
+                  WHERE u.status_cont = ?
+                  AND u.id NOT IN 
+                  (SELECT id_utilizator FROM admin)';
+        return DB::getData($getAllBannedUsersQuery, ['Banned']);
     }
 
 
@@ -36,10 +47,10 @@ class AdminPanelModel {
         try {
             DB::beginTransaction();
 
-            if(!$isAdmin){
+            if($isAdmin){
                 $updateQuery = 'UPDATE admin
                                 SET rank = ?
-                                WHERE id_utilizator = $targetId';
+                                WHERE id_utilizator = ?';
                 DB::execute($updateQuery, [$newRank, $targetId]);
             }
             else{
@@ -65,11 +76,13 @@ class AdminPanelModel {
 
     public function removeAdmin($targetId){
         try {
+            DB::beginTransaction();
             $query = 'DELETE FROM admin WHERE id_utilizator = ?';
             DB::execute($query, [$targetId]);
             $insertQuery = 'INSERT INTO utilizatori_normali(id_utilizator, puncte)
                             VALUES(?, 0)';
             DB::execute($insertQuery, [$targetId]);
+            DB::commit();
         } catch(Exception $exception) {
             DB::rollBack();
             throw $exception;
@@ -80,14 +93,14 @@ class AdminPanelModel {
     public function changeAccountStatus($targetId, $isBan){
         $accountStatus = 'Banned';
         if(!$isBan){
-            $accountStatus = 'Active';
+            $accountStatus = 'Activ';
         }
         try {
             DB::beginTransaction();
                 $banQuery = 'UPDATE utilizatori 
                             SET status_cont = ?
                             WHERE id = ?';
-            DB::execute($banQuery, [$targetId, $accountStatus]);
+            DB::execute($banQuery, [$accountStatus, $targetId]);
             DB::commit();
         } catch(Exception $exception) {
             DB::rollBack();
@@ -109,9 +122,30 @@ class AdminPanelModel {
                   FROM lectii l
                   LEFT JOIN categorii c ON c.id = l.id_categorie
                   WHERE l.id_autor = ?
+                  AND l.status = ?
                   ORDER BY l.data_publicare DESC';
-        return DB::getData($query, [$userId]);
+        return DB::getData($query, [$userId, 'publicata']);
     }
+
+
+
+    public function deleteLesson($targetId, $userId){
+        try{
+            DB::beginTransaction();
+            $query = 'DELETE FROM lectii
+                    WHERE id = ? AND id_autor = ?';
+            
+            DB::execute($query, [$targetId, $userId]);
+            DB::commit();
+        }
+        catch(Exception $exception) {
+            DB::rollBack();
+            throw $exception;
+        }
+        
+    }
+
+
 
 
     public function getDrafts($userId){
