@@ -1,10 +1,9 @@
 <?php
-
 class TestResultController extends Controller {
     private $userModel;
     private $user;
 
-    public function __construct($attempt_id) {
+    public function __construct($attempt_id, $action=null) {
         parent::__construct();
 
         $this->userModel = new UserModel();
@@ -16,13 +15,35 @@ class TestResultController extends Controller {
 
         $this->user = $_SESSION['user_id'];
 
+        if($action == "renderTemplate" || $action == null) {
+            $this->renderTemplate($attempt_id);
+        }
+    }
+
+    private function renderTemplate($attempt_id){
         $result = $this->model->getResult($attempt_id, $this->user);
+        $prizePath  = $this->model->getPrizePath($attempt_id);
+        $prizeDisplay = $prizePath !== null ? 'inline' : 'none';
 
         if(!$result || $result['attempt_status'] !== 'FINALIZAT') {
             header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 
-        $this->view->render($result, $this->userModel->getUsername($this->user));
+        $passed = ($result['passed'] == 1);
+        $data = [
+            'username' => htmlspecialchars($this->userModel->getUsername($this->user)),
+            'lectie' => htmlspecialchars($result['lectie']),
+            'score' => $result['score'],
+            'punctaj_maxim' => $result['punctaj_maxim'],
+            'punctaj_minim' => $result['punctaj_minim'],
+            'mesaj' => $passed ? 'Ai trecut testul.' : 'Nu ai trecut testul.',
+            'result_class' => $passed ? 'passed' : 'failed',
+            'slug_lectie' => htmlspecialchars($result['slug_lectie']),
+            'display_prize' => $prizeDisplay,
+            'prize_path' => '/Proiect-Tehnologii-Web/' . '/' . htmlspecialchars($prizePath)
+        ];
+
+        echo $this->view->renderTemplate(__DIR__ . '/../templates/test_result.tpl', $data);
     }
 }

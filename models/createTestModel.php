@@ -3,7 +3,11 @@
     require_once(dirname(__FILE__) ."/../bd/DB.php");
     class CreateTestModel{
         public function getLectii(){
-            $query = "SELECT id, titlu from lectii WHERE id_autor = ?";
+            $query = "SELECT id, titlu from lectii l
+                      WHERE id_autor = ? AND id NOT IN
+                      (SELECT l.id FROM lectii l 
+                      JOIN teste t ON l.id = t.id_lectie)
+                      ";
             $params = [$_SESSION['user_id']];
             return DB::getData($query, $params);
         }

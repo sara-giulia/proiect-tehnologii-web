@@ -22,8 +22,15 @@
         <p>Prag de trecere: {{punctaj_minim}}</p>
         <p>{{mesaj}}</p>
 
-        <a href="/Proiect-Tehnologii-Web/lectie/{{slug_lectie}}">Înapoi la lecție</a>
-        <a href="/Proiect-Tehnologii-Web/clasament">Vezi clasamentul</a>
+        <div class = "prize_container" style="display: {{display_prize}}">
+            <img class="prize" src="{{prize_path}}">
+        </div>
+
+        <div id="btn-result">
+            <a class="btn-link" href="/Proiect-Tehnologii-Web/lectie/{{slug_lectie}}">Înapoi la lecție</a>
+            <a class="btn-link" href="/Proiect-Tehnologii-Web/clasament">Vezi clasamentul</a>
+            <a class="btn-link" href="/Proiect-Tehnologii-Web/gradina">Vizitează grădina</a>
+        </div>
     </main>
 </body>
 </html>

@@ -143,7 +143,7 @@ function renderQuestion(question, index){
                     <button type="button" onclick="nextQuestion()">→</button>
                 </div>
                 <div class = "imagine_intrebare_container">
-                    <img src=${imagine_intrebare} class="imagine_intrebare" alt="prize_icon">
+                    <img src=${base_path}/${imagine_intrebare} class="imagine_intrebare" alt="prize_icon">
                 </div>
                 <div class = "option_container" id = "option_field_${index}"></div>
             </div>
