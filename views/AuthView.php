@@ -2,26 +2,14 @@
 
 class AuthView {
 
-    // randeaza pagina de login
     public function renderLogin($eroare) {
-        $mesaj = $eroare 
-            ? '<div class="eroare">' . htmlspecialchars($eroare) . '</div>' 
-            : '';
-
-        $data = ['mesaj' => $mesaj];
-        $templateFile = DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'login.tpl';
-        echo $this->renderTemplate($templateFile, $data);
+        $data = ['eroare' => htmlspecialchars($eroare ?? '')];
+        echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'login.tpl', $data);
     }
 
-    // randeaza pagina de register
     public function renderRegister($eroare) {
-        $mesaj = $eroare 
-            ? '<div class="eroare">' . htmlspecialchars($eroare) . '</div>' 
-            : '';
-
-        $data = ['mesaj' => $mesaj];
-        $templateFile = DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'register.tpl';
-        echo $this->renderTemplate($templateFile, $data);
+        $data = ['eroare' => htmlspecialchars($eroare ?? '')];
+        echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'register.tpl', $data);
     }
 
     // inlocuieste variabilele din template cu valorile reale

@@ -10,7 +10,7 @@
 <body class="loginbody">
     <div class="login">
         <h1>Login</h1>
-        {{mesaj}}
+        <div class="eroare">{{eroare}}</div>
         <form method="POST" autocomplete="off">
             <input type="text" name="username" placeholder="Username sau Email">
             <input type="password" name="parola" placeholder="Parolă">

@@ -50,6 +50,10 @@ input, button {
     margin-bottom: 8px;
 }
 
+.eroare:empty {
+    display: none;
+}
+
 @media (max-width: 768px) {
     .login, .inregistrare {
         width: 70%;

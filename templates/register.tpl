@@ -10,7 +10,7 @@
 <body class="registerbody">
     <div class="inregistrare">
         <h1>Înregistrare</h1>
-        {{mesaj}}
+        <div class="eroare">{{eroare}}</div>
         <form method="POST" autocomplete="off">
             <input type="text" name="username" placeholder="Username">
             <input type="text" name="email" placeholder="Email">
