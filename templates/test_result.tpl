@@ -9,13 +9,15 @@
 </head>
 <body>
     <nav>
-        <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+    <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+        <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+        <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
         <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-        <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
+    <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
     </nav>
 
     <main class="result-page">
-        <h1>{{titlu}}</h1>
+        <h1 class="titlu_pagina">Rezultat Final</h1>
         <p>Scor: {{score}} / {{punctaj_maxim}}</p>
         <p>Prag de trecere: {{punctaj_minim}}</p>
         <p>{{mesaj}}</p>

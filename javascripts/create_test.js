@@ -1,7 +1,9 @@
 const base_path = window.location.pathname.split('/').slice(0, 2).join('/'); 
-const apiPath = base_path + "/api/";
+const apiPath = base_path + "/api";
 
-const testPath = base_path + "/create_test.php";
+const testApiPath = "/create-test";
+const loadDataApi = "/load";
+const previewApi = "/preview";
     
     
     document.querySelectorAll('#formTest input[type="text"], #formTest input[type="number"], #formTest textarea, #formTest select').forEach(el => {
@@ -36,7 +38,7 @@ const testPath = base_path + "/create_test.php";
 
     async function fetchFormData() {
 
-        let createTestResponse = await fetch(apiPath + "sendData.php?page=create_test&action=loadData");
+        let createTestResponse = await fetch(apiPath + testApiPath + loadDataApi);
 
         if(!createTestResponse.ok){
             console.error(createTestResponse.status);
@@ -163,7 +165,7 @@ function reloadData(formData){
         data.append('premiu_preview', premiuInput.dataset.previewUrl);
         }
     
-        fetch('/Proiect-Tehnologii-Web/create-test?action=preview', {
+        fetch(`${apiPath}${testApiPath}${previewApi}`, {
             method: 'POST',
             body: data
         })

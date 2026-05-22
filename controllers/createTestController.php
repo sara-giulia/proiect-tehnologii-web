@@ -26,23 +26,20 @@ class CreateTestController extends Controller{
     $_SESSION['display_eroare'] = 'none';
     $_SESSION['display_success'] = 'none';
     
-    if($action=="renderTemplate"){
-        $this->renderTemplate();
+    switch ($action){
+        case 'renderTemplate':      $this->renderTemplate();    break;
+        case 'storeData':           $this->storeData();         break;
+        case 'preview':             $this->previewTest();       break;
+        case 'loadData':            $this->loadData();          break;
+
+        default:
+            $this->view->sendJson([
+                'success' => false,
+                'message' => 'Actiune invalida.'
+            ]);
+        break;
     }
 
-    if($action== "storeData"){
-        
-        $this->storeData();
-        }
-
-
-    if($action == "preview"){
-        $this->previewTest();
-    }
-
-    if($action == "loadData"){
-        $this->loadData();
-    }
 
 }
 
@@ -110,12 +107,12 @@ class CreateTestController extends Controller{
 
     private function loadData(){
         if(!isset($_SESSION['form_data'])){
-            http_response_code(404);
-            echo json_encode(['error' => 'No preview data in session']);
-        exit;
+            $this->view->sendJson(['message' => 'No data']);
         }
-        $data = $_SESSION['form_data'];
-        $this->view->sendJson($data);
+        else{
+            $data = $_SESSION['form_data'];
+            $this->view->sendJson($data);
+        }
     }
 
     

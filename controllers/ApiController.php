@@ -27,6 +27,7 @@ class ApiController {
             case 'lectii':          $this->handleLectii($id);               break;
             case 'test':            $this->handleTests($id, $sub);          break;
             case 'test-attempt':    $this->handleTestAttempts($id, $sub);   break;
+            case 'create-test' :    $this->handleCreateTest($id, $sub);     break;
             case 'clasament':       $this->handleClasament();               break;
             case 'profil':          $this->handleProfil($id);               break;
             case 'gradina':         $this->handleGradina();                 break;
@@ -222,8 +223,10 @@ class ApiController {
     }
 
     // ── Teste ────────────────────────────────────────────────────────────────
-    //  GET  /api/teste/{id}
-    //  POST /api/teste/{id}/raspunsuri   (autentificat)
+    //  GET  /api/test/{id}/start
+    //  POST /api/test-attempt/{id}/submit
+    //  GET  /api/create-test/load
+    //  POST /api/create-test/preview
 
     private function handleTests($id, $sub){
         if (!$id) {
@@ -238,6 +241,30 @@ class ApiController {
 
     $this->respond(405, null, 'Metoda inexistenta');
 
+    }
+    private function handleCreateTest($action, $sub = null): void {
+        $path = $action;
+
+        if ($path === null) {
+            $this->respond(404, null, 'Actiune inexistenta');
+            return;
+        }
+
+        if ($sub !== null) {
+            $path .= '/' . $sub;
+        }
+
+        if ($this->method === 'GET' && $path === 'load') {
+            new CreateTestController('loadData', []);
+            return;
+        }
+
+        if ($this->method === 'POST' && $path === 'preview') {
+            new CreateTestController('preview', []);
+            return;
+        }
+
+        $this->respond(405, null, 'Actiune inexistenta');
     }
     
     private function handleTestAttempts($id, $sub){
