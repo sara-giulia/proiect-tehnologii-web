@@ -15,18 +15,21 @@ class TestController extends Controller{
         parent::__construct();
     $this->userModel = new UserModel();
     $this->requireNormalUser();
-    if($action == "startTest"){
-        $this->verifyTest($id);
-        $this->startTest($id);
-        
-    }
-    if($action == "renderTemplate"){
-        $this->verifyTest($id);
-        $this->renderTemplate($id);
-    }
-    if($action == "submitTest"){
-        $attemptId = $_REQUEST['id'] ?? $id;
-        $this->submitTest($attemptId);
+
+    switch ($action){
+        case "startTest":       $this->startTest($id);      break;
+        case "renderTemplate":  $this->renderTemplate($id); break;
+        case "submitTest":   
+            $attemptId = $_REQUEST['id'] ?? $id;   
+            $this->submitTest($attemptId);     
+            break;
+
+        default:
+            $this->view->sendJson([
+                'success' => false,
+                'message' => 'Actiune invalida.'
+            ]);
+            break;
     }
 
 }
@@ -55,6 +58,7 @@ class TestController extends Controller{
     }
 
     private function startTest($test_id){
+        $this->verifyTest($test_id);
         $data = $this->model->getTestData($test_id);
         $this->test_attempt = $this->startAttempt($test_id);
         $data['test_attempt'] = $this->test_attempt;
@@ -71,6 +75,7 @@ class TestController extends Controller{
     }
 
     private function renderTemplate($test_id){
+        $this->verifyTest($test_id);
         $this->test_attempt = $this->startAttempt($test_id);
 
         $data = [

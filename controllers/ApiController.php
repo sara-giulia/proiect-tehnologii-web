@@ -22,15 +22,16 @@ class ApiController {
         }
 
         switch ($resource) {
-            case 'auth':        $this->handleAuth($id);                 break;
-            case 'categorii':   $this->handleCategorii($id);            break;
-            case 'lectii':      $this->handleLectii($id);               break;
-            case 'teste':       $this->handleTeste($id, $sub);          break;
-            case 'clasament':   $this->handleClasament();               break;
-            case 'profil':      $this->handleProfil($id);               break;
-            case 'gradina':     $this->handleGradina();                 break;
-            case 'admin-panel': $this->handleAdminPanel($id, $sub);     break;
-            default:          $this->respond(404, null, 'Resursa nu există');
+            case 'auth':            $this->handleAuth($id);                 break;
+            case 'categorii':       $this->handleCategorii($id);            break;
+            case 'lectii':          $this->handleLectii($id);               break;
+            case 'test':            $this->handleTests($id, $sub);          break;
+            case 'test-attempt':    $this->handleTestAttempts($id, $sub);   break;
+            case 'clasament':       $this->handleClasament();               break;
+            case 'profil':          $this->handleProfil($id);               break;
+            case 'gradina':         $this->handleGradina();                 break;
+            case 'admin-panel':     $this->handleAdminPanel($id, $sub);     break;
+            default:                $this->respond(404, null, 'Resursa nu există');
         }
 
         exit();
@@ -224,44 +225,36 @@ class ApiController {
     //  GET  /api/teste/{id}
     //  POST /api/teste/{id}/raspunsuri   (autentificat)
 
-    private function handleTeste($id, $sub): void {
-        if (!$id || !ctype_digit((string)$id)) {
-            $this->respond(400, null, 'ID-ul testului lipsește sau este invalid');
+    private function handleTests($id, $sub){
+        if (!$id) {
+            $this->respond(404, null, 'ID inexistent');
             return;
         }
-        $id = (int)$id;
 
-        if ($sub === 'raspunsuri') {
-            $this->only('POST');
-            $user_id = $this->requireAuth();
-            $this->submitTest($id, $user_id);
-        } else {
-            $this->only('GET');
-            $test = $this->model->getTest($id);
-            if (!$test) {
-                $this->respond(404, null, 'Testul nu a fost găsit');
-                return;
-            }
-            $this->respond(200, $test);
+        if ($this->method === 'GET' && $sub === 'start') {
+            new TestController('startTest', $id);
+            return;
         }
+
+    $this->respond(405, null, 'Metoda inexistenta');
+
+    }
+    
+    private function handleTestAttempts($id, $sub){
+    if (!$id) {
+        $this->respond(404, null, 'ID inexistent');
+        return;
     }
 
-    private function submitTest(int $test_id, int $user_id): void {
-        $test = $this->model->getTest($test_id);
-        if (!$test) {
-            $this->respond(404, null, 'Testul nu a fost găsit');
-            return;
-        }
-
-        $raspunsuri = $this->body['raspunsuri'] ?? null;
-        if (!is_array($raspunsuri)) {
-            $this->respond(400, null, 'Câmpul raspunsuri este obligatoriu și trebuie să fie un array');
-            return;
-        }
-
-        $rezultat = $this->model->submitTest($test_id, $user_id, $raspunsuri);
-        $this->respond(200, $rezultat);
+    if ($this->method === 'POST' && $sub === 'submit') {
+        new TestController('submitTest', $id);
+        return;
     }
+
+    $this->respond(405, null, 'Metoda inexistenta');
+}
+
+
 
     // ── Clasament ────────────────────────────────────────────────────────────
     //  GET /api/clasament    ?limit=10
@@ -356,8 +349,18 @@ class ApiController {
         $this->respond(200, $this->model->getGradina($user_id));
     }
 
+    /*
+        Functia preia endpointurile apelate prin GET, PATCH sau DELETE si apeleaza functia corespunzatoare
+        din AdminPanelController pentru indeplinirea serviciului dorit
+    */
+
     private function handleAdminPanel($action, $sub=null){
         $path = $action;
+
+        if($action=== null){
+            $this->respond(405, null, 'Actiune inexistenta');
+            return;
+        }
 
 
         if ($sub !== null) {
@@ -367,24 +370,13 @@ class ApiController {
         if ($this->method === 'GET'){
             
             switch ($path) {
-                case 'me':
-                    new AdminPanelController('getAdminData');
-                    break;
-                case 'lessons':
-                    new AdminPanelController('getLessons');
-                    break;
-                case 'drafts':
-                    new AdminPanelController('getDrafts');
-                    break;
-                case 'users':
-                    new AdminPanelController('getNormalUsers');
-                    break;
-                case 'users/banned':
-                    new AdminPanelController('getBannedUsers');
-                    break;
-                case 'admins':
-                    new AdminPanelController('getInferiorAdmins');
-                    break;
+                case 'me':              new AdminPanelController('getAdminData');       break;
+                case 'lessons':         new AdminPanelController('getLessons');         break;
+                case 'drafts':          new AdminPanelController('getDrafts');          break;
+                case 'users':           new AdminPanelController('getNormalUsers');     break;
+                case 'users/banned':    new AdminPanelController('getBannedUsers');     break;
+                case 'admins':          new AdminPanelController('getInferiorAdmins');  break;
+
                 default:
                     $this->respond(404, null, 'Actiune GET admin inexistenta');
                 }
@@ -395,18 +387,10 @@ class ApiController {
             
             switch ($path) {
                 
-                case 'admins/rank':
-                    new AdminPanelController('updateRank');
-                    break;
-                case 'admins/remove':
-                    new AdminPanelController('removeAdmin');
-                    break;
-                case 'users/ban':
-                    new AdminPanelController('banUser');
-                    break;
-                case 'users/unban':
-                    new AdminPanelController('unbanUser');
-                    break;
+                case 'admins/rank':     new AdminPanelController('updateRank');     break;
+                case 'admins/remove':   new AdminPanelController('removeAdmin');    break;
+                case 'users/ban':       new AdminPanelController('banUser');        break;
+                case 'users/unban':     new AdminPanelController('unbanUser');      break;
 
                 default:
                     $this->respond(404, null, 'Actiune PATCH admin inexistenta');
@@ -415,15 +399,13 @@ class ApiController {
             elseif ($this->method === 'DELETE'){
                 $_POST = $this->body;
                 switch ($path) {
-                    case 'lessons':
-                        new AdminPanelController('deleteLesson');
-                        break;
+                    case 'lessons':     new AdminPanelController('deleteLesson');   break;
 
                     default:
                     $this->respond(404, null, 'Actiune DELETE admin inexistenta');
                 }
             }
-            $this->respond(405, null, 'Metoda nepermisa');
+            $this->respond(405, null, 'Metoda inexistenta');
     }
     
 }

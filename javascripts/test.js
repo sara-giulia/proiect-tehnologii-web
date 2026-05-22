@@ -1,8 +1,10 @@
 const base_path = window.location.pathname.split('/').slice(0, 2).join('/');  //Ia locatia curenta, o desparte la /, pastreaza doar primele doua cuvinte, si le uneste cu /
 //Primul element va fi gol deoarece il ia ca fiind /, care este eliminat.
-const apiPath = base_path + "/api/";
-
-const testPath = base_path + "/test.php";
+const apiPath = base_path + "/api";
+const testApiPath = "/test"
+const testAttemptApiPath = "/test-attempt"
+const submitTestApi = "/submit";
+const startTestApi = "/start"
 
 let firstQuestionId;
 let questionCount;
@@ -69,7 +71,7 @@ async function fetchData() {
         return;
     }
 
-    let testResponse = await fetch(apiPath + "sendData.php?action=startTest&id=" + encodeURIComponent(testId));
+    let testResponse = await fetch(apiPath + testApiPath + "/" + encodeURIComponent(testId) + startTestApi);
     if(!testResponse.ok){
         console.error(testResponse.status);
         console.error(testResponse.statusText);
@@ -251,7 +253,7 @@ function renderSubmitButton(){
 
 async function submitTest() {
     const response = await fetch(
-        `${base_path}/test/${encodeURIComponent(testId)}?action=submitTest&id=${encodeURIComponent(testData['test_attempt'])}`,
+        `${apiPath}${testAttemptApiPath}/${encodeURIComponent(testData['test_attempt'])}${submitTestApi}`,
         {
             method: "POST",
             headers: {
@@ -265,10 +267,10 @@ async function submitTest() {
 
     const result = await response.json();
 
-    if (result.success) {
+    if (result.redirect) {
         window.location.href = result.redirect;
     } else {
-        console.error(result.message);
+        window.location.href = base_path;
     }
 }
 
