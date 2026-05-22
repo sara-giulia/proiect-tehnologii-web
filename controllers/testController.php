@@ -87,22 +87,38 @@ class TestController extends Controller{
     private function submitTest($test_attempt){
         date_default_timezone_set('Europe/Bucharest');
         $curent_time = date('Y-m-d H:i:s');
-        if(!$this->model->verifyAttempt($test_attempt, $this->user)){
-            //echo 'NOT YOUR ATTEMPT!';
-            header("Location: /Proiect-Tehnologii-Web/");
-            exit();
+
+        $rawBody = file_get_contents("php://input");
+        $body = json_decode($rawBody, true);
+
+        $alegeri = $body['optiune_aleasa'] ?? null;
+
+        if (!$this->model->verifyAttempt($test_attempt, $this->user)) {
+            $this->view->sendJson([ 
+                'success' => false
+            ]);
         }
 
-        $attemptData = $this->model->getTestAttemptData($test_attempt);
+        $attemptData = $this->model->getTestAttemptData($test_attempt, $alegeri);
         $passingScore = $this->model->getPassingScore($test_attempt);
         //echo '<br> Scorul de trecere este : '. $passingScore . '<br>';
         $score = $this->model->computeScore($attemptData['groupedQuestions'], $attemptData['alegeri']);
         //echo 'submitted! ' . $test_attempt;
+        $success = true;
         if($this->isAdmin==0){
-            $this->model->computeResult($test_attempt, $passingScore, $score, $curent_time);
+           $success = $this->model->computeResult($test_attempt, $passingScore, $score, $curent_time);
         }
-        header("Location: /Proiect-Tehnologii-Web/test-result/" . $test_attempt);
-        exit();
+        if($success){
+            $this->view->sendJson([
+                'success' => true,
+                'redirect' => '/Proiect-Tehnologii-Web/test-result/' . $test_attempt
+            ]);
+        }
+        else{
+            $this->view->sendJson([ 
+                'success' => false
+            ]);;
+        }
     }
 
 }

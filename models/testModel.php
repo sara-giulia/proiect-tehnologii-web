@@ -67,8 +67,7 @@ class TestModel{
         return $verification!=null;
     }
 
-    public function getTestAttemptData($test_attempt){
-        $alegeri = $_POST['optiune_aleasa']  ?? null;
+    public function getTestAttemptData($test_attempt, $alegeri){
         $questionDataQuery = 'SELECT q.id as id_intrebare, q.punctaj as scor, q.alegeri_multiple as isMultiChoice, 
                                 o.id as id_optiune, o.este_corecta as valoare_adevar
                                 FROM intrebare q JOIN optiuni_intrebare o ON q.id = o.id_intrebare
@@ -112,7 +111,7 @@ class TestModel{
             $optiune_aleasa = isset($alegeri[$id_intrebare][$id_optiune]) ? 1 : 0;
            // echo 'Am ales: '. $optiune_aleasa. '<br>';
                 if($optiune['valoare_adevar']!=$optiune_aleasa){
-                    echo 'ALEGERE GRESITA! <br>';
+                    //echo 'ALEGERE GRESITA! <br>';
                     $corecta = false;
                     break;
                 }
@@ -246,11 +245,10 @@ class TestModel{
     public function computeResult($test_attempt, $passingScore, $score, $curent_time){
         if($this->isAlreadyFinalizat($test_attempt)){
             //echo 'DEJA AI DAT TESTUL!';
-            exit();
+            return false;
         }
         if($this->verifyIfTimePassed($test_attempt, $curent_time)){
-            //echo 'TIMPUL LIMITA A EXPIRAT!';
-            exit();
+            $score = 0;
         }
         DB::beginTransaction();
         $passed = $passingScore <= $score;
@@ -261,9 +259,9 @@ class TestModel{
                          completed_at = ?,
                          attempt_status = ?
                          WHERE id = ?';
-        }catch(Exception $e){
+        }catch(Exception $exception){
             DB::rollBack();
-            throw $e;
+            throw $exception;
         }
 
         $params = [$score, $passed, $curent_time, 'FINALIZAT', $test_attempt];
@@ -277,7 +275,7 @@ class TestModel{
         if($passed){
             $this->updateUserScore();
         }
-        //echo 'GATA!';
+        return true;
     }
 
 

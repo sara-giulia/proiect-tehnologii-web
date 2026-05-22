@@ -249,26 +249,28 @@ function renderSubmitButton(){
 
 }
 
-function submitTest(){
+async function submitTest() {
+    const response = await fetch(
+        `${base_path}/test/${encodeURIComponent(testId)}?action=submitTest&id=${encodeURIComponent(testData['test_attempt'])}`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                optiune_aleasa: raspunsuri
+            })
+        }
+    );
 
-    const form = document.createElement("form");
-    form.method = "POST";
-    form.action = `${base_path}/test/${encodeURIComponent(testId)}?action=submitTest&id=${encodeURIComponent(testData['test_attempt'])}`;
+    const result = await response.json();
 
-    for (let index_intrebare in raspunsuri) {
-        raspunsuri[index_intrebare].forEach(val => {
-            let input = document.createElement("input");
-            input.type = "hidden";
-            input.name = `optiune_aleasa[${index_intrebare}][]`;
-            input.value = val;
-            form.appendChild(input);
-        });
+    if (result.success) {
+        window.location.href = result.redirect;
+    } else {
+        console.error(result.message);
     }
-
-    document.body.appendChild(form);
-    form.submit();
 }
-
 
 
 
