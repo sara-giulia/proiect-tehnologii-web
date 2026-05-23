@@ -107,6 +107,109 @@ a {
 }
 
 
+/* ── Cum funcționează ──────────────────────────────────────────────────────── */
+
+.cum-functioneaza {
+    padding: 60px 40px;
+    text-align: center;
+    background: #f5f9f0;
+}
+
+.cum-functioneaza h2 {
+    font-size: 24px;
+    color: #1a3d1a;
+    margin: 0 0 40px;
+}
+
+.pasi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.pas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.pas-numar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #2d6a2d;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.pas h3 {
+    font-size: 16px;
+    color: #1a3d1a;
+    margin: 0;
+}
+
+.pas p {
+    font-size: 13px;
+    color: #555;
+    margin: 0;
+}
+
+/* ── Top grădinari ─────────────────────────────────────────────────────────── */
+
+.top-gradinari {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.top-gradinari h2 {
+    font-size: 24px;
+    color: #1a3d1a;
+    margin: 0 0 32px;
+}
+
+.top-rand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #f5f9f0;
+    margin: 0 auto 10px;
+    max-width: 500px;
+}
+
+.medalie-aur    { background: #faeeda; color: #633806; }
+.medalie-argint { background: #e8e8e8; color: #444;    }
+.medalie-bronz  { background: #f5e6d8; color: #7a4a2a; }
+
+.top-rand .medalie {
+    padding: 3px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.top-username {
+    flex: 1;
+    text-align: left;
+    font-weight: 500;
+    color: #1a3d1a;
+}
+
+.top-puncte {
+    color: #639922;
+    font-weight: bold;
+    font-size: 14px;
+}
+
 @media (max-width: 768px) {
     nav {
         width: 90%;
@@ -220,5 +323,18 @@ a {
     /* ultimele 2 centrate cu wrapper */
     .categorii {
         justify-content: center;
+    }
+
+    .cum-functioneaza {
+        padding: 40px 20px;
+    }
+
+    .pasi-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .top-gradinari {
+        padding: 40px 20px;
     }
 }
