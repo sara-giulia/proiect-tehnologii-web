@@ -3,46 +3,60 @@
 class DraftsView {
 
     public function render($drafts, $username) {
-        $carduriHtml = $this->buildCarduri($drafts);
+        $drafts_data = array_map(fn($l) => [
+            'id'          => $l['id'],
+            'titlu'       => htmlspecialchars($l['titlu']),
+            'descriere'   => htmlspecialchars($l['descriere']),
+            'dificultate' => htmlspecialchars($l['dificultate']),
+            'categorie'   => htmlspecialchars($l['categorie'])
+        ], $drafts);
 
         $data = [
-            'carduri' => $carduriHtml,
-            'nav_user' => '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($username) . '</a>'
+            'drafts'   => $drafts_data,
+            'username' => htmlspecialchars($username)
         ];
 
-        $templateFile = DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'drafts.tpl';
-        echo $this->renderTemplate($templateFile, $data);
+        echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'drafts.tpl', $data);
     }
 
-    // construieste cardurile pentru fiecare draft
-    private function buildCarduri($drafts) {
-        if(empty($drafts)) {
-            return '<p>Nu ai niciun draft salvat.</p>';
-        }
-
-        $html = '';
-        foreach($drafts as $lectie) {
-            $html .= '
-            <a href="/Proiect-Tehnologii-Web/create-lesson?id=' . $lectie['id'] . '" class="card-lectie">
-                <div class="card-lectie-info">
-                    <h2>' . htmlspecialchars($lectie['titlu']) . '</h2>
-                    <p>' . htmlspecialchars($lectie['descriere']) . '</p>
-                    <span class="badge-dificultate">' . htmlspecialchars($lectie['dificultate']) . '</span>
-                    <span class="badge-categorie">' . htmlspecialchars($lectie['categorie']) . '</span>
-                </div>
-                <span class="card-lectie-arrow">›</span>
-            </a>';
-        }
-        return $html;
-    }
-
-    // inlocuieste variabilele din template cu valorile reale
     private function renderTemplate($file, $data = []) {
         $content = file_get_contents($file);
-        foreach($data as $key => $value) {
-            $content = str_replace('{{' . $key . '}}', $value, $content);
+        return $this->processTemplate($content, $data);
+    }
+
+    private function processTemplate($content, $data) {
+        $content = preg_replace_callback(
+            '/\{\{#foreach (\w+)\}\}(.*?)\{\{\/foreach\}\}/s',
+            function($matches) use ($data) {
+                $items = $data[$matches[1]] ?? [];
+                if(empty($items)) return '';
+                $result = '';
+                foreach($items as $item) {
+                    $result .= $this->processTemplate($matches[2], $item);
+                }
+                return $result;
+            },
+            $content
+        );
+
+        $max = 20;
+        while($max-- > 0 && preg_match('/\{\{#if \w+\}\}/', $content)) {
+            $content = preg_replace_callback(
+                '/\{\{#if (\w+)\}\}((?:(?!\{\{#if ).)*?)(?:\{\{else\}\}((?:(?!\{\{#if ).)*?))?\{\{\/if\}\}/s',
+                function($matches) use ($data) {
+                    $value = $data[$matches[1]] ?? '';
+                    return $value ? $matches[2] : ($matches[3] ?? '');
+                },
+                $content
+            );
         }
+
+        foreach($data as $key => $value) {
+            if(!is_array($value)) {
+                $content = str_replace('{{' . $key . '}}', (string)($value ?? ''), $content);
+            }
+        }
+
         return $content;
     }
 }
-

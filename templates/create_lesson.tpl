@@ -34,13 +34,13 @@
                 <!-- selecteaza categoria lectiei -->
                 <label>Categorie</label>
                 <select name="tag" id="tag">
-                    {{categorii}}
+                    {{#foreach categorii}}<option value="{{id}}" {{selected}}>{{nume}}</option>{{/foreach}}
                 </select>
 
                 <!-- selecteaza dificultatea lectiei -->
                 <label>Dificultate</label>
                 <select name="difficulty" id="difficulty">
-                    {{dificultate}}
+                    {{#foreach dificultate}}<option value="{{valoare}}" {{selected}}>{{valoare}}</option>{{/foreach}}
                 </select>
 
                 <!-- campuri dinamice generate de javascript -->

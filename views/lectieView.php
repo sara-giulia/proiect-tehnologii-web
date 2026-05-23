@@ -3,92 +3,89 @@
 class LectieView {
 
     public function render($lectie, $campuri, $test, $username, $user_id) {
-        $continutHtml = $this->buildContinut($campuri);
-
-        $momentPropice = '';
-        if($lectie['moment_propice']) {
-            $momentPropice = '
-            <div class="moment-propice">
-                <p class="moment-titlu">Momentul propice</p>
-                <p>' . htmlspecialchars($lectie['moment_propice']) . '</p>
-            </div>';
+        $campuri_data = [];
+        foreach($campuri as $camp) {
+            $item = [];
+            switch((int)$camp['tip']) {
+                case 1:
+                    $item['is_paragraf'] = '1';
+                    $item['text']        = nl2br(htmlspecialchars($camp['continut']));
+                    break;
+                case 2:
+                    $item['is_imagine'] = $camp['imagine'] ? '1' : '';
+                    $item['src']        = htmlspecialchars($camp['imagine'] ?? '');
+                    break;
+                case 3:
+                    $item['is_sfat'] = '1';
+                    $item['sfat']    = nl2br(htmlspecialchars($camp['sfat_practic']));
+                    break;
+                case 4:
+                    $col = json_decode($camp['continut'], true);
+                    $item['is_2col']          = '1';
+                    $item['stanga_paragraf']  = $col['tip_stanga']  === 'text' ? nl2br(htmlspecialchars($col['text_stanga']  ?? '')) : '';
+                    $item['stanga_imagine']   = $col['tip_stanga']  !== 'text' ? htmlspecialchars($col['img_stanga']   ?? '') : '';
+                    $item['dreapta_paragraf'] = $col['tip_dreapta'] === 'text' ? nl2br(htmlspecialchars($col['text_dreapta'] ?? '')) : '';
+                    $item['dreapta_imagine']  = $col['tip_dreapta'] !== 'text' ? htmlspecialchars($col['img_dreapta']  ?? '') : '';
+                    break;
+            }
+            $campuri_data[] = $item;
         }
-
-        $butonTest = '';
-        if($user_id && $test) {
-            $butonTest = '<a href="/Proiect-Tehnologii-Web/test/' . $test['id'] . '" class="buton-test">Mergi la test</a>';
-        }
-
-        $navUser = $user_id
-            ? '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($username) . '</a>'
-            : '<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>';
 
         $data = [
-            'titlu' => htmlspecialchars($lectie['titlu']),
-            'categorie' => htmlspecialchars($lectie['categorie']),
-            'id_categorie' => $lectie['id_categorie'],
+            'titlu'          => htmlspecialchars($lectie['titlu']),
+            'categorie'      => htmlspecialchars($lectie['categorie']),
+            'id_categorie'   => $lectie['id_categorie'],
             'slug_categorie' => $lectie['slug_categorie'],
-            'dificultate' => htmlspecialchars($lectie['dificultate']),
-            'descriere' => htmlspecialchars($lectie['descriere']),
-            'continut' => $continutHtml,
-            'moment_propice' => $momentPropice,
-            'buton_test' => $butonTest,
-            'nav_user' => $navUser
+            'dificultate'    => htmlspecialchars($lectie['dificultate']),
+            'descriere'      => htmlspecialchars($lectie['descriere']),
+            'campuri'        => $campuri_data,
+            'moment_propice' => htmlspecialchars($lectie['moment_propice'] ?? ''),
+            'test_id'        => ($user_id && $test) ? $test['id'] : '',
+            'user_id'        => $user_id,
+            'username'       => htmlspecialchars($username ?? '')
         ];
 
-        $templateFile = DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'lectie.tpl';
-        echo $this->renderTemplate($templateFile, $data);
+        echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'lectie.tpl', $data);
     }
 
-    // construieste HTML ul pentru campurile lectiei
-    private function buildContinut($campuri) {
-        $html = '';
-        foreach($campuri as $camp) {
-            if($camp['tip'] == 1) {
-                // paragraf de text
-                $html .= '<p>' . nl2br(htmlspecialchars($camp['continut'])) . '</p>';
-
-            } elseif($camp['tip'] == 2) {
-                // imagine
-                if($camp['imagine']) {
-                    $html .= '<img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($camp['imagine']) . '" class="imagine-mijloc" alt="Imagine lectie">';
-                }
-
-            } elseif($camp['tip'] == 3) {
-                // sfat practic
-                $html .= '
-                <div class="sfat-practic">
-                    <p class="sfat-titlu">Sfat practic</p>
-                    <p>' . nl2br(htmlspecialchars($camp['sfat_practic'])) . '</p>
-                </div>';
-
-            } elseif($camp['tip'] == 4) {
-                // sectiune 2 coloane - datele sunt stocate ca JSON
-                $col = json_decode($camp['continut'], true);
-                $stanga = $col['tip_stanga'] === 'text'
-                    ? '<p>' . nl2br(htmlspecialchars($col['text_stanga'])) . '</p>'
-                    : ($col['img_stanga'] ? '<img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($col['img_stanga']) . '" class="imagine-lateral" alt="Imagine">' : '');
-                $dreapta = $col['tip_dreapta'] === 'text'
-                    ? '<p>' . nl2br(htmlspecialchars($col['text_dreapta'])) . '</p>'
-                    : ($col['img_dreapta'] ? '<img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($col['img_dreapta']) . '" class="imagine-lateral" alt="Imagine">' : '');
-
-                $html .= '
-                <div class="sectiune-2col-preview">
-                    <div class="coloana-preview">' . $stanga . '</div>
-                    <div class="coloana-preview">' . $dreapta . '</div>
-                </div>';
-            }
-        }
-        return $html;
-    }
-
-    // inlocuieste variabilele din template cu valorile reale
     private function renderTemplate($file, $data = []) {
         $content = file_get_contents($file);
-        foreach($data as $key => $value) {
-            $content = str_replace('{{' . $key . '}}', $value, $content);
+        return $this->processTemplate($content, $data);
+    }
+
+    private function processTemplate($content, $data) {
+        $content = preg_replace_callback(
+            '/\{\{#foreach (\w+)\}\}(.*?)\{\{\/foreach\}\}/s',
+            function($matches) use ($data) {
+                $items = $data[$matches[1]] ?? [];
+                if(empty($items)) return '';
+                $result = '';
+                foreach($items as $item) {
+                    $result .= $this->processTemplate($matches[2], $item);
+                }
+                return $result;
+            },
+            $content
+        );
+
+        $max = 20;
+        while($max-- > 0 && preg_match('/\{\{#if \w+\}\}/', $content)) {
+            $content = preg_replace_callback(
+                '/\{\{#if (\w+)\}\}((?:(?!\{\{#if ).)*?)(?:\{\{else\}\}((?:(?!\{\{#if ).)*?))?\{\{\/if\}\}/s',
+                function($matches) use ($data) {
+                    $value = $data[$matches[1]] ?? '';
+                    return $value ? $matches[2] : ($matches[3] ?? '');
+                },
+                $content
+            );
         }
+
+        foreach($data as $key => $value) {
+            if(!is_array($value)) {
+                $content = str_replace('{{' . $key . '}}', (string)($value ?? ''), $content);
+            }
+        }
+
         return $content;
     }
 }
-

@@ -81,13 +81,21 @@ class CreateLessonController extends Controller {
         $form_data = $_SESSION['form_data'] ?? null;
         unset($_SESSION['form_data']);
 
+        $id_selectat      = $form_data['tag']       ?? ($this->lectie_editata['id_categorie'] ?? 0);
+        $dif_selectata    = $form_data['difficulty'] ?? ($this->lectie_editata['dificultate']  ?? 'Începător');
+
         $data = [
             'titlu_pagina' => $this->lectie_editata ? 'Editează lecția' : 'Creează o lecție nouă',
             'username' => htmlspecialchars($this->userModel->getUsername($this->user_id)),
-            'categorii' => $this->view->buildCategoriiOptions($categorii, 
-                $form_data['tag'] ?? ($this->lectie_editata['id_categorie'] ?? 0)),
-            'dificultate' => $this->view->buildDificultateOptions(
-                $form_data['difficulty'] ?? ($this->lectie_editata['dificultate'] ?? 'Începător')),
+            'categorii' => array_map(fn($c) => [
+                'id'       => $c['id'],
+                'nume'     => htmlspecialchars($c['nume']),
+                'selected' => $c['id'] == $id_selectat ? 'selected' : ''
+            ], $categorii),
+            'dificultate' => array_map(fn($opt) => [
+                'valoare'  => $opt,
+                'selected' => $opt === $dif_selectata ? 'selected' : ''
+            ], ['Începător', 'Intermediar', 'Avansat']),
             'titlu_val' => htmlspecialchars($form_data['title'] ?? ($this->lectie_editata['titlu'] ?? '')),
             'descriere_val' => htmlspecialchars($form_data['descriere'] ?? ($this->lectie_editata['descriere'] ?? '')),
             'moment_propice_val' => htmlspecialchars($form_data['moment_propice'] ?? ($this->lectie_editata['moment_propice'] ?? '')),

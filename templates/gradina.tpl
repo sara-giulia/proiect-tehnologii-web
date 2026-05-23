@@ -13,7 +13,7 @@
         <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
         <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
         <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-        {{nav_user}}
+        {{#if user_id}}<a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>{{else}}<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>{{/if}}
     </nav>
 
     <main>
@@ -28,13 +28,26 @@
             </div>
         </div>
 
-        <!-- bara de progres -->
         <div class="progress-bar-container">
             <div class="progress-bar" style="width: {{procent}}%"></div>
         </div>
 
-        {{sectiuni}}
+        {{#foreach sectiuni}}
+        <div class="categorie-sectiune">
+            <h2>{{categorie}}</h2>
+            <div class="gradina-grid">
+                {{#foreach plante}}
+                <a href="/Proiect-Tehnologii-Web/lectie/{{slug}}" class="planta {{clasa}}">
+                    <div class="planta-imagine">
+                        <img src="/Proiect-Tehnologii-Web/{{premiu}}" alt="{{titlu}}" {{#if grayscale}}style="{{grayscale}}"{{/if}}>
+                        {{#if lacat}}<div class="lacat">🔒</div>{{/if}}
+                    </div>
+                    <p class="planta-nume">{{titlu}}</p>
+                </a>
+                {{/foreach}}
+            </div>
+        </div>
+        {{/foreach}}
     </main>
 </body>
 </html>
-

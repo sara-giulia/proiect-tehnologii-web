@@ -2,69 +2,66 @@
 
 class ListaLectiiView {
 
-    // randeaza template ul cu datele categoriei si lectiilor
     public function render($categorie, $lectii, $username, $user_id) {
-        $carduriHtml = $this->buildCards($lectii);
-
-        $bannerHtml = '';
-        if($categorie['imagine_banner']) {
-            $bannerHtml = '
-            <div class="banner-categorie">
-                <img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($categorie['imagine_banner']) . '" alt="' . htmlspecialchars($categorie['categorie']) . '">
-                <div class="banner-text">
-                    <h1>' . htmlspecialchars($categorie['categorie']) . '</h1>
-                    <p>' . htmlspecialchars($categorie['descriere']) . '</p>
-                </div>
-            </div>';
-        }
-
-        $navUser = $user_id 
-            ? '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($username) . '</a>'
-            : '<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>';
+        $lectii_data = array_map(fn($l) => [
+            'slug'        => $l['slug'],
+            'poza_card'   => htmlspecialchars($l['poza_card'] ?? ''),
+            'titlu'       => htmlspecialchars($l['titlu']),
+            'descriere'   => htmlspecialchars($l['descriere']),
+            'dificultate' => htmlspecialchars($l['dificultate'])
+        ], $lectii);
 
         $data = [
-            'titlu' => htmlspecialchars($categorie['categorie']),
-            'banner' => $bannerHtml,
-            'carduri' => $carduriHtml,
-            'nav_user' => $navUser
+            'titlu'            => htmlspecialchars($categorie['categorie']),
+            'lectii'           => $lectii_data,
+            'banner_imagine'   => htmlspecialchars($categorie['imagine_banner'] ?? ''),
+            'banner_titlu'     => htmlspecialchars($categorie['categorie']),
+            'banner_descriere' => htmlspecialchars($categorie['descriere'] ?? ''),
+            'user_id'          => $user_id,
+            'username'         => htmlspecialchars($username ?? '')
         ];
 
-        $templateFile = DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'lista_lectii.tpl';
-        echo $this->renderTemplate($templateFile, $data);
+        echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'lista_lectii.tpl', $data);
     }
 
-    // construieste cardurile HTML pentru fiecare lectie
-    private function buildCards($lectii) {
-        if(empty($lectii)) {
-            return '<p>Nu există lecții în această categorie încă.</p>';
-        }
-
-        $html = '';
-        foreach($lectii as $lectie) {
-            $poza = $lectie['poza_card'] 
-                ? '<img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($lectie['poza_card']) . '" alt="' . htmlspecialchars($lectie['titlu']) . '">'
-                : '<div class="imagine-placeholder-card"></div>';
-
-            $html .= '
-            <a href="/Proiect-Tehnologii-Web/lectie/' . $lectie['slug'] . '" class="card-lectie">
-                <div class="card-lectie-imagine">' . $poza . '</div>
-                <div class="card-lectie-info">
-                    <h2>' . htmlspecialchars($lectie['titlu']) . '</h2>
-                    <p>' . htmlspecialchars($lectie['descriere']) . '</p>
-                    <span class="badge-dificultate">' . htmlspecialchars($lectie['dificultate']) . '</span>
-                </div>
-                <span class="card-lectie-arrow">›</span>
-            </a>';
-        }
-        return $html;
-    }
-
-    // inlocuieste variabilele din template cu valorile reale
     private function renderTemplate($file, $data = []) {
         $content = file_get_contents($file);
-        foreach($data as $key => $value) {
-            $content = str_replace('{{' . $key . '}}', $value, $content);
+        return $this->processTemplate($content, $data);
+    }
+
+    private function processTemplate($content, $data) {
+        $content = preg_replace_callback(
+            '/\{\{#foreach (\w+)\}\}(.*?)\{\{\/foreach\}\}/s',
+            function($matches) use ($data) {
+                $items = $data[$matches[1]] ?? [];
+                if(empty($items)) return '';
+                $result = '';
+                foreach($items as $item) {
+                    $result .= $this->processTemplate($matches[2], $item);
+                }
+                return $result;
+            },
+            $content
+        );
+
+        $max = 20;
+        while($max-- > 0 && preg_match('/\{\{#if \w+\}\}/', $content)) {
+            $content = preg_replace_callback(
+                '/\{\{#if (\w+)\}\}((?:(?!\{\{#if ).)*?)(?:\{\{else\}\}((?:(?!\{\{#if ).)*?))?\{\{\/if\}\}/s',
+                function($matches) use ($data) {
+                    $value = $data[$matches[1]] ?? '';
+                    return $value ? $matches[2] : ($matches[3] ?? '');
+                },
+                $content
+            );
         }
+
+        foreach($data as $key => $value) {
+            if(!is_array($value)) {
+                $content = str_replace('{{' . $key . '}}', (string)($value ?? ''), $content);
+            }
+        }
+
         return $content;
     }
 }

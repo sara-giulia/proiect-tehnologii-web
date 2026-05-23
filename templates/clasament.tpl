@@ -13,7 +13,7 @@
         <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
         <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
         <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-        {{nav_user}}
+        {{#if user_id}}<a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>{{else}}<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>{{/if}}
     </nav>
 
     <main>
@@ -30,10 +30,16 @@
                 </tr>
             </thead>
             <tbody>
-                {{randuri}}
+                {{#foreach randuri}}
+                <tr class="{{clasa}}">
+                    <td class="pozitie">{{#if medal_class}}<span class="medalie {{medal_class}}">{{pozitie}}</span>{{else}}{{pozitie}}{{/if}}</td>
+                    <td class="utilizator">{{#if poza_src}}<img src="/Proiect-Tehnologii-Web/{{poza_src}}" alt="poza" class="poza-mica">{{else}}<div class="poza-mica-placeholder">{{poza_initiala}}</div>{{/if}}{{username}}</td>
+                    <td>{{lectii_completate}}</td>
+                    <td class="puncte">{{puncte}}</td>
+                </tr>
+                {{/foreach}}
             </tbody>
         </table>
-
 
         <div class="export-butoane">
             <a href="/Proiect-Tehnologii-Web/clasament?action=exportCSV" class="btn-export">Export CSV</a>
@@ -43,4 +49,3 @@
     </main>
 </body>
 </html>
-

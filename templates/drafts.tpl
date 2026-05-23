@@ -13,15 +13,24 @@
         <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
         <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
         <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-        {{nav_user}}
+        <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
     </nav>
 
     <main>
         <h1>Drafturi</h1>
         <div class="lista-lectii">
-            {{carduri}}
+            {{#foreach drafts}}
+            <a href="/Proiect-Tehnologii-Web/create-lesson?id={{id}}" class="card-lectie">
+                <div class="card-lectie-info">
+                    <h2>{{titlu}}</h2>
+                    <p>{{descriere}}</p>
+                    <span class="badge-dificultate">{{dificultate}}</span>
+                    <span class="badge-categorie">{{categorie}}</span>
+                </div>
+                <span class="card-lectie-arrow">›</span>
+            </a>
+            {{/foreach}}
         </div>
     </main>
 </body>
 </html>
-

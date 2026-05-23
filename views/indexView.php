@@ -3,36 +3,59 @@
 class IndexView {
 
     public function render($categorii, $username, $user_id) {
-        // construieste cardurile de categorii
-        $carduriHtml = '';
-        foreach($categorii as $categorie) {
-            $carduriHtml .= '
-            <a href="/Proiect-Tehnologii-Web/categorie/' . $categorie['slug'] . '" class="card">
-                <img src="/Proiect-Tehnologii-Web/' . htmlspecialchars($categorie['imagine']) . '" alt="' . htmlspecialchars($categorie['nume']) . '">
-                <span>' . htmlspecialchars($categorie['nume']) . '</span>
-            </a>';
-        }
-
-        $navUser = $user_id
-            ? '<a href="/Proiect-Tehnologii-Web/profil">Contul meu: ' . htmlspecialchars($username) . '</a>'
-            : '<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>';
+        $categorii_data = array_map(fn($c) => [
+            'slug'   => $c['slug'],
+            'imagine' => htmlspecialchars($c['imagine']),
+            'nume'    => htmlspecialchars($c['nume'])
+        ], $categorii);
 
         $data = [
-            'carduri' => $carduriHtml,
-            'nav_user' => $navUser
+            'categorii' => $categorii_data,
+            'user_id'   => $user_id,
+            'username'  => htmlspecialchars($username ?? '')
         ];
 
-        $templateFile = DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'index.tpl';
-        echo $this->renderTemplate($templateFile, $data);
+        echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'index.tpl', $data);
     }
 
-    // inlocuieste variabilele din template cu valorile reale
     private function renderTemplate($file, $data = []) {
         $content = file_get_contents($file);
-        foreach($data as $key => $value) {
-            $content = str_replace('{{' . $key . '}}', $value, $content);
+        return $this->processTemplate($content, $data);
+    }
+
+    private function processTemplate($content, $data) {
+        $content = preg_replace_callback(
+            '/\{\{#foreach (\w+)\}\}(.*?)\{\{\/foreach\}\}/s',
+            function($matches) use ($data) {
+                $items = $data[$matches[1]] ?? [];
+                if(empty($items)) return '';
+                $result = '';
+                foreach($items as $item) {
+                    $result .= $this->processTemplate($matches[2], $item);
+                }
+                return $result;
+            },
+            $content
+        );
+
+        $max = 20;
+        while($max-- > 0 && preg_match('/\{\{#if \w+\}\}/', $content)) {
+            $content = preg_replace_callback(
+                '/\{\{#if (\w+)\}\}((?:(?!\{\{#if ).)*?)(?:\{\{else\}\}((?:(?!\{\{#if ).)*?))?\{\{\/if\}\}/s',
+                function($matches) use ($data) {
+                    $value = $data[$matches[1]] ?? '';
+                    return $value ? $matches[2] : ($matches[3] ?? '');
+                },
+                $content
+            );
         }
+
+        foreach($data as $key => $value) {
+            if(!is_array($value)) {
+                $content = str_replace('{{' . $key . '}}', (string)($value ?? ''), $content);
+            }
+        }
+
         return $content;
     }
 }
-

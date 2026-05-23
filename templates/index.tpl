@@ -22,13 +22,17 @@
             <a href="#categorii">Lecții</a>
             <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
             <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-            {{nav_user}}
+            {{#if user_id}}<a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>{{else}}<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>{{/if}}
         </nav>
 
         <div class="categorii" id="categorii">
-            {{carduri}}
+            {{#foreach categorii}}
+            <a href="/Proiect-Tehnologii-Web/categorie/{{slug}}" class="card">
+                <img src="/Proiect-Tehnologii-Web/{{imagine}}" alt="{{nume}}">
+                <span>{{nume}}</span>
+            </a>
+            {{/foreach}}
         </div>
     </main>
 </body>
 </html>
-

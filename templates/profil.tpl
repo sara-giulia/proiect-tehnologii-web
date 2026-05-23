@@ -13,34 +13,36 @@
         <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
         <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
         <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-        {{nav_user}}
+        <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
     </nav>
 
     <main>
-        {{mesaje}}
+        {{#if eroare}}<div class="eroare">{{eroare}}</div>{{/if}}
+        {{#if succes}}<div class="succes">{{succes}}</div>{{/if}}
 
         <div class="profil-layout">
 
-            <!-- coloana stanga: poza, nume, butoane -->
             <div class="profil-stanga">
-                {{poza}}
+                {{#if poza_src}}<img src="/Proiect-Tehnologii-Web/{{poza_src}}" alt="Poza profil" class="poza-profil">{{else}}<div class="poza-placeholder">{{poza_initiala}}</div>{{/if}}
                 <p class="profil-nume">{{username}}</p>
                 <span class="badge">{{badge}}</span>
 
                 <div class="profil-butoane">
                     <button onclick="arataFormular()" class="btn-actiune">Modifică profilul</button>
-                    {{buton_gradina}}
+                    <a href="/Proiect-Tehnologii-Web/gradina" class="btn-actiune">Grădina mea</a>
                     <a href="/Proiect-Tehnologii-Web/rss" class="btn-actiune">Abonare RSS</a>
-                    {{butoane_admin}}
+                    {{#if is_admin}}
+                    <a href="/Proiect-Tehnologii-Web/admin-panel" class="btn-actiune">Panou de administrare</a>
+                    <a href="/Proiect-Tehnologii-Web/drafts" class="btn-actiune">Drafturi</a>
+                    {{#if is_super_admin}}<a href="/Proiect-Tehnologii-Web/admin" class="btn-actiune">Gestionare admini</a>{{/if}}
+                    {{/if}}
                     <a href="/Proiect-Tehnologii-Web/logout" class="btn-actiune btn-logout">Ieșire din cont</a>
                 </div>
             </div>
 
-            <!-- coloana dreapta: info, statistici, formular -->
             <div class="profil-dreapta">
 
                 <div id="profil-date">
-                    <!-- informatii cont -->
                     <div class="profil-sectiune">
                         <div class="info-rand">
                             <span class="info-label">Username</span>
@@ -56,12 +58,47 @@
                         </div>
                     </div>
 
-                    {{statistici}}
-                    {{activitate}}
-                    {{progres}}
+                    {{#if show_statistici}}
+                    <div class="statistici-grid">
+                        {{#foreach statistici_items}}
+                        <div class="stat-card">
+                            <div class="stat-numar">{{numar}}</div>
+                            <div class="stat-label">{{label}}</div>
+                        </div>
+                        {{/foreach}}
+                    </div>
+                    {{/if}}
+
+                    {{#if show_activitate}}
+                    <div class="profil-sectiune">
+                        <h3 class="sectiune-titlu">Activitate recentă</h3>
+                        {{#foreach activitate_items}}
+                        <div class="activitate-rand">
+                            <a href="/Proiect-Tehnologii-Web/lectie/{{slug}}" class="activitate-lectie">{{titlu}}</a>
+                            <span class="activitate-data">{{data}}</span>
+                        </div>
+                        {{/foreach}}
+                    </div>
+                    {{/if}}
+
+                    {{#if show_progres}}
+                    <div class="profil-sectiune">
+                        <h3 class="sectiune-titlu">Progres pe categorii</h3>
+                        {{#foreach progres_items}}
+                        <div class="categorie-progres">
+                            <div class="categorie-info">
+                                <span class="categorie-nume">{{nume}}</span>
+                                <span class="categorie-cifre">{{lectii_completate}}/{{total_lectii}}</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: {{procent}}%"></div>
+                            </div>
+                        </div>
+                        {{/foreach}}
+                    </div>
+                    {{/if}}
                 </div>
 
-                <!-- formular modificare profil ascuns initial -->
                 <div id="profil-form" class="ascuns">
                     <h2>Modifică profilul</h2>
                     <p class="form-subtitlu">Lasă gol ce nu vrei să schimbi</p>
@@ -95,4 +132,3 @@
     <script src="/Proiect-Tehnologii-Web/javascripts/profil.js"></script>
 </body>
 </html>
-

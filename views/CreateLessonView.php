@@ -2,41 +2,50 @@
 
 class CreateLessonView {
 
-    // randeaza template ul cu datele formularului
     public function renderTemplate($file, $data = []) {
         $content = file_get_contents($file);
-        foreach($data as $key => $value) {
-            $content = str_replace('{{' . $key . '}}', $value, $content);
-        }
-        return $content;
+        return $this->processTemplate($content, $data);
     }
 
-    // trimite date ca JSON pentru preview Ajax
     public function sendJson($data) {
         header('Content-Type: application/json');
         echo json_encode($data);
         exit();
     }
 
-    // construieste optiunile pentru select ul de categorii
-    public function buildCategoriiOptions($categorii, $id_selectat = 0) {
-        $options = '';
-        foreach($categorii as $cat) {
-            $selected = $cat['id'] == $id_selectat ? 'selected' : '';
-            $options .= '<option value="' . $cat['id'] . '" ' . $selected . '>' . htmlspecialchars($cat['nume']) . '</option>';
-        }
-        return $options;
-    }
+    private function processTemplate($content, $data) {
+        $content = preg_replace_callback(
+            '/\{\{#foreach (\w+)\}\}(.*?)\{\{\/foreach\}\}/s',
+            function($matches) use ($data) {
+                $items = $data[$matches[1]] ?? [];
+                if(empty($items)) return '';
+                $result = '';
+                foreach($items as $item) {
+                    $result .= $this->processTemplate($matches[2], $item);
+                }
+                return $result;
+            },
+            $content
+        );
 
-    // construieste optiunile pentru select ul de dificultate
-    public function buildDificultateOptions($selectata = 'Începător') {
-        $optiuni = ['Începător', 'Intermediar', 'Avansat'];
-        $html = '';
-        foreach($optiuni as $opt) {
-            $selected = $opt === $selectata ? 'selected' : '';
-            $html .= '<option value="' . $opt . '" ' . $selected . '>' . $opt . '</option>';
+        $max = 20;
+        while($max-- > 0 && preg_match('/\{\{#if \w+\}\}/', $content)) {
+            $content = preg_replace_callback(
+                '/\{\{#if (\w+)\}\}((?:(?!\{\{#if ).)*?)(?:\{\{else\}\}((?:(?!\{\{#if ).)*?))?\{\{\/if\}\}/s',
+                function($matches) use ($data) {
+                    $value = $data[$matches[1]] ?? '';
+                    return $value ? $matches[2] : ($matches[3] ?? '');
+                },
+                $content
+            );
         }
-        return $html;
+
+        foreach($data as $key => $value) {
+            if(!is_array($value)) {
+                $content = str_replace('{{' . $key . '}}', (string)($value ?? ''), $content);
+            }
+        }
+
+        return $content;
     }
 }
-
