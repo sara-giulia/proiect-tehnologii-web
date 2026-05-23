@@ -88,15 +88,17 @@ class CreateTestController extends Controller{
             $_SESSION['success_message'] = "Test creat cu succes";
             $_SESSION['display_success'] = "inline";
             unset($_SESSION["form_data"]);
-            header("Location: /Proiect-Tehnologii-Web/create-test");
-            exit();
+            $this->view->sendApiJson([
+                "success" => true
+            ]);
         }
         else{
             $_SESSION['error_message'] = $submitTest['message'];
             $_SESSION['display_eroare'] = "inline";
             $_SESSION['form_data'] = $this->model->getFormData();
-            header("Location: /Proiect-Tehnologii-Web/create-test");
-            exit();
+            $this->view->sendApiJson([
+                "success" => false
+            ]);
         }
     }
 

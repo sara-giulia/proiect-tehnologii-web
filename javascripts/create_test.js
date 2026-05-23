@@ -3,6 +3,7 @@ const apiPath = base_path + "/api";
 
 const testApiPath = "/create-test";
 const loadDataApi = "/load";
+const saveDataApi = "/save";
 const previewApi = "/preview";
     
     
@@ -28,11 +29,23 @@ const previewApi = "/preview";
         });
     });
 
-    document.querySelectorAll('#formTest input[type="checkbox"]').forEach(input => {
-    if (input.checked) {
-        data.append(input.name, input.value);
-        }
+
+
+    const form = document.getElementById('formTest');
+
+    form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+
+    const response = await fetch(`${apiPath}${testApiPath}${saveDataApi}`, {
+        method: 'POST',
+        body: formData
     });
+
+    window.location.href = base_path + testApiPath
+    
+});
 
     window.onload = fetchFormData;
 

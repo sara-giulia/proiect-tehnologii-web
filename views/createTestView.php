@@ -51,6 +51,13 @@
         exit();
     }
 
+    public function sendApiJson($message){
+        header('Content-Type: application/json');  //ii spune browserului sa interpreteze continutul ca un json
+                                                //transforma efectiv date in format json
+        echo json_encode($message); // trimite datele in formal json.
+        exit();
+    }
+
     public function renderTemplate($file, $data = []) {
 
         $content = file_get_contents($file);

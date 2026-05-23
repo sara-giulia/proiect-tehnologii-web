@@ -259,9 +259,13 @@ class ApiController {
             return;
         }
 
-        if ($this->method === 'POST' && $path === 'preview') {
-            new CreateTestController('preview', []);
-            return;
+        if ($this->method === 'POST') {
+            switch($path){
+                case 'preview':     new CreateTestController('preview', []);    break;
+                case 'save':        new CreateTestController('storeData', []);   break;
+                default: 
+                    break;
+            }
         }
 
         $this->respond(405, null, 'Actiune inexistenta');

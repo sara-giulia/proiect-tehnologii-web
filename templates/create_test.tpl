@@ -26,7 +26,7 @@
             <div class="mesaj_eroare" id = "mesaj_eroare" style="display: {{display_eroare}}"><p>{{eroare}}</p></div>
             
 
-            <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data" action="/Proiect-Tehnologii-Web/create-test?action=storeData">
+            <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data">
 
                 <!-- selecteaza lectia pentru care se creeaza testul -->
                 <label>Lecția</label>
