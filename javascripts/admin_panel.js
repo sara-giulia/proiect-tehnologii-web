@@ -146,7 +146,7 @@ async function loadDrafts() {
             <p class="titlu">${draft.titlu}</p>
             <p class="categorie">${draft.categorie ?? '-'}</p>
             <p class="dificultate">${draft.dificultate}</p>
-            <a href="/Proiect-Tehnologii-Web/create-lesson.php?action=renderTemplate&id=${draft.id}" 
+            <a href="/Proiect-Tehnologii-Web/create-lesson/${draft.id}"
                class="btn-edit">Continua editarea</a>
         `;
         container.appendChild(div);
