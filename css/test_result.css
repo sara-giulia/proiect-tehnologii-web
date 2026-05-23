@@ -1,7 +1,9 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f5f0e8;
+    background-size: cover;
+    background-image: url("../images/misc/Wallpaper_3.png");
+    background-color: rgb(220, 213, 213);
 }
 
 .titlu_pagina{
@@ -38,10 +40,71 @@ body {
 .prize_field{
     width: 25px;
     height: 25px;
+    margin: 25% 25% 25% 25%;
 }
 
 .prize{
     width: 25%;
     height: 25%;
+
+    object-fit: contain;
+}
+
+.result-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.result-card {
+    width: 720px;
+    text-align: center;
+    background: white;
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 12px 35px rgba(12, 50, 12, 0.15);
+}
+
+.score-circle {
+    width: 140px;
+    height: 140px;
+    margin: 25px auto;
+    border-radius: 50%;
+    background: #256625;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(37, 102, 37, 0.3);
+}
+
+.score-circle .score {
+    margin: 0px 0px;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.score-circle .max_score {
+    margin: 0px 0px;
+    font-size: 18px;
+}
+
+.result-message {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0c320c;
+}
+
+.prize_container {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+.prize {
+    width: 160px;
+    height: 160px;
     object-fit: contain;
 }

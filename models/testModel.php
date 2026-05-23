@@ -105,18 +105,22 @@ class TestModel{
 
     public function computeMultiChoice($options, $id_intrebare, $alegeri){
         $corecta = true;
-        $id_optiune = 0;
+        $optiuni_alese = $alegeri[$id_intrebare] ?? [];
 
         foreach($options as $optiune){
-            $optiune_aleasa = isset($alegeri[$id_intrebare][$id_optiune]) ? 1 : 0;
-           // echo 'Am ales: '. $optiune_aleasa. '<br>';
-                if($optiune['valoare_adevar']!=$optiune_aleasa){
-                    //echo 'ALEGERE GRESITA! <br>';
-                    $corecta = false;
+            $optiune_aleasa = 0;
+
+            foreach ($optiuni_alese as $id_ales) {
+                if ($optiune['id_optiune'] == $id_ales) {
+                    $optiune_aleasa = 1;
                     break;
                 }
-               // echo 'ALEGERE CORECTA! <br>';
-                $id_optiune++;
+            }
+
+            if($optiune['valoare_adevar']!=$optiune_aleasa){
+                $corecta = false;
+                break;
+            }
         } 
         return $corecta;
     }

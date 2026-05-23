@@ -22,15 +22,16 @@ class TestResultController extends Controller {
 
     private function renderTemplate($attempt_id){
         $result = $this->model->getResult($attempt_id, $this->user);
+        $passed = ($result['passed'] == 1);
         $prizePath  = $this->model->getPrizePath($attempt_id);
-        $prizeDisplay = $prizePath !== null ? 'inline' : 'none';
+        $prizeDisplay = ($prizePath !== null && $passed) ? 'block' : 'none';
 
         if(!$result || $result['attempt_status'] !== 'FINALIZAT') {
             header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 
-        $passed = ($result['passed'] == 1);
+        
         $data = [
             'username' => htmlspecialchars($this->userModel->getUsername($this->user)),
             'lectie' => htmlspecialchars($result['lectie']),
