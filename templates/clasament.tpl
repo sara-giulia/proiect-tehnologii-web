@@ -20,7 +20,7 @@
         <h1>Clasament</h1>
         <p class="subtitlu">Top grădinari GaT</p>
 
-        <table class="tabel-clasament">
+        <table class="tabel-clasament" id="tabel-clasament" data-username="{{username}}">
             <thead>
                 <tr>
                     <th>Poziție</th>
@@ -29,16 +29,7 @@
                     <th>Puncte</th>
                 </tr>
             </thead>
-            <tbody>
-                {{#foreach randuri}}
-                <tr class="{{clasa}}">
-                    <td class="pozitie">{{#if medal_class}}<span class="medalie {{medal_class}}">{{pozitie}}</span>{{else}}{{pozitie}}{{/if}}</td>
-                    <td class="utilizator">{{#if poza_src}}<img src="/Proiect-Tehnologii-Web/{{poza_src}}" alt="poza" class="poza-mica">{{else}}<div class="poza-mica-placeholder">{{poza_initiala}}</div>{{/if}}{{username}}</td>
-                    <td>{{lectii_completate}}</td>
-                    <td class="puncte">{{puncte}}</td>
-                </tr>
-                {{/foreach}}
-            </tbody>
+            <tbody id="tbody-clasament"></tbody>
         </table>
 
         <div class="export-butoane">
@@ -47,5 +38,6 @@
             <a href="/Proiect-Tehnologii-Web/rss" class="btn-export">Abonare RSS</a>
         </div>
     </main>
+    <script src="/Proiect-Tehnologii-Web/javascripts/clasament.js"></script>
 </body>
 </html>

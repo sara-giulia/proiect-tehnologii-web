@@ -97,18 +97,16 @@ class ApiModel {
     // ── Clasament ────────────────────────────────────────────────────────────
 
     public function getClasament($limit = 10) {
+        $limit = (int)$limit;
         return DB::getData("
-            SELECT u.username, u.poza_profil,
-                   COALESCE(un.puncte, 0) AS puncte,
-                   COUNT(CASE WHEN p.finalizat = 1 THEN 1 END) AS lectii_completate
+            SELECT u.username, u.poza_profil, un.puncte,
+                (SELECT COUNT(*) FROM progres p
+                 WHERE p.id_utilizator = u.id AND p.finalizat = 1) AS lectii_completate
             FROM utilizatori u
-            JOIN utilizatori_normali un ON un.id_utilizator = u.id
-            LEFT JOIN progres p ON p.id_utilizator = u.id
-            WHERE u.rang = 0
-            GROUP BY u.id
-            ORDER BY un.puncte DESC, lectii_completate DESC
-            LIMIT ?
-        ", [$limit]);
+            JOIN utilizatori_normali un ON u.id = un.id_utilizator
+            ORDER BY un.puncte DESC
+            LIMIT $limit
+        ");
     }
 
     // ── Profil ───────────────────────────────────────────────────────────────

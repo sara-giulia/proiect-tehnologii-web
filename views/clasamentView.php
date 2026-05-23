@@ -2,26 +2,8 @@
 
 class ClasamentView {
 
-    public function render($rezultat, $username, $user_id) {
-        $clase_medalii = [1 => 'aur', 2 => 'argint', 3 => 'bronz'];
-        $randuri = [];
-        $pozitie = 1;
-        foreach($rezultat as $row) {
-            $randuri[] = [
-                'clasa'             => $row['username'] === $username ? 'rand-curent' : '',
-                'medal_class'       => $clase_medalii[$pozitie] ?? '',
-                'pozitie'           => $pozitie,
-                'poza_src'          => htmlspecialchars($row['poza_profil'] ?? ''),
-                'poza_initiala'     => strtoupper(substr($row['username'], 0, 1)),
-                'username'          => htmlspecialchars($row['username']),
-                'lectii_completate' => $row['lectii_completate'],
-                'puncte'            => $row['puncte']
-            ];
-            $pozitie++;
-        }
-
+    public function render($username, $user_id) {
         $data = [
-            'randuri'  => $randuri,
             'user_id'  => $user_id,
             'username' => htmlspecialchars($username ?? '')
         ];

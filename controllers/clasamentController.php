@@ -17,9 +17,7 @@ class ClasamentController extends Controller {
             return;
         }
 
-        $rezultat = $this->model->getRezultat();
         $this->view->render(
-            $rezultat,
             $_SESSION['username'] ?? null,
             $_SESSION['user_id'] ?? null
         );

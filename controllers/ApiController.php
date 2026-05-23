@@ -293,7 +293,11 @@ class ApiController {
     private function handleClasament(): void {
         $this->only('GET');
         $limit = min((int)($_GET['limit'] ?? 10), 50);
-        $this->respond(200, $this->model->getClasament($limit));
+        try {
+            $this->respond(200, $this->model->getClasament($limit));
+        } catch (Exception $e) {
+            $this->respond(500, null, $e->getMessage());
+        }
     }
 
     // ── Profil ───────────────────────────────────────────────────────────────
