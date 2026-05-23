@@ -119,11 +119,13 @@ class ApiModel {
 
         if ($isAdmin) {
             return [
-                'id'       => $user_id,
-                'username' => $isAdmin['username'],
-                'email'    => $isAdmin['email'],
-                'rol'      => 'admin',
-                'rang'     => (int)$isAdmin['rank']
+                'id'          => $user_id,
+                'username'    => $isAdmin['username'],
+                'email'       => $isAdmin['email'],
+                'poza_profil' => $isAdmin['poza_profil'] ?? null,
+                'rol'         => 'admin',
+                'rang'        => (int)$isAdmin['rank'],
+                'luna'        => (new DateTime($isAdmin['data_inregistrare']))->format('m/Y')
             ];
         }
 
@@ -139,7 +141,8 @@ class ApiModel {
             'plante_castigate'   => (int)$profilModel->getPlanteCastigate($user_id),
             'pozitie_clasament'  => (int)$profilModel->getPozitie($user_id),
             'activitate_recenta' => $profilModel->getActivitate($user_id),
-            'progres_categorii'  => $profilModel->getProgresCategori($user_id)
+            'progres_categorii'  => $profilModel->getProgresCategori($user_id),
+            'luna'               => (new DateTime($user['data_inregistrare']))->format('m/Y')
         ];
     }
 

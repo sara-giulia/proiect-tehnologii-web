@@ -118,7 +118,7 @@ class ApiController {
         $authModel = new AuthModel();
         $user = $authModel->getUser($username);
 
-        if (!$user || $parola !== $user['parola']) {
+        if (!$user || !password_verify($parola, $user['parola'])) {
             $this->respond(401, null, 'Credențiale invalide');
             return;
         }
@@ -165,7 +165,7 @@ class ApiController {
             return;
         }
 
-        $id = $authModel->createUser($username, $parola, $email);
+        $id = $authModel->createUser($username, password_hash($parola, PASSWORD_DEFAULT), $email);
 
         $_SESSION['user_id']  = $id;
         $_SESSION['username'] = $username;
@@ -313,9 +313,32 @@ class ApiController {
             } else {
                 $this->updateProfil($user_id);
             }
+
+        } elseif ($this->method === 'POST' && $sub === 'photo') {
+            $this->updatePhoto($user_id);
+
         } else {
             $this->respond(405, null, 'Metodă nepermisă. Permise: GET, PUT');
         }
+    }
+
+    private function updatePhoto(int $user_id): void {
+        if (!isset($_FILES['poza_profil']) || $_FILES['poza_profil']['error'] !== 0 || $_FILES['poza_profil']['size'] === 0) {
+            $this->respond(400, null, 'Fișier lipsă sau invalid');
+            return;
+        }
+        $ext = strtolower(pathinfo($_FILES['poza_profil']['name'], PATHINFO_EXTENSION));
+        if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
+            $this->respond(422, null, 'Format nesuportat. Folosiți jpg, png sau webp');
+            return;
+        }
+        $dir = DIRECTORY_SITE . SLASH . 'images' . SLASH . 'profil';
+        if (!is_dir($dir)) mkdir($dir, 0777, true);
+        $cale = 'images/profil/' . uniqid() . '.' . $ext;
+        move_uploaded_file($_FILES['poza_profil']['tmp_name'], DIRECTORY_SITE . SLASH . $cale);
+        $profilModel = new ProfilModel();
+        $profilModel->updatePoza($cale, $user_id);
+        $this->respond(200, ['poza' => $cale]);
     }
 
     private function updateProfil(int $user_id): void {
@@ -362,12 +385,12 @@ class ApiController {
         $profilModel = new ProfilModel();
         $user = $profilModel->getNormalUser($user_id) ?: $profilModel->getAdmin($user_id);
 
-        if (!$user || $parola_veche !== $user['parola']) {
+        if (!$user || !password_verify($parola_veche, $user['parola'])) {
             $this->respond(401, null, 'Parola veche este incorectă');
             return;
         }
 
-        $profilModel->updateParola($parola_noua, $user_id);
+        $profilModel->updateParola(password_hash($parola_noua, PASSWORD_DEFAULT), $user_id);
         $this->respond(200, ['mesaj' => 'Parola a fost actualizată cu succes']);
     }
 

@@ -13,18 +13,16 @@
         <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
         <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
         <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-        <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
+        <a href="/Proiect-Tehnologii-Web/profil" id="nav-username">Contul meu: {{username}}</a>
     </nav>
 
     <main>
-        {{#if eroare}}<div class="eroare">{{eroare}}</div>{{/if}}
-        {{#if succes}}<div class="succes">{{succes}}</div>{{/if}}
 
         <div class="profil-layout">
 
             <div class="profil-stanga">
-                {{#if poza_src}}<img src="/Proiect-Tehnologii-Web/{{poza_src}}" alt="Poza profil" class="poza-profil">{{else}}<div class="poza-placeholder">{{poza_initiala}}</div>{{/if}}
-                <p class="profil-nume">{{username}}</p>
+                {{#if poza_src}}<img src="/Proiect-Tehnologii-Web/{{poza_src}}" alt="Poza profil" class="poza-profil" id="img-profil">{{else}}<div class="poza-placeholder" id="img-profil">{{poza_initiala}}</div>{{/if}}
+                <p class="profil-nume" id="display-profil-nume">{{username}}</p>
                 <span class="badge">{{badge}}</span>
 
                 <div class="profil-butoane">
@@ -46,83 +44,55 @@
                     <div class="profil-sectiune">
                         <div class="info-rand">
                             <span class="info-label">Username</span>
-                            <span class="info-val">{{username}}</span>
+                            <span class="info-val" id="display-username"></span>
                         </div>
                         <div class="info-rand">
                             <span class="info-label">Email</span>
-                            <span class="info-val">{{email}}</span>
+                            <span class="info-val" id="display-email"></span>
                         </div>
                         <div class="info-rand">
                             <span class="info-label">Membru din</span>
-                            <span class="info-val">{{luna}}</span>
+                            <span class="info-val" id="display-luna"></span>
                         </div>
                     </div>
-
-                    {{#if show_statistici}}
-                    <div class="statistici-grid">
-                        {{#foreach statistici_items}}
-                        <div class="stat-card">
-                            <div class="stat-numar">{{numar}}</div>
-                            <div class="stat-label">{{label}}</div>
-                        </div>
-                        {{/foreach}}
-                    </div>
-                    {{/if}}
-
-                    {{#if show_activitate}}
-                    <div class="profil-sectiune">
-                        <h3 class="sectiune-titlu">Activitate recentă</h3>
-                        {{#foreach activitate_items}}
-                        <div class="activitate-rand">
-                            <a href="/Proiect-Tehnologii-Web/lectie/{{slug}}" class="activitate-lectie">{{titlu}}</a>
-                            <span class="activitate-data">{{data}}</span>
-                        </div>
-                        {{/foreach}}
-                    </div>
-                    {{/if}}
-
-                    {{#if show_progres}}
-                    <div class="profil-sectiune">
-                        <h3 class="sectiune-titlu">Progres pe categorii</h3>
-                        {{#foreach progres_items}}
-                        <div class="categorie-progres">
-                            <div class="categorie-info">
-                                <span class="categorie-nume">{{nume}}</span>
-                                <span class="categorie-cifre">{{lectii_completate}}/{{total_lectii}}</span>
-                            </div>
-                            <div class="progress-bar-container">
-                                <div class="progress-bar" style="width: {{procent}}%"></div>
-                            </div>
-                        </div>
-                        {{/foreach}}
-                    </div>
-                    {{/if}}
+                    <div id="statistici-container"></div>
+                    <div id="activitate-container"></div>
+                    <div id="progres-container"></div>
                 </div>
 
                 <div id="profil-form" class="ascuns">
                     <h2>Modifică profilul</h2>
-                    <p class="form-subtitlu">Lasă gol ce nu vrei să schimbi</p>
-                    <form method="POST" enctype="multipart/form-data">
-                        <label>Poză profil</label>
-                        <input type="file" name="poza_profil" accept="image/*">
+                    <div id="mesaj-profil"></div>
 
+                    <p class="form-sectiune">Poză profil</p>
+                    <form id="form-poza" method="POST">
+                        <input type="file" name="poza_profil" accept="image/*">
+                        <button type="submit">Schimbă poza</button>
+                    </form>
+
+                    <p class="form-sectiune">Informații cont</p>
+                    <form id="form-info" method="POST">
                         <label>Username</label>
                         <input type="text" name="username" value="{{username_val}}">
-
                         <label>Email</label>
                         <input type="text" name="email" value="{{email_val}}">
+                        <button type="submit">Salvează</button>
+                    </form>
 
+                    <p class="form-sectiune">Schimbă parola</p>
+                    <form id="form-parola" method="POST">
+                        <label>Parolă veche</label>
+                        <input type="password" name="parola_veche">
                         <label>Parolă nouă</label>
                         <input type="password" name="parola_noua">
-
                         <label>Confirmă parola nouă</label>
                         <input type="password" name="parola_confirmare">
-
-                        <div class="form-butoane">
-                            <button type="submit">Salvează modificările</button>
-                            <button type="button" onclick="ascundeFormular()">Anulează</button>
-                        </div>
+                        <button type="submit">Schimbă parola</button>
                     </form>
+
+                    <div class="form-footer">
+                        <button type="button" class="btn-anuleaza" onclick="ascundeFormular()">← Înapoi</button>
+                    </div>
                 </div>
 
             </div>

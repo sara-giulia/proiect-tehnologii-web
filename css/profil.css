@@ -5,19 +5,17 @@ body {
 }
 
 main {
-    padding: 5px 5px;
-    margin: 0 auto; /* centreaza pe orizontal */
+    padding: 0;
+    margin: 0;
 }
 
 /* layout principal in 2 coloane */
 .profil-layout {
     display: grid;
     grid-template-columns: 300px 1fr;
-    gap: 24px;
+    gap: 0;
     background: white;
-    border-radius: 12px;
-    border: 0.5px solid #d0d0d0;
-    overflow: hidden;
+    min-height: calc(100vh - 50px);
 }
 
 .profil-stanga {
@@ -157,52 +155,104 @@ main {
 }
 
 #profil-form h2 {
-    font-size: 16px;
-    font-weight: 500;
-    color: #2d6a2d;
-    margin: 0 0 16px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a3d1a;
+    margin: 0 0 20px;
+}
+
+.form-sectiune {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #639922;
+    margin: 20px 0 10px;
+    padding-top: 20px;
+    border-top: 0.5px solid #eee;
+}
+
+#profil-form .form-sectiune:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
 }
 
 #profil-form label {
     font-size: 13px;
     color: #666;
-    display: block; /* ocupa toata latimea si trece pe rand nou */
+    display: block;
     margin-bottom: 4px;
 }
 
-#profil-form input {
+#profil-form input[type="text"],
+#profil-form input[type="password"],
+#profil-form input[type="email"] {
     width: 100%;
-    padding: 10px;
+    padding: 9px 12px;
     border: 0.5px solid #a3c97a;
     border-radius: 6px;
     font-size: 14px;
-    box-sizing: border-box; /* padding inclus in latime */
-    margin-bottom: 16px;
+    box-sizing: border-box;
+    margin-bottom: 14px;
+    background: #fafff6;
+    transition: border-color 0.15s;
 }
 
-.form-butoane {
-    display: flex;
-    gap: 10px;
-    margin-top: 8px;
+#profil-form input[type="text"]:focus,
+#profil-form input[type="password"]:focus {
+    outline: none;
+    border-color: #2d6a2d;
+    background: white;
 }
 
-.form-butoane button {
-    padding: 10px 24px;
-    border-radius: 8px;
-    font-size: 14px;
-    cursor: pointer;
+#profil-form input[type="file"] {
+    font-size: 13px;
+    color: #444;
+    margin-bottom: 10px;
+    display: block;
 }
 
-.form-butoane button[type="submit"] {
+#profil-form button[type="submit"] {
+    padding: 9px 20px;
     background: #2d6a2d;
     color: white;
     border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
 }
 
-.form-butoane button[type="button"] {
-    background: white;
-    color: #666;
-    border: 0.5px solid #d0d0d0;
+#profil-form button[type="submit"]:hover {
+    background: #3a8a3a;
+}
+
+.form-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 0.5px solid #eee;
+}
+
+.btn-anuleaza {
+    padding: 9px 20px;
+    background: #2d6a2d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-anuleaza:hover {
+    background: #3a8a3a;
+}
+
+#mesaj-profil:not(:empty) {
+    margin-bottom: 16px;
 }
 
 .eroare {
@@ -299,13 +349,8 @@ main {
 }
 
 @media (max-width: 768px) {
-    main {
-        padding: 20px 16px;
-    }
-
     .profil-layout {
-        grid-template-columns: 180px 1fr;
-        gap: 16px;
+        grid-template-columns: 200px 1fr;
     }
 
     .statistici-grid {
