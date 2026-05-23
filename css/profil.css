@@ -309,6 +309,10 @@ main {
     font-size: 12px;
 }
 
+#progres-container {
+    margin-top: 20px;
+}
+
 .categorie-progres {
     margin-bottom: 12px;
 }

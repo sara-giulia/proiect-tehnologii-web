@@ -7,20 +7,20 @@ class ClasamentController extends Controller {
     public function __construct($action = 'renderTemplate') {
         parent::__construct();
 
-        if($action === 'exportCSV') {
-            $this->exportCSV();
-            return;
-        }
-
-        if($action === 'exportJSON') {
-            $this->exportJSON();
-            return;
-        }
+        if($action === 'exportCSV')   { $this->exportCSV();  return; }
+        if($action === 'exportJSON')  { $this->exportJSON(); return; }
+        if($action === 'getJson')     { $this->getJson();    return; }
 
         $this->view->render(
             $_SESSION['username'] ?? null,
             $_SESSION['user_id'] ?? null
         );
+    }
+
+    private function getJson(): void {
+        $limit = min((int)($_GET['limit'] ?? 10), 50);
+        echo json_encode(['success' => true, 'data' => $this->model->getRezultat($limit)], JSON_UNESCAPED_UNICODE);
+        exit();
     }
 
     // export clasament ca CSV

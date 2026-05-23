@@ -11,10 +11,17 @@ class ProfilController extends Controller {
 
     private $userModel;
 
-    public function __construct() {
+    public function __construct($action = 'renderPage') {
         parent::__construct();
-        $this->userModel = new UserModel();
 
+        if ($action === 'getJson') {
+            $this->user_id = (int)$_SESSION['user_id'];
+            $this->loadUser();
+            $this->getJson();
+            return;
+        }
+
+        $this->userModel = new UserModel();
         if(!$this->userModel->verifyIfConnected()) {
             exit();
         }
@@ -22,6 +29,37 @@ class ProfilController extends Controller {
         $this->user_id = $_SESSION['user_id'];
         $this->loadUser();
         $this->renderProfil();
+    }
+
+    private function getJson(): void {
+        if ($this->isAdmin) {
+            $data = [
+                'id'          => $this->user_id,
+                'username'    => $this->user['username'],
+                'email'       => $this->user['email'],
+                'poza_profil' => $this->user['poza_profil'] ?? null,
+                'rol'         => 'admin',
+                'rang'        => $this->rank,
+                'luna'        => (new DateTime($this->user['data_inregistrare']))->format('m/Y')
+            ];
+        } else {
+            $data = [
+                'id'                 => $this->user_id,
+                'username'           => $this->user['username'],
+                'email'              => $this->user['email'],
+                'poza_profil'        => $this->user['poza_profil'] ?? null,
+                'rol'                => 'utilizator',
+                'puncte'             => (int)$this->user['puncte'],
+                'lectii_completate'  => (int)$this->model->getLectiiCompletate($this->user_id),
+                'plante_castigate'   => (int)$this->model->getPlanteCastigate($this->user_id),
+                'pozitie_clasament'  => (int)$this->model->getPozitie($this->user_id),
+                'activitate_recenta' => $this->model->getActivitate($this->user_id),
+                'progres_categorii'  => $this->model->getProgresCategori($this->user_id),
+                'luna'               => (new DateTime($this->user['data_inregistrare']))->format('m/Y')
+            ];
+        }
+        echo json_encode(['success' => true, 'data' => $data], JSON_UNESCAPED_UNICODE);
+        exit();
     }
 
     private function loadUser() {

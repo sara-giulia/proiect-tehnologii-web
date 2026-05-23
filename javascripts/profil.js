@@ -24,9 +24,12 @@ async function apiGet(cale) {
 async function init() {
     try {
         const data = await apiGet('/profil');
+        if (!data || typeof data !== 'object') throw new Error('Răspuns invalid: ' + JSON.stringify(data));
         renderProfil(data);
     } catch (err) {
-        console.error('Nu s-au putut încărca datele profilului:', err);
+        console.error(err);
+        const container = document.getElementById('statistici-container');
+        if (container) container.innerHTML = `<p style="color:#c0392b">${err.message}</p>`;
     }
 }
 

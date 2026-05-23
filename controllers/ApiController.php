@@ -292,12 +292,7 @@ class ApiController {
 
     private function handleClasament(): void {
         $this->only('GET');
-        $limit = min((int)($_GET['limit'] ?? 10), 50);
-        try {
-            $this->respond(200, $this->model->getClasament($limit));
-        } catch (Exception $e) {
-            $this->respond(500, null, $e->getMessage());
-        }
+        new ClasamentController('getJson');
     }
 
     // ── Profil ───────────────────────────────────────────────────────────────
@@ -309,7 +304,7 @@ class ApiController {
         $user_id = $this->requireAuth();
 
         if ($this->method === 'GET') {
-            $this->respond(200, $this->model->getProfil($user_id));
+            new ProfilController('getJson');
 
         } elseif ($this->method === 'PUT') {
             if ($sub === 'parola') {
@@ -369,7 +364,7 @@ class ApiController {
         $profilModel->updateUser($username, $email, $user_id);
         $_SESSION['username'] = $username;
 
-        $this->respond(200, $this->model->getProfil($user_id));
+        $this->respond(200, ['username' => $username, 'email' => $email]);
     }
 
     private function updateParola(int $user_id): void {
@@ -403,8 +398,8 @@ class ApiController {
 
     private function handleGradina(): void {
         $this->only('GET');
-        $user_id = $this->requireAuth();
-        $this->respond(200, $this->model->getGradina($user_id));
+        $this->requireAuth();
+        new GradinaController('getJson');
     }
 
     /*
