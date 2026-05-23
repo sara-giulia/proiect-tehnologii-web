@@ -23,7 +23,7 @@
 
             <span style="display:{{display_eroare}}; color:red;">{{eroare}}</span>
 
-            <form method="POST" action="/Proiect-Tehnologii-Web/create-lesson?action=storeData" autocomplete="off" id="formLectie" enctype="multipart/form-data">
+            <form method="POST" action="{{action_url}}" autocomplete="off" id="formLectie" enctype="multipart/form-data">
 
                 <input type="text" name="title" id="title" placeholder="Titlu lecție"
                     value="{{titlu_val}}">
@@ -60,6 +60,7 @@
                 <label>Imagine banner</label>
                 <div class="image_field" id="banner_field">
                     <input type="file" name="imagine_banner" accept="image/*">
+                    <input type="hidden" name="banner_existent" value="{{banner_existent}}">
                 </div>
 
                 <button type="submit" name="actiune" value="draft">Salvează ca draft</button>

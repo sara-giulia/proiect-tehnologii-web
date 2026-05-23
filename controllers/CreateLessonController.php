@@ -101,7 +101,11 @@ class CreateLessonController extends Controller {
             'moment_propice_val' => htmlspecialchars($form_data['moment_propice'] ?? ($this->lectie_editata['moment_propice'] ?? '')),
             'campuri_json' => $campuriJson,
             'eroare' => $eroare,
-            'display_eroare' => $display_eroare
+            'display_eroare' => $display_eroare,
+            'action_url' => $this->lectie_editata
+            ? '/Proiect-Tehnologii-Web/create-lesson/' . $this->lectie_editata['id'] . '?action=storeData'
+            : '/Proiect-Tehnologii-Web/create-lesson?action=storeData',
+            'banner_existent' => htmlspecialchars($this->lectie_editata['imagine_banner'] ?? '')
         ];
 
         echo $this->view->renderTemplate(__DIR__ . '/../templates/create_lesson.tpl', $data);

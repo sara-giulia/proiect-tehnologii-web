@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panou Admin - GaT</title>
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
+    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/clasament.css">
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/admin_panel.css">
 </head>
 <body>
@@ -23,7 +24,7 @@
         <div id="mesaj" class="mesaj" style="display:none"></div>
 
         <div class="sectiune">
-            <h2>Lecții publice</h2>
+            <h2>Lecțiile mele publice</h2>
             <div class="sectiune-header">
                 <a href="/Proiect-Tehnologii-Web/create-lesson" class="btn-nou">+ Lecție nouă</a>
                 <a href="/Proiect-Tehnologii-Web/create-test" class="btn-nou">+ Test nou</a>

@@ -302,6 +302,12 @@ main h1 {
     padding: 12px 0;
 }
 
+.thumbnail-lectie {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+}
+
 /* RESPONSIVE css */
 @media (max-width: 768px) {
     nav {

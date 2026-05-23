@@ -11,7 +11,7 @@ class AdminPanelModel {
 
 
     public function getInferiorAdmins($currentRank){
-        $inferiorAdminsQuery = 'SELECT u.id, u.username, u.email, a.rank 
+        $inferiorAdminsQuery = 'SELECT u.id, u.username, u.email, u.poza_profil, a.rank 
                   FROM utilizatori u 
                   JOIN admin a ON a.id_utilizator = u.id 
                   WHERE a.rank < ?';
@@ -20,7 +20,7 @@ class AdminPanelModel {
 
 
     public function getNormalUsers(){
-        $getAllNormalUsersQuery = 'SELECT u.id, u.username, u.email, un.puncte
+        $getAllNormalUsersQuery = 'SELECT u.id, u.username, u.email, u.poza_profil, un.puncte
                   FROM utilizatori u
                   JOIN utilizatori_normali un ON un.id_utilizator = u.id
                   WHERE u.status_cont = ?
@@ -30,7 +30,7 @@ class AdminPanelModel {
     }
 
     public function getBannedUsers(){
-        $getAllBannedUsersQuery = 'SELECT u.id, u.username, u.email, un.puncte
+        $getAllBannedUsersQuery = 'SELECT u.id, u.username, u.email, u.poza_profil, un.puncte
                   FROM utilizatori u
                   JOIN utilizatori_normali un ON un.id_utilizator = u.id
                   WHERE u.status_cont = ?
@@ -117,10 +117,11 @@ class AdminPanelModel {
 
     
     public function getOwnedLessons($userId){
-        $query = 'SELECT l.id, l.titlu, l.status, l.dificultate, 
-                         c.nume as categorie, l.data_publicare
+        $query = 'SELECT l.id AS id_lectie, l.titlu, l.status, l.dificultate, l.imagine_banner, 
+                         c.nume as categorie, l.data_publicare, t.id AS id_test
                   FROM lectii l
                   LEFT JOIN categorii c ON c.id = l.id_categorie
+                  LEFT JOIN teste t ON l.id = t.id_lectie
                   WHERE l.id_autor = ?
                   AND l.status = ?
                   ORDER BY l.data_publicare DESC';

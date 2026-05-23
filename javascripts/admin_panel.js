@@ -117,12 +117,18 @@ async function loadLessons() {
         const div = document.createElement('div');
         div.className = 'rand';
         div.innerHTML = `
-            <p class="titlu">${lectie.titlu}</p>
-            <p class="categorie">${lectie.categorie ?? '-'}</p>
-            <p class="dificultate">${lectie.dificultate}</p>
+            ${lectie.imagine_banner != '' ? 
+            `<img src="${basePath}/${encodeHTML(lectie.imagine_banner)}" alt="poza" class="thumbnail-lectie ">` 
+            :
+             `<img src="${basePath}/images/misc/no_thumbnail.png" alt="poza" class="thumbnail-lectie">`}
+            <p class="titlu">${encodeHTML(lectie.titlu)}</p>
+            <p class="categorie">${encodeHTML(lectie.categorie) ?? '-'}</p>
+            <p class="dificultate">${encodeHTML(lectie.dificultate)}</p>
             <div class="actiuni">
-                <a href="/Proiect-Tehnologii-Web/create-test" class="btn-test">+ Test</a>
-                <button class="btn-delete-lesson" onclick="deleteLesson(${lectie.id})">Sterge</button>
+            ${lectie.id_test === null ?  
+                `<a href="/Proiect-Tehnologii-Web/create-test" class="btn-test">+ Test</a>` 
+                :  ``}
+                <button class="btn-delete-lesson" onclick="deleteLesson(${lectie.id_lectie})">Sterge</button>
             </div>
         `;
         container.appendChild(div);
@@ -169,8 +175,12 @@ async function loadUsers() {
         const div = document.createElement('div');
         div.className = 'rand';
         div.innerHTML = `
-            <p>${user.username}</p>
-            <p>${user.email}</p>
+            ${user.poza_profil !== null ?
+            `<img src="/Proiect-Tehnologii-Web/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
+            :
+             `<div class="poza-mica-placeholder">${encodeHTML(user.username.charAt(0).toUpperCase())}</div>`}
+            <p>${encodeHTML(user.username)}</p>
+            <p>${encodeHTML(user.email)}</p>
             <p>${user.puncte} puncte</p>
             <div class="actiuni">
                 <button class="btn-promote" onclick="updateRank(${user.id}, 1)">Adauga admin rang 1</button>
@@ -200,8 +210,12 @@ async function loadBannedUsers() {
         const div = document.createElement('div');
         div.className = 'rand';
         div.innerHTML = `
-            <p>${user.username}</p>
-            <p>${user.email}</p>
+            ${user.poza_profil !== null ?
+            `<img src="/Proiect-Tehnologii-Web/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
+            :
+             `<div class="poza-mica-placeholder">${encodeHTML(user.username.charAt(0).toUpperCase())}</div>`}
+            <p>${encodeHTML(user.username)}</p>
+            <p>${encodeHTML(user.email)}</p>
             <p>${user.puncte} puncte</p>
             <div class="actiuni">
                 <button class="btn-unban" onclick="unbanUser(${user.id})">Restaureaza</button>
@@ -229,6 +243,10 @@ async function loadAdmins() {
             const div = document.createElement('div');
             div.className = 'rand';
             div.innerHTML = `
+                ${admin.poza_profil !== null ?
+                `<img src="/Proiect-Tehnologii-Web/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
+                :
+                `<div class="poza-mica-placeholder">${encodeHTML(admin.username.charAt(0).toUpperCase())}</div>`}
                 <p>${admin.username}</p>
                 <p>${admin.email}</p>
                 <span class="badge">Rang ${admin.rank}</span>
@@ -315,4 +333,21 @@ async function deleteLesson(targetId) {
     } catch (exception) {
         handleError(null, exception.message);
     }
+}
+
+function encodeHTML(str) {
+    if(str==null){
+        return "";
+    }
+    //Construieste un dictionar care traduce caracterele special HTML in forma lor special encodata
+  const encodedCharacters = {
+    '&': '&amp;',
+    '<': '&lt;',    
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+
+  //inlocuieste caracterele specifice la nivel (g)lobal cu echivalentul din map
+  return str.replace(/[&<>"']/g, function(character) { return encodedCharacters [character]; });
 }
