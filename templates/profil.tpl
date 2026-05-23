@@ -34,7 +34,7 @@
                     {{#if is_admin}}
                     <a href="/Proiect-Tehnologii-Web/admin-panel" class="btn-actiune">Panou de administrare</a>
                     <a href="/Proiect-Tehnologii-Web/drafts" class="btn-actiune">Drafturi</a>
-                    {{#if is_super_admin}}<a href="/Proiect-Tehnologii-Web/admin" class="btn-actiune">Gestionare admini</a>{{/if}}
+                    {{#if is_super_admin}}<a href="/Proiect-Tehnologii-Web/admin-panel" class="btn-actiune">Gestionare admini</a>{{/if}}
                     {{/if}}
                     <a href="/Proiect-Tehnologii-Web/logout" class="btn-actiune btn-logout">Ieșire din cont</a>
                 </div>

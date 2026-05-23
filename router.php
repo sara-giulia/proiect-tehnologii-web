@@ -20,9 +20,12 @@ $action = $_REQUEST['action'] ?? 'renderTemplate';
 // rutare
 switch($route) {
     case '':
-    case 'index':
         new IndexController();
         break;
+
+    case 'index':
+        header("Location: /Proiect-Tehnologii-Web/");
+        exit();
 
     case 'login':
         new AuthController('login');
@@ -110,6 +113,7 @@ switch($route) {
     break;
 
     case 'create-lesson':
+        if($param) $_GET['id'] = (int)$param;
         new CreateLessonController($action);
         break;
 

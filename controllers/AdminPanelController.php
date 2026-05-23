@@ -34,13 +34,13 @@ class AdminPanelController extends Controller {
 
     private function requireAdmin(){
         if(!isset($_SESSION['user_id'])) {
-            header('Location: /Proiect-Tehnologii-Web/index.php');
+            header('Location: /Proiect-Tehnologii-Web/');
             exit();
         }
 
         $rank = $this->model->getAdminRank($_SESSION['user_id']);
         if($rank == null) {
-            header('Location: /Proiect-Tehnologii-Web/index.php');
+            header('Location: /Proiect-Tehnologii-Web/');
             exit();
         }
 

@@ -20,7 +20,7 @@
         <h1>Drafturi</h1>
         <div class="lista-lectii">
             {{#foreach drafts}}
-            <a href="/Proiect-Tehnologii-Web/create-lesson?id={{id}}" class="card-lectie">
+            <a href="/Proiect-Tehnologii-Web/create-lesson/{{id}}" class="card-lectie">
                 <div class="card-lectie-info">
                     <h2>{{titlu}}</h2>
                     <p>{{descriere}}</p>

@@ -122,7 +122,7 @@ class CreateLessonController extends Controller {
             // salveaza tot POST ul in sesiune
             $_SESSION['form_data'] = $_POST;
             $_SESSION['campuri_salvate'] = $this->model->getCampuriSalvate($data['tipuri']);
-            $redirect = isset($_GET['id']) ? 'create-lesson?id=' . $_GET['id'] : 'create-lesson';
+            $redirect = isset($_GET['id']) ? 'create-lesson/' . (int)$_GET['id'] : 'create-lesson';
             header("Location: /Proiect-Tehnologii-Web/" . $redirect);
             exit();
         }
