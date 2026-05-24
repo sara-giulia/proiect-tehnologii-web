@@ -6,7 +6,8 @@ const lessonCall = '/admin-panel/lessons';
 const draftsCall = '/admin-panel/drafts';
 const userCall = '/admin-panel/users';
 const bannedUsersCall = '/admin-panel/users/banned';
-const adminCall = '/admin-panel/admins';
+const adminCall = '/admin-panel/admins/inferior';
+const allAdminCall = '/admin-panel/admins'
 
 const updateRankCall = '/admin-panel/admins/rank';
 const removeAdminCall = '/admin-panel/admins/remove';
@@ -15,7 +16,9 @@ const unbanUserCall = '/admin-panel/users/unban';
 const deleteLessonCall = '/admin-panel/lessons';
 
 let ADMIN_RANK = 0;
-const MAX_PAGE_LENGTH  = 10;
+const MAX_PAGE_LENGTH  = 5;
+const LEFT_ARROW = '<';
+const RIGHT_ARROW = '>';
 
 let paginaCurentaLectie = 0;
 let paginiTotaleLectie = 0;
@@ -24,6 +27,10 @@ let listaLectii  = [];
 let paginaCurentaUser = 0;
 let paginiTotaleUser = 0;
 let listaUtilizatori = [];
+
+let paginaCurentaBannedUsers = 0;
+let paginiTotaleBannedUsers = 0;
+let listaBannedUsers = [];
 
 let paginaCurentaDraft = 0;
 let paginiTotaleDraft = 0;
@@ -111,13 +118,14 @@ async function init() {
 
     loadLessons();
     loadDrafts();
+    loadAllAdmins();
 
     if (ADMIN_RANK > 1) {
         loadUsers();
         loadBannedUsers();
     }
 
-    if (ADMIN_RANK > 2) {
+    if (ADMIN_RANK > 1) {
         loadAdmins();
     }
 }
@@ -135,6 +143,10 @@ async function loadLessons() {
 
     paginiTotaleLectie = Math.ceil(lectii.length / MAX_PAGE_LENGTH);
     listaLectii = lectii;
+
+    if(paginaCurentaLectie>=paginiTotaleLectie){
+        paginaCurentaLectie = paginiTotaleLectie-1;
+    }
 
     container.innerHTML = '';
     
@@ -164,11 +176,11 @@ async function loadLessons() {
         container.appendChild(div);
     };
     const divPage = document.createElement('div');
-    divPage.className = 'paginareLectii';
+    divPage.className = 'paginare';
     divPage.innerHTML = `
-        <button type="button" onclick="previousLessonPage()">←</button>
+        <button type="button" onclick="previousLessonPage()">${LEFT_ARROW}</button>
         <p class="page-info">Pagina ${paginaCurentaLectie+1}/${paginiTotaleLectie==0 ? 0 : paginiTotaleLectie}</p>
-        <button type="button" onclick="nextLessonPage()">→</button>
+        <button type="button" onclick="nextLessonPage()">${RIGHT_ARROW}</button>
     `;
     container.appendChild(divPage);
 }
@@ -201,6 +213,10 @@ async function loadDrafts() {
 
     paginiTotaleDraft = Math.ceil(drafturi.length / MAX_PAGE_LENGTH);
     listaDrafts = drafturi;
+
+    if(paginaCurentaDraft>=paginiTotaleDraft){
+        paginaCurentaDraft = paginiTotaleDraft-1;
+    }
     
 
     container.innerHTML = '';
@@ -224,11 +240,11 @@ async function loadDrafts() {
     };
 
     const divPage = document.createElement('div');
-    divPage.className = 'paginareLectii';
+    divPage.className = 'paginare';
     divPage.innerHTML = `
-        <button type="button" onclick="previousDraftPage()">←</button>
+        <button type="button" onclick="previousDraftPage()">${LEFT_ARROW}</button>
         <p class="page-info">Pagina ${paginaCurentaDraft+1}/${paginiTotaleDraft==0 ? 1 : paginiTotaleDraft}</p>
-        <button type="button" onclick="nextDraftPage()">→</button>
+        <button type="button" onclick="nextDraftPage()">${RIGHT_ARROW}</button>
     `;
     container.appendChild(divPage);
 }
@@ -263,6 +279,10 @@ async function loadUsers() {
     listaUtilizatori = users;
     paginiTotaleUser = Math.ceil(users.length/MAX_PAGE_LENGTH);
 
+    if(paginaCurentaUser>=paginiTotaleUser){
+        paginaCurentaUser = paginiTotaleUser-1;
+    }
+
     container.innerHTML = '';
     for(let indexElement= 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
         user = listaUtilizatori[paginaCurentaUser * MAX_PAGE_LENGTH + indexElement];
@@ -291,16 +311,16 @@ async function loadUsers() {
         container.appendChild(div);
     };
     const divPage = document.createElement('div');
-    divPage.className = 'paginareLectii';
+    divPage.className = 'paginare';
     divPage.innerHTML = `
-        <button type="button" onclick="previousUserPage()">←</button>
+        <button type="button" onclick="previousUserPage()">${LEFT_ARROW}</button>
         <p class="page-info">Pagina ${paginaCurentaUser+1}/${paginiTotaleUser==0 ? 1 : paginiTotaleUser}</p>
-        <button type="button" onclick="nextUserPage()">→</button>
+        <button type="button" onclick="nextUserPage()">${RIGHT_ARROW}</button>
     `;
     container.appendChild(divPage);
 }
 
-async function nextDraftPage(){
+async function nextUserPage(){
     if(paginaCurentaUser==paginiTotaleUser-1){
         return;
     }
@@ -308,7 +328,7 @@ async function nextDraftPage(){
     loadUsers();
 }
 
-async function previousDraftPage(){
+async function previousUserPage(){
     if(paginaCurentaUser==0){
         return;
     }
@@ -327,8 +347,19 @@ async function loadBannedUsers() {
         return;
     }
 
+    listaBannedUsers = users;
+    paginiTotaleBannedUsers = Math.ceil(users.length/MAX_PAGE_LENGTH);
+
+    if(paginaCurentaBannedUsers>=paginiTotaleBannedUsers){
+        paginaCurentaBannedUsers = paginiTotaleBannedUsers-1;
+    }
+
     container.innerHTML = '';
-    users.forEach(user => {
+    for(let indexElement= 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
+        const user = listaBannedUsers[paginaCurentaBannedUsers * MAX_PAGE_LENGTH + indexElement];
+        if(!user){
+            break;
+        }
         const div = document.createElement('div');
         div.className = 'rand';
         div.innerHTML = `
@@ -344,50 +375,173 @@ async function loadBannedUsers() {
             </div>
         `;
         container.appendChild(div);
-    });
+    };
+    const divPage = document.createElement('div');
+    divPage.className = 'paginare';
+    divPage.innerHTML = `
+        <button type="button" onclick="previousBannedUserPage()">${LEFT_ARROW}</button>
+        <p class="page-info">Pagina ${paginaCurentaBannedUsers+1}/${paginiTotaleBannedUsers==0 ? 1 : paginiTotaleBannedUsers}</p>
+        <button type="button" onclick="nextBannedUserPage()">${RIGHT_ARROW}</button>
+    `;
+    container.appendChild(divPage);
 }
+
+async function nextBannedUserPage(){
+    if(paginaCurentaBannedUsers==paginiTotaleBannedUsers-1){
+        return;
+    }
+    paginaCurentaBannedUsers++;
+    loadBannedUsers();
+}
+
+async function previousBannedUserPage(){
+    if(paginaCurentaBannedUsers==0){
+        return;
+    }
+    paginaCurentaBannedUsers--;
+    loadBannedUsers();
+}
+
+async function loadAllAdmins() {
+    const container = document.getElementById('tabel-administratori');
+    if (!container) return;
+
+    const admini = await apiGet(allAdminCall);
+
+    if (admini.length === 0) {
+        container.innerHTML = '<p>Nu exista admini pe site.</p>';
+        return;
+    }
+
+    listaAdmin = admini;
+    paginiTotaleAdmin = Math.ceil(admini.length/MAX_PAGE_LENGTH);
+
+    if(paginaCurentaAdmin>=paginiTotaleAdmin){
+        paginaCurentaAdmin = paginiTotaleAdmin-1;
+    }
+
+    container.innerHTML = '';
+
+    for(let indexElement=0; indexElement < MAX_PAGE_LENGTH; indexElement++){
+        const admin = listaAdmin[paginaCurentaAdmin * MAX_PAGE_LENGTH + indexElement];
+        if(!admin){
+            break;
+        }
+
+        const div = document.createElement('div');
+        div.className = 'rand';
+        div.innerHTML = `
+            ${admin.poza_profil !== null ?
+            `<img src="/Proiect-Tehnologii-Web/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
+            :
+            `<div class="poza-mica-placeholder">${encodeHTML(admin.username.charAt(0).toUpperCase())}</div>`}
+            <p>${admin.username}</p>
+            <p>${admin.email}</p>
+            <span class="badge">Rang ${admin.rank}</span>
+        `;
+        container.appendChild(div);
+    };
+    const divPage = document.createElement('div');
+    divPage.className = 'paginare';
+    divPage.innerHTML = `
+        <button type="button" onclick="previousAdminPage()">${LEFT_ARROW}</button>
+        <p class="page-info">Pagina ${paginaCurentaAdmin+1}/${paginiTotaleAdmin==0 ? 1 : paginiTotaleAdmin}</p>
+        <button type="button" onclick="nextAdminPage()">${RIGHT_ARROW}</button>
+    `;
+    container.appendChild(divPage);
+}
+
+
+async function nextAdminPage(){
+    if(paginaCurentaAdmin==paginiTotaleAdmin-1){
+        return;
+    }
+    paginaCurentaAdmin++;
+    loadAllAdmins();
+}
+
+async function previousAdminPage(){
+    if(paginaCurentaAdmin==0){
+        return;
+    }
+    paginaCurentaAdmin--;
+    loadAllAdmins();
+}
+
 
 async function loadAdmins() {
     const container = document.getElementById('tabel-admini');
     if (!container) return;
 
-    try {
-        const admini = await apiGet(adminCall);
+    const admini = await apiGet(adminCall);
 
-        if (admini.length === 0) {
-            container.innerHTML = '<p>Nu exista admini pe care sa-i poti administra.</p>';
-            return;
+    if (admini.length === 0) {
+        container.innerHTML = '<p>Nu exista admini pe care sa-i poti administra.</p>';
+        return;
+    }
+
+    listaAdminiInferiori = admini;
+    paginiTotaleAdminLow = Math.ceil(admini.length/MAX_PAGE_LENGTH);
+
+    if(paginaCurentaAdminLow>=paginiTotaleAdminLow){
+        paginaCurentaAdminLow = paginiTotaleAdminLow-1;
+    }
+
+    container.innerHTML = '';
+
+    for(let indexElement=0; indexElement < MAX_PAGE_LENGTH; indexElement++){
+        const admin = listaAdminiInferiori[paginaCurentaAdminLow * MAX_PAGE_LENGTH + indexElement];
+        if(!admin){
+            break;
         }
 
-        container.innerHTML = '';
-        admini.forEach(admin => {
+        const div = document.createElement('div');
+        div.className = 'rand';
+        div.innerHTML = `
+            ${admin.poza_profil !== null ?
+            `<img src="/Proiect-Tehnologii-Web/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
+            :
+            `<div class="poza-mica-placeholder">${encodeHTML(admin.username.charAt(0).toUpperCase())}</div>`}
+            <p>${admin.username}</p>
+            <p>${admin.email}</p>
+            <span class="badge">Rang ${admin.rank}</span>
+            <div class="actiuni">
+                ${(ADMIN_RANK > 2 && admin.rank === 1) ? 
+                    `<button class="btn-promote" onclick="updateRank(${admin.id}, 2)">Creste rang</button>` 
+                    : ''}
+                ${(ADMIN_RANK > 2 && admin.rank === 2) ? 
+                    `<button class="btn-demote" onclick="updateRank(${admin.id}, 1)">Scade rang</button>` 
+                    : ''}
+                <button class="btn-remove" onclick="removeAdmin(${admin.id})">Elimina</button>
+            </div>
+        `;
+        container.appendChild(div);
+    };
+    const divPage = document.createElement('div');
+    divPage.className = 'paginare';
+    divPage.innerHTML = `
+        <button type="button" onclick="previousLowAdminPage()">←</button>
+        <p class="page-info">Pagina ${paginaCurentaAdminLow+1}/${paginiTotaleAdminLow==0 ? 1 : paginiTotaleAdminLow}</p>
+        <button type="button" onclick="nextLowAdminPage()">→</button>
+    `;
+    container.appendChild(divPage);
+}
 
-            const div = document.createElement('div');
-            div.className = 'rand';
-            div.innerHTML = `
-                ${admin.poza_profil !== null ?
-                `<img src="/Proiect-Tehnologii-Web/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
-                :
-                `<div class="poza-mica-placeholder">${encodeHTML(admin.username.charAt(0).toUpperCase())}</div>`}
-                <p>${admin.username}</p>
-                <p>${admin.email}</p>
-                <span class="badge">Rang ${admin.rank}</span>
-                <div class="actiuni">
-                    ${(ADMIN_RANK > 2 && admin.rank === 1) ? 
-                        `<button class="btn-promote" onclick="updateRank(${admin.id}, 2)">Creste rang</button>` 
-                        : ''}
-                    ${(ADMIN_RANK > 2 && admin.rank === 2) ? 
-                        `<button class="btn-demote" onclick="updateRank(${admin.id}, 1)">Scade rang</button>` 
-                        : ''}
-                    <button class="btn-remove" onclick="removeAdmin(${admin.id})">Elimina</button>
-                </div>
-            `;
-            container.appendChild(div);
-        });
 
-    } catch (err) {
-        container.innerHTML = `<p class="eroare">${err.message}</p>`;
+async function nextLowAdminPage(){
+    if(paginaCurentaAdminLow==paginiTotaleAdminLow-1){
+        return;
     }
+    paginaCurentaAdminLow++;
+    loadAdmins();
+}
+
+async function previousLowAdminPage(){
+    if(paginaCurentaAdminLow==0){
+        return;
+    }
+    paginaCurentaAdminLow--;
+    loadAdmins();
 }
 
 async function updateRank(targetId, newRank) {
@@ -403,6 +557,7 @@ async function updateRank(targetId, newRank) {
 
         loadUsers();
         loadAdmins();
+        loadAllAdmins();
     } catch (exception) {
         handleError(null, exception.message);
     }
@@ -415,6 +570,7 @@ async function removeAdmin(targetId) {
         await apiPatch(removeAdminCall, { target_id: targetId });
         loadUsers();
         loadAdmins();
+        loadAllAdmins();
     } catch (exception) {
         handleError(null, exception.message);
     }

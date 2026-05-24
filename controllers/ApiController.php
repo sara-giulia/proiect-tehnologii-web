@@ -504,7 +504,8 @@ class ApiController {
                 case 'drafts':          new AdminPanelController('getDrafts');          break;
                 case 'users':           new AdminPanelController('getNormalUsers');     break;
                 case 'users/banned':    new AdminPanelController('getBannedUsers');     break;
-                case 'admins':          new AdminPanelController('getInferiorAdmins');  break;
+                case 'admins/inferior': new AdminPanelController('getInferiorAdmins');  break;
+                case 'admins':          new AdminPanelController('getAllAdmins');       break;
 
                 default:
                     $this->respond(404, null, 'Actiune GET admin inexistenta');

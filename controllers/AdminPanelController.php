@@ -16,6 +16,7 @@ class AdminPanelController extends Controller {
             case 'renderTemplate':      $this->renderTemplate();    break;
             case 'getNormalUsers':      $this->getNormalUsers();    break;
             case 'getInferiorAdmins':   $this->getInferiorAdmins(); break;
+            case 'getAllAdmins':        $this->getAllAdmins();      break;
             case 'getLessons':          $this->getLessons();        break;
             case 'getDrafts':           $this->getDrafts();         break;
             case 'updateRank':          $this->updateRank();        break;
@@ -78,6 +79,11 @@ class AdminPanelController extends Controller {
             return;
         }
         $admini = $this->model->getInferiorAdmins($this->adminRank);
+        $this->view->sendJson($admini);
+    }
+
+    private function getAllAdmins(){
+        $admini = $this->model->getAllAdmins();
         $this->view->sendJson($admini);
     }
 

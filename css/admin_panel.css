@@ -308,14 +308,14 @@ main h1 {
     object-fit: cover;
 }
 
-.paginareLectii{
+.paginare{
     display: flex;
     justify-content: center;
     gap: 20px;
     font-size: 12px;
 }
 
-.paginareLectii button{
+.paginare button{
     width: 35px;
     height: 35px;
     border-radius: 10px;
@@ -326,7 +326,7 @@ main h1 {
     cursor: pointer;
 }
 
-.paginareLectii button:hover{
+.paginare button:hover{
     background-color: #407740;
     box-shadow: 1px 1px 3px 0 rgb(53, 120, 53);
 }

@@ -18,6 +18,15 @@ class AdminPanelModel {
         return DB::getData($inferiorAdminsQuery, [$currentRank]);
     }
 
+    public function getAllAdmins(){
+        $inferiorAdminsQuery = 'SELECT u.id, u.username, u.email, u.poza_profil, a.rank 
+                  FROM utilizatori u 
+                  JOIN admin a ON a.id_utilizator = u.id 
+                  ORDER BY a.rank ASC';
+        return DB::getData($inferiorAdminsQuery, []);
+    }
+
+
 
     public function getNormalUsers(){
         $getAllNormalUsersQuery = 'SELECT u.id, u.username, u.email, u.poza_profil, un.puncte
