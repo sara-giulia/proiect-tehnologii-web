@@ -1,4 +1,5 @@
 main {
+    flex: 1;
     padding: 40px 60px;
     font-size: 16px;
 }
@@ -280,6 +281,9 @@ nav a {
     background-size: cover;
     background-image: url("../images/misc/Wallpaper_3.png");
     background-color: rgb(220, 213, 213);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 
@@ -335,4 +339,67 @@ nav a {
     flex-direction: column;
     justify-content: space-around;
     gap: 40px;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 20px 16px;
+    }
+
+    .option_field_label {
+        width: 90vw;
+        font-size: 14px;
+        padding-left: 12px;
+    }
+
+    .question_display button {
+        width: 36px;
+        font-size: 20px;
+    }
+
+    #submitButton button {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    .imagine_intrebare_container {
+        margin: 16px 8vw;
+        height: 25vh;
+    }
+
+    .option_container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .option_field_label {
+        width: 94vw;
+        font-size: 13px;
+    }
+
+    .question_display {
+        margin-left: 0;
+        gap: 4px;
+    }
+
+    .question_display button {
+        width: 32px;
+        font-size: 18px;
+    }
+
+    .imagine_intrebare_container {
+        margin: 12px 4vw;
+        height: 20vh;
+    }
+
+    .timer {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .time_left {
+        font-size: 18px;
+    }
 }

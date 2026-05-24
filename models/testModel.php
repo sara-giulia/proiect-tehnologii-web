@@ -50,7 +50,7 @@ class TestModel{
             [$test_id, $user_id]
         );
 
-        if($existing !== null) {
+        if($existing !== false && $existing !== null) {
             // daca e deja in progres, returnam id-ul existent
             if($existing['attempt_status'] === 'IN_PROGRES') {
                 return $existing['id'];

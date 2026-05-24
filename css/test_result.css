@@ -4,6 +4,9 @@ body {
     background-size: cover;
     background-image: url("../images/misc/Wallpaper_3.png");
     background-color: rgb(220, 213, 213);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .titlu_pagina{
@@ -51,6 +54,7 @@ body {
 }
 
 .result-page {
+    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -107,4 +111,84 @@ body {
     width: 160px;
     height: 160px;
     object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .result-card {
+        width: 100%;
+        padding: 24px 16px;
+        border-radius: 12px;
+    }
+
+    .result-page {
+        padding: 24px 12px;
+    }
+
+    .score-circle {
+        width: 110px;
+        height: 110px;
+    }
+
+    .score-circle .score {
+        font-size: 32px;
+    }
+
+    .score-circle .max_score {
+        font-size: 15px;
+    }
+
+    .result-message {
+        font-size: 17px;
+    }
+
+    #btn-result {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn-link {
+        font-size: 15px;
+        padding: 12px 20px;
+        width: 80%;
+        text-align: center;
+    }
+
+    .prize {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .result-card {
+        padding: 20px 12px;
+    }
+
+    .score-circle {
+        width: 90px;
+        height: 90px;
+    }
+
+    .score-circle .score {
+        font-size: 26px;
+    }
+
+    .score-circle .max_score {
+        font-size: 13px;
+    }
+
+    .result-message {
+        font-size: 15px;
+    }
+
+    .btn-link {
+        width: 92%;
+        font-size: 14px;
+        padding: 10px 16px;
+    }
+
+    .prize {
+        width: 90px;
+        height: 90px;
+    }
 }
