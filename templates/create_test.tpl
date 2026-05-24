@@ -28,11 +28,11 @@
             <div class="mesaj_eroare" id = "mesaj_eroare" style="display: {{display_eroare}}"><p>{{eroare}}</p></div>
             
 
-            <form method="POST" autocomplete="off" id="formTest" enctype="multipart/form-data">
+            <form autocomplete="off" id="formTest" enctype="multipart/form-data">
 
                 <!-- selecteaza lectia pentru care se creeaza testul -->
                 <label>Lecția</label>
-                <select name="lectie" id="lectie" value="{{lectie}}">
+                <select name="lectie" id="lectie">
                     {{{lectii}}}
                 </select>
 

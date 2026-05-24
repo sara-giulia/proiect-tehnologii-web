@@ -72,8 +72,7 @@ class CreateTestController extends Controller{
             'username' => $this->userModel->getUsername($this->user),
             'punctaj_maxim' => isset($_SESSION['form_data']['punctaj_maxim']) ? $_SESSION['form_data']['punctaj_maxim'] : '',
             'punctaj_minim' => isset($_SESSION['form_data']['punctaj_minim']) ? $_SESSION['form_data']['punctaj_minim'] : '',
-            'timp_limita' => isset($_SESSION['form_data']['timp_limita']) ? $_SESSION['form_data']['timp_limita'] : '',
-            'lectie' => isset($_SESSION['form_data']['lectie']) ? $_SESSION['form_data']['lectie'] : ''
+            'timp_limita' => isset($_SESSION['form_data']['timp_limita']) ? $_SESSION['form_data']['timp_limita'] : ''
         ];
 
         echo $this->view->renderTemplate(__DIR__. "/../templates/create_test.tpl" ,$data);

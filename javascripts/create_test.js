@@ -215,11 +215,10 @@ function reloadData(formData){
         div.className = 'field';
 
         div.innerHTML = `
-            <label>Premiu
+            <label>Premiu</label>
             <div class="prize_field">
                 <input type="file" name="premiu" accept="image/*">
             </div>
-            </label>
             <button type="button" onclick="stergeCampPremiu(this)">Șterge</button>
             `;
 
@@ -240,11 +239,10 @@ function reloadData(formData){
         div.className = 'field';
 
         div.innerHTML = `
-            <label>Optiunea ${index+1}<br>
+            <label>Optiunea ${index+1}</label>
             <div class="option_field">
                 <textarea name="optiuni[${q_index}][${index}]"></textarea>
                 <input type="checkbox" name="valoare_adevar[${q_index}][${index}]" value="1">Raspuns corect?<br>
-            </label>
             <input type="hidden" name="numar_campuri[]" value="4">
             <button type="button" onclick="stergeOptiune(this, ${q_index})">Șterge optiune</button>
             </div>
@@ -269,15 +267,13 @@ function reloadData(formData){
         div.className = 'field';
 
         div.innerHTML = `
-            <label>Intrebarea ${q_index+ 1}<br>
+            <label>Intrebarea ${q_index+ 1}</label>
             <div class="question_field">
                 <textarea name="intrebari[${index}]"></textarea>
-                <label>Punctaj
+                <label>Punctaj</label>
                 <input type="number" name="punctaj_intrebare[${index}]" placeholder="Punctaj" min="1" max="100" required>
                 <input type="checkbox" name="alegeri[${index}]" id="alegeri_${index}">Intrebarea are alegeri multiple<br>
                 <input type="file" name="imagine_asociata[]" style="display:none;">
-                </label>
-            </label>
             <div class="question-container"></div>
             <input type="hidden" name="numar_campuri[]" value="3">
             <button type="button" onclick="stergeIntrebare(this)">Șterge Intrebare</button>
@@ -471,7 +467,6 @@ function renderQuestion(question, index){
                 </div>
                 <div class = "preview_option_container" id = "option_field_${index}"></div>
             </div>
-            </label>
             `;
     console.log(imagine_intrebare);
     }
@@ -488,7 +483,6 @@ function renderQuestion(question, index){
             </div>
             <div class = "preview_option_container" id = "option_field_${index}"></div>
         </div>
-        </label>
         `;
     }
     let index_optiune = 0;
@@ -518,24 +512,24 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
 
     if(isMultiChoice==1){
     div.innerHTML = `
-        <label class = "preview_option_field_label">
+        <div class = "preview_option_field_label">
             <input type="checkbox" 
             name="optiune_aleasa[${index_intrebare}][${index_optiune}]" 
             id="alegeri_test_${index_intrebare}_${index_optiune}"
             value = ${option.id}
             >${textOptiune}
-         </label>
+         </div>
         `;
     }
     else{
     div.innerHTML = `
-        <label class = "preview_option_field_label">
+        <div class = "preview_option_field_label">
             <input type="radio" 
             name="optiune_aleasa[${index_intrebare}]" 
             id="alegeri_test_${index_intrebare}_${index_optiune}"
             value = ${option.id}
             >${textOptiune}
-        </label>
+        </div>
         `;
     }
     container.appendChild(div);

@@ -257,6 +257,13 @@
         return $imagini_preview;
     }
 
+
+    /*
+    Preia datele din formular si le verifica corectitudinea. Daca nu respecta standardele impuse, ele 
+    vor fi resetate. Folosit pentru a preveni resetarea datelor la reincarcarea paginii atunci cand
+    datele introduse sunt gresite 
+    */
+
     public function getFormData(){
         $data = $this->getPreviewData();
         $punctaj_maxim =  $_POST['punctaj_maxim'] <= Config::PUNCTAJ_MAXIM_TEST 
@@ -265,7 +272,6 @@
         $data['punctaj_minim'] = $_POST['punctaj_minim'] >= Config::PUNCTAJ_MINIM_TRECERE && $_POST['punctaj_minim'] <= $punctaj_maxim
                                 ? $_POST['punctaj_minim'] : '';
         $data['timp_limita'] = $_POST['timp_limita'] >= Config::TIMP_LIMITA_MINIM ? $_POST['timp_limita'] : '';
-        $data['lectie'] = isset($_POST['lectie']) ? $_POST['lectie'] : '';
 
         return $data;
 
