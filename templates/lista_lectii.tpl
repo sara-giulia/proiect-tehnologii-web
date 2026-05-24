@@ -16,32 +16,12 @@
         {{#if user_id}}<a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>{{else}}<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>{{/if}}
     </nav>
 
-    {{#if banner_imagine}}
-    <div class="banner-categorie">
-        <img src="/Proiect-Tehnologii-Web/{{banner_imagine}}" alt="{{banner_titlu}}">
-        <div class="banner-text">
-            <h1>{{banner_titlu}}</h1>
-            <p>{{banner_descriere}}</p>
-        </div>
+    <div id="lista-lectii-page" data-slug="{{slug}}">
+        <div id="banner-container"></div>
+        <main>
+            <div id="lista-lectii-container" class="lista-lectii"></div>
+        </main>
     </div>
-    {{/if}}
-
-    <main>
-        <div class="lista-lectii">
-            {{#foreach lectii}}
-            <a href="/Proiect-Tehnologii-Web/lectie/{{slug}}" class="card-lectie">
-                <div class="card-lectie-imagine">
-                    {{#if poza_card}}<img src="/Proiect-Tehnologii-Web/{{poza_card}}" alt="{{titlu}}">{{else}}<div class="imagine-placeholder-card"></div>{{/if}}
-                </div>
-                <div class="card-lectie-info">
-                    <h2>{{titlu}}</h2>
-                    <p>{{descriere}}</p>
-                    <span class="badge-dificultate">{{dificultate}}</span>
-                </div>
-                <span class="card-lectie-arrow">›</span>
-            </a>
-            {{/foreach}}
-        </div>
-    </main>
+    <script src="/Proiect-Tehnologii-Web/javascripts/lista_lectii.js"></script>
 </body>
 </html>

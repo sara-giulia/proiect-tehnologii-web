@@ -2,33 +2,11 @@
 
 class GradinaView {
 
-    public function render($plante, $pe_categorii, $castigate, $total, $username, $user_id) {
-        $sectiuni = [];
-        foreach($pe_categorii as $categorie_name => $plante_cat) {
-            $sectiuni[] = [
-                'categorie' => htmlspecialchars($categorie_name),
-                'plante'    => array_map(fn($p) => [
-                    'slug'      => $p['slug'],
-                    'clasa'     => $p['castigat'] ? 'castigata' : 'blocata',
-                    'lacat'     => $p['castigat'] ? '' : '1',
-                    'grayscale' => $p['castigat'] ? '' : 'filter: grayscale(100%)',
-                    'premiu'    => htmlspecialchars($p['premiu']),
-                    'titlu'     => htmlspecialchars($p['titlu'])
-                ], $plante_cat)
-            ];
-        }
-
-        $procent = $total > 0 ? round(($castigate / $total) * 100) : 0;
-
+    public function render($username, $user_id) {
         $data = [
-            'sectiuni'  => $sectiuni,
-            'castigate' => $castigate,
-            'total'     => $total,
-            'procent'   => $procent,
-            'user_id'   => $user_id,
-            'username'  => htmlspecialchars($username ?? '')
+            'user_id'  => $user_id,
+            'username' => htmlspecialchars($username ?? '')
         ];
-
         echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'gradina.tpl', $data);
     }
 

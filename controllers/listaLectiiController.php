@@ -4,18 +4,21 @@ require_once __DIR__ . '/Controller.php';
 
 class ListaLectiiController extends Controller {
 
-    public function __construct() {
+    public function __construct($action = 'renderPage', $slug = null) {
         parent::__construct();
 
-        // verifica daca exista id categorie in URL
+        if ($action === 'getJson') {
+            $slug = $slug ?? ($_GET['slug'] ?? null);
+            $this->getJson($slug);
+            return;
+        }
+
         if(!isset($_GET['categorie'])) {
             header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 
         $id_categorie = (int) $_GET['categorie'];
-
-        // ia datele din model
         $categorie = $this->model->getCategorie($id_categorie);
 
         if(!$categorie) {
@@ -23,14 +26,32 @@ class ListaLectiiController extends Controller {
             exit();
         }
 
-        $lectii = $this->model->getLectii($id_categorie);
+        $slug = $_GET['slug'] ?? '';
+        $this->view->render($categorie, $slug, $_SESSION['username'] ?? null, $_SESSION['user_id'] ?? null);
+    }
 
-        // randeaza view ul
-        $this->view->render(
-            $categorie,
-            $lectii,
-            $_SESSION['username'] ?? null,
-            $_SESSION['user_id'] ?? null
-        );
+    private function getJson($slug): void {
+        if (!$slug) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'eroare' => 'Slug lipsă'], JSON_UNESCAPED_UNICODE);
+            exit();
+        }
+        $row = DB::getRow("SELECT id FROM categorii WHERE slug = ?", [$slug]);
+        if (!$row) {
+            http_response_code(404);
+            echo json_encode(['success' => false, 'eroare' => 'Categoria nu a fost găsită'], JSON_UNESCAPED_UNICODE);
+            exit();
+        }
+        $id       = (int)$row['id'];
+        $categorie = $this->model->getCategorie($id);
+        $lectii    = $this->model->getLectii($id);
+        echo json_encode(['success' => true, 'data' => [
+            'slug'           => $slug,
+            'categorie'      => $categorie['categorie'] ?? '',
+            'descriere'      => $categorie['descriere'] ?? '',
+            'imagine_banner' => $categorie['imagine_banner'] ?? '',
+            'lectii'         => $lectii,
+        ]], JSON_UNESCAPED_UNICODE);
+        exit();
     }
 }

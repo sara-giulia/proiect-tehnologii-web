@@ -22,32 +22,15 @@
                 <h1>Grădina mea</h1>
                 <p class="subtitlu">Completează lecțiile pentru a-ți umple grădina!</p>
             </div>
-            <div class="statistici">
-                <span class="stat-numar">{{castigate}}/{{total}}</span>
-                <span class="stat-label">plante obținute</span>
-            </div>
+            <div class="statistici" id="gradina-stats"></div>
         </div>
 
         <div class="progress-bar-container">
-            <div class="progress-bar" style="width: {{procent}}%"></div>
+            <div class="progress-bar" id="gradina-progress-bar" style="width: 0%"></div>
         </div>
 
-        {{#foreach sectiuni}}
-        <div class="categorie-sectiune">
-            <h2>{{categorie}}</h2>
-            <div class="gradina-grid">
-                {{#foreach plante}}
-                <a href="/Proiect-Tehnologii-Web/lectie/{{slug}}" class="planta {{clasa}}">
-                    <div class="planta-imagine">
-                        <img src="/Proiect-Tehnologii-Web/{{premiu}}" alt="{{titlu}}" {{#if grayscale}}style="{{grayscale}}"{{/if}}>
-                        {{#if lacat}}<div class="lacat">🔒</div>{{/if}}
-                    </div>
-                    <p class="planta-nume">{{titlu}}</p>
-                </a>
-                {{/foreach}}
-            </div>
-        </div>
-        {{/foreach}}
+        <div id="gradina-sectiuni"></div>
     </main>
+    <script src="/Proiect-Tehnologii-Web/javascripts/gradina.js"></script>
 </body>
 </html>

@@ -31,6 +31,8 @@ class ApiController {
             case 'clasament':       $this->handleClasament();               break;
             case 'profil':          $this->handleProfil($id);               break;
             case 'gradina':         $this->handleGradina();                 break;
+            case 'categorie':       $this->handleCategoriePage($id);        break;
+            case 'lectie':          $this->handleLectiePage($id);           break;
             case 'admin-panel':     $this->handleAdminPanel($id, $sub);     break;
             default:                $this->respond(404, null, 'Resursa nu există');
         }
@@ -400,6 +402,24 @@ class ApiController {
         $this->only('GET');
         $this->requireAuth();
         new GradinaController('getJson');
+    }
+
+    // ── Categorie (lista lectii) ──────────────────────────────────────────────
+    //  GET /api/categorie/{slug}
+
+    private function handleCategoriePage($slug): void {
+        $this->only('GET');
+        if (!$slug) { $this->respond(400, null, 'Slug lipsă'); return; }
+        new ListaLectiiController('getJson', $slug);
+    }
+
+    // ── Lectie ────────────────────────────────────────────────────────────────
+    //  GET /api/lectie/{slug}
+
+    private function handleLectiePage($slug): void {
+        $this->only('GET');
+        if (!$slug) { $this->respond(400, null, 'Slug lipsă'); return; }
+        new LectieController('getJson', $slug);
     }
 
     /*

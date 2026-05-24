@@ -2,25 +2,13 @@
 
 class ListaLectiiView {
 
-    public function render($categorie, $lectii, $username, $user_id) {
-        $lectii_data = array_map(fn($l) => [
-            'slug'        => $l['slug'],
-            'poza_card'   => htmlspecialchars($l['poza_card'] ?? ''),
-            'titlu'       => htmlspecialchars($l['titlu']),
-            'descriere'   => htmlspecialchars($l['descriere']),
-            'dificultate' => htmlspecialchars($l['dificultate'])
-        ], $lectii);
-
+    public function render($categorie, $slug, $username, $user_id) {
         $data = [
-            'titlu'            => htmlspecialchars($categorie['categorie']),
-            'lectii'           => $lectii_data,
-            'banner_imagine'   => htmlspecialchars($categorie['imagine_banner'] ?? ''),
-            'banner_titlu'     => htmlspecialchars($categorie['categorie']),
-            'banner_descriere' => htmlspecialchars($categorie['descriere'] ?? ''),
-            'user_id'          => $user_id,
-            'username'         => htmlspecialchars($username ?? '')
+            'titlu'    => htmlspecialchars($categorie['categorie']),
+            'slug'     => $slug,
+            'user_id'  => $user_id,
+            'username' => htmlspecialchars($username ?? '')
         ];
-
         echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'lista_lectii.tpl', $data);
     }
 

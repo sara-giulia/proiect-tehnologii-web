@@ -4,18 +4,20 @@ require_once __DIR__ . '/Controller.php';
 
 class LectieController extends Controller {
 
-    public function __construct() {
+    public function __construct($action = 'renderPage', $slug = null) {
         parent::__construct();
 
-        // verifica daca exista id in URL
+        if ($action === 'getJson') {
+            $this->getJson($slug ?? ($_GET['slug'] ?? null));
+            return;
+        }
+
         if(!isset($_GET['id'])) {
             header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
 
         $id = (int) $_GET['id'];
-
-        // ia datele din model
         $lectie = $this->model->getLectie($id);
 
         if(!$lectie) {
@@ -23,16 +25,41 @@ class LectieController extends Controller {
             exit();
         }
 
-        $campuri = $this->model->getCampuri($id);
-        $test = $this->model->getTest($id);
+        $this->view->render($lectie, $_SESSION['username'] ?? null, $_SESSION['user_id'] ?? null);
+    }
 
-        $this->view->render(
-            $lectie,
-            $campuri,
-            $test,
-            $_SESSION['username'] ?? null,
-            $_SESSION['user_id'] ?? null
-        );
+    private function getJson(?string $slug): void {
+        if (!$slug) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'eroare' => 'Slug lipsă'], JSON_UNESCAPED_UNICODE);
+            exit();
+        }
+        $lectie = $this->model->getLectieBySlug($slug);
+        if (!$lectie) {
+            http_response_code(404);
+            echo json_encode(['success' => false, 'eroare' => 'Lecția nu a fost găsită'], JSON_UNESCAPED_UNICODE);
+            exit();
+        }
+        $campuri = $this->model->getCampuri($lectie['id']);
+        $test    = $this->model->getTest($lectie['id']);
+
+        $data = [
+            'titlu'          => $lectie['titlu'],
+            'categorie'      => $lectie['categorie'],
+            'slug_categorie' => $lectie['slug_categorie'],
+            'dificultate'    => $lectie['dificultate'],
+            'descriere'      => $lectie['descriere'],
+            'moment_propice' => $lectie['moment_propice'] ?? '',
+            'test_id'        => $test ? (int)$test['id'] : null,
+            'campuri'        => array_map(fn($c) => [
+                'tip'          => (int)$c['tip'],
+                'continut'     => $c['tip'] == 4 ? json_decode($c['continut'], true) : ($c['continut'] ?? ''),
+                'imagine'      => $c['imagine'] ?? '',
+                'sfat_practic' => $c['sfat_practic'] ?? '',
+            ], $campuri),
+        ];
+
+        echo json_encode(['success' => true, 'data' => $data], JSON_UNESCAPED_UNICODE);
+        exit();
     }
 }
-

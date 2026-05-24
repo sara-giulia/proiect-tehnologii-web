@@ -19,25 +19,7 @@ class GradinaController extends Controller {
             exit();
         }
 
-        $user_id = $_SESSION['user_id'];
-        $plante = $this->model->getPlante($user_id);
-
-        $total = count($plante);
-        $castigate = count(array_filter($plante, fn($p) => $p['castigat']));
-
-        $pe_categorii = [];
-        foreach($plante as $planta) {
-            $pe_categorii[$planta['categorie']][] = $planta;
-        }
-
-        $this->view->render(
-            $plante,
-            $pe_categorii,
-            $castigate,
-            $total,
-            $_SESSION['username'] ?? null,
-            $user_id
-        );
+        $this->view->render($_SESSION['username'] ?? null, (int)$_SESSION['user_id']);
     }
 
     private function getJson(int $user_id): void {

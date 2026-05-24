@@ -2,49 +2,13 @@
 
 class LectieView {
 
-    public function render($lectie, $campuri, $test, $username, $user_id) {
-        $campuri_data = [];
-        foreach($campuri as $camp) {
-            $item = [];
-            switch((int)$camp['tip']) {
-                case 1:
-                    $item['is_paragraf'] = '1';
-                    $item['text']        = nl2br(htmlspecialchars($camp['continut']));
-                    break;
-                case 2:
-                    $item['is_imagine'] = $camp['imagine'] ? '1' : '';
-                    $item['src']        = htmlspecialchars($camp['imagine'] ?? '');
-                    break;
-                case 3:
-                    $item['is_sfat'] = '1';
-                    $item['sfat']    = nl2br(htmlspecialchars($camp['sfat_practic']));
-                    break;
-                case 4:
-                    $col = json_decode($camp['continut'], true);
-                    $item['is_2col']          = '1';
-                    $item['stanga_paragraf']  = $col['tip_stanga']  === 'text' ? nl2br(htmlspecialchars($col['text_stanga']  ?? '')) : '';
-                    $item['stanga_imagine']   = $col['tip_stanga']  !== 'text' ? htmlspecialchars($col['img_stanga']   ?? '') : '';
-                    $item['dreapta_paragraf'] = $col['tip_dreapta'] === 'text' ? nl2br(htmlspecialchars($col['text_dreapta'] ?? '')) : '';
-                    $item['dreapta_imagine']  = $col['tip_dreapta'] !== 'text' ? htmlspecialchars($col['img_dreapta']  ?? '') : '';
-                    break;
-            }
-            $campuri_data[] = $item;
-        }
-
+    public function render($lectie, $username, $user_id) {
         $data = [
-            'titlu'          => htmlspecialchars($lectie['titlu']),
-            'categorie'      => htmlspecialchars($lectie['categorie']),
-            'id_categorie'   => $lectie['id_categorie'],
-            'slug_categorie' => $lectie['slug_categorie'],
-            'dificultate'    => htmlspecialchars($lectie['dificultate']),
-            'descriere'      => htmlspecialchars($lectie['descriere']),
-            'campuri'        => $campuri_data,
-            'moment_propice' => htmlspecialchars($lectie['moment_propice'] ?? ''),
-            'test_id'        => ($user_id && $test) ? $test['id'] : '',
-            'user_id'        => $user_id,
-            'username'       => htmlspecialchars($username ?? '')
+            'titlu'    => htmlspecialchars($lectie['titlu']),
+            'slug'     => $lectie['slug'],
+            'user_id'  => $user_id,
+            'username' => htmlspecialchars($username ?? '')
         ];
-
         echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'lectie.tpl', $data);
     }
 

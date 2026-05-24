@@ -81,6 +81,7 @@ switch($route) {
             $categorie = DB::getRow("SELECT id FROM categorii WHERE slug = ?", [$param]);
             if($categorie) {
                 $_GET['categorie'] = $categorie['id'];
+                $_GET['slug'] = $param;
                 new ListaLectiiController();
             } else {
                 http_response_code(404);
