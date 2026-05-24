@@ -51,8 +51,12 @@ class TestController extends Controller{
 
     private function verifyTest($test_id){
         if($this->model->userFirstTest($test_id, $this->user)==false){
-            //echo 'NOT YOUR FIRST TEST BOY';
-            header("Location: /Proiect-Tehnologii-Web/");
+            $attempt_id = $this->model->getCompletedAttemptId($test_id, $this->user);
+            if($attempt_id) {
+                header("Location: /Proiect-Tehnologii-Web/test-result/" . $attempt_id);
+            } else {
+                header("Location: /Proiect-Tehnologii-Web/");
+            }
             exit();
         }
     }

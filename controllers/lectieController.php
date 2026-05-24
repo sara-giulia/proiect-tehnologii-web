@@ -43,14 +43,21 @@ class LectieController extends Controller {
         $campuri = $this->model->getCampuri($lectie['id']);
         $test    = $this->model->getTest($lectie['id']);
 
+        $attempt_result_id = null;
+        if ($test && !empty($_SESSION['user_id'])) {
+            $testModel = new TestModel();
+            $attempt_result_id = $testModel->getCompletedAttemptId((int)$test['id'], (int)$_SESSION['user_id']);
+        }
+
         $data = [
-            'titlu'          => $lectie['titlu'],
-            'categorie'      => $lectie['categorie'],
-            'slug_categorie' => $lectie['slug_categorie'],
-            'dificultate'    => $lectie['dificultate'],
-            'descriere'      => $lectie['descriere'],
-            'moment_propice' => $lectie['moment_propice'] ?? '',
-            'test_id'        => $test ? (int)$test['id'] : null,
+            'titlu'             => $lectie['titlu'],
+            'categorie'         => $lectie['categorie'],
+            'slug_categorie'    => $lectie['slug_categorie'],
+            'dificultate'       => $lectie['dificultate'],
+            'descriere'         => $lectie['descriere'],
+            'moment_propice'    => $lectie['moment_propice'] ?? '',
+            'test_id'           => $test ? (int)$test['id'] : null,
+            'attempt_result_id' => $attempt_result_id,
             'campuri'        => array_map(fn($c) => [
                 'tip'          => (int)$c['tip'],
                 'continut'     => $c['tip'] == 4 ? json_decode($c['continut'], true) : ($c['continut'] ?? ''),

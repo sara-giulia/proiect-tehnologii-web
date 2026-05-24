@@ -7,10 +7,18 @@ class TestModel{
     }
 
     public function userFirstTest($test, $user){
-        $verifyQuery = 'SELECT COUNT(*) as cnt FROM test_attempt ta WHERE ta.id_test = ? AND ta.id_utilizator = ? AND ta.attempt_status != ?';
-        $row = DB::getRow($verifyQuery, [$test, $user, 'IN_PROGRES']) ?? 0;
+        $verifyQuery = 'SELECT COUNT(*) as cnt FROM test_attempt ta WHERE ta.id_test = ? AND ta.id_utilizator = ? AND ta.attempt_status = ? AND ta.passed = 1';
+        $row = DB::getRow($verifyQuery, [$test, $user, 'FINALIZAT']) ?? 0;
         $count = $row['cnt'] ?? 0;
         return $count===0;
+    }
+
+    public function getCompletedAttemptId($test_id, $user_id) {
+        $row = DB::getRow(
+            "SELECT id FROM test_attempt WHERE id_test = ? AND id_utilizator = ? AND attempt_status = 'FINALIZAT' AND passed = 1",
+            [$test_id, $user_id]
+        );
+        return $row ? $row['id'] : null;
     }
 
     public function getTestData($test){
@@ -37,18 +45,35 @@ class TestModel{
     }
 
     public function startAttempt($test_id, $user_id){
-        $startAttemptQuery = 'INSERT INTO test_attempt (id_test, id_utilizator, attempt_status) VALUES(?, ?, ?)';
-        $verifyExistingAttempt = 'SELECT id FROM test_attempt ta WHERE ta.id_test = ? AND ta.id_utilizator = ?';
-        $test_attempt = DB::getRow($verifyExistingAttempt, [$test_id, $user_id]);
-        if($test_attempt!=null){
-            return $test_attempt['id'];
+        $existing = DB::getRow(
+            'SELECT id, attempt_status, passed FROM test_attempt WHERE id_test = ? AND id_utilizator = ?',
+            [$test_id, $user_id]
+        );
+
+        if($existing !== null) {
+            // daca e deja in progres, returnam id-ul existent
+            if($existing['attempt_status'] === 'IN_PROGRES') {
+                return $existing['id'];
+            }
+            // daca a picat, resetam attempt-ul pentru reluare
+            if($existing['passed'] == 0) {
+                DB::execute(
+                    'UPDATE test_attempt SET attempt_status = ?, score = NULL, passed = NULL, completed_at = NULL, started_at = NOW() WHERE id = ?',
+                    ['IN_PROGRES', $existing['id']]
+                );
+                return $existing['id'];
+            }
         }
+
         try{
-        DB::beginTransaction();
-        DB::execute($startAttemptQuery, [$test_id, $user_id, 'IN_PROGRES']);
-        $test_attempt = DB::lastInsertId();
-        DB::commit();
-        return $test_attempt;
+            DB::beginTransaction();
+            DB::execute(
+                'INSERT INTO test_attempt (id_test, id_utilizator, attempt_status) VALUES(?, ?, ?)',
+                [$test_id, $user_id, 'IN_PROGRES']
+            );
+            $id = DB::lastInsertId();
+            DB::commit();
+            return $id;
         }
         catch(Exception $e){
             DB::rollBack();
@@ -210,10 +235,11 @@ class TestModel{
 
     */
     private function updateProgress($test_attempt, $curent_time, $scor, $passed){
-        $getLessonQuery = 'SELECT l.id as lectie FROM test_attempt ta JOIN teste t on t.id = ta.id_test JOIN lectii l ON l.id = t.id_lectie 
+        $getLessonQuery = 'SELECT l.id as lectie FROM test_attempt ta JOIN teste t on t.id = ta.id_test JOIN lectii l ON l.id = t.id_lectie
                             WHERE ta.id = ?';
         $lectie = DB::getRow($getLessonQuery, [$test_attempt])['lectie'];
-        $insertQuery = 'INSERT INTO progres(id_utilizator, id_lectie, data_ultima_actualizare, scor, finalizat) VALUES (?, ?, ?, ?, ?)';
+        $insertQuery = 'INSERT INTO progres(id_utilizator, id_lectie, data_ultima_actualizare, scor, finalizat) VALUES (?, ?, ?, ?, ?)
+                        ON DUPLICATE KEY UPDATE data_ultima_actualizare = VALUES(data_ultima_actualizare), scor = VALUES(scor), finalizat = VALUES(finalizat)';
         try{
         DB::execute($insertQuery, [$_SESSION['user_id'], $lectie, $curent_time, $scor, $passed]);
         }catch(Exception $e){

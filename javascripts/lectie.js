@@ -70,7 +70,9 @@ function renderLectie(data) {
         ? `<div class="moment-propice"><p class="moment-titlu">Momentul propice</p><p>${encodeHTML(data.moment_propice)}</p></div>`
         : '';
     const testHtml = data.test_id
-        ? `<a href="/Proiect-Tehnologii-Web/test/${data.test_id}" class="buton-test">Mergi la test</a>`
+        ? (data.attempt_result_id
+            ? `<a href="/Proiect-Tehnologii-Web/test-result/${data.attempt_result_id}" class="buton-test">Vezi rezultatul testului</a>`
+            : `<a href="/Proiect-Tehnologii-Web/test/${data.test_id}" class="buton-test">Mergi la test</a>`)
         : '';
 
     document.getElementById('lectie-continut').innerHTML =
