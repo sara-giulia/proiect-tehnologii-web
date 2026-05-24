@@ -32,18 +32,18 @@
 
                 <!-- selecteaza lectia pentru care se creeaza testul -->
                 <label>Lecția</label>
-                <select name="lectie" id="lectie" value={{lectie}}>
-                    {{lectii}}
+                <select name="lectie" id="lectie" value="{{lectie}}">
+                    {{{lectii}}}
                 </select>
 
                 <label>Punctaj maxim</label>
-                <input type="number" name="punctaj_maxim" id="punctaj_maxim" placeholder="Punctaj maxim (35-100)" value={{punctaj_maxim}}>
+                <input type="number" name="punctaj_maxim" id="punctaj_maxim" placeholder="Punctaj maxim (35-100)" value="{{punctaj_maxim}}">
 
                 <label>Punctaj minim de trecere</label>
-                <input type="number" name="punctaj_minim" id="punctaj_minim" placeholder="Punctaj minim de trecere" value={{punctaj_minim}}>
+                <input type="number" name="punctaj_minim" id="punctaj_minim" placeholder="Punctaj minim de trecere" value="{{punctaj_minim}}">
 
                 <label>Timp limită (secunde)</label>
-                <input type="number" name="timp_limita" placeholder="ex: 120" value={{timp_limita}}>
+                <input type="number" name="timp_limita" placeholder="ex: 120" value="{{timp_limita}}">
 
                 <!-- campurile dinamice pentru intrebari si premiu -->
                 <div id="fields-container"></div>

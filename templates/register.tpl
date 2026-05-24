@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/login.css">
 </head>
 <body class="registerbody">
+    <main>
     <div class="inregistrare">
         <h1>Înregistrare</h1>
         <div class="eroare" id="eroare-register"></div>
@@ -24,6 +25,7 @@
             <p class="textul-meu">Ai deja cont? <a href="/Proiect-Tehnologii-Web/login">Autentifică-te</a></p>
         </form>
     </div>
+    </main>
     <script src="/Proiect-Tehnologii-Web/javascripts/register.js"></script>
     <footer>
         <p>© 2026 <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>. Toate drepturile rezervate.</p>

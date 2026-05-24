@@ -80,7 +80,7 @@
 
     <!-- datele campurilor existente pentru restaurare in javascript -->
     <script>
-        const campuriSalvate = {{campuri_json}};
+        const campuriSalvate = {{{campuri_json}}};
     </script>
     <footer>
         <p>© 2026 <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>. Toate drepturile rezervate.</p>

@@ -33,16 +33,16 @@ class TestResultController extends Controller {
 
         
         $data = [
-            'username' => htmlspecialchars($this->userModel->getUsername($this->user)),
-            'lectie' => htmlspecialchars($result['lectie']),
-            'score' => $result['score'],
+            'username'      => $this->userModel->getUsername($this->user),
+            'lectie'        => $result['lectie'],
+            'score'         => $result['score'],
             'punctaj_maxim' => $result['punctaj_maxim'],
             'punctaj_minim' => $result['punctaj_minim'],
-            'mesaj' => $passed ? 'Ai trecut testul.' : 'Nu ai trecut testul.',
-            'result_class' => $passed ? 'passed' : 'failed',
-            'slug_lectie' => htmlspecialchars($result['slug_lectie']),
+            'mesaj'         => $passed ? 'Ai trecut testul.' : 'Nu ai trecut testul.',
+            'result_class'  => $passed ? 'passed' : 'failed',
+            'slug_lectie'   => $result['slug_lectie'],
             'display_prize' => $prizeDisplay,
-            'prize_path' => '/Proiect-Tehnologii-Web/' . '/' . htmlspecialchars($prizePath)
+            'prize_path'    => '/Proiect-Tehnologii-Web/' . '/' . ($prizePath ?? '')
         ];
 
         echo $this->view->renderTemplate(__DIR__ . '/../templates/test_result.tpl', $data);
