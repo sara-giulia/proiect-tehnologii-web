@@ -11,16 +11,19 @@ async function fetchTopGradinari() {
         const response = await result.json();
         const top = response?.data ?? [];
 
-        const medalii  = ['medalie-aur', 'medalie-argint', 'medalie-bronz'];
-        const etichete = ['Aur', 'Argint', 'Bronz'];
+        const emoji = ['🥇', '🥈', '🥉'];
 
-        container.innerHTML = top.slice(0, 3).map((user, i) =>
-            `<div class="top-rand">
-                <span class="medalie ${medalii[i]}">${etichete[i]}</span>
+        container.innerHTML = top.slice(0, 3).map((user, i) => {
+            const poza = user.poza_profil
+                ? `<img src="/Proiect-Tehnologii-Web/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
+                : `<div class="poza-mica-placeholder">${encodeHTML((user.username ?? '?')[0].toUpperCase())}</div>`;
+            return `<div class="top-rand">
+                <span class="medalie">${emoji[i]}</span>
+                ${poza}
                 <span class="top-username">${encodeHTML(user.username)}</span>
                 <span class="top-puncte">${user.puncte} pct</span>
-            </div>`
-        ).join('');
+            </div>`;
+        }).join('');
     } catch (err) {
         console.error('Nu s-au putut încărca top grădinarii:', err);
     }

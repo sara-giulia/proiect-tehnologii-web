@@ -36,6 +36,7 @@
 
         <section class="cum-functioneaza">
             <h2>Cum funcționează</h2>
+            <div class="linie-verde"></div>
             <div class="pasi-grid">
                 <div class="pas">
                     <div class="pas-numar">1</div>
@@ -57,6 +58,7 @@
 
         <section class="top-gradinari">
             <h2>Top grădinari</h2>
+            <div class="linie-verde"></div>
             <div id="top-gradinari-list"></div>
         </section>
     </main>

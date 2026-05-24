@@ -113,15 +113,23 @@ a {
 /* ── Cum funcționează ──────────────────────────────────────────────────────── */
 
 .cum-functioneaza {
-    padding: 60px 40px;
+    padding: 60px 32px;
     text-align: center;
     background: #f5f9f0;
 }
 
 .cum-functioneaza h2 {
     font-size: 24px;
-    color: #1a3d1a;
-    margin: 0 0 40px;
+    color: #27500a;
+    margin: 0 0 12px;
+}
+
+.cum-functioneaza h2 + .linie-verde,
+.top-gradinari h2 + .linie-verde {
+    width: 60px;
+    height: 3px;
+    background: #2d6a2d;
+    margin: 0 auto 32px;
 }
 
 .pasi-grid {
@@ -133,84 +141,109 @@ a {
 }
 
 .pas {
+    background: white;
+    border: 0.5px solid #c0dd97;
+    border-radius: 12px;
+    padding: 24px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
 }
 
 .pas-numar {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     background: #2d6a2d;
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: bold;
     flex-shrink: 0;
+    margin-bottom: 8px;
 }
 
 .pas h3 {
     font-size: 16px;
-    color: #1a3d1a;
+    font-weight: 500;
+    color: #27500a;
     margin: 0;
 }
 
 .pas p {
     font-size: 13px;
-    color: #555;
+    color: #666;
     margin: 0;
 }
 
 /* ── Top grădinari ─────────────────────────────────────────────────────────── */
 
 .top-gradinari {
-    padding: 60px 40px;
+    background: white;
+    padding: 60px 32px;
     text-align: center;
 }
 
 .top-gradinari h2 {
     font-size: 24px;
-    color: #1a3d1a;
-    margin: 0 0 32px;
+    color: #27500a;
+    margin: 0 0 12px;
 }
 
 .top-rand {
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 12px 20px;
-    border-radius: 8px;
-    background: #f5f9f0;
-    margin: 0 auto 10px;
-    max-width: 500px;
+    padding: 16px 24px;
+    border: 0.5px solid #eaf3de;
+    border-radius: 12px;
+    background: #fafff8;
+    margin: 0 auto 12px;
+    max-width: 600px;
 }
 
-.medalie-aur    { background: #faeeda; color: #633806; }
-.medalie-argint { background: #e8e8e8; color: #444;    }
-.medalie-bronz  { background: #f5e6d8; color: #7a4a2a; }
+.medalie {
+    font-size: 28px;
+    line-height: 1;
+}
 
-.top-rand .medalie {
-    padding: 3px 12px;
-    border-radius: 4px;
-    font-weight: bold;
+.top-rand .poza-mica {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.top-rand .poza-mica-placeholder {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #eaf3de;
+    color: #3b6d11;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
 }
 
 .top-username {
     flex: 1;
     text-align: left;
+    font-size: 15px;
     font-weight: 500;
-    color: #1a3d1a;
+    color: #1a1a1a;
 }
 
 .top-puncte {
-    color: #639922;
-    font-weight: bold;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #2d6a2d;
 }
 
 @media (max-width: 768px) {
