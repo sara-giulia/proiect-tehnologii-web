@@ -9,13 +9,15 @@
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/admin_panel.css">
 </head>
 <body>
-    <nav>
-    <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
-    <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
-    <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
-    <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-    <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
-    </nav>
+    <header>
+        <nav>
+            <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+            <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+            <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+            <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
+            <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
+        </nav>
+    </header>
 
     <main>
         <h1>Panou de administrare</h1>
@@ -66,6 +68,10 @@
         </div>
     </main>
 
+    <footer>
+        <p>© 2026 <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>. Toate drepturile rezervate.</p>
+    </footer>
+    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
     <script src="/Proiect-Tehnologii-Web/javascripts/admin_panel.js"></script>
 </body>
 </html>

@@ -45,30 +45,9 @@ h1 {
     text-align: center;
 }
 
-.medalie {
-    display: inline-block;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    text-align: center;
-    line-height: 28px;
-    font-weight: 500;
-    font-size: 13px;
-}
-
-.aur {
-    background: #faeeda;
-    color: #d49d35;
-}
-
-.argint {
-    background: #e8e8e8;
-    color: #5c5a5a;
-}
-
-.bronz {
-    background: #f5e6d8;
-    color: #9e5625;
+.medalie-emoji {
+    font-size: 22px;
+    line-height: 1;
 }
 
 .utilizator {

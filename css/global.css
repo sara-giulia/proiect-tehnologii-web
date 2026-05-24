@@ -43,6 +43,24 @@ nav a:hover {
     display: none;
 }
 
+footer {
+    background-color: #2d6a2d;
+    color: #c8e6a0;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+footer a {
+    color: #c8e6a0;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: white;
+}
+
 @media (max-width: 768px) {
     nav {
         flex-wrap: wrap;

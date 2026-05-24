@@ -286,6 +286,10 @@ main {
     margin: 0 0 12px;
 }
 
+#activitate-container {
+    margin-top: 24px;
+}
+
 .activitate-rand {
     display: flex;
     justify-content: space-between;

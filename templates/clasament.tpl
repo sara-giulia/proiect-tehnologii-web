@@ -8,13 +8,15 @@
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/clasament.css">
 </head>
 <body>
-    <nav>
-        <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
-        <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
-        <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
-        <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-        {{#if user_id}}<a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>{{else}}<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>{{/if}}
-    </nav>
+    <header>
+        <nav>
+            <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+            <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+            <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+            <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
+            {{#if user_id}}<a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>{{else}}<a href="/Proiect-Tehnologii-Web/login">Intră în cont</a>{{/if}}
+        </nav>
+    </header>
 
     <main>
         <h1>Clasament</h1>
@@ -38,6 +40,10 @@
             <a href="/Proiect-Tehnologii-Web/rss" class="btn-export">Abonare RSS</a>
         </div>
     </main>
+    <footer>
+        <p>© 2026 <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>. Toate drepturile rezervate.</p>
+    </footer>
+    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
     <script src="/Proiect-Tehnologii-Web/javascripts/clasament.js"></script>
 </body>
 </html>

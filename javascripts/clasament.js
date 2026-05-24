@@ -28,14 +28,13 @@ function renderClasament(randuri) {
     const tbody = document.getElementById('tbody-clasament');
     if (!tbody) return;
 
-    const medalii = { 1: 'aur', 2: 'argint', 3: 'bronz' };
+    const emoji = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
     tbody.innerHTML = randuri.map((row, i) => {
         const pozitie = i + 1;
         const clasa = row.username === currentUsername ? 'rand-curent' : '';
-        const medalClass = medalii[pozitie] ?? '';
-        const pozTd = medalClass
-            ? `<span class="medalie ${medalClass}">${pozitie}</span>`
+        const pozTd = emoji[pozitie]
+            ? `<span class="medalie-emoji">${emoji[pozitie]}</span>`
             : pozitie;
         const poza = row.poza_profil
             ? `<img src="/Proiect-Tehnologii-Web/${encodeHTML(row.poza_profil)}" alt="poza" class="poza-mica">`

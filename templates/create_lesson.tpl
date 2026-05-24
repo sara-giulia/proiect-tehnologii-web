@@ -9,13 +9,15 @@
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/lectie.css">
 </head>
 <body>
-    <nav>
-        <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
-        <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
-        <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
-        <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-        <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
-    </nav>
+    <header>
+        <nav>
+            <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
+            <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
+            <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
+            <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
+            <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
+        </nav>
+    </header>
 
     <div class="editor-layout">
         <div class="formular">
@@ -80,6 +82,10 @@
     <script>
         const campuriSalvate = {{campuri_json}};
     </script>
+    <footer>
+        <p>© 2026 <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>. Toate drepturile rezervate.</p>
+    </footer>
+    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
     <script src="/Proiect-Tehnologii-Web/javascripts/create_lesson.js"></script>
 </body>
 </html>

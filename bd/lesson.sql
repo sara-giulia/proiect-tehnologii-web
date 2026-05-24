@@ -4,7 +4,6 @@ CREATE TABLE categorii (
     descriere TEXT,
     imagine VARCHAR(200),
     imagine_banner VARCHAR(200),
-    s
     lug VARCHAR(100) UNIQUE
 );
 
