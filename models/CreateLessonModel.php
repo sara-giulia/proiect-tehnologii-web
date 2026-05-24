@@ -97,9 +97,11 @@ class CreateLessonModel {
         if(isset($_FILES['imagine_banner']) && $_FILES['imagine_banner']['error'] === 0 && $_FILES['imagine_banner']['size'] > 0) {
             $ext = strtolower(pathinfo($_FILES['imagine_banner']['name'], PATHINFO_EXTENSION));
             if(in_array($ext, ['jpg','jpeg','png','webp'])) {
+                $dir = DIRECTORY_SITE . SLASH . 'images' . SLASH . 'lectii';
+                if(!is_dir($dir)) mkdir($dir, 0777, true);
                 $nume = uniqid() . '.' . $ext;
                 $banner = 'images/lectii/' . $nume;
-                move_uploaded_file($_FILES['imagine_banner']['tmp_name'], $banner);
+                move_uploaded_file($_FILES['imagine_banner']['tmp_name'], $dir . SLASH . $nume);
                 return $banner;
             }
         }
@@ -126,9 +128,11 @@ class CreateLessonModel {
                 if($imagini && isset($imagini['tmp_name'][$img_idx]) && $imagini['error'][$img_idx] === 0 && $imagini['size'][$img_idx] > 0) {
                     $ext = strtolower(pathinfo($imagini['name'][$img_idx], PATHINFO_EXTENSION));
                     if(in_array($ext, ['jpg','jpeg','png','webp'])) {
+                        $dir = DIRECTORY_SITE . SLASH . 'images' . SLASH . 'lectii';
+                        if(!is_dir($dir)) mkdir($dir, 0777, true);
                         $numeFisier = uniqid() . '.' . $ext;
                         $cale = 'images/lectii/' . $numeFisier;
-                        move_uploaded_file($imagini['tmp_name'][$img_idx], $cale);
+                        move_uploaded_file($imagini['tmp_name'][$img_idx], $dir . SLASH . $numeFisier);
                     }
                 }
                 if(empty($cale)) {
@@ -175,9 +179,11 @@ class CreateLessonModel {
             if($f['error'][$col_idx] === 0) {
                 $ext = strtolower(pathinfo($f['name'][$col_idx], PATHINFO_EXTENSION));
                 if(in_array($ext, ['jpg','jpeg','png','webp'])) {
+                    $dir = DIRECTORY_SITE . SLASH . 'images' . SLASH . 'lectii';
+                    if(!is_dir($dir)) mkdir($dir, 0777, true);
                     $nume = uniqid() . '.' . $ext;
                     $cale = 'images/lectii/' . $nume;
-                    move_uploaded_file($f['tmp_name'][$col_idx], $cale);
+                    move_uploaded_file($f['tmp_name'][$col_idx], $dir . SLASH . $nume);
                     return $cale;
                 }
             }

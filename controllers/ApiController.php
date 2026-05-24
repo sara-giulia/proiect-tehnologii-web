@@ -34,6 +34,7 @@ class ApiController {
             case 'drafts':          $this->handleDrafts();                  break;
             case 'categorie':       $this->handleCategoriePage($id);        break;
             case 'lectie':          $this->handleLectiePage($id);           break;
+            case 'create-lesson':   $this->handleCreateLesson($id, $sub);   break;
             case 'admin-panel':     $this->handleAdminPanel($id, $sub);     break;
             default:                $this->respond(404, null, 'Resursa nu există');
         }
@@ -430,6 +431,35 @@ class ApiController {
         $this->only('GET');
         if (!$slug) { $this->respond(400, null, 'Slug lipsă'); return; }
         new LectieController('getJson', $slug);
+    }
+
+    // ── Create Lesson ────────────────────────────────────────────────────────────
+    //  GET  /api/create-lesson/load
+    //  POST /api/create-lesson/preview
+    //  POST /api/create-lesson/save
+    //  POST /api/create-lesson/save/{id}   (editare)
+
+    private function handleCreateLesson($action, $sub = null): void {
+        if ($action === null) {
+            $this->respond(404, null, 'Actiune inexistenta');
+            return;
+        }
+        if ($this->method === 'GET' && $action === 'load') {
+            new CreateLessonController('loadData');
+            return;
+        }
+        if ($this->method === 'POST') {
+            switch ($action) {
+                case 'preview':
+                    new CreateLessonController('preview');
+                    return;
+                case 'save':
+                    if ($sub !== null) $_GET['id'] = (int)$sub;
+                    new CreateLessonController('storeData');
+                    return;
+            }
+        }
+        $this->respond(405, null, 'Actiune inexistenta');
     }
 
     /*

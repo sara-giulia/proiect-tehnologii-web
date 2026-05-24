@@ -123,22 +123,25 @@ class CreateLessonController extends Controller {
         if(!$result['success']) {
             $_SESSION['error_message'] = $result['message'];
             $_SESSION['display_eroare'] = 'inline';
-            // salveaza tot POST ul in sesiune
             $_SESSION['form_data'] = $_POST;
             $_SESSION['campuri_salvate'] = $this->model->getCampuriSalvate($data['tipuri']);
-            $redirect = isset($_GET['id']) ? 'create-lesson/' . (int)$_GET['id'] : 'create-lesson';
-            header("Location: /Proiect-Tehnologii-Web/" . $redirect);
-            exit();
+            $this->view->sendJson(['success' => false, 'message' => $result['message']]);
+            return;
         }
 
-        $saved = $this->model->saveLectie($data, $this->user_id, $this->lectie_editata);
-
-        if($this->lectie_editata || $data['status'] === 'draft') {
-            header("Location: /Proiect-Tehnologii-Web/drafts");
-        } else {
-            header("Location: /Proiect-Tehnologii-Web/lectie/" . $saved['slug']);
+        try {
+            $saved = $this->model->saveLectie($data, $this->user_id, $this->lectie_editata);
+        } catch (Exception $e) {
+            $this->view->sendJson(['success' => false, 'message' => 'Eroare DB: ' . $e->getMessage()]);
+            return;
         }
-        exit();
+
+        $this->view->sendJson([
+            'success' => true,
+            'slug'    => $saved['slug'] ?? null,
+            'status'  => $data['status'],
+            'editare' => !empty($this->lectie_editata)
+        ]);
     }
 
     private function loadData() {

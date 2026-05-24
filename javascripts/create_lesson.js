@@ -1,3 +1,60 @@
+const base_path = window.location.pathname.split('/').slice(0, 2).join('/');
+const apiPath = base_path + "/api";
+const lessonApiPath = "/create-lesson";
+
+let clickedActiune = 'draft';
+document.querySelectorAll('#formLectie button[type="submit"]').forEach(btn => {
+    btn.addEventListener('click', function() { clickedActiune = this.value; });
+});
+
+const formLectie = document.getElementById('formLectie');
+if (formLectie) {
+    formLectie.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const formData = new FormData(this);
+        formData.append('actiune', clickedActiune);
+
+        const match = this.getAttribute('action').match(/create-lesson\/(\d+)/);
+        const lessonId = match ? match[1] : null;
+        const saveUrl = apiPath + lessonApiPath + '/save' + (lessonId ? '/' + lessonId : '');
+
+        try {
+            const response = await fetch(saveUrl, { method: 'POST', body: formData });
+            const text = await response.text();
+            let json;
+            try {
+                json = JSON.parse(text);
+            } catch (e) {
+                console.error('Raspuns invalid de la server:', text);
+                showEroare('Eroare server. Verificați consola pentru detalii.');
+                return;
+            }
+
+            if (json.success) {
+                if (json.editare || json.status === 'draft') {
+                    window.location.href = base_path + '/drafts';
+                } else {
+                    window.location.href = base_path + '/lectie/' + json.slug;
+                }
+            } else {
+                showEroare(json.message || 'Eroare la salvare');
+            }
+        } catch (err) {
+            console.error('Eroare submit:', err);
+            showEroare('Eroare la trimiterea formularului: ' + err.message);
+        }
+    });
+}
+
+function showEroare(msg) {
+    const eroareEl = document.querySelector('.formular > span');
+    if (eroareEl) {
+        eroareEl.textContent = msg;
+        eroareEl.style.display = 'inline';
+        eroareEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+}
+
 document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea, #formLectie select').forEach(el => {
         el.addEventListener('input', actualizeazaPreview);
         el.addEventListener('change', actualizeazaPreview);
@@ -41,7 +98,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             colIdx++;
         });
 
-        fetch('/Proiect-Tehnologii-Web/create-lesson?action=preview', {
+        fetch(apiPath + lessonApiPath + '/preview', {
             method: 'POST',
             body: date
         })
@@ -149,7 +206,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
     window.onload = fetchFormData;
 
     async function fetchFormData() {
-        let response = await fetch('/Proiect-Tehnologii-Web/create-lesson?action=loadData');
+        let response = await fetch(apiPath + lessonApiPath + '/load');
         
         if(!response.ok) {
             // nu exista date salvate - adauga un paragraf gol
