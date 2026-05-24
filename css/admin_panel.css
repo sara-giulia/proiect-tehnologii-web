@@ -308,6 +308,29 @@ main h1 {
     object-fit: cover;
 }
 
+.paginareLectii{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 12px;
+}
+
+.paginareLectii button{
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background-color: #2d6a2d;
+    border-color: #2d6a2d;
+    color: white;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+.paginareLectii button:hover{
+    background-color: #407740;
+    box-shadow: 1px 1px 3px 0 rgb(53, 120, 53);
+}
+
 /* RESPONSIVE css */
 @media (max-width: 768px) {
     nav {

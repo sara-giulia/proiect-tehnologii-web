@@ -15,6 +15,27 @@ const unbanUserCall = '/admin-panel/users/unban';
 const deleteLessonCall = '/admin-panel/lessons';
 
 let ADMIN_RANK = 0;
+const MAX_PAGE_LENGTH  = 10;
+
+let paginaCurentaLectie = 0;
+let paginiTotaleLectie = 0;
+let listaLectii  = [];
+
+let paginaCurentaUser = 0;
+let paginiTotaleUser = 0;
+let listaUtilizatori = [];
+
+let paginaCurentaDraft = 0;
+let paginiTotaleDraft = 0;
+let listaDrafts = [];
+
+let paginaCurentaAdmin = 0;
+let paginiTotaleAdmin = 0;
+let listaAdmin = [];
+
+let paginaCurentaAdminLow = 0;
+let paginiTotaleAdminLow = 0;
+let listaAdminiInferiori = [];
 
 async function apiGet(apiCall) {
     const result = await fetch(`${apiPath}${apiCall}`);
@@ -112,8 +133,17 @@ async function loadLessons() {
         return;
     }
 
+    paginiTotaleLectie = Math.ceil(lectii.length / MAX_PAGE_LENGTH);
+    listaLectii = lectii;
+
     container.innerHTML = '';
-    lectii.forEach(lectie => {
+    
+    for(let indexElement = 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
+        let lectie = listaLectii[paginaCurentaLectie * MAX_PAGE_LENGTH + indexElement];
+        if (!lectie) {
+            break;
+        }
+
         const div = document.createElement('div');
         div.className = 'rand';
         div.innerHTML = `
@@ -132,20 +162,55 @@ async function loadLessons() {
             </div>
         `;
         container.appendChild(div);
-    });
+    };
+    const divPage = document.createElement('div');
+    divPage.className = 'paginareLectii';
+    divPage.innerHTML = `
+        <button type="button" onclick="previousLessonPage()">←</button>
+        <p class="page-info">Pagina ${paginaCurentaLectie+1}/${paginiTotaleLectie==0 ? 0 : paginiTotaleLectie}</p>
+        <button type="button" onclick="nextLessonPage()">→</button>
+    `;
+    container.appendChild(divPage);
+}
+
+async function nextLessonPage(){
+    if(paginaCurentaLectie==paginiTotaleLectie-1){
+        return;
+    }
+    paginaCurentaLectie++;
+    loadLessons();
+}
+
+async function previousLessonPage(){
+    if(paginaCurentaLectie==0){
+        return;
+    }
+    paginaCurentaLectie--;
+    loadLessons();
 }
 
 async function loadDrafts() {
     const container = document.getElementById('tabel-drafturi');
     const drafturi = await apiGet(draftsCall);
 
+
     if (drafturi.length === 0) {
         container.innerHTML = '<p>Nu ai niciun draft.</p>';
         return;
     }
 
+    paginiTotaleDraft = Math.ceil(drafturi.length / MAX_PAGE_LENGTH);
+    listaDrafts = drafturi;
+    
+
     container.innerHTML = '';
-    drafturi.forEach(draft => {
+
+    for(let indexElement = 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
+        let draft = listaDrafts[paginaCurentaDraft * MAX_PAGE_LENGTH + indexElement];
+        if (!draft) {
+            break;
+        }
+
         const div = document.createElement('div');
         div.className = 'rand';
         div.innerHTML = `
@@ -156,7 +221,32 @@ async function loadDrafts() {
                class="btn-edit">Continua editarea</a>
         `;
         container.appendChild(div);
-    });
+    };
+
+    const divPage = document.createElement('div');
+    divPage.className = 'paginareLectii';
+    divPage.innerHTML = `
+        <button type="button" onclick="previousDraftPage()">←</button>
+        <p class="page-info">Pagina ${paginaCurentaDraft+1}/${paginiTotaleDraft==0 ? 1 : paginiTotaleDraft}</p>
+        <button type="button" onclick="nextDraftPage()">→</button>
+    `;
+    container.appendChild(divPage);
+}
+
+async function nextDraftPage(){
+    if(paginaCurentaDraft==paginiTotaleDraft-1){
+        return;
+    }
+    paginaCurentaDraft++;
+    loadDrafts();
+}
+
+async function previousDraftPage(){
+    if(paginaCurentaDraft==0){
+        return;
+    }
+    paginaCurentaDraft--;
+    loadDrafts();
 }
 
 async function loadUsers() {
@@ -170,8 +260,16 @@ async function loadUsers() {
         return;
     }
 
+    listaUtilizatori = users;
+    paginiTotaleUser = Math.ceil(users.length/MAX_PAGE_LENGTH);
+
     container.innerHTML = '';
-    users.forEach(user => {
+    for(let indexElement= 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
+        user = listaUtilizatori[paginaCurentaUser * MAX_PAGE_LENGTH + indexElement];
+        if(!user){
+            break;
+        }
+
         const div = document.createElement('div');
         div.className = 'rand';
         div.innerHTML = `
@@ -191,7 +289,31 @@ async function loadUsers() {
             </div>
         `;
         container.appendChild(div);
-    });
+    };
+    const divPage = document.createElement('div');
+    divPage.className = 'paginareLectii';
+    divPage.innerHTML = `
+        <button type="button" onclick="previousUserPage()">←</button>
+        <p class="page-info">Pagina ${paginaCurentaUser+1}/${paginiTotaleUser==0 ? 1 : paginiTotaleUser}</p>
+        <button type="button" onclick="nextUserPage()">→</button>
+    `;
+    container.appendChild(divPage);
+}
+
+async function nextDraftPage(){
+    if(paginaCurentaUser==paginiTotaleUser-1){
+        return;
+    }
+    paginaCurentaUser++;
+    loadUsers();
+}
+
+async function previousDraftPage(){
+    if(paginaCurentaUser==0){
+        return;
+    }
+    paginaCurentaUser--;
+    loadUsers();
 }
 
 async function loadBannedUsers() {
