@@ -73,11 +73,24 @@ class ApiController {
     }
 
     private function requireAuth(): int {
-        if (empty($_SESSION['user_id'])) {
-            $this->respond(401, null, 'Trebuie să fii autentificat');
-            exit();
+        $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+        if ($authHeader !== '' && str_starts_with($authHeader, 'Bearer ')) {
+            $token = substr($authHeader, 7);
+            try {
+                $payload = JwtHelper::verifyToken($token);
+                return (int)$payload->user_id;
+            } catch (\Exception $e) {
+                $this->respond(401, null, 'Token JWT invalid sau expirat');
+                exit();
+            }
         }
-        return (int)$_SESSION['user_id'];
+
+        if (!empty($_SESSION['user_id'])) {
+            return (int)$_SESSION['user_id'];
+        }
+
+        $this->respond(401, null, 'Trebuie să fii autentificat');
+        exit();
     }
 
     private function requireAdmin(): int {
@@ -130,10 +143,13 @@ class ApiController {
         $_SESSION['user_id']  = $user['id'];
         $_SESSION['username'] = $user['username'];
 
+        $token = JwtHelper::generateToken((int)$user['id'], $user['email'] ?? '');
+
         $this->respond(200, [
-            'id'       => $user['id'],
-            'username' => $user['username'],
-            'email'    => $user['email']
+            'token'      => $token,
+            'user_id'    => (int)$user['id'],
+            'username'   => $user['username'],
+            'expires_in' => JwtConfig::EXPIRATION,
         ]);
     }
 

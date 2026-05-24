@@ -55,6 +55,13 @@ class AuthController extends Controller {
                 } else {
                     $_SESSION['user_id'] = $user['id'];
                     $_SESSION['username'] = $user['username'];
+
+                    $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
+                    if(str_contains($accept, 'application/json')) {
+                        $token = JwtHelper::generateToken((int)$user['id'], $user['email'] ?? '');
+                        header('Authorization: Bearer ' . $token);
+                    }
+
                     header("Location: /Proiect-Tehnologii-Web/");
                     exit();
                 }

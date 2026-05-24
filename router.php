@@ -3,6 +3,7 @@ session_start();
 define('DIRECTORY_SITE', dirname(__FILE__));
 define('SLASH', DIRECTORY_SEPARATOR);
 require_once __DIR__ . SLASH . 'includes' . SLASH . 'config' . SLASH . 'Autoload.php';
+require_once __DIR__ . SLASH . 'util' . SLASH . 'vendor' . SLASH . 'autoload.php';
 
 // ia URL ul curent fara base path
 $request = $_SERVER['REQUEST_URI'];
