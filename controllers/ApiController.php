@@ -31,6 +31,7 @@ class ApiController {
             case 'clasament':       $this->handleClasament();               break;
             case 'profil':          $this->handleProfil($id);               break;
             case 'gradina':         $this->handleGradina();                 break;
+            case 'drafts':          $this->handleDrafts();                  break;
             case 'categorie':       $this->handleCategoriePage($id);        break;
             case 'lectie':          $this->handleLectiePage($id);           break;
             case 'admin-panel':     $this->handleAdminPanel($id, $sub);     break;
@@ -402,6 +403,15 @@ class ApiController {
         $this->only('GET');
         $this->requireAuth();
         new GradinaController('getJson');
+    }
+
+    // ── Drafts ───────────────────────────────────────────────────────────────
+    //  GET /api/drafts    (admin)
+
+    private function handleDrafts(): void {
+        $this->only('GET');
+        $this->requireAdmin();
+        new DraftsController('getJson');
     }
 
     // ── Categorie (lista lectii) ──────────────────────────────────────────────

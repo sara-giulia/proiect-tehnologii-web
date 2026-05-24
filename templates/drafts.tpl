@@ -18,19 +18,8 @@
 
     <main>
         <h1>Drafturi</h1>
-        <div class="lista-lectii">
-            {{#foreach drafts}}
-            <a href="/Proiect-Tehnologii-Web/create-lesson/{{id}}" class="card-lectie">
-                <div class="card-lectie-info">
-                    <h2>{{titlu}}</h2>
-                    <p>{{descriere}}</p>
-                    <span class="badge-dificultate">{{dificultate}}</span>
-                    <span class="badge-categorie">{{categorie}}</span>
-                </div>
-                <span class="card-lectie-arrow">›</span>
-            </a>
-            {{/foreach}}
-        </div>
+        <div id="drafts-container" class="lista-lectii"></div>
     </main>
+    <script src="/Proiect-Tehnologii-Web/javascripts/drafts.js"></script>
 </body>
 </html>

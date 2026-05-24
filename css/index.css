@@ -81,6 +81,9 @@ nav a:hover {
 
 .card img {
     width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
     transition: transform 0.3s;
 }
 

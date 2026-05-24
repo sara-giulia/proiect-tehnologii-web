@@ -2,20 +2,8 @@
 
 class DraftsView {
 
-    public function render($drafts, $username) {
-        $drafts_data = array_map(fn($l) => [
-            'id'          => $l['id'],
-            'titlu'       => htmlspecialchars($l['titlu']),
-            'descriere'   => htmlspecialchars($l['descriere']),
-            'dificultate' => htmlspecialchars($l['dificultate']),
-            'categorie'   => htmlspecialchars($l['categorie'])
-        ], $drafts);
-
-        $data = [
-            'drafts'   => $drafts_data,
-            'username' => htmlspecialchars($username)
-        ];
-
+    public function render($username) {
+        $data = ['username' => htmlspecialchars($username)];
         echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'drafts.tpl', $data);
     }
 
