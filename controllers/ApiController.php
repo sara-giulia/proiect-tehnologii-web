@@ -36,6 +36,7 @@ class ApiController {
             case 'lectie':          $this->handleLectiePage($id);           break;
             case 'create-lesson':   $this->handleCreateLesson($id, $sub);   break;
             case 'admin-panel':     $this->handleAdminPanel($id, $sub);     break;
+            case 'rss':             $this->handleRss($id, $sub);            break;
             default:                $this->respond(404, null, 'Resursa nu există');
         }
 
@@ -486,7 +487,7 @@ class ApiController {
     private function handleAdminPanel($action, $sub=null){
         $path = $action;
 
-        if($action=== null){
+        if($action === null){
             $this->respond(405, null, 'Actiune inexistenta');
             return;
         }
@@ -537,5 +538,32 @@ class ApiController {
             }
             $this->respond(405, null, 'Metoda inexistenta');
     }
+
+    private function handleRss($action, $sub = null){
+
+        if ($action === null) {
+            $this->respond(404, null, 'Actiune inexistenta');
+            return;
+        }
+
+        if ($this->method === 'GET') {
+            if($action=='clasament'){
+                $count = 10;
+                if($sub !== null){
+                    if(!ctype_digit($sub) || (int)$sub < 1){
+                        $this->respond(400, null, 'Numar invalid de elemente');
+                        return;
+                    }
+                    $count = (int)$sub;
+                }
+                new RssController('clasament', $count);
+                return;
+            }
+            
+        }
+
+        $this->respond(405, null, 'Metoda nepermisa');
+    
+}
     
 }
