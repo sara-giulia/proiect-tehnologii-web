@@ -42,7 +42,7 @@ function renderClasament(randuri) {
 
         return `<tr class="${clasa}">
             <td class="pozitie">${pozTd}</td>
-            <td class="utilizator">${poza}${encodeHTML(row.username)}</td>
+            <td><div class="utilizator">${poza}${encodeHTML(row.username)}</div></td>
             <td>${row.lectii_completate}</td>
             <td class="puncte">${row.puncte}</td>
         </tr>`;

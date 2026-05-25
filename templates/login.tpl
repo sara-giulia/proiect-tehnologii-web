@@ -24,7 +24,7 @@
     </main>
     <script src="/Proiect-Tehnologii-Web/javascripts/login.js"></script>
     <footer>
-        <p>© 2026 <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>. Toate drepturile rezervate.</p>
+        <p>© 2026 GaT - Gardening Tutor. Toate drepturile rezervate.</p>
     </footer>
 </body>
 </html>

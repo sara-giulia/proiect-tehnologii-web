@@ -55,6 +55,11 @@ nav a {
 }
 
 main {
+    flex: 1;
+    padding: 0;
+}
+
+#lista-lectii-container {
     padding: 0 32px 32px;
 }
 
@@ -139,7 +144,7 @@ main {
         height: 250px;
     }
 
-    main {
+    #lista-lectii-container {
         padding: 0 16px 24px;
     }
 

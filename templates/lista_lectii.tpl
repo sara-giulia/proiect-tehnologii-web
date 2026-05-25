@@ -18,14 +18,12 @@
         </nav>
     </header>
 
-    <div id="lista-lectii-page" data-slug="{{slug}}">
+    <main id="lista-lectii-page" data-slug="{{slug}}">
         <div id="banner-container"></div>
-        <main>
-            <div id="lista-lectii-container" class="lista-lectii"></div>
-        </main>
-    </div>
+        <div id="lista-lectii-container" class="lista-lectii"></div>
+    </main>
     <footer>
-        <p>© 2026 <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>. Toate drepturile rezervate.</p>
+        <p>© 2026 GaT - Gardening Tutor. Toate drepturile rezervate.</p>
     </footer>
     <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
     <script src="/Proiect-Tehnologii-Web/javascripts/lista_lectii.js"></script>

@@ -29,14 +29,14 @@
 
             DB::beginTransaction();
             $test_id = $this->insertTest($lectie, $premiu, $timp_limita, $punctaj_minim, $punctaj_maxim);
-            for($i=0;$i<count($intrebari);$i++){
-                $alegeri_multiple = isset($alegeri[$i]) ? 1 : 0;
-                $img = $imagine_asociata[$i] ?? null;
-                $question_id = $this->insertQuestionsIntoTest($test_id, $intrebari[$i], $img, $alegeri_multiple, $punctaj_intrebare[$i]);
+            for($index_intrebare=0;$index_intrebare<count($intrebari);$index_intrebare++){
+                $alegeri_multiple = isset($alegeri[$index_intrebare]) ? 1 : 0;
+                $img = $imagine_asociata[$index_intrebare] ?? null;
+                $question_id = $this->insertQuestionsIntoTest($test_id, $intrebari[$index_intrebare], $img, $alegeri_multiple, $punctaj_intrebare[$index_intrebare]);
 
-                for($j=0;$j<count($optiuni[$i]);$j++){
-                    $este_corecta = isset($valoare_adevar[$i][$j]) ? 1 : 0;
-                    $this->insertQuestionsOptionsIntoQuestions($question_id, $optiuni[$i][$j], $este_corecta);
+                for($index_optiune=0;$index_optiune<count($optiuni[$index_intrebare]);$index_optiune++){
+                    $este_corecta = isset($valoare_adevar[$index_intrebare][$index_optiune]) ? 1 : 0;
+                    $this->insertQuestionsOptionsIntoQuestions($question_id, $optiuni[$index_intrebare][$index_optiune], $este_corecta);
                 }
             }
             DB::commit();
@@ -113,27 +113,27 @@
             }
 
             $sumPunctaj = 0;
-            for($i=0;$i<$nr_intrebari;$i++){
-                $sumPunctaj += $punctaj_intrebare[$i] ?? 0;
-                $optiuniIntrebare = $optiuni[$i] ?? [];
+            for($index_intrebare=0;$index_intrebare<$nr_intrebari;$index_intrebare++){
+                $sumPunctaj += $punctaj_intrebare[$index_intrebare] ?? 0;
+                $optiuniIntrebare = $optiuni[$index_intrebare] ?? [];
                 if(count($optiuniIntrebare)<Config::NUMAR_MINIM_OPTIUNI){
                     $message = 'Toate intrebarile necesita cel putin '. Config::NUMAR_MINIM_OPTIUNI .' optiuni!';
-                    
+
                     return ['message' => $message, 'success' => $success];
                 }
-                $alegeri_multiple = isset($alegeri[$i]) ? 1 : 0;
+                $alegeri_multiple = isset($alegeri[$index_intrebare]) ? 1 : 0;
                 $countCorrectOptions = 0;
-                for($j=0;$j<count($optiuniIntrebare);$j++){
-                    if(isset($valoare_adevar[$i][$j])){
+                for($index_optiune=0;$index_optiune<count($optiuniIntrebare);$index_optiune++){
+                    if(isset($valoare_adevar[$index_intrebare][$index_optiune])){
                         $countCorrectOptions++;
                     }
                     if(!$alegeri_multiple && $countCorrectOptions>1){
-                         $message = 'Intrebarea ' . $i+1 . ' nu suporta alegeri multiple!';
+                         $message = 'Intrebarea ' . $index_intrebare+1 . ' nu suporta alegeri multiple!';
                          return ['message' => $message, 'success' => $success];
                     }
                 }
                 if($countCorrectOptions==0){
-                    $message = 'Intrebarea ' . $i+1 . ' necesita cel putin un raspuns corect!';
+                    $message = 'Intrebarea ' . $index_intrebare+1 . ' necesita cel putin un raspuns corect!';
                     return ['message' => $message, 'success' => $success];
                 }
 
@@ -192,26 +192,26 @@
         }
 
         $imagini_salvate = [];
-        for($i=0;$i<count($intrebari);$i++){
-            if(!isset($_FILES['imagine_asociata']['error'][$i])){
-                $imagini_salvate[$i] = null;
+        for($index_intrebare=0;$index_intrebare<count($intrebari);$index_intrebare++){
+            if(!isset($_FILES['imagine_asociata']['error'][$index_intrebare])){
+                $imagini_salvate[$index_intrebare] = null;
                 continue;
             }
 
-            $error = $_FILES['imagine_asociata']['error'][$i];
-            $size = $_FILES['imagine_asociata']['size'][$i];
+            $error = $_FILES['imagine_asociata']['error'][$index_intrebare];
+            $size = $_FILES['imagine_asociata']['size'][$index_intrebare];
             if($error == 0 && $size >0){
-                $ext = strtolower(pathinfo($_FILES['imagine_asociata']['name'][$i], PATHINFO_EXTENSION));
+                $ext = strtolower(pathinfo($_FILES['imagine_asociata']['name'][$index_intrebare], PATHINFO_EXTENSION));
                 if(in_array($ext, ['jpg','jpeg','png','webp'])){ // daca e din astea pe care le acceptamn noi
                     $nume = uniqid() . '.' . $ext; // genereaza un numeunic.extensie
-                    $cale = 'images/teste/' . $nume;  // pune calea 
-                    move_uploaded_file($_FILES['imagine_asociata']['tmp_name'][$i], $cale); // si muta fisierul in folder
-                    $imagini_salvate[$i] = $cale;
+                    $cale = 'images/teste/' . $nume;  // pune calea
+                    move_uploaded_file($_FILES['imagine_asociata']['tmp_name'][$index_intrebare], $cale); // si muta fisierul in folder
+                    $imagini_salvate[$index_intrebare] = $cale;
                 }
-                else{ $imagini_salvate[$i] = null; }
+                else{ $imagini_salvate[$index_intrebare] = null; }
             }
             else{
-                $imagini_salvate[$i] = null;
+                $imagini_salvate[$index_intrebare] = null;
             }
         }
 

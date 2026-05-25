@@ -32,7 +32,7 @@
         </div>
     </main>
     <footer>
-        <p>© 2026 <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>. Toate drepturile rezervate.</p>
+        <p>© 2026 GaT - Gardening Tutor. Toate drepturile rezervate.</p>
     </footer>
     <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
 </body>

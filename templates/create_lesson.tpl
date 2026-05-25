@@ -78,14 +78,14 @@
             </div>
         </div>
     </div>
-    </main>
-
     <!-- datele campurilor existente pentru restaurare in javascript -->
     <script>
         const campuriSalvate = {{{campuri_json}}};
     </script>
+    </main>
+
     <footer>
-        <p>© 2026 <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>. Toate drepturile rezervate.</p>
+        <p>© 2026 GaT - Gardening Tutor. Toate drepturile rezervate.</p>
     </footer>
     <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
     <script src="/Proiect-Tehnologii-Web/javascripts/create_lesson.js"></script>
