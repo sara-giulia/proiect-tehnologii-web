@@ -1,6 +1,13 @@
 body {
-    margin: 0; /* elimina spatiul ala alb din marginile paginii */
+    margin: 0;
     font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
 }
 
 nav {
@@ -49,7 +56,6 @@ footer {
     text-align: center;
     padding: 20px;
     font-size: 13px;
-    margin-top: auto;
 }
 
 footer a {

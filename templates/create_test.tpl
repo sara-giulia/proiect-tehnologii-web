@@ -20,6 +20,7 @@
         </nav>
     </header>
 
+    <main>
     <div class="editor-layout">
         <div class="formular">
             <h2>Creează un test nou</h2>
@@ -66,6 +67,7 @@
             </div>
         </div>
     </div>
+    </main>
 
     <footer>
         <p>© 2026 <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>. Toate drepturile rezervate.</p>

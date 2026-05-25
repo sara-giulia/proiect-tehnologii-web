@@ -7,22 +7,22 @@ class CreateTestView extends View {
         $optiuni   = $data['optiuni'] ?? [];
 
         $questions = [];
-        for ($i = 0; $i < count($intrebari); $i++) {
+        for ($index_intrebare = 0; $index_intrebare < count($intrebari); $index_intrebare++) {
             $options = [];
-            for ($j = 0; $j < count($optiuni[$i] ?? []); $j++) {
+            for ($index_optiune = 0; $index_optiune < count($optiuni[$index_intrebare] ?? []); $index_optiune++) {
                 $options[] = [
-                    'id'              => $j,
-                    'textul_optiunii' => $optiuni[$i][$j] ?? '',
-                    'este_corecta'    => isset($data['valoare_adevar'][$i][$j]) ? 1 : 0
+                    'id'              => $index_optiune,
+                    'textul_optiunii' => $optiuni[$index_intrebare][$index_optiune] ?? '',
+                    'este_corecta'    => isset($data['valoare_adevar'][$index_intrebare][$index_optiune]) ? 1 : 0
                 ];
             }
 
             $questions[] = [
-                'id'                => $i,
-                'textul_intrebarii' => $intrebari[$i] ?? '',
-                'imagine_asociata'  => $data['imagine_asociata'][$i] ?? '',
-                'alegeri_multiple'  => isset($data['alegeri'][$i]) ? 1 : 0,
-                'punctaj'           => $data['punctaj_intrebare'][$i] ?? 0,
+                'id'                => $index_intrebare,
+                'textul_intrebarii' => $intrebari[$index_intrebare] ?? '',
+                'imagine_asociata'  => $data['imagine_asociata'][$index_intrebare] ?? '',
+                'alegeri_multiple'  => isset($data['alegeri'][$index_intrebare]) ? 1 : 0,
+                'punctaj'           => $data['punctaj_intrebare'][$index_intrebare] ?? 0,
                 'option-field'      => $options
             ];
         }

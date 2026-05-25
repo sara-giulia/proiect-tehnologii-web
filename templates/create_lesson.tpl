@@ -19,6 +19,7 @@
         </nav>
     </header>
 
+    <main>
     <div class="editor-layout">
         <div class="formular">
             <h2>{{titlu_pagina}}</h2>
@@ -77,6 +78,7 @@
             </div>
         </div>
     </div>
+    </main>
 
     <!-- datele campurilor existente pentru restaurare in javascript -->
     <script>
