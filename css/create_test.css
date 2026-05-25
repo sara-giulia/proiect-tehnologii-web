@@ -47,6 +47,11 @@ input[type="checkbox"] {
     margin-top: 8px;
 }
 
+.formular button:hover {
+    background: #559155;
+    color: whiter(70, 131, 70)
+}
+
 .preview {
     padding: 24px 32px;
     background: #f9f9f9;
@@ -79,3 +84,26 @@ input[type="checkbox"] {
 
 }
 
+.import-data{
+    display: flex;
+    justify-content: space-around;
+}
+
+.import-data input[type="file"]{
+    display: none;
+}
+
+.btn-import {
+    margin-top: 10px;
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #ffffff;
+    border: 1px #2d6a2d solid;
+    color: #2d6a2d;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-import:hover {
+    background-color: #b6d3b6;
+}

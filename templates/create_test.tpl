@@ -51,6 +51,14 @@
 
                 <button type="submit">Creează test</button>
             </form>
+
+        <div class="import-data">
+            <input type="file" name="csvFile" id="importCSV" accept=".csv">
+            <label for="importCSV" class="btn-import">Importa CSV</label>
+            <input type="file" name="jsonFile" id="importJson" accept=".json">
+            <label for="importJson" class="btn-import">Importa JSON</label>
+        </div>
+
         </div>
 
         <div class="preview" id="preview">

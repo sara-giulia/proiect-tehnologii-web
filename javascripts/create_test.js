@@ -5,22 +5,27 @@ const testApiPath = "/create-test";
 const loadDataApi = "/load";
 const saveDataApi = "/save";
 const previewApi = "/preview";
+
+const RIGHT_ARROW = "→";
+const LEFT_ARROW = "←";
+
+let prize_exists = false;
+let question_has_image = [];
+let questionIndex = 0;
+let firstQuestionId;
+let questionCount;
+let currQuestion = 0;
+let testData = null;
+let importTestData = null;
     
-    
-    document.querySelectorAll('#formTest input[type="text"], #formTest input[type="number"], #formTest textarea, #formTest select').forEach(el => {
+document.querySelectorAll('#formTest input[type="text"], #formTest input[type="number"], #formTest textarea, #formTest select').forEach(el => {
         el.addEventListener('input', actualizeazaPreview);
         el.addEventListener('change', actualizeazaPreview);
     });
 
-    let prize_exists = false;
-    let question_has_image = [];
-    let questionIndex = 0;
-    let firstQuestionId;
-    let questionCount;
-    let currQuestion = 0;
-    let testData = null;
 
-    document.querySelectorAll('input[type="file"]').forEach(input => {
+
+document.querySelectorAll('input[type="file"]').forEach(input => {
         input.addEventListener('change', function() {
             if (this.files && this.files[0]) {
                 this.dataset.previewUrl = URL.createObjectURL(this.files[0]);
@@ -34,18 +39,237 @@ const previewApi = "/preview";
     const form = document.getElementById('formTest');
 
     form.addEventListener('submit', async function (event) {
-    event.preventDefault();
+        event.preventDefault();
 
-    const formData = new FormData(form);
+        const formData = new FormData(form);
 
-    const response = await fetch(`${apiPath}${testApiPath}${saveDataApi}`, {
-        method: 'POST',
-        body: formData
+        const response = await fetch(`${apiPath}${testApiPath}${saveDataApi}`, {
+            method: 'POST',
+            body: formData
+        });
+
+        window.location.href = base_path + testApiPath
+    
     });
 
-    window.location.href = base_path + testApiPath
+    const fileInputCSV = document.getElementById("importCSV");
+        fileInputCSV.addEventListener("change", async function () {
+            const file = fileInputCSV.files[0];
+            if (file && file.name.endsWith(".csv")) {
+                importTestData = await handleCsvFile(file);
+                //console.log(importTestData);
+                importData(importTestData);
+            } else {
+                alert("Please select a CSV file.");
+            }
+        });
+
+    /*
+        Fisierele CSV trebuie manevrate mai special, continutul lor nu e la fel de standard de preluat
+        ca in cazul fisierelor JSON. Acestea trebuie luate linie cu linie, care la randul lor sunt 
+        parsate prin intermediul unei functii intermediare datorita felului in care continutul unui csv 
+        este separat
+
+        Header-ul dintr-un csv va fi mereul in prima linie, iar informatia preluata va fi mereu dupa
+        aceasta.
+
+        Intrebarile sunt mapate separat, intrucat continutul intrebarilor va fi repetat de mai multe
+        din cauza felului in care csv-ul este formatat (toate campurile sunt puse la un loc, si nu exista
+        o separare clara ca in cazul fisierelor JSON)
+    */
+
+     async function handleCsvFile(file) {
+        const content = await file.text();
+        const lines = content.trim().split(/\r?\n/);
+
+        const headers = parseCSVLine(lines[0]);
+
+        const rows = lines.slice(1).map(line => {
+            const values = parseCSVLine(line);
+            const row = {};
+
+            headers.forEach((header, index) => {
+                row[header] = values[index] ?? "";
+            });
+
+            return row;
+        });
+
+        const intrebariMap = {};
+
+        rows.forEach(row => {
+            const index = row.intrebare_index;
+
+            /*
+                Daca continutul intrebarii nu exista, acesta va fi preluat din continutul randului
+                actual, ca mai apoi sa-i fie asociate optiunile. Nu ar trebui sa poti asocia
+                optiuni unei intrebari care nu exista.
+            */
+
+            if (!intrebariMap[index]) {
+                intrebariMap[index] = {
+                    textul_intrebarii: String(encodeHTML(row.textul_intrebarii) ?? ""),
+                    imagine_asociata: null,
+                    alegeri_multiple: Boolean(row.alegeri_multiple === "1" ?? false),
+                    punctaj: Number(row.punctaj ?? 0),
+                    optiuni: []
+                };
+            }
+
+            if(intrebariMap[index]){
+                intrebariMap[index].optiuni.push({
+                    textul_optiunii: String(encodeHTML(row.textul_optiunii) ?? ""),
+                    este_corecta: Boolean(row.este_corecta === "1" ?? false)
+                });
+            }
+        });
+
+        const firstRow = rows[0] ?? {};
+
+        return {
+            lectie: Number(firstRow.lectie ?? ""),
+            timp_limita: Number(firstRow.timp_limita ?? 0),
+            punctaj_maxim: Number(firstRow.punctaj_maxim ?? 0),
+            punctaj_minim: Number(firstRow.punctaj_minim ?? 0),
+            premiu: null,
+            intrebari: Object.values(intrebariMap)
+        };
+    }
+
+    /*
+        Prelucreaza liniile din csv individual. Datele dintr-un format csv sunt separate cu virgula intre 
+        ele, insa in cadrul aplicatiei, datele trimise pot contine virgula, asadar, trebuie verificat 
+        daca virgula dintr-un fragment reprezinta informatie (o gasim intre ghinimele) sau nu
+    */
+
+    function parseCSVLine(line) {
+        const result = [];
+        let current = "";
+        let insideQuotes = false;
+
+        for (let charIndex = 0; charIndex < line.length; charIndex++) {
+            const char = line[charIndex];
+            const nextChar = line[charIndex + 1];
+
+            if (char === '"' && insideQuotes && nextChar === '"') {
+                current += '"';
+                charIndex++;
+            } else if (char === '"') {
+                insideQuotes = !insideQuotes;
+            } else if (char === "," && !insideQuotes) {
+                result.push(current.trim());
+                current = "";
+            } else {
+                current += char;
+            }
+        }
+
+        result.push(current.trim());
+        return result;
+    }
     
-});
+
+    const fileInputJson = document.getElementById("importJson");
+        fileInputJson.addEventListener("change", async function () {
+            const file = fileInputJson.files[0];
+            if (file && file.name.endsWith(".json")) {
+                importTestData = await handleJsonFile(file);
+                importData(importTestData);
+            } else {
+                alert("Please select a JSON file.");
+            }
+        });
+
+    /*
+        Construieste continutul importat asociat filei Json. Aici parsarea informatiei e mai simpla,
+        intrucat Javascript-ul are optiunea asta built in, aici trebuie doar construit continului 
+        testului
+    */
+
+    async function handleJsonFile(file) {
+        const content = await file.text();
+        const data = JSON.parse(content);
+
+        return {
+            lectie: Number(data.lectie ?? ""),
+            timp_limita: Number(data.timp_limita ?? 0),
+            punctaj_maxim: Number(data.punctaj_maxim ?? 0),
+            punctaj_minim: Number(data.punctaj_minim ?? 0),
+            premiu: null,
+
+            intrebari: (data.intrebari ?? []).map(intrebare => ({
+                textul_intrebarii: String(encodeHTML(intrebare.textul_intrebarii)) ?? "",
+                imagine_asociata: null,
+                alegeri_multiple: Boolean(intrebare.alegeri_multiple),
+                punctaj: Number(intrebare.punctaj ?? 0),
+
+                optiuni: (intrebare.optiuni ?? []).map(optiune => ({
+                    textul_optiunii: String(encodeHTML(optiune.textul_optiunii)) ?? "",
+                    este_corecta: Boolean(optiune.este_corecta ?? false)
+                }))
+            }))
+        };
+    }
+
+    /*
+        Preia datele importate, fie din CSV, fie din JSON. Va completa toate randurile cu datele nou
+        adaugate, similar cu functia reload. Aici a fost nevoie de o separare a functiilor intrucat
+        reload se ocupa strict de intrebari si optiuni, iar aici import si alte date precum lectia,
+        timpul limita si punctajele, care in mod normal erau pastrate in backend. In plus,face impartirea
+        responsabilitatilor ceva mai clara
+
+    */
+
+    function importData(test) {
+        document.querySelector('[name="lectie"]').value = test.lectie ?? "";
+        document.querySelector('[name="timp_limita"]').value = test.timp_limita ?? "";
+        document.querySelector('[name="punctaj_maxim"]').value = test.punctaj_maxim ?? "";
+        document.querySelector('[name="punctaj_minim"]').value = test.punctaj_minim ?? "";
+
+        document.getElementById("fields-container").innerHTML = "";
+        questionIndex = 0;
+        question_has_image = [];
+        currQuestion = 0;
+
+        test.intrebari.forEach((intrebare, index_intrebare) => {
+            adaugaIntrebari();
+
+            const textareaIntrebare = document.querySelector(`[name="intrebari[${index_intrebare}]"]`);
+
+            textareaIntrebare.value = intrebare.textul_intrebarii ?? "";
+
+            const inputPunctaj = document.querySelector(`[name="punctaj_intrebare[${index_intrebare}]"]`);
+
+            inputPunctaj.value = intrebare.punctaj ?? "";
+
+            const checkboxAlegeri = document.querySelector(`[name="alegeri[${index_intrebare}]"]`);
+
+            checkboxAlegeri.checked = intrebare.alegeri_multiple;
+
+            intrebare.optiuni.forEach((optiune, index_optiune) => {
+                const questionBlock = textareaIntrebare.closest(".field");
+
+                const addOptionButton = questionBlock.querySelector('button[onclick^="adaugaOptiuni"]');
+
+                adaugaOptiuni(addOptionButton, index_intrebare);
+
+                const textareaOptiune = document.querySelector(
+                    `[name="optiuni[${index_intrebare}][${index_optiune}]"]`
+                );
+
+                textareaOptiune.value = optiune.textul_optiunii ?? "";
+
+                const checkboxCorect = document.querySelector(
+                    `[name="valoare_adevar[${index_intrebare}][${index_optiune}]"]`
+                );
+
+                checkboxCorect.checked = optiune.este_corecta;
+            });
+        });
+
+        actualizeazaPreview();
+    }
+        
 
     window.onload = fetchFormData;
 
@@ -456,11 +680,11 @@ function renderQuestion(question, index){
             <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
             <div class="question_content">
                 <div class="preview_question_display">
-                    <button type="button" onclick="previousQuestion()">←</button>
+                    <button type="button" onclick="previousQuestion()">${LEFT_ARROW}</button>
                     <div class="question_box">
                     <p>${text_intrebare}</p>
                     </div>
-                    <button type="button" onclick="nextQuestion()">→</button>
+                    <button type="button" onclick="nextQuestion()">${RIGHT_ARROW}</button>
                 </div>
                 <div class = "preview_imagine_intrebare_container">
                     <img src="${imagine_intrebare}" class="imagine_intrebare" alt="prize_icon">
@@ -475,11 +699,11 @@ function renderQuestion(question, index){
         <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
         <div class="no_image_question_content">
             <div class="preview_question_display">
-                <button type="button" onclick="previousQuestion()">←</button>
+                <button type="button" onclick="previousQuestion()">${LEFT_ARROW}</button>
                 <div class="question_box">
                 <p>${text_intrebare}</p>
                 </div>
-                <button type="button" onclick="nextQuestion()">→</button>
+                <button type="button" onclick="nextQuestion()">${RIGHT_ARROW}</button>
             </div>
             <div class = "preview_option_container" id = "option_field_${index}"></div>
         </div>
