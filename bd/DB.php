@@ -1,12 +1,17 @@
 <?php
+    require_once __DIR__ . '/db.config.php';
+
     class DB {
         private static $conexiune = null;
 
         // returneaza conexiune
         private static function getConnection() {
             if( DB::$conexiune == null) {
-                DB::$conexiune = new PDO ("mysql:host=localhost;dbname=gat;charset=utf8",
-                                    "root", "", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+                DB::$conexiune = new PDO(
+                    'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8',
+                    DB_USER, DB_PASS,
+                    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+                );
             }
             return DB::$conexiune;
         }
@@ -48,6 +53,4 @@
 
 
     }
-
-?>
 

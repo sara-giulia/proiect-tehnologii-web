@@ -1,39 +1,18 @@
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-}
-
-nav {
-    background-color: #2d6a2d;
-    padding: 16px 24px;
-    display: flex;
-    gap: 20px;
-    justify-content: space-evenly;
-    align-items: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-}
-
 .editor-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    height: calc(100vh - 60px);
+    min-height: calc(100vh - 60px);
+    gap: 0;
 }
 
 .formular {
-    padding: 24px;
+    padding: 24px 32px;
+    border-right: 0.5px solid #d0d0d0;
     overflow-y: auto;
-    border-right: 1px solid #ccc;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
 }
 
 .formular h2 {
-    margin: 0 0 16px;
+    margin-top: 0;
     color: #2d6a2d;
 }
 
@@ -64,14 +43,13 @@ nav a {
 }
 
 .preview {
-    padding: 24px;
-    overflow-y: auto;
-    overflow-x: hidden;
+    padding: 24px 32px;
     background: #f9f9f9;
+    overflow-y: auto;
 }
 
 .preview h2 {
-    margin: 0 0 16px;
+    margin-top: 0;
     color: #2d6a2d;
 }
 

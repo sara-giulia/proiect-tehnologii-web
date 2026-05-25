@@ -9,13 +9,7 @@
 </head>
 <body>
     <header>
-        <nav>
-            <a href="/Proiect-Tehnologii-Web/">Gardening Tutor</a>
-            <a href="/Proiect-Tehnologii-Web/#categorii">Lecții</a>
-            <a href="/Proiect-Tehnologii-Web/gradina">Grădina mea</a>
-            <a href="/Proiect-Tehnologii-Web/clasament">Clasament</a>
-            <a href="/Proiect-Tehnologii-Web/profil">Contul meu: {{username}}</a>
-        </nav>
+        {{#include partials/nav.tpl}}
     </header>
 
     <main>

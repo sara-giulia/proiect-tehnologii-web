@@ -8,6 +8,17 @@ class View {
     }
 
     protected function processTemplate($content, $data) {
+        // {{#include path}} — inline a partial template before any substitution
+        $templatesDir = dirname(__DIR__) . '/templates/';
+        $content = preg_replace_callback(
+            '/\{\{#include ([^}]+)\}\}/',
+            function ($matches) use ($templatesDir) {
+                $path = $templatesDir . trim($matches[1]);
+                return file_exists($path) ? file_get_contents($path) : '';
+            },
+            $content
+        );
+
         // {{{var}}} — raw, unescaped (server-built HTML only)
         foreach ($data as $key => $value) {
             if (!is_array($value)) {

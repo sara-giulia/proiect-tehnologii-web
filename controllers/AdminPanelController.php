@@ -52,8 +52,9 @@ class AdminPanelController extends Controller {
 
     private function renderTemplate(){
         $data = [
-            'username' => $this->userModel->getUsername($this->user),
-            'rank'=> $this->adminRank,
+            'username'    => $this->userModel->getUsername($this->user),
+            'user_id'     => $this->user,
+            'rank'        => $this->adminRank,
             'show_users'  => $this->adminRank > 1 ? 'block' : 'none',
             'show_admins' => $this->adminRank > 1 ? 'block' : 'none',
         ];

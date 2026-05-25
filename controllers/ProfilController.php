@@ -80,6 +80,7 @@ class ProfilController extends Controller {
             'user'    => $this->user,
             'isAdmin' => $this->isAdmin,
             'rank'    => $this->rank,
+            'user_id' => $this->user_id,
         ]);
     }
 }

@@ -87,6 +87,7 @@ class CreateLessonController extends Controller {
         $data = [
             'titlu_pagina' => $this->lectie_editata ? 'Editează lecția' : 'Creează o lecție nouă',
             'username' => $this->userModel->getUsername($this->user_id),
+            'user_id'  => $this->user_id,
             'categorii' => array_map(fn($c) => [
                 'id'       => $c['id'],
                 'nume'     => $c['nume'],

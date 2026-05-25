@@ -87,7 +87,8 @@ class TestController extends Controller{
             'timp_total' => $this->model->getTestData($test_id)['timp_limita'],
             'id_test' => $test_id,
             'test_attempt' => $this->test_attempt,
-            'username' => $this->userModel->getUsername($this->user)
+            'username' => $this->userModel->getUsername($this->user),
+            'user_id'  => $this->user,
         ];
 
         echo $this->view->renderTemplate(__DIR__. "/../templates/test.tpl" ,$data);

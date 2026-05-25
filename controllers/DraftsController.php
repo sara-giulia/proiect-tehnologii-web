@@ -25,7 +25,7 @@ class DraftsController extends Controller {
             exit();
         }
 
-        $this->view->render($_SESSION['username']);
+        $this->view->render($_SESSION['username'], $_SESSION['user_id']);
     }
 
     private function getJson(): void {

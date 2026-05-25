@@ -9,6 +9,7 @@ class ProfilView extends View {
 
         $templateData = [
             'username'       => $user['username'],
+            'user_id'        => $data['user_id'],
             'poza_src'       => $user['poza_profil'] ?? '',
             'poza_initiala'  => strtoupper(substr($user['username'], 0, 1)),
             'badge'          => $isAdmin ? ($rank == 2 ? 'Super Admin' : 'Admin') : 'Utilizator',

@@ -70,6 +70,7 @@ class CreateTestController extends Controller{
             'succes' =>  $this->success,
             'display_succes' => $this->display_succes,
             'username' => $this->userModel->getUsername($this->user),
+            'user_id'  => $this->user,
             'punctaj_maxim' => isset($_SESSION['form_data']['punctaj_maxim']) ? $_SESSION['form_data']['punctaj_maxim'] : '',
             'punctaj_minim' => isset($_SESSION['form_data']['punctaj_minim']) ? $_SESSION['form_data']['punctaj_minim'] : '',
             'timp_limita' => isset($_SESSION['form_data']['timp_limita']) ? $_SESSION['form_data']['timp_limita'] : ''
