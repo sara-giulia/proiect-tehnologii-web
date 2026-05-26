@@ -137,6 +137,11 @@ main {
     text-decoration: none;
     margin-top: 32px;
     font-size: 16px;
+    transition: background 0.2s;
+}
+
+.buton-test:hover {
+    background: #3a8a3a;
 }
 
 .imagine-preview-existenta {
@@ -149,7 +154,12 @@ main {
 
 @media (max-width: 768px) {
     main {
-        padding: 24px 16px;
+        padding: 24px 20px;
+    }
+
+    .sectiune-imagine-stanga, .sectiune-imagine-dreapta {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 
     .sectiune-2col-preview {
@@ -173,8 +183,9 @@ main {
     }
 
     .info-lectie {
-        font-size: 12px;
+        font-size: 13px;
         flex-wrap: wrap;
+        gap: 6px;
     }
 
     .badges {
@@ -182,10 +193,22 @@ main {
     }
 
     .sfat-practic {
-        padding: 12px 14px;
+        padding: 14px 16px;
+    }
+
+    .moment-propice {
+        padding: 14px 16px;
     }
 
     .imagine-lateral {
-        max-height: 160px;
+        max-height: 180px;
+    }
+
+    .buton-test {
+        min-height: 44px;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 }

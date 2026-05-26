@@ -374,9 +374,25 @@ nav a {
 }
 
 @media (max-width: 480px) {
+    nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 8px;
+        padding: 12px 16px;
+        background-color: #1e4620;
+        grid-template-areas:
+            "titlu . cont"
+            "lectii gradina clasament";
+    }
+
     .option_field_label {
         width: 94vw;
-        font-size: 13px;
+        font-size: 14px;
+        min-height: 44px;
+        padding-left: 14px;
+        padding-top: 8px;
+        padding-bottom: 8px;
     }
 
     .question_display {
@@ -385,8 +401,15 @@ nav a {
     }
 
     .question_display button {
-        width: 32px;
+        width: 40px;
+        height: 40px;
         font-size: 18px;
+    }
+
+    #submitButton button {
+        min-height: 44px;
+        font-size: 14px;
+        padding: 10px 18px;
     }
 
     .imagine_intrebare_container {
@@ -395,11 +418,11 @@ nav a {
     }
 
     .timer {
-        padding: 6px 12px;
+        padding: 8px 14px;
         font-size: 13px;
     }
 
     .time_left {
-        font-size: 18px;
+        font-size: 20px;
     }
 }

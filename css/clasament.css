@@ -134,15 +134,37 @@ h1 {
 }
 
 @media (max-width: 480px) {
+    html {
+        height: 100%;
+    }
+
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    main {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tabel-clasament {
+        table-layout: auto;
+    }
+
     .tabel-clasament th:nth-child(3),
-    .tabel-clasament td:nth-child(3) {
+    .tabel-clasament td:nth-child(3),
+    .tabel-clasament th:nth-child(4),
+    .tabel-clasament td:nth-child(4) {
         display: none;
     }
 
     .tabel-clasament th,
     .tabel-clasament td {
-        padding: 8px 6px;
-        font-size: 12px;
+        padding: 10px 8px;
+        font-size: 13px;
     }
 
     .export-butoane {
@@ -150,7 +172,13 @@ h1 {
     }
 
     .btn-export {
-        font-size: 12px;
-        padding: 6px 12px;
+        font-size: 13px;
+        padding: 10px 16px;
+        flex: 1;
+        text-align: center;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 }

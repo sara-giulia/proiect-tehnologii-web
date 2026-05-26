@@ -45,11 +45,16 @@ input[type="checkbox"] {
     font-size: 16px;
     cursor: pointer;
     margin-top: 8px;
+    transition: background 0.2s;
 }
 
 .formular button:hover {
-    background: #559155;
-    color: whiter(70, 131, 70)
+    background: #3a8a3a;
+}
+
+.formular button:focus {
+    outline: none;
+    background: #2d6a2d;
 }
 
 .preview {
@@ -112,11 +117,22 @@ input[type="checkbox"] {
     .formular input,
     .formular textarea,
     .formular select {
-        font-size: 14px;
+        font-size: 16px;
     }
 
     .formular button {
         width: 100%;
+        min-height: 44px;
+        font-size: 15px;
+    }
+
+    .btn-import {
+        height: auto !important;
+        min-height: unset !important;
+        padding: 10px 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 

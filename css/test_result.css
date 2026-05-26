@@ -160,17 +160,24 @@ body {
 }
 
 @media (max-width: 480px) {
+    .result-page {
+        padding: 16px 12px;
+        align-items: flex-start;
+    }
+
     .result-card {
-        padding: 20px 12px;
+        padding: 24px 16px;
+        border-radius: 14px;
     }
 
     .score-circle {
-        width: 90px;
-        height: 90px;
+        width: 100px;
+        height: 100px;
+        margin: 16px auto;
     }
 
     .score-circle .score {
-        font-size: 26px;
+        font-size: 30px;
     }
 
     .score-circle .max_score {
@@ -178,17 +185,22 @@ body {
     }
 
     .result-message {
-        font-size: 15px;
+        font-size: 16px;
     }
 
     .btn-link {
         width: 92%;
-        font-size: 14px;
-        padding: 10px 16px;
+        font-size: 15px;
+        padding: 14px 20px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
     }
 
     .prize {
-        width: 90px;
-        height: 90px;
+        width: 100px;
+        height: 100px;
     }
 }

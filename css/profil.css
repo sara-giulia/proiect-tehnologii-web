@@ -395,19 +395,6 @@ main {
 }
 
 @media (max-width: 480px) {
-    nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px;
-        padding: 10px;
-    }
-
-    nav a {
-        font-size: 11px;
-        white-space: nowrap;
-    }
-
     .profil-layout {
         grid-template-columns: 1fr;
     }
@@ -415,24 +402,38 @@ main {
     .profil-stanga {
         border-right: none;
         border-bottom: 0.5px solid #d0d0d0;
-        padding: 16px;
+        padding: 20px 16px;
     }
 
     .profil-butoane {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
+        gap: 8px;
     }
 
     .btn-actiune {
         width: auto;
+        min-height: 40px;
+        padding: 10px 16px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .profil-dreapta {
-        padding: 16px;
+        padding: 20px 16px;
     }
 
     .statistici-grid {
         grid-template-columns: 1fr 1fr;
+    }
+
+    #profil-form button[type="submit"],
+    .btn-anuleaza {
+        min-height: 44px;
+        font-size: 15px;
+        padding: 12px 20px;
     }
 }

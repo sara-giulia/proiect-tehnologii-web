@@ -40,6 +40,11 @@
     font-size: 16px;
     cursor: pointer;
     margin-top: 8px;
+    transition: background 0.2s;
+}
+
+.formular button:hover {
+    background: #3a8a3a;
 }
 
 .preview {
@@ -106,10 +111,16 @@
     .formular input,
     .formular textarea,
     .formular select {
-        font-size: 14px;
+        font-size: 16px;
+    }
+
+    .formular button {
+        min-height: 44px;
+        font-size: 15px;
     }
 
     .buttons button {
         width: 100%;
+        min-height: 44px;
     }
 }

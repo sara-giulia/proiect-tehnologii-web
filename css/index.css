@@ -250,10 +250,11 @@ a {
     nav {
         width: 90%;
         margin: -40px auto 0;
-        padding: 12px 16px;
+        padding: 12px 20px;
         flex-wrap: wrap;
         gap: 10px;
         justify-content: center;
+        border-radius: 12px;
     }
 
     .banner {
@@ -281,35 +282,41 @@ a {
     .card span {
         font-size: 16px;
     }
+
+    .pasi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .cum-functioneaza {
+        padding: 48px 24px;
+    }
+
+    .top-gradinari {
+        padding: 48px 24px;
+    }
 }
 
 @media (max-width: 480px) {
     nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 8px;
+        padding: 12px 16px;
+        background-color: #1e4620;
+        grid-template-areas:
+            "titlu . cont"
+            "lectii gradina clasament";
         width: 100%;
         margin: 0;
         border-radius: 0;
         position: static;
-        padding: 6px 8px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2px;
         box-sizing: border-box;
     }
 
-    nav a {
-        font-size: 11px;
-        text-align: center;
-        padding: 6px 4px;
-        white-space: nowrap;
-    }
-
-    nav a:last-child {
-        grid-column: 1 / -1;
-        border-top: 0.5px solid rgba(255,255,255,0.2);
-    }
-
     .banner {
-        height: 220px;
+        height: 240px;
         padding-left: 16px;
         padding-bottom: 20px;
         margin-bottom: 16px;
@@ -318,59 +325,86 @@ a {
     }
 
     .banner-text {
-        padding: 14px;
-        max-width: 85%;
+        padding: 16px;
+        max-width: 88%;
     }
 
     .banner-text h1 {
-        font-size: 18px;
+        font-size: 20px;
         margin: 0 0 6px;
     }
 
     .banner-text p {
-        font-size: 11px;
-        margin: 0 0 8px;
+        font-size: 13px;
+        margin: 0 0 10px;
     }
 
     .buton {
-        font-size: 12px;
-        padding: 6px 14px;
-        margin-top: 6px;
+        font-size: 14px;
+        padding: 10px 20px;
+        margin-top: 8px;
+    }
+
+    .banner {
+        padding-bottom: 24px;
+        padding-top: 24px;
+    }
+
+    .banner-text {
+        padding: 16px;
     }
 
     .categorii {
-        grid-template-columns: repeat(3, 1fr);
-        padding-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 16px;
     }
 
-    .card:first-child {
-        grid-column: auto;
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
     }
 
-    .card:nth-child(4) {
-        grid-column: auto;
-        margin-left: 0;
+    .card img {
+        height: 140px;
+        aspect-ratio: unset;
+        width: 100%;
+        object-fit: cover;
     }
 
-    .card:nth-child(5) {
-        grid-column: auto;
+    .card:last-child {
+        grid-column: span 2;
     }
 
-    /* ultimele 2 centrate cu wrapper */
-    .categorii {
-        justify-content: center;
+    .card:last-child img {
+        height: 120px;
+    }
+
+    .card span {
+        font-size: 15px;
+        padding: 8px 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 90%;
     }
 
     .cum-functioneaza {
-        padding: 40px 20px;
+        padding: 36px 20px;
     }
 
     .pasi-grid {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 20px;
     }
 
     .top-gradinari {
-        padding: 40px 20px;
+        padding: 36px 20px;
+    }
+
+    .top-rand {
+        padding: 12px 16px;
+        gap: 12px;
     }
 }

@@ -168,16 +168,28 @@ h1 {
 }
 
 @media (max-width: 480px) {
+    main {
+        padding: 20px 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
     .gradina-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
     }
 
     .planta-imagine {
-        height: 90px;
+        height: 100px;
     }
 
-    h1 {
-        font-size: 22px;
+    .planta-nume {
+        font-size: 13px;
+    }
+
+    .categorie-sectiune h2 {
+        font-size: 15px;
     }
 }
