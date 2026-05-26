@@ -31,7 +31,7 @@
         <div class="export-butoane">
             <a href="/Proiect-Tehnologii-Web/clasament?action=exportCSV" class="btn-export">Export CSV</a>
             <a href="/Proiect-Tehnologii-Web/clasament?action=exportJSON" class="btn-export">Export JSON</a>
-            <a href="/Proiect-Tehnologii-Web/rss" class="btn-export">Abonare RSS</a>
+            <a href="/Proiect-Tehnologii-Web/api/rss/clasament" class="btn-export">Abonare RSS</a>
         </div>
     </main>
     <footer>
