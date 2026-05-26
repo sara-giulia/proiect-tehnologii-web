@@ -2,6 +2,10 @@ main {
     flex: 1;
     padding: 40px 60px;
     font-size: 16px;
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .info-lectie {
@@ -83,7 +87,6 @@ main {
 
 .sfat-practic {
     background: #eaf3de;
-    border-left: 3px solid #3b6d11;
     padding: 16px 20px;
     margin: 16px 0;
     border-radius: 0 8px 8px 0;
