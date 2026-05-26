@@ -73,20 +73,23 @@ class ApiController {
     }
 
     private function requireAuth(): int {
+        // Bearer header (API clients / mobile)
         $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
         if ($authHeader !== '' && str_starts_with($authHeader, 'Bearer ')) {
             $token = substr($authHeader, 7);
             try {
                 $payload = JwtHelper::verifyToken($token);
                 return (int)$payload->user_id;
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 $this->respond(401, null, 'Token JWT invalid sau expirat');
                 exit();
             }
         }
 
-        if (!empty($_SESSION['user_id'])) {
-            return (int)$_SESSION['user_id'];
+        // httpOnly cookie (browser AJAX)
+        $auth = getAuthUser();
+        if ($auth && $auth->user_id) {
+            return (int)$auth->user_id;
         }
 
         $this->respond(401, null, 'Trebuie să fii autentificat');
@@ -96,7 +99,7 @@ class ApiController {
     private function requireAdmin(): int {
         $user_id = $this->requireAuth();
         $userModel = new UserModel();
-        if (!$userModel->verifyIfAdmin()) {
+        if (!$userModel->isAdministrator($user_id)) {
             $this->respond(403, null, 'Acces interzis — necesită drepturi de administrator');
             exit();
         }
@@ -140,10 +143,14 @@ class ApiController {
             return;
         }
 
-        $_SESSION['user_id']  = $user['id'];
-        $_SESSION['username'] = $user['username'];
+        $token = JwtHelper::generateToken((int)$user['id'], $user['email'] ?? '', $user['username'] ?? '');
 
-        $token = JwtHelper::generateToken((int)$user['id'], $user['email'] ?? '');
+        setcookie('gat_token', $token, [
+            'expires'  => time() + JwtConfig::EXPIRATION,
+            'path'     => '/',
+            'httponly' => true,
+            'samesite' => 'Strict'
+        ]);
 
         $this->respond(200, [
             'token'      => $token,
@@ -187,14 +194,24 @@ class ApiController {
 
         $id = $authModel->createUser($username, password_hash($parola, PASSWORD_DEFAULT), $email);
 
-        $_SESSION['user_id']  = $id;
-        $_SESSION['username'] = $username;
+        $token = JwtHelper::generateToken((int)$id, $email, $username);
+        setcookie('gat_token', $token, [
+            'expires'  => time() + JwtConfig::EXPIRATION,
+            'path'     => '/',
+            'httponly' => true,
+            'samesite' => 'Strict'
+        ]);
 
         $this->respond(201, ['id' => $id, 'username' => $username, 'email' => $email]);
     }
 
     private function logout(): void {
-        session_destroy();
+        setcookie('gat_token', '', [
+            'expires'  => time() - 3600,
+            'path'     => '/',
+            'httponly' => true,
+            'samesite' => 'Strict'
+        ]);
         $this->respond(200, ['mesaj' => 'Deconectat cu succes']);
     }
 
@@ -382,8 +399,6 @@ class ApiController {
         }
 
         $profilModel->updateUser($username, $email, $user_id);
-        $_SESSION['username'] = $username;
-
         $this->respond(200, ['username' => $username, 'email' => $email]);
     }
 

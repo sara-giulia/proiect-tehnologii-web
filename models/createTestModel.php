@@ -8,7 +8,8 @@
                       (SELECT l.id FROM lectii l 
                       JOIN teste t ON l.id = t.id_lectie)
                       ";
-            $params = [$_SESSION['user_id']];
+            $auth = getAuthUser();
+            $params = [$auth->user_id ?? 0];
             return DB::getData($query, $params);
         }
 

@@ -40,7 +40,8 @@ class CreateLessonController extends Controller {
             header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
-        $this->user_id = $_SESSION['user_id'];
+        $auth = getAuthUser();
+        $this->user_id = (int)($auth->user_id ?? 0);
     }
 
     // randeaza formularul de creare/editare
@@ -55,15 +56,12 @@ class CreateLessonController extends Controller {
         }
 
         $categorii = $this->model->getCategorii();
-        $eroare = $_SESSION['error_message'] ?? '';
-        $display_eroare = $_SESSION['display_eroare'] ?? 'none';
-        $_SESSION['error_message'] = '';
-        $_SESSION['display_eroare'] = 'none';
+        $eroare = '';
+        $display_eroare = 'none';
+
+        $campuri_salvate = null;
 
         // pregateste campurile salvate pentru JavaScript
-        $campuri_salvate = $_SESSION['campuri_salvate'] ?? null;
-        unset($_SESSION['campuri_salvate']);
-
         $campuriJson = json_encode(
             $campuri_salvate ?: array_map(function($c) {
                 if($c['tip'] == 1) return ['tip' => 1, 'valoare' => $c['continut']];
@@ -78,8 +76,7 @@ class CreateLessonController extends Controller {
             }, $this->campuri_editare)
         );
 
-        $form_data = $_SESSION['form_data'] ?? null;
-        unset($_SESSION['form_data']);
+        $form_data = null;
 
         $id_selectat      = $form_data['tag']       ?? ($this->lectie_editata['id_categorie'] ?? 0);
         $dif_selectata    = $form_data['difficulty'] ?? ($this->lectie_editata['dificultate']  ?? 'Începător');
@@ -122,10 +119,6 @@ class CreateLessonController extends Controller {
         $result = $this->model->verifyLessonData($data);
 
         if(!$result['success']) {
-            $_SESSION['error_message'] = $result['message'];
-            $_SESSION['display_eroare'] = 'inline';
-            $_SESSION['form_data'] = $_POST;
-            $_SESSION['campuri_salvate'] = $this->model->getCampuriSalvate($data['tipuri']);
             $this->view->sendJson(['success' => false, 'message' => $result['message']]);
             return;
         }
@@ -146,14 +139,9 @@ class CreateLessonController extends Controller {
     }
 
     private function loadData() {
-        if(!isset($_SESSION['campuri_salvate'])) {
-            http_response_code(404);
-            echo json_encode(['error' => 'No data']);
-            exit();
-        }
-        $this->view->sendJson($_SESSION['campuri_salvate']);
-        unset($_SESSION['campuri_salvate']);
-        unset($_SESSION['form_data']);
+        http_response_code(404);
+        echo json_encode(['error' => 'No data']);
+        exit();
     }
 
     // preview Ajax pentru lectie
@@ -163,5 +151,3 @@ class CreateLessonController extends Controller {
         exit();
     }
 }
-
-

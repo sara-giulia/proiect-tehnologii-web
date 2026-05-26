@@ -240,8 +240,9 @@ class TestModel{
         $lectie = DB::getRow($getLessonQuery, [$test_attempt])['lectie'];
         $insertQuery = 'INSERT INTO progres(id_utilizator, id_lectie, data_ultima_actualizare, scor, finalizat) VALUES (?, ?, ?, ?, ?)
                         ON DUPLICATE KEY UPDATE data_ultima_actualizare = VALUES(data_ultima_actualizare), scor = VALUES(scor), finalizat = VALUES(finalizat)';
+        $auth = getAuthUser();
         try{
-        DB::execute($insertQuery, [$_SESSION['user_id'], $lectie, $curent_time, $scor, $passed]);
+        DB::execute($insertQuery, [$auth->user_id ?? 0, $lectie, $curent_time, $scor, $passed]);
         }catch(Exception $e){
             DB::rollBack();
             throw $e;
@@ -255,15 +256,16 @@ class TestModel{
     */
 
     private function updateUserScore(){
+        $auth = getAuthUser();
         $getPointsQuery = 'SELECT SUM(scor) AS scor_user FROM progres WHERE id_utilizator = ?';
-        $userScore = DB::getRow($getPointsQuery, [$_SESSION['user_id']])['scor_user'] ?? 0;
+        $userScore = DB::getRow($getPointsQuery, [$auth->user_id ?? 0])['scor_user'] ?? 0;
         DB::beginTransaction();
         try{
-            
+
             $updateScoreQuery = 'UPDATE utilizatori_normali
                                  SET puncte = ?
                                  WHERE id_utilizator = ?';
-            DB::execute($updateScoreQuery, [$userScore, $_SESSION['user_id']]);
+            DB::execute($updateScoreQuery, [$userScore, $auth->user_id ?? 0]);
             DB::commit();
         }catch(Exception $exception){
             DB::rollBack();

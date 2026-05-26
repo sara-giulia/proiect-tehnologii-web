@@ -13,7 +13,8 @@ class TestResultController extends Controller {
             exit();
         }
 
-        $this->user = $_SESSION['user_id'];
+        $auth = getAuthUser();
+        $this->user = (int)($auth->user_id ?? 0);
 
         if($action == "renderTemplate" || $action == null) {
             $this->renderTemplate($attempt_id);

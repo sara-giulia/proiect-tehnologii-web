@@ -46,7 +46,8 @@ class TestController extends Controller{
                     exit();
                 }
         }
-        $this->user = $_SESSION['user_id'];
+        $auth = getAuthUser();
+        $this->user = (int)($auth->user_id ?? 0);
     }
 
     private function verifyTest($test_id){

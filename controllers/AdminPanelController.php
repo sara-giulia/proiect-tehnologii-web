@@ -34,18 +34,19 @@ class AdminPanelController extends Controller {
     }
 
     private function requireAdmin(){
-        if(!isset($_SESSION['user_id'])) {
+        $auth = getAuthUser();
+        if(!$auth || !$auth->user_id) {
             header('Location: /Proiect-Tehnologii-Web/');
             exit();
         }
 
-        $rank = $this->model->getAdminRank($_SESSION['user_id']);
+        $rank = $this->model->getAdminRank((int)$auth->user_id);
         if($rank == null) {
             header('Location: /Proiect-Tehnologii-Web/');
             exit();
         }
 
-        $this->user = $_SESSION['user_id'];
+        $this->user = (int)$auth->user_id;
         $this->adminRank  = $rank;
         $this->permisiuni = $rank;
     }
@@ -151,7 +152,7 @@ class AdminPanelController extends Controller {
             return;
         }
 
-        $this->model->deleteLesson($targetId, $_SESSION['user_id']);
+        $this->model->deleteLesson($targetId, $this->user);
         $this->view->sendSuccess('Lectie stearsa cu succes');
     }
 

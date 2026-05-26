@@ -17,7 +17,7 @@ class AuthController extends Controller {
         }
 
         // daca e deja logat redirecteaza la index
-        if(isset($_SESSION['user_id'])) {
+        if(getAuthUser() !== null) {
             header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
@@ -31,7 +31,12 @@ class AuthController extends Controller {
 
     // proceseaza logout
     private function handleLogout() {
-        session_destroy();
+        setcookie('gat_token', '', [
+            'expires'  => time() - 3600,
+            'path'     => '/',
+            'httponly' => true,
+            'samesite' => 'Strict'
+        ]);
         header("Location: /Proiect-Tehnologii-Web/");
         exit();
     }
@@ -53,15 +58,13 @@ class AuthController extends Controller {
                 } elseif(!password_verify($parola, $user['parola'])) {
                     $this->eroare = "Parolă incorectă!";
                 } else {
-                    $_SESSION['user_id'] = $user['id'];
-                    $_SESSION['username'] = $user['username'];
-
-                    $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
-                    if(str_contains($accept, 'application/json')) {
-                        $token = JwtHelper::generateToken((int)$user['id'], $user['email'] ?? '');
-                        header('Authorization: Bearer ' . $token);
-                    }
-
+                    $token = JwtHelper::generateToken((int)$user['id'], $user['email'] ?? '', $user['username'] ?? '');
+                    setcookie('gat_token', $token, [
+                        'expires'  => time() + JwtConfig::EXPIRATION,
+                        'path'     => '/',
+                        'httponly' => true,
+                        'samesite' => 'Strict'
+                    ]);
                     header("Location: /Proiect-Tehnologii-Web/");
                     exit();
                 }
@@ -91,8 +94,13 @@ class AuthController extends Controller {
                 $parola_criptata = password_hash($parola, PASSWORD_DEFAULT);
                 $user_id = $this->model->createUser($username, $parola_criptata, $email);
 
-                $_SESSION['user_id'] = $user_id;
-                $_SESSION['username'] = $username;
+                $token = JwtHelper::generateToken((int)$user_id, $email, $username);
+                setcookie('gat_token', $token, [
+                    'expires'  => time() + JwtConfig::EXPIRATION,
+                    'path'     => '/',
+                    'httponly' => true,
+                    'samesite' => 'Strict'
+                ]);
                 header("Location: /Proiect-Tehnologii-Web/");
                 exit();
             }
@@ -101,4 +109,3 @@ class AuthController extends Controller {
         $this->view->renderRegister($this->eroare);
     }
 }
-

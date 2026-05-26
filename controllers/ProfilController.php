@@ -15,7 +15,8 @@ class ProfilController extends Controller {
         parent::__construct();
 
         if ($action === 'getJson') {
-            $this->user_id = (int)$_SESSION['user_id'];
+            $auth = getAuthUser();
+            $this->user_id = (int)($auth->user_id ?? 0);
             $this->loadUser();
             $this->getJson();
             return;
@@ -26,7 +27,8 @@ class ProfilController extends Controller {
             exit();
         }
 
-        $this->user_id = $_SESSION['user_id'];
+        $auth = getAuthUser();
+        $this->user_id = (int)($auth->user_id ?? 0);
         $this->loadUser();
         $this->renderProfil();
     }
@@ -84,4 +86,3 @@ class ProfilController extends Controller {
         ]);
     }
 }
-

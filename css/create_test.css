@@ -81,7 +81,43 @@ input[type="checkbox"] {
     background-color: #db4a4a;
     color:#500e0a;
     border: #500e0a solid 3px;
+}
 
+@media (max-width: 900px) {
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .preview {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .formular {
+        padding: 16px;
+    }
+
+    .formular button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .formular h2 {
+        font-size: 18px;
+    }
+
+    .formular input,
+    .formular textarea,
+    .formular select {
+        font-size: 14px;
+    }
+
+    .formular button {
+        width: 100%;
+    }
 }
 
 .import-data{

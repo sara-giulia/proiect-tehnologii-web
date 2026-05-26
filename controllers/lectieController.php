@@ -25,7 +25,8 @@ class LectieController extends Controller {
             exit();
         }
 
-        $this->view->render($lectie, $_SESSION['username'] ?? null, $_SESSION['user_id'] ?? null);
+        $auth = getAuthUser();
+        $this->view->render($lectie, $auth->username ?? null, $auth->user_id ?? null);
     }
 
     private function getJson(?string $slug): void {
@@ -44,9 +45,10 @@ class LectieController extends Controller {
         $test    = $this->model->getTest($lectie['id']);
 
         $attempt_result_id = null;
-        if ($test && !empty($_SESSION['user_id'])) {
+        $auth = getAuthUser();
+        if ($test && $auth && $auth->user_id) {
             $testModel = new TestModel();
-            $attempt_result_id = $testModel->getCompletedAttemptId((int)$test['id'], (int)$_SESSION['user_id']);
+            $attempt_result_id = $testModel->getCompletedAttemptId((int)$test['id'], (int)$auth->user_id);
         }
 
         $data = [

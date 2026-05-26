@@ -12,6 +12,7 @@
                 header("Location: /Proiect-Tehnologii-Web/");
                 exit();
             }
-            return $_SESSION['user_id'];
+            $auth = getAuthUser();
+            return $auth->user_id ?? null;
         }
     }

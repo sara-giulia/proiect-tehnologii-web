@@ -15,7 +15,8 @@ class DraftsController extends Controller {
             return;
         }
 
-        if(!isset($_SESSION['user_id'])) {
+        $auth = getAuthUser();
+        if(!$auth || !$auth->user_id) {
             header("Location: /Proiect-Tehnologii-Web/login");
             exit();
         }
@@ -25,13 +26,13 @@ class DraftsController extends Controller {
             exit();
         }
 
-        $this->view->render($_SESSION['username'], $_SESSION['user_id']);
+        $this->view->render($auth->username ?? null, (int)$auth->user_id);
     }
 
     private function getJson(): void {
-        $drafts = $this->model->getDrafts((int)$_SESSION['user_id']);
+        $auth = getAuthUser();
+        $drafts = $this->model->getDrafts((int)($auth->user_id ?? 0));
         echo json_encode(['success' => true, 'data' => $drafts], JSON_UNESCAPED_UNICODE);
         exit();
     }
 }
-

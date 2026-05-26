@@ -1,7 +1,7 @@
 .editor-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    min-height: calc(100vh - 60px);
+    height: calc(100vh - 60px);
     gap: 0;
 }
 

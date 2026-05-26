@@ -27,7 +27,8 @@ class ListaLectiiController extends Controller {
         }
 
         $slug = $_GET['slug'] ?? '';
-        $this->view->render($categorie, $slug, $_SESSION['username'] ?? null, $_SESSION['user_id'] ?? null);
+        $auth = getAuthUser();
+        $this->view->render($categorie, $slug, $auth ? $auth->username : null, $auth ? $auth->user_id : null);
     }
 
     private function getJson($slug): void {

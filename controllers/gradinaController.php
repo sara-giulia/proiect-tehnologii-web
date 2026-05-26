@@ -10,7 +10,8 @@ class GradinaController extends Controller {
         parent::__construct();
 
         if ($action === 'getJson') {
-            $this->getJson((int)$_SESSION['user_id']);
+            $auth = getAuthUser();
+            $this->getJson($auth ? (int)$auth->user_id : 0);
             return;
         }
 
@@ -19,7 +20,8 @@ class GradinaController extends Controller {
             exit();
         }
 
-        $this->view->render($_SESSION['username'] ?? null, (int)$_SESSION['user_id']);
+        $auth = getAuthUser();
+        $this->view->render($auth ? $auth->username : null, $auth ? (int)$auth->user_id : 0);
     }
 
     private function getJson(int $user_id): void {
@@ -33,4 +35,3 @@ class GradinaController extends Controller {
         exit();
     }
 }
-

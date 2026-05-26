@@ -9,10 +9,11 @@ class IndexController extends Controller {
 
         $categorii = $this->model->getCategorii();
 
+        $auth = getAuthUser();
         $this->view->render(
             $categorii,
-            $_SESSION['username'] ?? null,
-            $_SESSION['user_id'] ?? null
+            $auth ? $auth->username : null,
+            $auth ? $auth->user_id : null
         );
     }
 }

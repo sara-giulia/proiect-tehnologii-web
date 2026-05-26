@@ -3,7 +3,8 @@
         public function __construct(){
         }
         public function verifyIfConnected(){
-            if(!isset($_SESSION['user_id'])) {
+            $auth = getAuthUser();
+            if(!$auth || !$auth->user_id) {
             header("Location: /Proiect-Tehnologii-Web/login");
             exit();
 
@@ -15,8 +16,9 @@
             if(!$this->verifyIfConnected() || $this->verifyIfAdmin()){
                 return false;
             }
+            $auth = getAuthUser();
             $userQuery = "SELECT u.* FROM utilizatori u JOIN utilizatori_normali un ON u.id = un.id_utilizator WHERE u.id = ?";
-            $user = DB::getRow($userQuery, [$_SESSION['user_id']]);
+            $user = DB::getRow($userQuery, [$auth->user_id]);
             if(!$user) {
                 return false;
             }
@@ -27,7 +29,8 @@
             if(!$this->verifyIfConnected()){
                 return false;
             }
-            return $this->isAdministrator($_SESSION['user_id']);
+            $auth = getAuthUser();
+            return $this->isAdministrator($auth->user_id);
     }
         public function getUsername($user_id){
             $userQuery = 'SELECT username from utilizatori WHERE id = ?';
@@ -54,11 +57,10 @@
             }
             return true;
         }
-        
 
 
 
 
-        
+
+
     }
- 

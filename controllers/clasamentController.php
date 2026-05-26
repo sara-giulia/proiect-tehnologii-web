@@ -11,9 +11,10 @@ class ClasamentController extends Controller {
         if($action === 'exportJSON')  { $this->exportJSON(); return; }
         if($action === 'getJson')     { $this->getJson();    return; }
 
+        $auth = getAuthUser();
         $this->view->render(
-            $_SESSION['username'] ?? null,
-            $_SESSION['user_id'] ?? null
+            $auth ? $auth->username : null,
+            $auth ? $auth->user_id : null
         );
     }
 

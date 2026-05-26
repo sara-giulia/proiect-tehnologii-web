@@ -17,15 +17,11 @@ class CreateTestController extends Controller{
 
     $this->requiresAdmin();
 
-    $this->error   = $_SESSION['error_message'] ?? '';
-    $this->success = $_SESSION['success_message'] ?? '';
-    $this->display_succes = $_SESSION['display_success'] ?? 'none';
-    $this->display_eroare = $_SESSION['display_eroare'] ?? 'none';
-    $_SESSION['error_message']   = '';
-    $_SESSION['success_message'] = '';
-    $_SESSION['display_eroare'] = 'none';
-    $_SESSION['display_success'] = 'none';
-    
+    $this->error   = '';
+    $this->success = '';
+    $this->display_succes = 'none';
+    $this->display_eroare = 'none';
+
     switch ($action){
         case 'renderTemplate':      $this->renderTemplate();    break;
         case 'storeData':           $this->storeData();         break;
@@ -50,7 +46,8 @@ class CreateTestController extends Controller{
             header("Location: /Proiect-Tehnologii-Web/");
             exit();
         }
-        $this->user = $_SESSION['user_id'];
+        $auth = getAuthUser();
+        $this->user = (int)($auth->user_id ?? 0);
     }
 
     private function buildOptions($lectii) {
@@ -71,9 +68,9 @@ class CreateTestController extends Controller{
             'display_succes' => $this->display_succes,
             'username' => $this->userModel->getUsername($this->user),
             'user_id'  => $this->user,
-            'punctaj_maxim' => isset($_SESSION['form_data']['punctaj_maxim']) ? $_SESSION['form_data']['punctaj_maxim'] : '',
-            'punctaj_minim' => isset($_SESSION['form_data']['punctaj_minim']) ? $_SESSION['form_data']['punctaj_minim'] : '',
-            'timp_limita' => isset($_SESSION['form_data']['timp_limita']) ? $_SESSION['form_data']['timp_limita'] : ''
+            'punctaj_maxim' => '',
+            'punctaj_minim' => '',
+            'timp_limita' => ''
         ];
 
         echo $this->view->renderTemplate(__DIR__. "/../templates/create_test.tpl" ,$data);
@@ -85,17 +82,11 @@ class CreateTestController extends Controller{
         $submitTest = $this->model->verifyTestData($data, $this->user);
         if($submitTest['success'] == true){
             $this->model->createFullTest($data);
-            $_SESSION['success_message'] = "Test creat cu succes";
-            $_SESSION['display_success'] = "inline";
-            unset($_SESSION["form_data"]);
             $this->view->sendApiJson([
                 "success" => true
             ]);
         }
         else{
-            $_SESSION['error_message'] = $submitTest['message'];
-            $_SESSION['display_eroare'] = "inline";
-            $_SESSION['form_data'] = $this->model->getFormData();
             $this->view->sendApiJson([
                 "success" => false
             ]);
@@ -108,14 +99,8 @@ class CreateTestController extends Controller{
     }
 
     private function loadData(){
-        if(!isset($_SESSION['form_data'])){
-            $this->view->sendJson(['message' => 'No data']);
-        }
-        else{
-            $data = $_SESSION['form_data'];
-            $this->view->sendJson($data);
-        }
+        $this->view->sendJson(['message' => 'No data']);
     }
 
-    
+
 }

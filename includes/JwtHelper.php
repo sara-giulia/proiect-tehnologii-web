@@ -5,14 +5,15 @@ use Firebase\JWT\Key;
 
 class JwtHelper {
 
-    public static function generateToken(int $user_id, string $email): string {
+    public static function generateToken(int $user_id, string $email, string $username = ''): string {
         $now = time();
         $payload = [
-            'iss'     => JwtConfig::ISSUER,
-            'iat'     => $now,
-            'exp'     => $now + JwtConfig::EXPIRATION,
-            'user_id' => $user_id,
-            'email'   => $email,
+            'iss'      => JwtConfig::ISSUER,
+            'iat'      => $now,
+            'exp'      => $now + JwtConfig::EXPIRATION,
+            'user_id'  => $user_id,
+            'email'    => $email,
+            'username' => $username,
         ];
         return JWT::encode($payload, JwtConfig::SECRET_KEY, JwtConfig::ALGORITHM);
     }
