@@ -85,7 +85,6 @@ function setupFiltre() {
         state.categorieActiva = btn.dataset.categorie ?? '';
         document.querySelectorAll('#filtre-categorii .tl-filtru').forEach(b => b.classList.remove('activ'));
         btn.classList.add('activ');
-        resetDificultate();
         renderLectii();
     });
 
@@ -95,7 +94,6 @@ function setupFiltre() {
         state.dificultateActiva = btn.dataset.val ?? '';
         document.querySelectorAll('#filtre-dificultate .tl-filtru').forEach(b => b.classList.remove('activ'));
         btn.classList.add('activ');
-        resetCategorie();
         renderLectii();
     });
 }
