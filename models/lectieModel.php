@@ -19,13 +19,20 @@ class LectieModel {
 
     // ia campurile lectiei in ordine
     public function getCampuri($id_lectie) {
-        return DB::getData("SELECT * FROM campuri_lectie 
+        return DB::getData("SELECT * FROM campuri_lectie
             WHERE id_lectie = ? ORDER BY ordine ASC", [$id_lectie]);
     }
 
     // ia testul asociat lectiei daca exista
     public function getTest($id_lectie) {
-        return DB::getRow("SELECT id FROM teste WHERE id_lectie = ?", [$id_lectie]);
+        return DB::getRow("SELECT id, timp_limita, punctaj_maxim, punctaj_minim
+            FROM teste WHERE id_lectie = ?", [$id_lectie]);
+    }
+
+    public function getTestAttempt($id_test, $user_id) {
+        return DB::getRow("SELECT score, passed, attempt_status
+            FROM test_attempt
+            WHERE id_test = ? AND id_utilizator = ?
+            ORDER BY id DESC LIMIT 1", [$id_test, $user_id]);
     }
 }
-

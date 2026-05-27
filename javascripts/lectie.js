@@ -27,15 +27,16 @@ async function init() {
 }
 
 function renderCamp(camp) {
+    const id = `camp-${camp.id}`;
     switch (camp.tip) {
         case 1:
-            return `<p>${nl2br(camp.continut)}</p>`;
+            return `<p id="${id}">${nl2br(camp.continut)}</p>`;
         case 2:
             return camp.imagine
-                ? `<img src="/Proiect-Tehnologii-Web/${encodeHTML(camp.imagine)}" class="imagine-mijloc" alt="Imagine lectie">`
+                ? `<img id="${id}" src="/Proiect-Tehnologii-Web/${encodeHTML(camp.imagine)}" class="imagine-mijloc" alt="Imagine lectie">`
                 : '';
         case 3:
-            return `<div class="sfat-practic"><p class="sfat-titlu">Sfat practic</p><p>${nl2br(camp.sfat_practic)}</p></div>`;
+            return `<div id="${id}" class="sfat-practic"><p class="sfat-titlu">Sfat practic</p><p>${nl2br(camp.sfat_practic)}</p></div>`;
         case 4: {
             const col = camp.continut;
             const stanga = col.tip_stanga === 'text'
@@ -44,7 +45,7 @@ function renderCamp(camp) {
             const dreapta = col.tip_dreapta === 'text'
                 ? `<p>${nl2br(col.text_dreapta ?? '')}</p>`
                 : (col.img_dreapta ? `<img src="/Proiect-Tehnologii-Web/${encodeHTML(col.img_dreapta)}" class="imagine-lateral" alt="Imagine">` : '');
-            return `<div class="sectiune-2col-preview"><div class="coloana-preview">${stanga}</div><div class="coloana-preview">${dreapta}</div></div>`;
+            return `<div id="${id}" class="sectiune-2col-preview"><div class="coloana-preview">${stanga}</div><div class="coloana-preview">${dreapta}</div></div>`;
         }
         default: return '';
     }
@@ -69,14 +70,9 @@ function renderLectie(data) {
     const momentHtml = data.moment_propice
         ? `<div class="moment-propice"><p class="moment-titlu">Momentul propice</p><p>${encodeHTML(data.moment_propice)}</p></div>`
         : '';
-    const testHtml = data.test_id
-        ? (data.attempt_result_id
-            ? `<a href="/Proiect-Tehnologii-Web/test-result/${data.attempt_result_id}" class="buton-test">Vezi rezultatul testului</a>`
-            : `<a href="/Proiect-Tehnologii-Web/test/${data.test_id}" class="buton-test">Mergi la test</a>`)
-        : '';
 
     document.getElementById('lectie-continut').innerHTML =
-        `<div class="continut">${campuriHtml}</div>${momentHtml}${testHtml}`;
+        `<div class="continut">${campuriHtml}</div>${momentHtml}`;
 }
 
 init();

@@ -12,9 +12,14 @@
         {{#include partials/nav.tpl}}
     </header>
 
-    <main id="lectie-page" data-slug="{{slug}}">
-        <div id="lectie-header"></div>
-        <div id="lectie-continut"></div>
+    <main class="lectie-layout">
+        <div class="lectie-continut" id="lectie-page" data-slug="{{slug}}">
+            <div id="lectie-header"></div>
+            <div id="lectie-continut"></div>
+        </div>
+        <aside class="lectie-sidebar">
+            {{{sidebar}}}
+        </aside>
     </main>
     <footer>
         <p>© 2026 GaT - Gardening Tutor. Toate drepturile rezervate.</p>

@@ -25,8 +25,15 @@ class LectieController extends Controller {
             exit();
         }
 
-        $auth = getAuthUser();
-        $this->view->render($lectie, $auth->username ?? null, $auth->user_id ?? null);
+        $campuri = $this->model->getCampuri($id);
+        $auth    = getAuthUser();
+        $user_id = $auth->user_id ?? null;
+        $test    = $this->model->getTest($id);
+        $attempt = null;
+        if ($test && $user_id) {
+            $attempt = $this->model->getTestAttempt($test['id'], $user_id);
+        }
+        $this->view->render($lectie, $auth->username ?? null, $user_id, $campuri, $test, $attempt);
     }
 
     private function getJson(?string $slug): void {
@@ -61,6 +68,7 @@ class LectieController extends Controller {
             'test_id'           => $test ? (int)$test['id'] : null,
             'attempt_result_id' => $attempt_result_id,
             'campuri'        => array_map(fn($c) => [
+                'id'           => (int)$c['id'],
                 'tip'          => (int)$c['tip'],
                 'continut'     => $c['tip'] == 4 ? json_decode($c['continut'], true) : ($c['continut'] ?? ''),
                 'imagine'      => $c['imagine'] ?? '',
