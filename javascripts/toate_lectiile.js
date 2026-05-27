@@ -98,11 +98,30 @@ function setupFiltre() {
     });
 }
 
+function renderSkeleton(n = 6) {
+    document.getElementById('tl-lista').innerHTML = Array.from({length: n}, () => `
+        <div class="tl-card tl-card-skeleton">
+            <div class="sk sk-imagine"></div>
+            <div class="tl-card-info">
+                <div class="tl-card-badges">
+                    <span class="sk sk-badge" style="width:58px"></span>
+                    <span class="sk sk-badge" style="width:68px"></span>
+                </div>
+                <div class="sk sk-titlu"></div>
+                <div class="sk sk-desc"></div>
+            </div>
+        </div>`).join('');
+}
+
 async function init() {
+    renderSkeleton();
     const userId = localStorage.getItem('gat_user_id');
 
     try {
-        const r    = await fetch('/Proiect-Tehnologii-Web/api/lectii');
+        const [r] = await Promise.all([
+            fetch('/Proiect-Tehnologii-Web/api/lectii'),
+            new Promise(res => setTimeout(res, 800))
+        ]);
         const json = await r.json();
         if (json.success) {
             state.toateLectiile = json.data.lectii ?? [];
