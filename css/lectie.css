@@ -147,6 +147,10 @@ main {
     background: #3a8a3a;
 }
 
+.buton-test-mobile {
+    display: none;
+}
+
 .imagine-preview-existenta {
     width: 100%;
     max-height: 150px;
@@ -281,11 +285,15 @@ main {
 
     .lectie-layout {
         grid-template-columns: 1fr;
+        padding: 24px 20px;
     }
 
     .lectie-sidebar {
-        position: static;
-        order: -1;
+        display: none;
+    }
+
+    .buton-test-mobile {
+        display: block;
     }
 
     .sectiune-imagine-stanga, .sectiune-imagine-dreapta {

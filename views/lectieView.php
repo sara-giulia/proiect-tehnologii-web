@@ -74,17 +74,13 @@ class LectieView extends View {
             $html .= '<p class="sidebar-info">Punctaj maxim: ' . (int)$test['punctaj_maxim'] . ' puncte</p>';
             $html .= '<a href="/Proiect-Tehnologii-Web/login" class="btn-sidebar btn-sidebar-verde">Autentific&#259;-te pentru test</a>';
 
-        } elseif (!is_array($attempt)) {
+        } elseif (!is_array($attempt) || $attempt['attempt_status'] !== 'FINALIZAT') {
             $minute = round($test['timp_limita'] / 60);
             $html .= '<p class="sidebar-text">Nu ai dat &#238;nc&#259; testul</p>';
             $html .= '<p class="sidebar-info">Timp limit&#259;: ' . $minute . ' minute</p>';
             $html .= '<p class="sidebar-info">Punctaj maxim: ' . (int)$test['punctaj_maxim'] . ' puncte</p>';
             $html .= '<p class="sidebar-info">Minim de trecere: ' . (int)$test['punctaj_minim'] . ' puncte</p>';
             $html .= '<a href="/Proiect-Tehnologii-Web/test/' . (int)$test['id'] . '" class="btn-sidebar btn-sidebar-verde">&#206;ncepe testul</a>';
-
-        } elseif ($attempt['attempt_status'] === 'IN_PROGRES') {
-            $html .= '<span class="sidebar-badge badge-galben">Test &#238;n desf&#259;&#351;urare</span>';
-            $html .= '<a href="/Proiect-Tehnologii-Web/test/' . (int)$test['id'] . '" class="btn-sidebar btn-sidebar-verde">Continu&#259; testul</a>';
 
         } elseif ($attempt['attempt_status'] === 'FINALIZAT' && (int)$attempt['passed'] === 1) {
             $html .= '<span class="sidebar-badge badge-verde">Test trecut</span>';
