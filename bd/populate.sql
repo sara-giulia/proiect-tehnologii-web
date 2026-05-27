@@ -375,3 +375,5 @@ INSERT INTO progres (id_utilizator, id_lectie, scor, finalizat, data_ultima_actu
 -- mihai_constantin (id=6): a completat lectia 10
 (6, 10, 75, 1, '2026-05-12 10:00:00');
 
+
+UPDATE lectii SET dificultate = 'Avansat' WHERE id IN (8, 10);

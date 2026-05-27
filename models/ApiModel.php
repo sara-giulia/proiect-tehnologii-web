@@ -54,7 +54,7 @@ class ApiModel {
 
         $sql = "
             SELECT l.id, l.titlu, l.descriere, l.dificultate, l.slug,
-                   l.data_publicare, l.moment_propice,
+                   l.data_publicare, l.moment_propice, l.imagine_banner,
                    c.nume AS categorie, c.slug AS slug_categorie
             FROM lectii l
             JOIN categorii c ON c.id = l.id_categorie

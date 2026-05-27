@@ -13,7 +13,7 @@
             <div class="banner-text">
                 <h1>Gardening Tutor</h1>
                 <p>Învață grădinăritul pas cu pas - descoperă tehnici, sfaturi și activități pentru orice nivel.</p>
-                <a href="#categorii" class="buton">Începe acum</a>
+                <a href="/Proiect-Tehnologii-Web/lectii" class="buton">Începe acum</a>
             </div>
         </div>
 

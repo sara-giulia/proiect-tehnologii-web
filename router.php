@@ -59,6 +59,10 @@ switch($route) {
         new DraftsController();
         break;
 
+    case 'lectii':
+        new ToateLectiiController();
+        break;
+
     case 'lectie':
         // /lectie/slug-lectie
         if($param) {
