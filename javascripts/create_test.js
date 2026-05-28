@@ -43,10 +43,24 @@ document.querySelectorAll('input[type="file"]').forEach(input => {
 
         const formData = new FormData(form);
 
-        const response = await fetch(`${apiPath}${testApiPath}${saveDataApi}`, {
+        const response = await globalApiFetch(`${apiPath}${testApiPath}${saveDataApi}`, {
             method: 'POST',
             body: formData
         });
+
+        if(!response){
+            return;
+        }
+
+        responseData = await response.json();
+
+
+        if (responseData?.success === false) {
+            const errorBox = document.getElementById('mesaj_eroare');
+            errorBox.style.display = 'block';
+            errorBox.innerHTML = `<p>${responseData?.eroare || responseData?.message || 'Datele invalide.'}</p>`;
+            return;
+        }
 
         window.location.href = base_path + testApiPath
     
@@ -275,7 +289,7 @@ document.querySelectorAll('input[type="file"]').forEach(input => {
 
     async function fetchFormData() {
 
-        let createTestResponse = await fetch(apiPath + testApiPath + loadDataApi);
+        let createTestResponse = await globalApiFetch(apiPath + testApiPath + loadDataApi);
 
         if(!createTestResponse.ok){
             console.error(createTestResponse.status);
@@ -402,7 +416,7 @@ function reloadData(formData){
         data.append('premiu_preview', premiuInput.dataset.previewUrl);
         }
     
-        fetch(`${apiPath}${testApiPath}${previewApi}`, {
+        globalApiFetch(`${apiPath}${testApiPath}${previewApi}`, {
             method: 'POST',
             body: data
         })

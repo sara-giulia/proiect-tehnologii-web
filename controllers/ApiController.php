@@ -80,6 +80,16 @@ class ApiController {
             $token = substr($authHeader, 7);
             try {
                 $payload = JwtHelper::verifyToken($token);
+                $userModel = new UserModel();
+
+                    if ($userModel->isBanned($payload->user_id)) {
+                        $this->respond(403, [
+                            'success' => false,
+                            'code' => 'ACCOUNT_BANNED',
+                            'redirect' => '/Proiect-Tehnologii-Web/banned'
+                        ], 'Cont banat');
+                        exit();
+                    }
                 return (int)$payload->user_id;
             } catch (\Throwable $e) {
                 $this->respond(401, null, 'Token JWT invalid sau expirat');

@@ -31,6 +31,11 @@ function render404() {
     );
 }
 
+function renderBanned() {
+    $view = new View();
+    echo $view->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'banned.tpl');
+}
+
 // rutare
 switch($route) {
     case '':
@@ -148,6 +153,9 @@ switch($route) {
 
     case 'help':
         new HelpController();
+        break;
+    case 'banned':
+        renderBanned();
         break;
 
     default:

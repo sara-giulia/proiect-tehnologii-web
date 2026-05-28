@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - Pagina nu a fost găsită | GaT</title>
     <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/404.css">
+    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/error_pages.css">
 </head>
 <body>
     <header>

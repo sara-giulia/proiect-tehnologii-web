@@ -19,7 +19,7 @@ if (formLectie) {
         const saveUrl = apiPath + lessonApiPath + '/save' + (lessonId ? '/' + lessonId : '');
 
         try {
-            const response = await fetch(saveUrl, { method: 'POST', body: formData });
+            const response = await globalApiFetch(saveUrl, { method: 'POST', body: formData });
             const text = await response.text();
             let json;
             try {
@@ -98,7 +98,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             colIdx++;
         });
 
-        fetch(apiPath + lessonApiPath + '/preview', {
+        globalApiFetch(apiPath + lessonApiPath + '/preview', {
             method: 'POST',
             body: date
         })
@@ -206,7 +206,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
     window.onload = fetchFormData;
 
     async function fetchFormData() {
-        let response = await fetch(apiPath + lessonApiPath + '/load');
+        let response = await globalApiFetch(apiPath + lessonApiPath + '/load');
         
         if(!response.ok) {
             // nu exista date salvate - adauga un paragraf gol

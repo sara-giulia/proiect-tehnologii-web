@@ -50,7 +50,7 @@ let paginiTotaleLectieOthers = 0;
 let listaLectiiOthers  = [];
 
 async function apiGet(apiCall) {
-    const result = await fetch(`${apiPath}${apiCall}`);
+    const result = await globalApiFetch(`${apiPath}${apiCall}`);
 
     let response = null;
     try {
@@ -67,7 +67,7 @@ async function apiGet(apiCall) {
 }
 
 async function apiPatch(apiCall, body = {}) {
-    const result = await fetch(`${apiPath}${apiCall}`, {
+    const result = await globalApiFetch(`${apiPath}${apiCall}`, {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json'
@@ -90,7 +90,7 @@ async function apiPatch(apiCall, body = {}) {
 }
 
 async function apiDelete(apiCall, body = {}) {
-    const result = await fetch(`${apiPath}${apiCall}`, {
+    const result = await globalApiFetch(`${apiPath}${apiCall}`, {
         method: 'DELETE',
         headers: {
             'Content-Type': 'application/json'

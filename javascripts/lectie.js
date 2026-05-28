@@ -7,7 +7,7 @@ function nl2br(str) {
 }
 
 async function apiGet(url) {
-    const r = await fetch(url);
+    const r = await globalApiFetch(url);
     if (!r.ok) throw new Error(await r.text());
     const json = await r.json();
     if (!json.success) throw new Error(json.eroare ?? 'Eroare necunoscută');

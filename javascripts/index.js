@@ -7,7 +7,7 @@ async function fetchTopGradinari() {
     if (!container) return;
 
     try {
-        const result = await fetch('/Proiect-Tehnologii-Web/api/clasament?limit=3');
+        const result = await globalApiFetch('/Proiect-Tehnologii-Web/api/clasament?limit=3');
         const response = await result.json();
         const top = response?.data ?? [];
 

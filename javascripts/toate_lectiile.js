@@ -168,7 +168,7 @@ async function init() {
 
     try {
         const [r] = await Promise.all([
-            fetch('/Proiect-Tehnologii-Web/api/lectii'),
+            globalApiFetch('/Proiect-Tehnologii-Web/api/lectii'),
             new Promise(res => setTimeout(res, 800))
         ]);
         const json = await r.json();
@@ -183,7 +183,7 @@ async function init() {
 
     if (userId) {
         try {
-            const r    = await fetch('/Proiect-Tehnologii-Web/api/gradina');
+            const r    = await globalApiFetch('/Proiect-Tehnologii-Web/api/gradina');
             const json = await r.json();
             if (json.success) {
                 state.lectiiCompletate = (json.data.plante ?? [])

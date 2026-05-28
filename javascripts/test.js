@@ -71,7 +71,7 @@ async function fetchData() {
         return;
     }
 
-    let testResponse = await fetch(apiPath + testApiPath + "/" + encodeURIComponent(testId) + startTestApi);
+    let testResponse = await globalApiFetch(apiPath + testApiPath + "/" + encodeURIComponent(testId) + startTestApi);
     if(!testResponse.ok){
         console.error(testResponse.status);
         console.error(testResponse.statusText);
@@ -252,7 +252,7 @@ function renderSubmitButton(){
 }
 
 async function submitTest() {
-    const response = await fetch(
+    const response = await globalApiFetch(
         `${apiPath}${testAttemptApiPath}/${encodeURIComponent(testData['test_attempt'])}${submitTestApi}`,
         {
             method: "POST",

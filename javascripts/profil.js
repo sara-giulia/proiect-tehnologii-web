@@ -13,7 +13,7 @@ function formatData(isoStr) {
 }
 
 async function apiGet(cale) {
-    const result = await fetch(apiPath + cale);
+    const result = await globalApiFetch(apiPath + cale);
     const response = await result.json().catch(() => null);
     if (!result.ok) throw new Error(response?.eroare || 'Eroare server: ' + result.status);
     return response?.data ?? response;
@@ -96,7 +96,7 @@ function ascundeFormular() {
 }
 
 async function apiPut(cale, body) {
-    const result = await fetch(apiPath + cale, {
+    const result = await globalApiFetch(apiPath + cale, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
@@ -160,7 +160,7 @@ document.addEventListener('submit', async function(e) {
         e.preventDefault();
         const formData = new FormData(form);
         try {
-            const result = await fetch(apiPath + '/profil/photo', {
+            const result = await globalApiFetch(apiPath + '/profil/photo', {
                 method: 'POST',
                 body: formData
             });

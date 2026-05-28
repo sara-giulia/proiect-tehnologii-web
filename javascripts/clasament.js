@@ -6,7 +6,7 @@ function encodeHTML(str) {
 }
 
 async function apiGet(cale) {
-    const result = await fetch(apiPath + cale);
+    const result = await globalApiFetch(apiPath + cale);
     const response = await result.json().catch(() => null);
     if (!result.ok) throw new Error(response?.eroare || 'Eroare server: ' + result.status);
     return response?.data ?? response;

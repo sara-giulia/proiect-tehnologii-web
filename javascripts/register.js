@@ -22,7 +22,7 @@ document.getElementById('form-register').addEventListener('submit', async functi
     }
 
     try {
-        const response = await fetch(apiBase + '/auth/register', {
+        const response = await globalApiFetch(apiBase + '/auth/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username, email, parola })

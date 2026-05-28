@@ -88,7 +88,8 @@ class CreateTestController extends Controller{
         }
         else{
             $this->view->sendApiJson([
-                "success" => false
+                "success" => false,
+                "message" => $submitTest['message']
             ]);
         }
     }
