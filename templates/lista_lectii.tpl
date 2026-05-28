@@ -15,6 +15,7 @@
     <main id="lista-lectii-page" data-slug="{{slug}}">
         <div id="banner-container"></div>
         <div id="lista-lectii-container" class="lista-lectii"></div>
+        <div id="ll-paginare"></div>
     </main>
     <footer>
         <p>© 2026 GaT - Gardening Tutor. Toate drepturile rezervate.</p>
