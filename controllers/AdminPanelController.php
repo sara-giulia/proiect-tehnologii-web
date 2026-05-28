@@ -40,13 +40,13 @@ class AdminPanelController extends Controller {
             exit();
         }
 
-        $rank = $this->model->getAdminRank((int)$auth->user_id);
+        $rank = $this->model->getAdminRank($auth->user_id);
         if($rank == null) {
             header('Location: /Proiect-Tehnologii-Web/');
             exit();
         }
 
-        $this->user = (int)$auth->user_id;
+        $this->user = $auth->user_id;
         $this->adminRank  = $rank;
         $this->permisiuni = $rank;
     }

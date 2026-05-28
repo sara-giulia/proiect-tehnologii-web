@@ -144,6 +144,11 @@ class ApiController {
             return;
         }
 
+        if($user['status_cont'] === 'Banned'){
+            $this->respond(403, null, 'Cont banat');
+            return;
+        }
+
         $token = JwtHelper::generateToken((int)$user['id'], $user['email'] ?? '', $user['username'] ?? '');
 
         setcookie('gat_token', $token, [

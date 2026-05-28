@@ -1,20 +1,37 @@
 <?php
 
 function getAuthUser(): ?object {
-    // încearcă cookie-ul (web)
-    $token = $_COOKIE['gat_token'] ?? '';
-    if ($token !== '') {
-        try {
-            return JwtHelper::verifyToken($token);
-        } catch (\Throwable $e) {}
+    // Incearca cookie-ul (web)
+    $tokens = [];
+    if (!empty($_COOKIE['gat_token'])) {
+        $tokens[] = $_COOKIE['gat_token'];
     }
-    // încearcă Bearer header (API)
+    // Incearca Bearer header (API)
     $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
-    if ($authHeader !== '' && str_starts_with($authHeader, 'Bearer ')) {
-        $bearerToken = substr($authHeader, 7);
+    if (!empty($authHeader) && str_starts_with($authHeader, 'Bearer ')) {
+        $tokens[] = substr($authHeader, 7);
+    }
+
+    //Verifica ca utilizatorul sa nu fie banat, altfel ii va expira tokenul si va fi deconectat
+
+    foreach ($tokens as $token) {
         try {
-            return JwtHelper::verifyToken($bearerToken);
+            $auth = JwtHelper::verifyToken($token);
+            $userModel = new UserModel();
+            if ($userModel->isBanned($auth->user_id)) {
+                setcookie('gat_token', '', [
+                    'expires' => time() - 3600,
+                    'path' => '/',
+                    'httponly' => true,
+                    'samesite' => 'Strict'
+                ]);
+
+                return null;
+            }
+
+            return $auth;
         } catch (\Throwable $e) {}
     }
+
     return null;
 }
