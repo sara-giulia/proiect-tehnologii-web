@@ -22,7 +22,7 @@
                 <span class="badge">{{badge}}</span>
 
                 <div class="profil-butoane">
-                    <button onclick="arataFormular()" class="btn-actiune">Modifică profilul</button>
+                    <button id="btn-modifica-profil" class="btn-actiune">Modifică profilul</button>
                     <a href="/Proiect-Tehnologii-Web/gradina" class="btn-actiune">Grădina mea</a>
                     <a href="/Proiect-Tehnologii-Web/rss" class="btn-actiune">Abonare RSS</a>
                     {{#if is_admin}}
@@ -87,7 +87,7 @@
                     </form>
 
                     <div class="form-footer">
-                        <button type="button" class="btn-anuleaza" onclick="ascundeFormular()">← Înapoi</button>
+                        <button type="button" id="btn-anuleaza-profil" class="btn-anuleaza">← Înapoi</button>
                     </div>
                 </div>
 

@@ -2,9 +2,12 @@ function encodeHTML(str) {
     return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+const PER_PAGE = 5;
+
 const state = {
     categorieActiva:   '',
     dificultateActiva: '',
+    paginaActuala:     1,
     toateLectiile:     [],
     lectiiCompletate:  []
 };
@@ -31,6 +34,44 @@ function renderCard(lectie) {
         </a>`;
 }
 
+function renderPaginare(total) {
+    const totalPagini = Math.ceil(total / PER_PAGE);
+    const container   = document.getElementById('tl-paginare');
+
+    if (totalPagini <= 1) {
+        container.innerHTML = '';
+        return;
+    }
+
+    const pagina = state.paginaActuala;
+    const set    = new Set([1, totalPagini]);
+    for (let i = Math.max(1, pagina - 1); i <= Math.min(totalPagini, pagina + 1); i++) set.add(i);
+    const pagini = [...set].sort((a, b) => a - b);
+
+    let html = '<div class="tl-paginare">';
+    html += `<button class="tl-pag-btn" data-pag="${pagina - 1}"${pagina === 1 ? ' disabled' : ''}>&#8249;</button>`;
+
+    let prev = 0;
+    for (const p of pagini) {
+        if (p - prev > 1) html += '<span class="tl-pag-ellipsis">…</span>';
+        html += `<button class="tl-pag-btn${p === pagina ? ' activ' : ''}" data-pag="${p}">${p}</button>`;
+        prev = p;
+    }
+
+    html += `<button class="tl-pag-btn" data-pag="${pagina + 1}"${pagina === totalPagini ? ' disabled' : ''}>&#8250;</button>`;
+    html += '</div>';
+
+    container.innerHTML = html;
+
+    container.querySelectorAll('.tl-pag-btn:not([disabled])').forEach(btn => {
+        btn.addEventListener('click', () => {
+            state.paginaActuala = parseInt(btn.dataset.pag);
+            renderLectii();
+            document.querySelector('.tl-continut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+}
+
 function renderLectii() {
     let lectii = state.toateLectiile;
 
@@ -41,10 +82,16 @@ function renderLectii() {
         lectii = lectii.filter(l => l.dificultate === state.dificultateActiva);
     }
 
-    document.getElementById('tl-stats').textContent = lectii.length + ' lecții găsite';
-    document.getElementById('tl-lista').innerHTML   = lectii.length
-        ? lectii.map(renderCard).join('')
+    const total  = lectii.length;
+    const start  = (state.paginaActuala - 1) * PER_PAGE;
+    const pagina = lectii.slice(start, start + PER_PAGE);
+
+    document.getElementById('tl-stats').textContent = total + ' lecții găsite';
+    document.getElementById('tl-lista').innerHTML   = pagina.length
+        ? pagina.map(renderCard).join('')
         : '<p style="color:#888;padding:16px 0">Nicio lecție nu corespunde filtrelor selectate.</p>';
+
+    renderPaginare(total);
 }
 
 function buildDificultateFiltre() {
@@ -83,6 +130,7 @@ function setupFiltre() {
         const btn = e.target.closest('.tl-filtru');
         if (!btn) return;
         state.categorieActiva = btn.dataset.categorie ?? '';
+        state.paginaActuala   = 1;
         document.querySelectorAll('#filtre-categorii .tl-filtru').forEach(b => b.classList.remove('activ'));
         btn.classList.add('activ');
         renderLectii();
@@ -92,6 +140,7 @@ function setupFiltre() {
         const btn = e.target.closest('.tl-filtru');
         if (!btn) return;
         state.dificultateActiva = btn.dataset.val ?? '';
+        state.paginaActuala     = 1;
         document.querySelectorAll('#filtre-dificultate .tl-filtru').forEach(b => b.classList.remove('activ'));
         btn.classList.add('activ');
         renderLectii();

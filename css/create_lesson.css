@@ -123,4 +123,8 @@
         width: 100%;
         min-height: 44px;
     }
+
+    .doua-coloane {
+        grid-template-columns: 1fr;
+    }
 }

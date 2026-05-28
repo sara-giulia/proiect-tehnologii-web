@@ -112,6 +112,9 @@ function afiseazaMesaj(text, tip) {
     div.className = tip;
 }
 
+document.getElementById('btn-modifica-profil').addEventListener('click', arataFormular);
+document.getElementById('btn-anuleaza-profil').addEventListener('click', ascundeFormular);
+
 init();
 
 document.addEventListener('submit', async function(e) {

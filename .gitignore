@@ -4,3 +4,4 @@ images/profil
 images/teste
 util/vendor/
 bd/db.config.php
+includes/config/secrets.php

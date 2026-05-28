@@ -32,6 +32,7 @@
             <div class="tl-continut">
                 <div class="tl-stats" id="tl-stats"></div>
                 <div id="tl-lista"></div>
+                <div id="tl-paginare"></div>
             </div>
         </div>
     </main>
