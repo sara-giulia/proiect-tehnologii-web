@@ -18,6 +18,19 @@ $route = $segments[0] ?? '';
 $param = $segments[1] ?? null;
 $action = $_REQUEST['action'] ?? 'renderTemplate';
 
+function render404() {
+    http_response_code(404);
+    $user = getAuthUser();
+    $view = new View();
+    echo $view->renderTemplate(
+        DIRECTORY_SITE . SLASH . 'templates' . SLASH . '404.tpl',
+        [
+            'username' => $user ? $user->username : '',
+            'user_id'  => $user ? $user->id : '',
+        ]
+    );
+}
+
 // rutare
 switch($route) {
     case '':
@@ -71,8 +84,7 @@ switch($route) {
                 $_GET['id'] = $lectie['id'];
                 new LectieController();
             } else {
-                http_response_code(404);
-                echo '404 - Lecția nu a fost găsită';
+                render404();
             }
         } else {
             header("Location: /Proiect-Tehnologii-Web/");
@@ -89,8 +101,7 @@ switch($route) {
                 $_GET['slug'] = $param;
                 new ListaLectiiController();
             } else {
-                http_response_code(404);
-                echo '404 - Categoria nu a fost găsită';
+                render404();
             }
         } else {
             header("Location: /Proiect-Tehnologii-Web/");
@@ -136,8 +147,7 @@ switch($route) {
         break;
 
     default:
-        http_response_code(404);
-        echo '404 - Pagina nu a fost găsită';
+        render404();
         break;
 }
 

@@ -1,0 +1,84 @@
+.pagina-404 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    text-align: center;
+    gap: 16px;
+}
+
+.cod-404 {
+    font-size: 120px;
+    font-weight: 900;
+    line-height: 1;
+    color: #2d6a2d;
+    letter-spacing: -4px;
+}
+
+.floare-ofilita {
+    font-size: 52px;
+    line-height: 1;
+}
+
+.pagina-404 h2 {
+    font-size: 26px;
+    color: #1a3d1a;
+    margin: 0;
+}
+
+.pagina-404 p {
+    font-size: 16px;
+    color: #555;
+    max-width: 420px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.linie-verde-404 {
+    width: 60px;
+    height: 4px;
+    background: #2d6a2d;
+    border-radius: 2px;
+}
+
+.butoane-404 {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.buton-primar {
+    background-color: #2d6a2d;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.buton-primar:hover {
+    background-color: #1f4e1f;
+}
+
+.buton-secundar {
+    background-color: transparent;
+    color: #2d6a2d;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border: 2px solid #2d6a2d;
+    transition: background 0.2s, color 0.2s;
+}
+
+.buton-secundar:hover {
+    background-color: #2d6a2d;
+    color: white;
+}
+
