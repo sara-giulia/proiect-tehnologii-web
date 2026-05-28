@@ -30,6 +30,13 @@
             </div>
         </div>
 
+        <div class="sectiune" style="display:{{show_users}}">
+            <h2>Administrează lecții administratori </h2>
+            <div id="tabel-lectii-others" class="tabel">
+                <p class="loading">Se încarcă...</p>
+            </div>
+        </div>
+
 
         <div class="sectiune">
             <h2>Drafturi</h2>
@@ -47,14 +54,14 @@
 
 
         <div class="sectiune" style="display:{{show_users}}">
-            <h2>Gestioneaza utilizatori</h2>
+            <h2>Gestionează utilizatori</h2>
             <div id="tabel-useri" class="tabel">
                 <p class="loading">Se incarca...</p>
             </div>
         </div>
 
         <div class="sectiune" style="display:{{show_users}}">
-            <h2>Gestioneaza utilizatori banati</h2>
+            <h2>Gestionează utilizatori banați</h2>
             <div id="tabel-bannedUsers" class="tabel">
                 <p class="loading">Se incarca...</p>
             </div>
@@ -62,7 +69,7 @@
 
 
         <div class="sectiune" style="display:{{show_admins}}">
-            <h2>Gestioneaza administratori</h2>
+            <h2>Gestionează administratori</h2>
             <div id="tabel-admini" class="tabel">
                 <p class="loading">Se incarca...</p>
             </div>

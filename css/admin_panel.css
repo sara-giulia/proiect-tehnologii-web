@@ -151,7 +151,7 @@ main h1 {
     background: #eaf3de;
 }
 
-.btn-test {
+.btn-link {
     font-size: 12px;
     padding: 5px 10px;
     border: 0.5px solid #639922;
@@ -162,7 +162,7 @@ main h1 {
     cursor: pointer;
 }
 
-.btn-test:hover {
+.btn-link:hover {
     background: #eaf3de;
 }
 
@@ -327,6 +327,17 @@ main h1 {
     color: white;
     font-weight: bolder;
     cursor: pointer;
+}
+
+.paginare button.btn-disabled{
+    background-color: #686868;
+    border-color: hsl(0, 0%, 40%);
+    cursor: default;
+}
+
+.paginare button.btn-disabled:hover{
+    box-shadow: none;
+    background-color: #686868;
 }
 
 .paginare button:hover{

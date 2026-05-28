@@ -18,6 +18,7 @@ class AdminPanelController extends Controller {
             case 'getInferiorAdmins':   $this->getInferiorAdmins(); break;
             case 'getAllAdmins':        $this->getAllAdmins();      break;
             case 'getLessons':          $this->getLessons();        break;
+            case 'getOtherLessons':     $this->getOtherLessons();   break;
             case 'getDrafts':           $this->getDrafts();         break;
             case 'updateRank':          $this->updateRank();        break;
             case 'removeAdmin':         $this->removeAdmin();       break;
@@ -95,6 +96,11 @@ class AdminPanelController extends Controller {
         $this->view->sendJson($lectii);
     }
 
+    private function getOtherLessons(){
+        $lectii = $this->model->getOtherManageableLessons($this->user, $this->adminRank);
+        $this->view->sendJson($lectii);
+    }
+
 
     private function getDrafts(){
         $drafturi = $this->model->getDrafts($this->user);
@@ -152,7 +158,12 @@ class AdminPanelController extends Controller {
             return;
         }
 
-        $this->model->deleteLesson($targetId, $this->user);
+        if(!$this->model->lessonCanBeManaged($this->adminRank, $targetId, $this->user)) {
+            $this->view->sendError('Nu aveti permisiunea de a sterge aceasta lectie!', 403);
+            return;
+        }
+
+        $this->model->deleteLesson($targetId);
         $this->view->sendSuccess('Lectie stearsa cu succes');
     }
 

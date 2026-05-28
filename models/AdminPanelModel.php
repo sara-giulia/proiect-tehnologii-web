@@ -124,10 +124,18 @@ class AdminPanelModel {
         return $targetRank < $currentRank;
     }
 
+    public function lessonCanBeManaged($lessonId, $rank){
+        $query =    'SELECT rank FROM admin a
+                     JOIN lectii l ON l.id_autor = a.id_utilizator
+                     WHERE l.id = ?';
+        $targetRank = DB::getRow($query, [$lessonId])['rank'] ?? 0;
+        return $targetRank < $rank;
+    }
+
     
     public function getOwnedLessons($userId){
         $query = 'SELECT l.id AS id_lectie, l.titlu, l.status, l.dificultate, l.imagine_banner, 
-                         c.nume as categorie, l.data_publicare, t.id AS id_test
+                         c.nume as categorie, l.data_publicare, l.slug, t.id AS id_test
                   FROM lectii l
                   LEFT JOIN categorii c ON c.id = l.id_categorie
                   LEFT JOIN teste t ON l.id = t.id_lectie
@@ -137,15 +145,31 @@ class AdminPanelModel {
         return DB::getData($query, [$userId, 'publicata']);
     }
 
+    public function getOtherManageableLessons($userId, $rank){
+        $query = 'SELECT l.id AS id_lectie, l.titlu, l.status, l.dificultate, l.imagine_banner, 
+                         c.nume as categorie, l.data_publicare, l.slug, t.id AS id_test,
+                         id_autor, u.username
+                  FROM lectii l
+                  LEFT JOIN categorii c ON c.id = l.id_categorie
+                  LEFT JOIN teste t ON l.id = t.id_lectie
+                  JOIN utilizatori u ON l.id_autor = u.id
+                  LEFT JOIN admin a ON u.id = a.id_utilizator
+                  WHERE l.id_autor != ?
+                  AND l.status = ?
+                  AND a.rank < ?
+                  ORDER BY l.data_publicare DESC';
+        return DB::getData($query, [$userId, 'publicata', $rank]);
+    }
 
 
-    public function deleteLesson($targetId, $userId){
+
+    public function deleteLesson($targetId){
         try{
             DB::beginTransaction();
             $query = 'DELETE FROM lectii
-                    WHERE id = ? AND id_autor = ?';
+                    WHERE id = ?';
             
-            DB::execute($query, [$targetId, $userId]);
+            DB::execute($query, [$targetId]);
             DB::commit();
         }
         catch(Exception $exception) {

@@ -3,6 +3,7 @@ const apiPath  = basePath + '/api';
 
 const adminDataCall = '/admin-panel/me';
 const lessonCall = '/admin-panel/lessons';
+const otherLessonsCall = '/admin-panel/lessons/other';
 const draftsCall = '/admin-panel/drafts';
 const userCall = '/admin-panel/users';
 const bannedUsersCall = '/admin-panel/users/banned';
@@ -43,6 +44,10 @@ let listaAdmin = [];
 let paginaCurentaAdminLow = 0;
 let paginiTotaleAdminLow = 0;
 let listaAdminiInferiori = [];
+
+let paginaCurentaLectieOthers = 0;
+let paginiTotaleLectieOthers = 0;
+let listaLectiiOthers  = [];
 
 async function apiGet(apiCall) {
     const result = await fetch(`${apiPath}${apiCall}`);
@@ -123,9 +128,7 @@ async function init() {
     if (ADMIN_RANK > 1) {
         loadUsers();
         loadBannedUsers();
-    }
-
-    if (ADMIN_RANK > 1) {
+        loadOtherLessons();
         loadAdmins();
     }
 }
@@ -167,22 +170,27 @@ async function loadLessons() {
             <p class="categorie">${encodeHTML(lectie.categorie) ?? '-'}</p>
             <p class="dificultate">${encodeHTML(lectie.dificultate)}</p>
             <div class="actiuni">
+                <a href="/Proiect-Tehnologii-Web/lectie/${lectie.slug}" class = "btn-link">Vezi lectie</a>
             ${lectie.id_test === null ?  
-                `<a href="/Proiect-Tehnologii-Web/create-test" class="btn-test">+ Test</a>` 
+                `<a href="/Proiect-Tehnologii-Web/create-test" class="btn-link">+ Test</a>` 
                 :  ``}
                 <button class="btn-delete-lesson" onclick="deleteLesson(${lectie.id_lectie})">Sterge</button>
             </div>
         `;
         container.appendChild(div);
     };
-    const divPage = document.createElement('div');
-    divPage.className = 'paginare';
-    divPage.innerHTML = `
-        <button type="button" onclick="previousLessonPage()">${LEFT_ARROW}</button>
-        <p class="page-info">Pagina ${paginaCurentaLectie+1}/${paginiTotaleLectie==0 ? 0 : paginiTotaleLectie}</p>
-        <button type="button" onclick="nextLessonPage()">${RIGHT_ARROW}</button>
-    `;
-    container.appendChild(divPage);
+    if(paginiTotaleLectie > 1 ){
+        const divPage = document.createElement('div');
+        divPage.className = 'paginare';
+        divPage.innerHTML = `
+            <button type="button" ${paginaCurentaLectie==0 ? `class="btn-disabled"` : ``} 
+                                                    onclick="previousLessonPage()">${LEFT_ARROW}</button>
+            <p class="page-info">Pagina ${paginaCurentaLectie+1}/${paginiTotaleLectie==0 ? 0 : paginiTotaleLectie}</p>
+            <button type="button" ${paginaCurentaLectie==paginiTotaleLectie-1 
+                    ? `class="btn-disabled"` : ``} onclick="nextLessonPage()">${RIGHT_ARROW}</button>
+        `;
+        container.appendChild(divPage);
+    }
 }
 
 async function nextLessonPage(){
@@ -199,6 +207,78 @@ async function previousLessonPage(){
     }
     paginaCurentaLectie--;
     loadLessons();
+}
+
+async function loadOtherLessons() {
+    const container = document.getElementById('tabel-lectii-others');
+    const lectii = await apiGet(otherLessonsCall);
+
+    if (lectii.length === 0) {
+        container.innerHTML = '<p>Nu există lecții de administrat.</p>';
+        return;
+    }
+
+    paginiTotaleLectieOthers = Math.ceil(lectii.length / MAX_PAGE_LENGTH);
+    listaLectiiOthers = lectii;
+
+    if(paginaCurentaLectieOthers>=paginiTotaleLectieOthers){
+        paginaCurentaLectieOthers = paginiTotaleLectieOthers-1;
+    }
+
+    container.innerHTML = '';
+    
+    for(let indexElement = 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
+        let lectie = listaLectiiOthers[paginaCurentaLectieOthers * MAX_PAGE_LENGTH + indexElement];
+        if (!lectie) {
+            break;
+        }
+
+        const div = document.createElement('div');
+        div.className = 'rand';
+        div.innerHTML = `
+            ${lectie.imagine_banner != '' ? 
+            `<img src="${basePath}/${encodeHTML(lectie.imagine_banner)}" alt="poza" class="thumbnail-lectie ">` 
+            :
+             `<img src="${basePath}/images/misc/no_thumbnail.png" alt="poza" class="thumbnail-lectie">`}
+            <p class="titlu">${encodeHTML(lectie.titlu)}</p>
+            <p class="autor"><b>Autor:</b> ${encodeHTML(lectie.username)}</p>
+            <p class="categorie">${encodeHTML(lectie.categorie) ?? '-'}</p>
+            <p class="dificultate">${encodeHTML(lectie.dificultate)}</p>
+            <div class="actiuni">
+                <a href="/Proiect-Tehnologii-Web/lectie/${lectie.slug}" class = "btn-link">Vezi lectie</a>
+                <button class="btn-delete-lesson" onclick="deleteLesson(${lectie.id_lectie})">Sterge</button>
+            </div>
+        `;
+        container.appendChild(div);
+    };
+    if(paginiTotaleLectieOthers > 1 ){
+        const divPage = document.createElement('div');
+        divPage.className = 'paginare';
+        divPage.innerHTML = `
+            <button type="button" ${paginaCurentaLectieOthers==0 ? `class="btn-disabled"` : ``} 
+                                                onclick="previousOtherLessonPage()">${LEFT_ARROW}</button>
+            <p class="page-info">Pagina ${paginaCurentaLectieOthers+1}/${paginiTotaleLectieOthers==0 ? 0 : paginiTotaleLectieOthers}</p>
+            <button type="button" ${paginaCurentaLectieOthers==paginiTotaleLectieOthers-1 
+                    ? `class="btn-disabled"` : ``} onclick="nextOtherLessonPage()">${RIGHT_ARROW}</button>
+        `;
+        container.appendChild(divPage);
+    }
+}
+
+async function nextOtherLessonPage(){
+    if(paginaCurentaLectieOthers==paginiTotaleLectieOthers-1){
+        return;
+    }
+    paginaCurentaLectieOthers++;
+    loadOtherLessons();
+}
+
+async function previousOtherLessonPage(){
+    if(paginaCurentaLectieOthers==0){
+        return;
+    }
+    paginaCurentaLectieOthers--;
+    loadOtherLessons();
 }
 
 async function loadDrafts() {
@@ -239,14 +319,18 @@ async function loadDrafts() {
         container.appendChild(div);
     };
 
-    const divPage = document.createElement('div');
-    divPage.className = 'paginare';
-    divPage.innerHTML = `
-        <button type="button" onclick="previousDraftPage()">${LEFT_ARROW}</button>
-        <p class="page-info">Pagina ${paginaCurentaDraft+1}/${paginiTotaleDraft==0 ? 1 : paginiTotaleDraft}</p>
-        <button type="button" onclick="nextDraftPage()">${RIGHT_ARROW}</button>
-    `;
-    container.appendChild(divPage);
+    if(paginiTotaleDraft > 1){
+        const divPage = document.createElement('div');
+        divPage.className = 'paginare';
+        divPage.innerHTML = `
+            <button type="button" ${paginaCurentaDraft==0 ? `class="btn-disabled"` : ``} 
+                                                    onclick="previousDraftPage()">${LEFT_ARROW}</button>
+            <p class="page-info">Pagina ${paginaCurentaDraft+1}/${paginiTotaleDraft==0 ? 1 : paginiTotaleDraft}</p>
+            <button type="button" ${paginaCurentaDraft==paginiTotaleDraft-1 ?  
+                        `class="btn-disabled"` : ``} onclick="nextDraftPage()">${RIGHT_ARROW}</button>
+        `;
+        container.appendChild(divPage);
+    }
 }
 
 async function nextDraftPage(){
@@ -310,14 +394,17 @@ async function loadUsers() {
         `;
         container.appendChild(div);
     };
-    const divPage = document.createElement('div');
-    divPage.className = 'paginare';
-    divPage.innerHTML = `
-        <button type="button" onclick="previousUserPage()">${LEFT_ARROW}</button>
-        <p class="page-info">Pagina ${paginaCurentaUser+1}/${paginiTotaleUser==0 ? 1 : paginiTotaleUser}</p>
-        <button type="button" onclick="nextUserPage()">${RIGHT_ARROW}</button>
-    `;
-    container.appendChild(divPage);
+    if(paginiTotaleUser > 1){
+        const divPage = document.createElement('div');
+        divPage.className = 'paginare';
+        divPage.innerHTML = `
+            <button type="button" ${paginaCurentaUser==0 ? `class="btn-disabled"` : ``}
+                                                     onclick="previousUserPage()">${LEFT_ARROW}</button>
+            <p class="page-info">Pagina ${paginaCurentaUser+1}/${paginiTotaleUser==0 ? 1 : paginiTotaleUser}</p>
+            <button type="button" ${paginaCurentaUser==paginiTotaleUser-1 ? `class="btn-disabled"` : ``}  onclick="nextUserPage()">${RIGHT_ARROW}</button>
+        `;
+        container.appendChild(divPage);
+    }
 }
 
 async function nextUserPage(){
@@ -376,14 +463,18 @@ async function loadBannedUsers() {
         `;
         container.appendChild(div);
     };
-    const divPage = document.createElement('div');
-    divPage.className = 'paginare';
-    divPage.innerHTML = `
-        <button type="button" onclick="previousBannedUserPage()">${LEFT_ARROW}</button>
-        <p class="page-info">Pagina ${paginaCurentaBannedUsers+1}/${paginiTotaleBannedUsers==0 ? 1 : paginiTotaleBannedUsers}</p>
-        <button type="button" onclick="nextBannedUserPage()">${RIGHT_ARROW}</button>
-    `;
-    container.appendChild(divPage);
+    if(paginiTotaleBannedUsers > 1){
+        const divPage = document.createElement('div');
+        divPage.className = 'paginare';
+        divPage.innerHTML = `
+            <button type="button" ${paginaCurentaBannedUsers==0 ? `class="btn-disabled"` : ``}
+              onclick="previousBannedUserPage()">${LEFT_ARROW}</button>
+            <p class="page-info">Pagina ${paginaCurentaBannedUsers+1}/${paginiTotaleBannedUsers==0 ? 1 : paginiTotaleBannedUsers}</p>
+            <button type="button" ${paginaCurentaBannedUsers==paginiTotaleBannedUsers-1 ?
+                 `class="btn-disabled"` : ``}  onclick="nextBannedUserPage()">${RIGHT_ARROW}</button>
+        `;
+        container.appendChild(divPage);
+    }
 }
 
 async function nextBannedUserPage(){
@@ -441,14 +532,18 @@ async function loadAllAdmins() {
         `;
         container.appendChild(div);
     };
-    const divPage = document.createElement('div');
-    divPage.className = 'paginare';
-    divPage.innerHTML = `
-        <button type="button" onclick="previousAdminPage()">${LEFT_ARROW}</button>
-        <p class="page-info">Pagina ${paginaCurentaAdmin+1}/${paginiTotaleAdmin==0 ? 1 : paginiTotaleAdmin}</p>
-        <button type="button" onclick="nextAdminPage()">${RIGHT_ARROW}</button>
-    `;
-    container.appendChild(divPage);
+    if(paginiTotaleAdmin > 1){
+        const divPage = document.createElement('div');
+        divPage.className = 'paginare';
+        divPage.innerHTML = `
+            <button type="button" ${paginaCurentaAdmin==0 ? `class="btn-disabled"` : ``}
+                                                    onclick="previousAdminPage()">${LEFT_ARROW}</button>
+            <p class="page-info">Pagina ${paginaCurentaAdmin+1}/${paginiTotaleAdmin==0 ? 1 : paginiTotaleAdmin}</p>
+            <button type="button" ${paginaCurentaAdmin==paginiTotaleAdmin-1
+                        ? `class="btn-disabled"` : ``} onclick="nextAdminPage()">${RIGHT_ARROW}</button>
+        `;
+        container.appendChild(divPage);
+    }
 }
 
 
@@ -517,14 +612,18 @@ async function loadAdmins() {
         `;
         container.appendChild(div);
     };
-    const divPage = document.createElement('div');
-    divPage.className = 'paginare';
-    divPage.innerHTML = `
-        <button type="button" onclick="previousLowAdminPage()">←</button>
-        <p class="page-info">Pagina ${paginaCurentaAdminLow+1}/${paginiTotaleAdminLow==0 ? 1 : paginiTotaleAdminLow}</p>
-        <button type="button" onclick="nextLowAdminPage()">→</button>
-    `;
-    container.appendChild(divPage);
+    if(paginiTotaleAdminLow  > 1){
+        const divPage = document.createElement('div');
+        divPage.className = 'paginare';
+        divPage.innerHTML = `
+            <button type="button" ${paginaCurentaAdminLow==0 ? `class="btn-disabled"` : ``}
+                                                            onclick="previousLowAdminPage()">←</button>
+            <p class="page-info">Pagina ${paginaCurentaAdminLow+1}/${paginiTotaleAdminLow==0 ? 1 : paginiTotaleAdminLow}</p>
+            <button type="button"  ${paginaCurentaAdminLow==paginiTotaleAdminLow-1
+                                 ? `class="btn-disabled"` : ``} onclick="nextLowAdminPage()">→</button>
+        `;
+        container.appendChild(divPage);
+    }
 }
 
 
@@ -564,7 +663,7 @@ async function updateRank(targetId, newRank) {
 }
 
 async function removeAdmin(targetId) {
-    if (!confirm('Esti sigur ca doresti sa elimini acest admin?')) return;
+    if (!confirm('Ești sigur că dorești să elimini acest admin?')) return;
 
     try {
         await apiPatch(removeAdminCall, { target_id: targetId });
@@ -608,6 +707,7 @@ async function deleteLesson(targetId) {
     try {
         await apiDelete(deleteLessonCall, { target_id: targetId });
         loadLessons();
+        loadOtherLessons();
     } catch (exception) {
         handleError(null, exception.message);
     }

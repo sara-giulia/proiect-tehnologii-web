@@ -12,7 +12,7 @@
     <main>
         <div class="help-hero">
             <h1>Centrul de ajutor</h1>
-            <p>Află cum să folosești aplicația GaT</p>
+            <p>Află cum să folosești platforma Gardening Tutor</p>
         </div>
         <div class="help-layout">
             <aside class="help-sidebar" id="help-sidebar"></aside>

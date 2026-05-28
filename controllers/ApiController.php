@@ -522,6 +522,7 @@ class ApiController {
             switch ($path) {
                 case 'me':              new AdminPanelController('getAdminData');       break;
                 case 'lessons':         new AdminPanelController('getLessons');         break;
+                case 'lessons/other':   new AdminPanelController('getOtherLessons');    break;
                 case 'drafts':          new AdminPanelController('getDrafts');          break;
                 case 'users':           new AdminPanelController('getNormalUsers');     break;
                 case 'users/banned':    new AdminPanelController('getBannedUsers');     break;
