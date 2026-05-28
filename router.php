@@ -26,7 +26,7 @@ function render404() {
         DIRECTORY_SITE . SLASH . 'templates' . SLASH . '404.tpl',
         [
             'username' => $user ? $user->username : '',
-            'user_id'  => $user ? $user->id : '',
+            'user_id'  => $user ? $user->user_id : '',
         ]
     );
 }
