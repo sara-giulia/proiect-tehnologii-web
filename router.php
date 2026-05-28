@@ -146,6 +146,10 @@ switch($route) {
         new RssController();
         break;
 
+    case 'help':
+        new HelpController();
+        break;
+
     default:
         render404();
         break;
