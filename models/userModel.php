@@ -58,6 +58,19 @@
             return true;
         }
 
+        public function hasActiveAttempt($user_id, $lessonId){
+            $attemptQuery = "SELECT COUNT(*) as cnt FROM test_attempt ta
+                                JOIN teste t ON t.id = ta.id_test
+                                JOIN lectii l ON l.id = t.id_lectie
+                                WHERE ta.id_utilizator = ? 
+                                AND t.id_lectie = ? 
+                                AND ta.attempt_status = 'IN_PROGRES'
+                                ";
+            $row = DB::getRow($attemptQuery, [$user_id, $lessonId])['cnt'] ?? 0;
+            return $row > 0;
+            
+        }
+
 
 
 

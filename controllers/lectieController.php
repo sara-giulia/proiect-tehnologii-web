@@ -18,6 +18,11 @@ class LectieController extends Controller {
         }
 
         $id = (int) $_GET['id'];
+        $this->renderPage($id);
+
+    }
+
+    private function renderPage($id) {
         $lectie = $this->model->getLectie($id);
 
         if(!$lectie) {
@@ -30,10 +35,19 @@ class LectieController extends Controller {
         $user_id = $auth->user_id ?? null;
         $test    = $this->model->getTest($id);
         $attempt = null;
+        $userModel = new UserModel();
         if ($test && $user_id) {
             $attempt = $this->model->getTestAttempt($test['id'], $user_id);
         }
+
+
+        if($user_id && $test && $userModel->hasActiveAttempt($user_id, $id)) {
+            header("Location: /Proiect-Tehnologii-Web/test/" . $test['id']);
+            exit();
+        }
+
         $this->view->render($lectie, $auth->username ?? null, $user_id, $campuri, $test, $attempt);
+        
     }
 
     private function getJson(?string $slug): void {
