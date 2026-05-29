@@ -128,13 +128,15 @@ function renderQuestion(question, index){
     const imagine_intrebare = encodeHTML(question.imagine_asociata);
     const isMultiChoice = question.alegeri_multiple;
 
+    const hasImage = imagine_intrebare && imagine_intrebare.length > 0;
+    const contentClass = hasImage ? "question_content" : "no_image_question_content";
+
     const div = document.createElement('div');
     div.className = 'question_field';
 
-    if(imagine_intrebare.length>0){
     container.innerHTML = `
             <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
-            <div class="question_content">
+            <div class=${contentClass}>
                 <div class="question_display">
                     <button type="button" onclick="previousQuestion()">←</button>
                     <div class="question_box">
@@ -142,31 +144,16 @@ function renderQuestion(question, index){
                     </div>
                     <button type="button" onclick="nextQuestion()">→</button>
                 </div>
-                <div class = "imagine_intrebare_container">
-                    <img src=${base_path}/${imagine_intrebare} class="imagine_intrebare" alt="prize_icon">
-                </div>
+                ${hasImage ?
+                `<div class = "imagine_intrebare_container">
+                <img src=${base_path}/${imagine_intrebare} class="imagine_intrebare" alt="imagine">
+                </div>`
+                : ``
+                }
                 <div class = "option_container" id = "option_field_${index}"></div>
             </div>
-            </label>
             `;
-    console.log(imagine_intrebare);
-    }
-    else{
-        container.innerHTML = `
-        <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
-        <div class="no_image_question_content">
-            <div class="question_display">
-                <button type="button" onclick="previousQuestion()">←</button>
-                <div class="question_box">
-                <p>${text_intrebare}</p>
-                </div>
-                <button type="button" onclick="nextQuestion()">→</button>
-            </div>
-            <div class = "option_container" id = "option_field_${index}"></div>
-        </div>
-        </label>
-        `;
-    }
+    //console.log(imagine_intrebare);
 
     let index_optiune = 0;
     question['option-field'].forEach(option => {
@@ -194,28 +181,22 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
     const div = document.createElement('div');
     div.className = "option_field_test";
 
-    if(isMultiChoice==1){
+    const type = isMultiChoice == 1 ? "checkbox" : "radio";
+    const name = isMultiChoice == 1
+    ? `optiune_aleasa[${index_intrebare}][${index_optiune}]`
+    : `optiune_aleasa[${index_intrebare}]`;
+
     div.innerHTML = `
-        <label class = "option_field_label">
-            <input type="checkbox" 
-            name="optiune_aleasa[${index_intrebare}][${index_optiune}]" 
-            id="alegeri_test_${index_intrebare}_${index_optiune}"
-            value = ${option.id}
-            >${textOptiune}
-         </label>
-        `;
-    }
-    else{
-    div.innerHTML = `
-        <label class = "option_field_label">
-            <input type="radio" 
-            name="optiune_aleasa[${index_intrebare}]" 
-            id="alegeri_test_${index_intrebare}_${index_optiune}"
-            value = ${option.id}
-            >${textOptiune}
-        </label>
-        `;
-    }
+    <label class="option_field_label">
+        <input
+        type="${type}"
+        name="${name}"
+        id="alegeri_test_${index_intrebare}_${index_optiune}"
+        value="${option.id}"
+        >${textOptiune}
+    </label>
+    `;
+
     container.appendChild(div);
 
     const input = div.querySelector('input');

@@ -319,30 +319,27 @@ main h1 {
 }
 
 .paginare button{
-    width: 35px;
-    height: 35px;
-    border-radius: 10px;
-    background-color: #2d6a2d;
-    border-color: #2d6a2d;
-    color: white;
-    font-weight: bolder;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    background: white;
+    font-size: 14px;
+    color: #444;
     cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.paginare button.btn-disabled{
-    background-color: #686868;
-    border-color: hsl(0, 0%, 40%);
-    cursor: default;
+.paginare button[disabled] {
+    opacity: 0.35;
+    cursor: default; 
 }
 
-.paginare button.btn-disabled:hover{
-    box-shadow: none;
-    background-color: #686868;
-}
-
-.paginare button:hover{
-    background-color: #407740;
-    box-shadow: 1px 1px 3px 0 rgb(53, 120, 53);
+.paginare button:hover:not([disabled]){
+    background: #eaf3de;
+    border-color: #2d6a2d;
+    color: #27500a; 
 }
 
 /* RESPONSIVE css */

@@ -183,11 +183,11 @@ async function loadLessons() {
         const divPage = document.createElement('div');
         divPage.className = 'paginare';
         divPage.innerHTML = `
-            <button type="button" ${paginaCurentaLectie==0 ? `class="btn-disabled"` : ``} 
+            <button type="button" ${paginaCurentaLectie==0 ? `disabled` : ``} 
                                                     onclick="previousLessonPage()">${LEFT_ARROW}</button>
             <p class="page-info">Pagina ${paginaCurentaLectie+1}/${paginiTotaleLectie==0 ? 0 : paginiTotaleLectie}</p>
             <button type="button" ${paginaCurentaLectie==paginiTotaleLectie-1 
-                    ? `class="btn-disabled"` : ``} onclick="nextLessonPage()">${RIGHT_ARROW}</button>
+                    ? `disabled` : ``} onclick="nextLessonPage()">${RIGHT_ARROW}</button>
         `;
         container.appendChild(divPage);
     }
@@ -255,11 +255,11 @@ async function loadOtherLessons() {
         const divPage = document.createElement('div');
         divPage.className = 'paginare';
         divPage.innerHTML = `
-            <button type="button" ${paginaCurentaLectieOthers==0 ? `class="btn-disabled"` : ``} 
+            <button type="button" ${paginaCurentaLectieOthers==0 ? `disabled` : ``} 
                                                 onclick="previousOtherLessonPage()">${LEFT_ARROW}</button>
             <p class="page-info">Pagina ${paginaCurentaLectieOthers+1}/${paginiTotaleLectieOthers==0 ? 0 : paginiTotaleLectieOthers}</p>
             <button type="button" ${paginaCurentaLectieOthers==paginiTotaleLectieOthers-1 
-                    ? `class="btn-disabled"` : ``} onclick="nextOtherLessonPage()">${RIGHT_ARROW}</button>
+                    ? `disabled` : ``} onclick="nextOtherLessonPage()">${RIGHT_ARROW}</button>
         `;
         container.appendChild(divPage);
     }
@@ -323,11 +323,11 @@ async function loadDrafts() {
         const divPage = document.createElement('div');
         divPage.className = 'paginare';
         divPage.innerHTML = `
-            <button type="button" ${paginaCurentaDraft==0 ? `class="btn-disabled"` : ``} 
+            <button type="button" ${paginaCurentaDraft==0 ? `disabled` : ``} 
                                                     onclick="previousDraftPage()">${LEFT_ARROW}</button>
             <p class="page-info">Pagina ${paginaCurentaDraft+1}/${paginiTotaleDraft==0 ? 1 : paginiTotaleDraft}</p>
             <button type="button" ${paginaCurentaDraft==paginiTotaleDraft-1 ?  
-                        `class="btn-disabled"` : ``} onclick="nextDraftPage()">${RIGHT_ARROW}</button>
+                        `disabled` : ``} onclick="nextDraftPage()">${RIGHT_ARROW}</button>
         `;
         container.appendChild(divPage);
     }
@@ -398,10 +398,10 @@ async function loadUsers() {
         const divPage = document.createElement('div');
         divPage.className = 'paginare';
         divPage.innerHTML = `
-            <button type="button" ${paginaCurentaUser==0 ? `class="btn-disabled"` : ``}
+            <button type="button" ${paginaCurentaUser==0 ? `disabled` : ``}
                                                      onclick="previousUserPage()">${LEFT_ARROW}</button>
             <p class="page-info">Pagina ${paginaCurentaUser+1}/${paginiTotaleUser==0 ? 1 : paginiTotaleUser}</p>
-            <button type="button" ${paginaCurentaUser==paginiTotaleUser-1 ? `class="btn-disabled"` : ``}  onclick="nextUserPage()">${RIGHT_ARROW}</button>
+            <button type="button" ${paginaCurentaUser==paginiTotaleUser-1 ? `disabled` : ``}  onclick="nextUserPage()">${RIGHT_ARROW}</button>
         `;
         container.appendChild(divPage);
     }
@@ -467,11 +467,11 @@ async function loadBannedUsers() {
         const divPage = document.createElement('div');
         divPage.className = 'paginare';
         divPage.innerHTML = `
-            <button type="button" ${paginaCurentaBannedUsers==0 ? `class="btn-disabled"` : ``}
+            <button type="button" ${paginaCurentaBannedUsers==0 ? `disabled` : ``}
               onclick="previousBannedUserPage()">${LEFT_ARROW}</button>
             <p class="page-info">Pagina ${paginaCurentaBannedUsers+1}/${paginiTotaleBannedUsers==0 ? 1 : paginiTotaleBannedUsers}</p>
             <button type="button" ${paginaCurentaBannedUsers==paginiTotaleBannedUsers-1 ?
-                 `class="btn-disabled"` : ``}  onclick="nextBannedUserPage()">${RIGHT_ARROW}</button>
+                 `disabled` : ``}  onclick="nextBannedUserPage()">${RIGHT_ARROW}</button>
         `;
         container.appendChild(divPage);
     }
@@ -536,11 +536,11 @@ async function loadAllAdmins() {
         const divPage = document.createElement('div');
         divPage.className = 'paginare';
         divPage.innerHTML = `
-            <button type="button" ${paginaCurentaAdmin==0 ? `class="btn-disabled"` : ``}
+            <button type="button" ${paginaCurentaAdmin==0 ? `disabled` : ``}
                                                     onclick="previousAdminPage()">${LEFT_ARROW}</button>
             <p class="page-info">Pagina ${paginaCurentaAdmin+1}/${paginiTotaleAdmin==0 ? 1 : paginiTotaleAdmin}</p>
             <button type="button" ${paginaCurentaAdmin==paginiTotaleAdmin-1
-                        ? `class="btn-disabled"` : ``} onclick="nextAdminPage()">${RIGHT_ARROW}</button>
+                        ? `disabled` : ``} onclick="nextAdminPage()">${RIGHT_ARROW}</button>
         `;
         container.appendChild(divPage);
     }
@@ -616,11 +616,11 @@ async function loadAdmins() {
         const divPage = document.createElement('div');
         divPage.className = 'paginare';
         divPage.innerHTML = `
-            <button type="button" ${paginaCurentaAdminLow==0 ? `class="btn-disabled"` : ``}
+            <button type="button" ${paginaCurentaAdminLow==0 ? `disabled` : ``}
                                                             onclick="previousLowAdminPage()">←</button>
             <p class="page-info">Pagina ${paginaCurentaAdminLow+1}/${paginiTotaleAdminLow==0 ? 1 : paginiTotaleAdminLow}</p>
             <button type="button"  ${paginaCurentaAdminLow==paginiTotaleAdminLow-1
-                                 ? `class="btn-disabled"` : ``} onclick="nextLowAdminPage()">→</button>
+                                 ? `disabled` : ``} onclick="nextLowAdminPage()">→</button>
         `;
         container.appendChild(divPage);
     }
