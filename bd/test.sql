@@ -37,8 +37,7 @@ CREATE TABLE test_attempt(
     completed_at TIMESTAMP NULL,
     attempt_status ENUM('FINALIZAT', 'IN_PROGRES') NOT NULL DEFAULT 'IN_PROGRES',
     FOREIGN KEY (id_test) REFERENCES teste(id) ON DELETE CASCADE,
-    FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
-    UNIQUE(id_utilizator, id_test)
+    FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE
 );
 
 --Modifica cand te apuci iar de lucru

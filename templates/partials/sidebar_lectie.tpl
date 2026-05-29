@@ -27,11 +27,14 @@
     {{#if test_trecut}}
     <span class="sidebar-badge badge-verde">Test trecut</span>
     <div class="sidebar-scor">{{attempt_score}} / {{test_punctaj_maxim}} puncte</div>
+    <p class="sidebar-info">Încercări totale: {{total_attempts}}</p>
+    <p class="sidebar-info">Punctaj obținut: {{punctaj_final}} puncte</p>
     <p class="sidebar-text">Felicitări! Ai câștigat planta acestei lecții.</p>
     {{/if}}
     {{#if test_nepromovat}}
     <span class="sidebar-badge badge-rosu">Test nepromovat</span>
     <div class="sidebar-scor">{{attempt_score}} / {{test_punctaj_maxim}} puncte</div>
+    <p class="sidebar-info">Încercări totale: {{total_attempts}}</p>
     <p class="sidebar-info">Minim necesar: {{test_punctaj_minim}} puncte</p>
     <a href="/Proiect-Tehnologii-Web/test/{{test_id}}" class="btn-sidebar btn-sidebar-contur">Încearcă din nou</a>
     {{/if}}

@@ -58,7 +58,15 @@
             return true;
         }
 
+        /*
+            Verifica daca un utilizator are un test activ asociat lectiei, check util pentru
+            a preveni utilizatorul din a accesa continutul unei lectii in timp ce da testul
+        */
+
         public function hasActiveAttempt($user_id, $lessonId){
+            if($this->isAdministrator($user_id)){
+                return false;
+            }
             $attemptQuery = "SELECT COUNT(*) as cnt FROM test_attempt ta
                                 JOIN teste t ON t.id = ta.id_test
                                 JOIN lectii l ON l.id = t.id_lectie

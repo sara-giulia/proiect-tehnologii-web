@@ -29,8 +29,15 @@ class LectieModel {
             FROM teste WHERE id_lectie = ?", [$id_lectie]);
     }
 
+    public function getFinalScore($id_lectie, $user_id) {
+        $row = DB::getRow("SELECT scor FROM progres
+                           WHERE id_lectie = ? 
+                           AND id_utilizator = ?", [$id_lectie, $user_id]);
+        return $row ? $row['scor'] : 0;
+    }
+
     public function getTestAttempt($id_test, $user_id) {
-        return DB::getRow("SELECT score, passed, attempt_status
+        return DB::getRow("SELECT id, score, passed, attempt_status
             FROM test_attempt
             WHERE id_test = ? AND id_utilizator = ?
             ORDER BY id DESC LIMIT 1", [$id_test, $user_id]);

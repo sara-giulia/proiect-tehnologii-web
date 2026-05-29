@@ -45,24 +45,18 @@ class TestModel{
     }
 
     public function startAttempt($test_id, $user_id){
-        $existing = DB::getRow(
-            'SELECT id, attempt_status, passed FROM test_attempt WHERE id_test = ? AND id_utilizator = ?',
-            [$test_id, $user_id]
-        );
+        $lastAttemptQuery = 'SELECT id, attempt_status, passed 
+                             FROM test_attempt 
+                             WHERE id_test = ? 
+                             AND id_utilizator = ? 
+                             ORDER BY id DESC 
+                             LIMIT 1';
+        $existing = DB::getRow($lastAttemptQuery, [$test_id, $user_id]);
 
-        if($existing !== false && $existing !== null) {
-            // daca e deja in progres, returnam id-ul existent
-            if($existing['attempt_status'] === 'IN_PROGRES') {
-                return $existing['id'];
-            }
-            // daca a picat, resetam attempt-ul pentru reluare
-            if($existing['passed'] == 0) {
-                DB::execute(
-                    'UPDATE test_attempt SET attempt_status = ?, score = NULL, passed = NULL, completed_at = NULL, started_at = NOW() WHERE id = ?',
-                    ['IN_PROGRES', $existing['id']]
-                );
-                return $existing['id'];
-            }
+        if( $existing !== false && $existing !== null 
+                                && $existing['attempt_status'] === 'IN_PROGRES'){ 
+
+            return $existing['id'];
         }
 
         try{
@@ -75,9 +69,9 @@ class TestModel{
             DB::commit();
             return $id;
         }
-        catch(Exception $e){
+        catch(Exception $exception){
             DB::rollBack();
-            throw $e;
+            throw $exception;
         }
     }
 
@@ -273,7 +267,7 @@ class TestModel{
 
     }
 
-    private function totalAttemptCount($test_attempt, $user_id){
+    public function totalAttemptCount($test_attempt, $user_id){
         $countQuery = 'SELECT COUNT(*) as cnt FROM test_attempt
                        WHERE id_test = (SELECT id_test FROM test_attempt WHERE id = ?)
                        AND id_utilizator = ?';

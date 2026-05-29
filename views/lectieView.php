@@ -2,18 +2,18 @@
 
 class LectieView extends View {
 
-    public function render($lectie, $username, $user_id, $campuri = [], $test = null, $attempt = null) {
+    public function render($lectie, $username, $user_id, $campuri = [], $test = null, $attempt = null, $punctaj_final = null) {
         $data = [
             'titlu'    => $lectie['titlu'],
             'slug'     => $lectie['slug'],
             'user_id'  => $user_id,
             'username' => $username ?? '',
-            'sidebar'  => $this->buildSidebar($campuri, $test, $attempt, $user_id, $lectie['id']),
+            'sidebar'  => $this->buildSidebar($campuri, $test, $attempt, $user_id, $lectie['id'], $punctaj_final),
         ];
         echo $this->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'lectie.tpl', $data);
     }
 
-    private function buildSidebar($campuri, $test, $attempt, $user_id, $lectie_id) {
+    private function buildSidebar($campuri, $test, $attempt, $user_id, $lectie_id, $punctaj_final) {
         $cuprinsItems = [];
         foreach ($campuri as $camp) {
             $tip    = (int)$camp['tip'];
@@ -67,6 +67,11 @@ class LectieView extends View {
                 'test_punctaj_maxim' => $testExista ? (int)$test['punctaj_maxim'] : '',
                 'test_punctaj_minim' => $testExista ? (int)$test['punctaj_minim'] : '',
                 'attempt_score'      => is_array($attempt) ? (int)$attempt['score'] : '',
+                'punctaj_final'      => $punctaj_final ?? 0,
+                'total_attempts'     => is_array($attempt) 
+                                        ? (new TestModel())
+                                        -> totalAttemptCount((int)$attempt['id'], $user_id)
+                                        : 0
             ]
         );
     }

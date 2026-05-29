@@ -107,6 +107,12 @@ body {
     margin: 25px 0;
 }
 
+.penalty-section {
+    color: #5f0b0b;
+    font-size: 13px;
+    font-weight: bolder;
+}
+
 .prize {
     width: 160px;
     height: 160px;

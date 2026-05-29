@@ -36,6 +36,7 @@ class LectieController extends Controller {
         $test    = $this->model->getTest($id);
         $attempt = null;
         $userModel = new UserModel();
+        $punctaj_final = $this->model->getFinalScore($id, $user_id);
         if ($test && $user_id) {
             $attempt = $this->model->getTestAttempt($test['id'], $user_id);
         }
@@ -46,7 +47,12 @@ class LectieController extends Controller {
             exit();
         }
 
-        $this->view->render($lectie, $auth->username ?? null, $user_id, $campuri, $test, $attempt);
+        $this->view->render($lectie,
+                            $auth->username ?? null, 
+                            $user_id, $campuri, 
+                            $test, 
+                            $attempt, 
+                            $punctaj_final);
         
     }
 

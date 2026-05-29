@@ -16,6 +16,10 @@
                 <p class="score">{{score}}</p>
                 <p class="max_score">/ {{punctaj_maxim}}</p>
             </div>
+            <div class="penalty-section" style="display: {{display_penalty}}">
+                <p class="penalty-message">Total încercări: {{total_attempts}}.</p>
+                <p class="penalty-message">Punctaj final dupa penalizări: {{punctaj_final}}.</p>
+            </div>
 
             <p class="result-message">{{mesaj}}</p>
 

@@ -32,18 +32,23 @@ class TestResultController extends Controller {
             exit();
         }
 
+        $display_penalty = ($result['punctaj_final'] < $result['score'] && $passed) ? 'block' : 'none';
+
         
         $data = [
-            'username'      => $this->userModel->getUsername($this->user),
-            'lectie'        => $result['lectie'],
-            'score'         => $result['score'],
-            'punctaj_maxim' => $result['punctaj_maxim'],
-            'punctaj_minim' => $result['punctaj_minim'],
-            'mesaj'         => $passed ? 'Ai trecut testul.' : 'Nu ai trecut testul.',
-            'result_class'  => $passed ? 'passed' : 'failed',
-            'slug_lectie'   => $result['slug_lectie'],
-            'display_prize' => $prizeDisplay,
-            'prize_path'    => '/Proiect-Tehnologii-Web/' . '/' . ($prizePath ?? '')
+            'username'          => $this->userModel->getUsername($this->user),
+            'lectie'            => $result['lectie'],
+            'score'             => $result['score'],
+            'punctaj_maxim'     => $result['punctaj_maxim'],
+            'punctaj_minim'     => $result['punctaj_minim'],
+            'mesaj'             => $passed ? 'Ai trecut testul.' : 'Nu ai trecut testul.',
+            'result_class'      => $passed ? 'passed' : 'failed',
+            'slug_lectie'       => $result['slug_lectie'],
+            'display_prize'     => $prizeDisplay,
+            'prize_path'        => '/Proiect-Tehnologii-Web/' . '/' . ($prizePath ?? ''),
+            'display_penalty'   => $display_penalty,
+            'punctaj_final'     => $result['punctaj_final'],
+            'total_attempts'    => (new TestModel())->totalAttemptCount($result['id'], $this->user)
         ];
 
         echo $this->view->renderTemplate(__DIR__ . '/../templates/test_result.tpl', $data);
