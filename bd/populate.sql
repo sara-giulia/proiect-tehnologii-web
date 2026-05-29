@@ -377,3 +377,7 @@ INSERT INTO progres (id_utilizator, id_lectie, scor, finalizat, data_ultima_actu
 
 
 UPDATE lectii SET dificultate = 'Avansat' WHERE id IN (8, 10);
+
+ALTER TABLE utilizatori
+  ADD COLUMN status_cont ENUM('Activ', 'Banned') NOT NULL DEFAULT 'Activ';
+  

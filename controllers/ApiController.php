@@ -154,7 +154,7 @@ class ApiController {
             return;
         }
 
-        if($user['status_cont'] === 'Banned'){
+        if(($user['status_cont'] ?? 'Activ') === 'Banned'){
             $this->respond(403, null, 'Cont banat');
             return;
         }
