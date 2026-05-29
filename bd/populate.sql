@@ -15,9 +15,9 @@ SET FOREIGN_KEY_CHECKS = 1;
 INSERT INTO categorii (id, nume, descriere, imagine, imagine_banner, slug) VALUES
 (1, 'Semănat', 'Totul despre semințe și răsaduri', 'images/index/semanat.png', 'images/categorii/semanat.jpg', 'semanat'),
 (2, 'Irigare', 'Tehnici pentru udarea corectă', 'images/index/irigare.png', 'images/categorii/irigat.jpg', 'irigare'),
-(3, 'Îngrijire', 'Tăiere, tutorare și protecție', 'images/index/ingrijire.png', 'images/categorii/ingrijire.jpg', 'ingrijire'),
+(3, 'Îngrijire', 'Tăiere, tutorare și protecție', 'images/index/ingrijire.png', 'images/categorii/ingrijire.pnh', 'ingrijire'),
 (4, 'Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/index/sol.png', 'images/categorii/sol.jpg', 'sol-si-ingrasaminte'),
-(5, 'Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.jpg', 'unelte');
+(5, 'Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.png', 'unelte');
 
 INSERT INTO utilizatori (id, username, parola, email, poza_profil) VALUES
 (1, 'admin', '$2y$10$NYpnJrUSiUXacKg7sTI6Nek55y/tYghwj3cS2RUzHHcoI9mYSSS8.', 'admin@gmail.com', NULL),

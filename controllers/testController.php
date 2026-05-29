@@ -122,7 +122,8 @@ class TestController extends Controller{
         if($success){
             $this->view->sendJson([
                 'success' => true,
-                'redirect' => '/Proiect-Tehnologii-Web/test-result/' . $test_attempt
+                'redirect' => '/Proiect-Tehnologii-Web/test-result/' . $test_attempt,
+                'totalScore' => $score
             ]);
         }
         else{

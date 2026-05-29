@@ -157,22 +157,20 @@ class TestModel{
         foreach($options as $optiune){
             if($optiune['valoare_adevar']==1){
                 if($optiune['id_optiune']==$optiune_aleasa){
-                   // echo 'CORRECT! <br>';
                     return true;
                     
                 }
                 else{
-                    //echo 'GRESIT! <br>';
                     return false;
                 }
             }
         }
-        //echo 'GRESIT! <br>';
         return false;
     }
 
 
-    /*Calculeaza scorul utilizatorului. Daca cel putin o alegere e gresita la intrebarile multichoice,
+    /*
+    Calculeaza scorul utilizatorului. Daca cel putin o alegere e gresita la intrebarile multichoice,
     intregul raspuns e considerat ca fiind gresit, asadar, nu exista punctaj partial.
 
     */
@@ -241,8 +239,9 @@ class TestModel{
         $insertQuery = 'INSERT INTO progres(id_utilizator, id_lectie, data_ultima_actualizare, scor, finalizat) VALUES (?, ?, ?, ?, ?)
                         ON DUPLICATE KEY UPDATE data_ultima_actualizare = VALUES(data_ultima_actualizare), scor = VALUES(scor), finalizat = VALUES(finalizat)';
         $auth = getAuthUser();
+        $penalty = $this->totalAttemptCount($test_attempt, $auth->user_id);
         try{
-        DB::execute($insertQuery, [$auth->user_id ?? 0, $lectie, $curent_time, $scor, $passed]);
+        DB::execute($insertQuery, [$auth->user_id ?? 0, $lectie, $curent_time, (int)($scor / $penalty), $passed]);
         }catch(Exception $e){
             DB::rollBack();
             throw $e;
@@ -272,6 +271,14 @@ class TestModel{
             throw $exception;
         }
 
+    }
+
+    private function totalAttemptCount($test_attempt, $user_id){
+        $countQuery = 'SELECT COUNT(*) as cnt FROM test_attempt
+                       WHERE id_test = (SELECT id_test FROM test_attempt WHERE id = ?)
+                       AND id_utilizator = ?';
+        $row = DB::getRow($countQuery, [$test_attempt, $user_id])['cnt'] ?? 1;
+        return $row;
     }
 
     public function computeResult($test_attempt, $passingScore, $score, $curent_time){

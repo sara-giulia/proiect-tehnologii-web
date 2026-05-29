@@ -119,34 +119,25 @@ h1 {
         padding: 24px 16px;
     }
 
-    .tabel-clasament th,
-    .tabel-clasament td {
-        padding: 10px 10px;
-        font-size: 13px;
-    }
-
-    .poza-mica,
-    .poza-mica-placeholder {
-        width: 26px;
-        height: 26px;
-        font-size: 11px;
+    .tabel-clasament th:nth-child(1),
+    .tabel-clasament th:nth-child(2),
+    .tabel-clasament th:nth-child(3),
+    .tabel-clasament th:nth-child(4) {
+        width: auto;
     }
 }
 
 @media (max-width: 480px) {
-    html {
-        height: 100%;
-    }
-
     body {
         height: 100%;
-        overflow: hidden;
+        overflow-x: hidden;
     }
 
     main {
         flex: 1;
         min-height: 0;
         overflow-y: auto;
+        overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
     }
 
@@ -155,10 +146,15 @@ h1 {
     }
 
     .tabel-clasament th:nth-child(3),
-    .tabel-clasament td:nth-child(3),
-    .tabel-clasament th:nth-child(4),
-    .tabel-clasament td:nth-child(4) {
+    .tabel-clasament td:nth-child(3) {
         display: none;
+    }
+
+    .tabel-clasament th:nth-child(1),
+    .tabel-clasament th:nth-child(2),
+    .tabel-clasament th:nth-child(3),
+    .tabel-clasament th:nth-child(4) {
+        width: auto;
     }
 
     .tabel-clasament th,
