@@ -183,7 +183,7 @@ class AdminPanelModel {
 
 
     public function getDrafts($userId){
-        $query = 'SELECT l.id, l.titlu, l.dificultate,
+        $query = 'SELECT l.id, l.titlu, l.dificultate, l.imagine_banner,
                          c.nume as categorie, l.data_publicare
                   FROM lectii l
                   LEFT JOIN categorii c ON c.id = l.id_categorie

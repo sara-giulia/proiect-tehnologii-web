@@ -111,6 +111,7 @@ main h1 {
     gap: 12px;
     margin-bottom: 16px;
     flex-wrap: wrap;
+    min-width: 0;
 }
 
 .sectiune-header h2 {
@@ -119,6 +120,11 @@ main h1 {
     color: #27500a;
     margin: 0;
     flex: 1; 
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-all;
 }
 
 
@@ -271,7 +277,16 @@ main h1 {
     font-size: 14px;
     color: #1a1a1a;
     font-weight: 500;
-    min-width: 120px;
+    max-width: 360px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rand .autor, .rand .username, .rand .email, .rand .filler {
+    min-width: 240px;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .rand p {
@@ -360,13 +375,14 @@ main h1 {
     }
 
     .rand {
-        flex-direction: column;
+        flex-direction: row;
         align-items: flex-start;
     }
 
     .rand .actiuni {
         margin-left: 0;
-        width: 100%;
+        flex-basis: 100%;
+        width: fit-content;
     }
     .rand p{
         margin-top: 3px;
@@ -375,6 +391,21 @@ main h1 {
 
     .sectiune-header {
         flex-direction: row;
+    }
+
+    .rand .titlu {
+        min-width: 120px;
+        max-width: 120px;
+    }
+
+    .rand .autor, .rand .username, .rand .email, .rand .filler {
+        min-width: 120px;
+        max-width: 120px;
+    }
+
+    .rand .username, .rand .email {
+        min-width: 150px;
+        max-width: 150px;
     }
 }
 
@@ -414,7 +445,7 @@ main h1 {
     .actiuni a,
     .actiuni button
      {
-        min-height: 40px;
+        min-height: 30px;
         padding: 2px 10px;
         font-size: 13px;
         display: inline-flex;
@@ -425,5 +456,25 @@ main h1 {
     .paginare button {
         width: 40px;
         height: 40px;
+    }
+
+    .rand .actiuni {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .rand .titlu {
+        min-width: 90px;
+        max-width: 90px;
+    }
+
+    .rand .autor, .rand .username, .rand .email, .rand .filler {
+        min-width: 60px;
+        max-width: 60px;
+    }
+
+    .rand .username, .rand .email {
+        min-width: 120px;
+        max-width: 120px;
     }
 }

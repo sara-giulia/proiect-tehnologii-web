@@ -167,6 +167,7 @@ async function loadLessons() {
             :
              `<img src="${basePath}/images/misc/no_thumbnail.png" alt="poza" class="thumbnail-lectie">`}
             <p class="titlu">${encodeHTML(lectie.titlu)}</p>
+            <p class="filler"></p>
             <p class="categorie">${encodeHTML(lectie.categorie) ?? '-'}</p>
             <p class="dificultate">${encodeHTML(lectie.dificultate)}</p>
             <div class="actiuni">
@@ -310,11 +311,18 @@ async function loadDrafts() {
         const div = document.createElement('div');
         div.className = 'rand';
         div.innerHTML = `
+            ${draft.imagine_banner != '' ? 
+            `<img src="${basePath}/${encodeHTML(draft.imagine_banner)}" alt="poza" class="thumbnail-lectie ">` 
+            :
+             `<img src="${basePath}/images/misc/no_thumbnail.png" alt="poza" class="thumbnail-lectie">`}
             <p class="titlu">${draft.titlu}</p>
+            <p class="filler"></p>
             <p class="categorie">${draft.categorie ?? '-'}</p>
             <p class="dificultate">${draft.dificultate}</p>
+            <div class="actiuni">
             <a href="/Proiect-Tehnologii-Web/create-lesson/${draft.id}"
                class="btn-edit">Continua editarea</a>
+            </div>
         `;
         container.appendChild(div);
     };
@@ -381,14 +389,11 @@ async function loadUsers() {
             `<img src="/Proiect-Tehnologii-Web/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
             :
              `<div class="poza-mica-placeholder">${encodeHTML(user.username.charAt(0).toUpperCase())}</div>`}
-            <p>${encodeHTML(user.username)}</p>
-            <p>${encodeHTML(user.email)}</p>
+            <p class="username">${encodeHTML(user.username)}</p>
+            <p class="email">${encodeHTML(user.email)}</p>
             <p>${user.puncte} puncte</p>
             <div class="actiuni">
-                <button class="btn-promote" onclick="updateRank(${user.id}, 1)">Adauga admin rang 1</button>
-                ${ADMIN_RANK > 2 ? 
-                    `<button class="btn-promote" onclick="updateRank(${user.id}, 2)">Adauga admin rang 2</button>` 
-                    : ''}
+                <button class="btn-promote" onclick="updateRank(${user.id}, 1)">Adauga admin</button>
                 <button class="btn-ban" onclick="banUser(${user.id})">Baneaza</button>
             </div>
         `;
@@ -454,8 +459,8 @@ async function loadBannedUsers() {
             `<img src="/Proiect-Tehnologii-Web/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
             :
              `<div class="poza-mica-placeholder">${encodeHTML(user.username.charAt(0).toUpperCase())}</div>`}
-            <p>${encodeHTML(user.username)}</p>
-            <p>${encodeHTML(user.email)}</p>
+            <p class="username">${encodeHTML(user.username)}</p>
+            <p class="email">${encodeHTML(user.email)}</p>
             <p>${user.puncte} puncte</p>
             <div class="actiuni">
                 <button class="btn-unban" onclick="unbanUser(${user.id})">Restaureaza</button>
@@ -526,8 +531,8 @@ async function loadAllAdmins() {
             `<img src="/Proiect-Tehnologii-Web/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
             :
             `<div class="poza-mica-placeholder">${encodeHTML(admin.username.charAt(0).toUpperCase())}</div>`}
-            <p>${admin.username}</p>
-            <p>${admin.email}</p>
+            <p class="username">${admin.username}</p>
+            <p class="email">${admin.email}</p>
             <span class="badge">Rang ${admin.rank}</span>
         `;
         container.appendChild(div);
@@ -597,8 +602,8 @@ async function loadAdmins() {
             `<img src="/Proiect-Tehnologii-Web/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
             :
             `<div class="poza-mica-placeholder">${encodeHTML(admin.username.charAt(0).toUpperCase())}</div>`}
-            <p>${admin.username}</p>
-            <p>${admin.email}</p>
+            <p class="username">${admin.username}</p>
+            <p class="email">${admin.email}</p>
             <span class="badge">Rang ${admin.rank}</span>
             <div class="actiuni">
                 ${(ADMIN_RANK > 2 && admin.rank === 1) ? 

@@ -30,17 +30,16 @@
             </div>
         </div>
 
-        <div class="sectiune" style="display:{{show_users}}">
-            <h2>Administrează lecții administratori </h2>
-            <div id="tabel-lectii-others" class="tabel">
+        <div class="sectiune">
+            <h2>Drafturile mele</h2>
+            <div id="tabel-drafturi" class="tabel">
                 <p class="loading">Se încarcă...</p>
             </div>
         </div>
 
-
-        <div class="sectiune">
-            <h2>Drafturi</h2>
-            <div id="tabel-drafturi" class="tabel">
+        <div class="sectiune" style="display:{{show_users}}">
+            <h2>Administrează lecții administratori </h2>
+            <div id="tabel-lectii-others" class="tabel">
                 <p class="loading">Se încarcă...</p>
             </div>
         </div>
