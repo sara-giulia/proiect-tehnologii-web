@@ -238,19 +238,32 @@ nav a {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
-    justify-content: space-evenly;
     align-items: stretch;
+    align-content: center;
     row-gap: 1vh;
+    column-gap: 40px;
+    margin-left: 70px;
 }
 
 
 .option_field_test {
     display: flex;
+    flex: 0 0 calc((95% - 40px) / 2);
+    min-width: 0;
+    max-width: calc((95% - 40px) / 2);
+}
+
+.option_field_test:last-child:nth-child(odd) {
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .option_field_label{
-    width: 44vw;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     height: auto;
+    box-sizing: border-box;
     border:  #275c27 solid 3px;
     background-color:  #2d6a2d;
     box-shadow: 2px 2px 2px 0px rgb(0, 0, 0);
@@ -264,6 +277,14 @@ nav a {
     border-radius: 10px;
 }
 
+.option_text {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
 .option_field_label:hover{
     border:  #275c27 solid 3px;
     background-color:  #3a743a;
@@ -271,6 +292,7 @@ nav a {
 }
 
 .option_field_label input{
+    flex: 0 0 auto;
     border: #10422e solid 3px;
     accent-color: #114e36;
     margin: 1vh 1vh;
@@ -288,12 +310,15 @@ nav a {
 
 
 .question_box{
-    width: 92%;
+    width: 93.5%;
     height: auto;
     background-color: rgb(225, 225, 225);
     color: #000000;
     border-radius: 15px;
     box-shadow: 2px 2px 7px 0px rgb(0, 0, 0);
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 .question_box p{
@@ -309,7 +334,8 @@ nav a {
 }
 
 .question_display{
-    margin-left: 1vw;
+    padding-left: 20px;
+    padding-right: 20px;
     display: flex;
     height: auto;
     flex-direction: row;
@@ -323,7 +349,7 @@ nav a {
     border-radius: 100px;
     color: white;
     font-size: 200%;
-    width: 3%;
+    width: 48px;
     font-weight: bolder;
     box-shadow: 2px 2px 2px 0px rgb(0, 0, 0);
 }
@@ -391,17 +417,6 @@ nav a {
         padding-left: 14px;
         padding-top: 8px;
         padding-bottom: 8px;
-    }
-
-    .question_display {
-        margin-left: 0;
-        gap: 4px;
-    }
-
-    .question_display button {
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
     }
 
     #submitButton button {

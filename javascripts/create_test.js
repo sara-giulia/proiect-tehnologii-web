@@ -457,7 +457,9 @@ function reloadData(formData){
             <div class="prize_field">
                 <input type="file" name="premiu" accept="image/*">
             </div>
-            <button type="button" onclick="stergeCampPremiu(this)">Șterge</button>
+            <button type="button" 
+                    onclick="stergeCampPremiu(this)" 
+                    class="btn-delete">- Premiu</button>
             `;
 
         container.appendChild(div);
@@ -480,9 +482,17 @@ function reloadData(formData){
             <label>Optiunea ${index+1}</label>
             <div class="option_field">
                 <textarea name="optiuni[${q_index}][${index}]"></textarea>
-                <input type="checkbox" name="valoare_adevar[${q_index}][${index}]" value="1">Raspuns corect?<br>
+                <label class="checkbox-label">
+                <input  type="checkbox" 
+                        name="valoare_adevar[${q_index}][${index}]" 
+                        value="1"
+                        class="editor-checkbox">
+                        <span>Răspuns corect?</span>
+                </label>
             <input type="hidden" name="numar_campuri[]" value="4">
-            <button type="button" onclick="stergeOptiune(this, ${q_index})">Șterge optiune</button>
+            <button type="button" 
+                    onclick="stergeOptiune(this, ${q_index})"
+                    class="btn-delete">- Optiune</button>
             </div>
         `;
 
@@ -510,14 +520,27 @@ function reloadData(formData){
                 <textarea name="intrebari[${index}]"></textarea>
                 <label>Punctaj</label>
                 <input type="number" name="punctaj_intrebare[${index}]" placeholder="Punctaj" min="1" max="100" required>
-                <input type="checkbox" name="alegeri[${index}]" id="alegeri_${index}">Intrebarea are alegeri multiple<br>
+                <label class="checkbox-label">
+                <input  type="checkbox" 
+                        name="alegeri[${index}]"
+                        id="alegeri_${index}"
+                        class="editor-checkbox">
+                        <span>Intrebarea are alegeri multiple</span>
+                </label>
                 <input type="file" name="imagine_asociata[]" style="display:none;">
             <div class="question-container"></div>
             <input type="hidden" name="numar_campuri[]" value="3">
-            <button type="button" onclick="stergeIntrebare(this)">Șterge Intrebare</button>
-            <button type="button" id="btnAdaugaImagine_${index}" onclick="adaugaImagineIntrebare(this, ${index})">Adauga imagine</button>
-            <button type="button" id="stergeImagineIntrebare_${index}" onclick="stergeImagineIntrebare(this, ${index})" style="display:none;">Elimina imagine</button>
-            <button type="button" onclick="adaugaOptiuni(this, ${index})">Adauga optiuni</button>
+            <button type="button" 
+                    onclick="stergeIntrebare(this)" 
+                    class = "btn-delete">- Intrebare</button>
+            <button type="button" id="btnAdaugaImagine_${index}" 
+                                onclick="adaugaImagineIntrebare(this, ${index})">+ Imagine</button>
+            <button type="button" 
+                    id="stergeImagineIntrebare_${index}"
+                    onclick="stergeImagineIntrebare(this, ${index})" 
+                    style="display:none;"
+                    class="btn-delete">- Imagine</button>
+            <button type="button" onclick="adaugaOptiuni(this, ${index})">+ Opțiune</button>
             </div>
         `;
 
@@ -568,12 +591,16 @@ function reloadData(formData){
         const container = btn.closest('.question_field');
         const input = container.querySelector('input[type="file"]');
         const addImg = container.querySelector(`#btnAdaugaImagine_${q_index}`);
+        input.value = '';
+        delete input.dataset.previewUrl;
         input.style.display = 'none';
-        addImg.style.display = 'inline';
+
+        addImg.style.display = 'inline-block';
         btn.style.display = 'none';
-        actualizeazaPreview()
+
         question_has_image[q_index] = false;
-        document.getElementById('btnAdaugaImagine_' + q_index).style.display = 'inline-block';
+
+        actualizeazaPreview();
         console.log("Intrebarea" + q_index + " has image=" + question_has_image[q_index]);
     }
 
@@ -689,40 +716,29 @@ function renderQuestion(question, index){
     const div = document.createElement('div');
     div.className = 'question_field';
 
-    if(imagine_intrebare.length>0){
+    const hasImage = imagine_intrebare && imagine_intrebare.length > 0;
+    const contentClass = hasImage ? "question_content" : "no_image_question_content";
+
     container.innerHTML = `
             <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
-            <div class="question_content">
+            <div class=${contentClass}>
                 <div class="preview_question_display">
                     <button type="button" onclick="previousQuestion()">${LEFT_ARROW}</button>
-                    <div class="question_box">
+                    <div class="preview_question_box">
                     <p>${text_intrebare}</p>
                     </div>
                     <button type="button" onclick="nextQuestion()">${RIGHT_ARROW}</button>
                 </div>
-                <div class = "preview_imagine_intrebare_container">
+                ${hasImage ? 
+                `<div class = "preview_imagine_intrebare_container">
                     <img src="${imagine_intrebare}" class="imagine_intrebare" alt="prize_icon">
-                </div>
+                </div>` : ''
+                }
                 <div class = "preview_option_container" id = "option_field_${index}"></div>
             </div>
             `;
-    console.log(imagine_intrebare);
-    }
-    else{
-        container.innerHTML = `
-        <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
-        <div class="no_image_question_content">
-            <div class="preview_question_display">
-                <button type="button" onclick="previousQuestion()">${LEFT_ARROW}</button>
-                <div class="question_box">
-                <p>${text_intrebare}</p>
-                </div>
-                <button type="button" onclick="nextQuestion()">${RIGHT_ARROW}</button>
-            </div>
-            <div class = "preview_option_container" id = "option_field_${index}"></div>
-        </div>
-        `;
-    }
+    //console.log(imagine_intrebare);
+
     let index_optiune = 0;
     question['option-field'].forEach(option => {
         addOption(option, index, index_optiune, isMultiChoice, question.id);
@@ -746,30 +762,23 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
 
     const textOptiune = encodeHTML(option.textul_optiunii);
     const div = document.createElement('div');
-    div.className = "option_field_test";
+    div.className = "preview_option_field_test";
 
-    if(isMultiChoice==1){
+    const type = isMultiChoice == 1 ? "checkbox" : "radio";
+    const name = isMultiChoice == 1
+    ? `optiune_aleasa[${index_intrebare}][${index_optiune}]`
+    : `optiune_aleasa[${index_intrebare}]`;
+
     div.innerHTML = `
         <div class = "preview_option_field_label">
-            <input type="checkbox" 
-            name="optiune_aleasa[${index_intrebare}][${index_optiune}]" 
+            <input type=${type} 
+            name=${name} 
             id="alegeri_test_${index_intrebare}_${index_optiune}"
-            value = ${option.id}
-            >${textOptiune}
+            value = ${option.id}>
+            <span class="option_text">${textOptiune}</span>
          </div>
         `;
-    }
-    else{
-    div.innerHTML = `
-        <div class = "preview_option_field_label">
-            <input type="radio" 
-            name="optiune_aleasa[${index_intrebare}]" 
-            id="alegeri_test_${index_intrebare}_${index_optiune}"
-            value = ${option.id}
-            >${textOptiune}
-        </div>
-        `;
-    }
+
     container.appendChild(div);
 }
 

@@ -18,7 +18,7 @@
         <div class="formular">
             <h2>Creează un test nou</h2>
 
-            <div class="mesaj_success" id="mesaj_success" style="display: {{display_succes}}"><p>{{succes}}</p></div>
+            <div class="mesaj_success"id ="mesaj_success" style="display: {{display_succes}}"><p>{{succes}}</p></div>
             <div class="mesaj_eroare" id = "mesaj_eroare" style="display: {{display_eroare}}"><p>{{eroare}}</p></div>
             
 
@@ -43,8 +43,8 @@
                 <div id="fields-container"></div>
 
                 <div class="buttons">
-                    <button type="button" id="btnAdaugaPremiu" onclick="adaugaPremiu()">Adaugă premiu</button>
-                    <button type="button" onclick="adaugaIntrebari()">Adaugă întrebare</button>
+                    <button type="button" id="btnAdaugaPremiu" onclick="adaugaPremiu()">+ Premiu</button>
+                    <button type="button" onclick="adaugaIntrebari()">+ Întrebare nouă</button>
                 </div>
 
                 <div id="prize_container"></div>

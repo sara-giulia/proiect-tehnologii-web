@@ -192,8 +192,8 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
         type="${type}"
         name="${name}"
         id="alegeri_test_${index_intrebare}_${index_optiune}"
-        value="${option.id}"
-        >${textOptiune}
+        value="${option.id}">
+        <span class="option_text">${textOptiune}</span>
     </label>
     `;
 

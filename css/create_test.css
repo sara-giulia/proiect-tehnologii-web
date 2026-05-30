@@ -37,15 +37,31 @@ input[type="checkbox"] {
 }
 
 .formular button {
-    padding: 12px;
+    width: 150px;
     background: #2d6a2d;
     color: white;
     border: none;
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
+    padding: 12px;
+    text-align: left;
     margin-top: 8px;
     transition: background 0.2s;
+}
+
+.field{
+    width: auto;
+    height: auto;
+    border: 0.5px solid #7e8b70;
+    border-radius: 6px;
+    margin-top: 8px;
+    padding: 8px;
+}
+
+.formular button[type="submit"] {
+    width: auto;
+    text-align: center;
 }
 
 .formular button:hover {
@@ -61,6 +77,9 @@ input[type="checkbox"] {
     padding: 24px 32px;
     background: #f9f9f9;
     overflow-y: auto;
+    background-size: cover;
+    background-image: url("../images/misc/Wallpaper_3.png");
+    background-color: rgb(220, 213, 213);
 }
 
 .preview h2 {
@@ -76,16 +95,40 @@ input[type="checkbox"] {
 }
 
 .mesaj_success{
-    background-color: #3e893e;
     color:#27500a; 
-    border: #10422e solid 3px;
-
 }
 
 .mesaj_eroare{
-    background-color: #db4a4a;
-    color:#500e0a;
-    border: #500e0a solid 3px;
+    color:#ac0505;;
+}
+
+.option_field{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.formular button.btn-delete {
+    background: #ac0505;
+}
+
+.formular .btn-delete:hover {
+    background: rgb(214, 93, 93);
+    color: #730303;
+}
+
+
+
+.checkbox-label{
+    display: inline-flex;
+    align-items: center;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.formular input[type="checkbox"].editor-checkbox {
+    width: 30px;
+    height: 30px;
 }
 
 @media (max-width: 900px) {
@@ -121,8 +164,6 @@ input[type="checkbox"] {
     }
 
     .formular button {
-        width: 100%;
-        min-height: 44px;
         font-size: 15px;
     }
 
