@@ -26,6 +26,13 @@ class GradinaController extends Controller {
 
     private function getJson(int $user_id): void {
         $plante = $this->model->getPlante($user_id);
+
+        $userModel = new UserModel();
+        if ($user_id && $userModel->isAdministrator($user_id)) {
+            foreach ($plante as &$p) { $p['castigat'] = 1; }
+            unset($p);
+        }
+
         $castigate = count(array_filter($plante, fn($p) => $p['castigat']));
         echo json_encode(['success' => true, 'data' => [
             'plante'    => $plante,
