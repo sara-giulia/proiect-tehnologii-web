@@ -27,6 +27,7 @@ class AdminPanelController extends Controller {
             case 'getAdminData':        $this->getAdminData();      break;
             case 'deleteLesson':        $this->deleteLesson();      break;
             case 'getBannedUsers':      $this->getBannedUsers();    break;
+            case 'deleteTest':          $this->deleteTest();        break;
             
             default : 
                 $this->view->sendError('Actiune invalida', 404);
@@ -158,13 +159,46 @@ class AdminPanelController extends Controller {
             return;
         }
 
-        if(!$this->model->lessonCanBeManaged($this->adminRank, $targetId, $this->user)) {
+        if(!$this->model->lessonCanBeManaged($targetId, $this->adminRank, $this->user)) {
             $this->view->sendError('Nu aveti permisiunea de a sterge aceasta lectie!', 403);
             return;
         }
 
         $this->model->deleteLesson($targetId);
         $this->view->sendSuccess('Lectie stearsa cu succes');
+    }
+
+    private function deleteTest(){
+        if($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
+            $this->view->sendError('Metoda invalida');
+            return;
+        }
+        if($this->adminRank == null ) {
+            $this->view->sendError('Acces interzis', 403);
+            return;
+        }
+
+        $targetId = $_POST['target_id'] ?? 0;
+
+        if(!$targetId){
+            $this->view->sendError('Target id invalid', 400);
+            return;
+        }
+
+        $lessonId = $this->model->getLessonIdByTestId($targetId);
+
+        if(!$lessonId) {
+            $this->view->sendError('Testul nu exista', 404);
+            return;
+        }
+
+        if(!$this->model->lessonCanBeManaged($lessonId, $this->adminRank, $this->user)) {
+            $this->view->sendError('Nu aveti permisiunea de a sterge aceasta lectie!', 403);
+            return;
+        }
+
+        $this->model->deleteTest($targetId);
+        $this->view->sendSuccess('Test sters cu succes');
     }
 
 

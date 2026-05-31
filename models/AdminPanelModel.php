@@ -124,13 +124,24 @@ class AdminPanelModel {
         return $targetRank < $currentRank;
     }
 
-    public function lessonCanBeManaged($lessonId, $rank){
+    public function lessonCanBeManaged($lessonId, $rank, $userId){
         $query =    'SELECT rank FROM admin a
                      JOIN lectii l ON l.id_autor = a.id_utilizator
                      WHERE l.id = ?';
         $targetRank = DB::getRow($query, [$lessonId])['rank'] ?? 0;
-        return $targetRank < $rank;
+
+        $isLessonOwnerQuery = 'SELECT id_autor FROM lectii WHERE id = ?';
+        $isLessonOwner = DB::getRow($isLessonOwnerQuery, [$lessonId])['id_autor'] ?? 0;
+
+        return ($isLessonOwner == $userId || $targetRank < $rank);
     }
+
+    public function getLessonIdByTestId($testId){
+        $query = 'SELECT id_lectie FROM teste WHERE id = ?';
+        return DB::getRow($query, [$testId])['id_lectie'] ?? 0;
+    }
+
+
 
     
     public function getOwnedLessons($userId){
@@ -170,6 +181,22 @@ class AdminPanelModel {
                     WHERE id = ?';
             
             DB::execute($query, [$targetId]);
+            DB::commit();
+        }
+        catch(Exception $exception) {
+            DB::rollBack();
+            throw $exception;
+        }
+        
+    }
+
+    public function deleteTest($testId){
+        try{
+            DB::beginTransaction();
+            $query = 'DELETE FROM teste
+                      WHERE id = ?';
+            
+            DB::execute($query, [$testId]);
             DB::commit();
         }
         catch(Exception $exception) {

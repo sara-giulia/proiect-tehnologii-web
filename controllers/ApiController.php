@@ -562,6 +562,7 @@ class ApiController {
                 $_POST = $this->body;
                 switch ($path) {
                     case 'lessons':     new AdminPanelController('deleteLesson');   break;
+                    case 'tests':       new AdminPanelController('deleteTest');     break;
 
                     default:
                     $this->respond(404, null, 'Actiune DELETE admin inexistenta');

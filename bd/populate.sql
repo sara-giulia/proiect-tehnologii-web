@@ -27,7 +27,7 @@ INSERT INTO utilizatori (id, username, parola, email, poza_profil) VALUES
 (5, 'elena_dumitrescu', '$2y$10$9xUZuG3u3lf7w9fz1xIF7.qGGUfHuchK/CUMHpmDPDMTJ8efCUPda', 'elena@gmail.com', NULL),
 (6, 'mihai_constantin', '$2y$10$1wSv3Oh7qasQN1ta8dnu/uBPpHJwgq9r9YDtfv3olwkETcajlobbK', 'mihai@gmail.com', NULL);
 
-INSERT INTO admin (id_utilizator, rank) VALUES (1, 2);
+INSERT INTO admin (id_utilizator, rank) VALUES (1, 3);
 
 INSERT INTO permisiuni (id_admin, can_manage_users, can_manage_content, can_manage_admins)
 VALUES (

@@ -22,7 +22,7 @@ nav a:hover {
     color: #a3d977;
 }
 
-.btn-delete-lesson{
+.btn-delete-lesson, .btn-delete-test {
     border: 1px solid #d72215;
     color: #a32d2d;
     background-color: white;
@@ -30,7 +30,12 @@ nav a:hover {
     cursor: pointer;
 }
 
-.btn-delete-lesson:hover {
+.btn-delete-test{
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+.btn-delete-lesson:hover, .btn-delete-test:hover {
     color: #5d0606;
     background-color: rgb(224, 176, 176);
 }

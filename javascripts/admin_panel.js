@@ -15,6 +15,7 @@ const removeAdminCall = '/admin-panel/admins/remove';
 const banUserCall = '/admin-panel/users/ban';
 const unbanUserCall = '/admin-panel/users/unban';
 const deleteLessonCall = '/admin-panel/lessons';
+const deleteTestCall = '/admin-panel/tests';
 
 let ADMIN_RANK = 0;
 const MAX_PAGE_LENGTH  = 5;
@@ -174,7 +175,8 @@ async function loadLessons() {
                 <a href="/Proiect-Tehnologii-Web/lectie/${lectie.slug}" class = "btn-link">Vezi lectie</a>
             ${lectie.id_test === null ?  
                 `<a href="/Proiect-Tehnologii-Web/create-test" class="btn-link">+ Test</a>` 
-                :  ``}
+                : 
+                `<button class="btn-delete-test" onclick="deleteTest(${lectie.id_test})"> - Test</button>`}
                 <button class="btn-delete-lesson" onclick="deleteLesson(${lectie.id_lectie})">Sterge</button>
             </div>
         `;
@@ -247,6 +249,9 @@ async function loadOtherLessons() {
             <p class="dificultate">${encodeHTML(lectie.dificultate)}</p>
             <div class="actiuni">
                 <a href="/Proiect-Tehnologii-Web/lectie/${lectie.slug}" class = "btn-link">Vezi lectie</a>
+                ${lectie.id_test != null ?  
+                `<button class="btn-delete-test" onclick="deleteTest(${lectie.id_test})"> - Test </button>`
+                :   ``}
                 <button class="btn-delete-lesson" onclick="deleteLesson(${lectie.id_lectie})">Sterge</button>
             </div>
         `;
@@ -717,6 +722,19 @@ async function deleteLesson(targetId) {
         handleError(null, exception.message);
     }
 }
+
+async function deleteTest(targetId) {
+    if (!confirm('Esti sigur vrei sa stergi testul?')) return;
+
+    try {
+        await apiDelete(deleteTestCall, { target_id: targetId });
+        loadLessons();
+        loadOtherLessons();
+    } catch (exception) {
+        handleError(null, exception.message);
+    }
+}
+
 
 function encodeHTML(str) {
     if(str==null){
