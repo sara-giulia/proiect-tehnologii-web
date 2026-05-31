@@ -32,6 +32,7 @@
 }
 
 .formular button {
+    min-width: 150px;
     padding: 12px;
     background: #2d6a2d;
     color: white;
@@ -39,12 +40,33 @@
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
+    text-align: left;
     margin-top: 8px;
     transition: background 0.2s;
 }
 
+.formular button[type="submit"] {
+    width: auto;
+    text-align: center;
+}
+
 .formular button:hover {
     background: #3a8a3a;
+}
+
+.formular button:focus {
+    outline: none;
+    background: #2d6a2d;
+}
+
+.formular button.btn-delete {
+    background: #ac0505;
+    margin-bottom: 10px;
+}
+
+.formular .btn-delete:hover {
+    background: rgb(214, 93, 93);
+    color: #730303;
 }
 
 .preview {

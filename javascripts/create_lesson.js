@@ -141,7 +141,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             <textarea name="paragrafe[]"></textarea>
             </label>
             <input type="hidden" name="numar_campuri[]" value="1">
-            <button type="button" onclick="stergeCamp(this)">Șterge</button>
+            <button type="button" class="btn-delete" onclick="stergeCamp(this)">Șterge</button>
             </div>
         `;
 
@@ -164,7 +164,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                 <input type="file" name="imageField[]" accept="image/*">
             </div>
             <input type="hidden" name="numar_campuri[]" value="2">
-            <button type="button" onclick="stergeCamp(this)">Șterge</button>
+            <button type="button" class="btn-delete" onclick="stergeCamp(this)">Șterge</button>
         `;
 
         container.appendChild(div);
@@ -187,7 +187,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             <textarea name="sfaturi[]"></textarea>
             </label>
             <input type="hidden" name="numar_campuri[]" value="3">
-            <button type="button" onclick="stergeCamp(this)">Șterge</button>
+            <button type="button" class="btn-delete" onclick="stergeCamp(this)">Șterge</button>
             </div>
         `;
 
@@ -258,7 +258,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                 </div>
             </div>
             <input type="hidden" name="numar_campuri[]" value="4">
-            <button type="button" onclick="stergeCamp(this)">Șterge</button>
+            <button type="button" class="btn-delete" onclick="stergeCamp(this)">Șterge</button>
         `;
 
         container.appendChild(div);
