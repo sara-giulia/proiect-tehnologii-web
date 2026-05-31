@@ -246,15 +246,26 @@ a {
     color: #2d6a2d;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     nav {
-        width: 90%;
-        margin: -40px auto 0;
+        width: 80%;
         padding: 12px 20px;
         flex-wrap: wrap;
         gap: 10px;
-        justify-content: center;
+        justify-content: space-between;
         border-radius: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        margin: -80px auto 0;
+    }
+
+    .pasi-grid .pas:nth-child(3) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 12px);
     }
 
     .banner {
@@ -333,8 +344,7 @@ a {
 
 @media (max-width: 480px) {
     nav {
-        margin-top: 15px;
-        margin-bottom: 20px;
+        margin: -32px auto 0;
     }
 
     .banner {
@@ -409,6 +419,11 @@ a {
     .pasi-grid {
         grid-template-columns: 1fr;
         gap: 20px;
+    }
+
+    .pasi-grid .pas:nth-child(3) {
+        width: auto;
+        justify-self: stretch;
     }
 
     .top-gradinari {

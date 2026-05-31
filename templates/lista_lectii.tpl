@@ -9,11 +9,11 @@
 </head>
 <body>
     <header>
+        <div id="banner-container"></div>
         {{#include partials/nav.tpl}}
     </header>
 
     <main id="lista-lectii-page" data-slug="{{slug}}">
-        <div id="banner-container"></div>
         <div id="lista-lectii-container" class="lista-lectii"></div>
         <div id="ll-paginare"></div>
     </main>

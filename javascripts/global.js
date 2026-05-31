@@ -40,3 +40,22 @@ document.addEventListener('click', function(e) {
     fetch('/Proiect-Tehnologii-Web/api/auth/logout', { method: 'POST' })
         .finally(() => { window.location.href = '/Proiect-Tehnologii-Web/'; });
 });
+
+// Toggle pentru meniul mobil (hamburger). Pe desktop butonul e ascuns via CSS.
+document.addEventListener('click', function(e) {
+    const toggle = e.target.closest('.nav-toggle');
+    if (toggle) {
+        const nav = toggle.closest('nav');
+        const open = nav.classList.toggle('nav-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        return;
+    }
+
+    // Click in afara meniului deschis -> il inchidem
+    const openNav = document.querySelector('nav.nav-open');
+    if (openNav && !e.target.closest('nav.nav-open')) {
+        openNav.classList.remove('nav-open');
+        const t = openNav.querySelector('.nav-toggle');
+        if (t) t.setAttribute('aria-expanded', 'false');
+    }
+});
