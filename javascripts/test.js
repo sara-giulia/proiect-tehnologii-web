@@ -147,14 +147,17 @@ function renderQuestion(question, index){
     const hasImage = imagine_intrebare && imagine_intrebare.length > 0;
     const contentClass = hasImage ? "question_content" : "no_image_question_content";
 
+    
+    const questionCounter = document.getElementById('question_counter');
+    questionCounter.innerHTML = `
+        <span>Intrebarea ${index+1} </span>
+        <span class="question_score">(${question.punctaj} puncte) </span>`
+    
+
     const div = document.createElement('div');
     div.className = 'question_field';
 
     container.innerHTML = `
-            <p class="question_counter">
-                <span>Intrebarea ${index+1} </span>
-                <span class="question_score">(${question.punctaj} puncte) </span>
-            </p>
             <div class=${contentClass}>
                 <div class="question_display">
                     <button type="button"  
@@ -251,7 +254,7 @@ function renderSubmitButton(){
         container.innerHTML = ``;
         return;
     }
-    container.innerHTML = `<button type="button" onclick="submitTest()">Finalizeaza test</button>`;
+    container.innerHTML = `<button type="button" onclick="submitTest()">Finalizează</button>`;
 
 }
 

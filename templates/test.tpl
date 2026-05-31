@@ -13,12 +13,16 @@
     </header>
 
     <main>
-        <div id="test_container" class="test_container"></div>
-        <div id="submitButton"></div>
-        <div class="timer">
-            <p>TIMP RAMAS: </p>
-            <div class="time_left"><span id="timer"></span></div>
+        <div id="question_top">
+            <div id="submitButton"></div>
+            <p id="question_counter"></p>
+            <div class="timer">
+                <p>TIMP RAMAS: </p>
+                <div class="time_left"><span id="timer"></span></div>
+            </div>
         </div>
+        <div id="test_container" class="test_container"></div>
+
     </main>
     <footer>
         <p>© 2026 GaT - Gardening Tutor. Toate drepturile rezervate.</p>
