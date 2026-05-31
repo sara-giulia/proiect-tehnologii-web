@@ -115,7 +115,7 @@ Q: Pot descărca clasamentul?
 A: Da. Pe pagina Clasament există butoanele "Export CSV" și "Export JSON". CSV se deschide în Excel, JSON e util pentru prelucrare programatică.
 
 Q: Ce este feed-ul RSS al clasamentului?
-A: Butonul "Abonare RSS" oferă un feed XML cu top utilizatori. Îl poți adăuga într-un RSS reader (Feedly, browser Firefox) pentru a urmări clasamentul.
+A: Butonul "Feed RSS" oferă un feed XML cu top utilizatori. Îl poți adăuga într-un RSS reader (Feedly, browser Firefox) pentru a urmări clasamentul.
 
 Q: Se actualizează clasamentul în timp real?
 A: Da. De fiecare dată când cineva promovează un test, punctele și poziția se actualizează imediat.

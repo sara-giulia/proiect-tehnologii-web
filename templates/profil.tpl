@@ -24,7 +24,7 @@
                 <div class="profil-butoane">
                     <button id="btn-modifica-profil" class="btn-actiune">Modifică profilul</button>
                     <a href="/Proiect-Tehnologii-Web/gradina" class="btn-actiune">Grădina mea</a>
-                    <a href="/Proiect-Tehnologii-Web/rss" class="btn-actiune">Abonare RSS</a>
+                    <a href="/Proiect-Tehnologii-Web/rss" class="btn-actiune">Feed RSS</a>
                     {{#if is_admin}}
                     <a href="/Proiect-Tehnologii-Web/admin-panel" class="btn-actiune">Panou de administrare</a>
                     {{/if}}
