@@ -275,12 +275,46 @@ a {
         font-size: 14px;
     }
 
+    .banner {
+        padding: 24px 16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
     .categorii {
-        grid-template-columns: repeat(3, 1fr);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .card img {
+        height: 140px;
+        aspect-ratio: unset;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .card:last-child {
+        grid-column: span 2;
+    }
+
+    .card:last-child img {
+        height: 120px;
     }
 
     .card span {
-        font-size: 16px;
+        font-size: 15px;
+        padding: 8px 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 90%;
     }
 
     .pasi-grid {
@@ -301,7 +335,6 @@ a {
     nav {
         margin-top: 15px;
         margin-bottom: 20px;
-        background-color: #2d6a2d;
     }
 
     .banner {

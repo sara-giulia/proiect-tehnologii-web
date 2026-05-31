@@ -15,6 +15,13 @@ const currentDate = new Date();
 let timestamp = currentDate.getTime();
 let testId;
 
+/*
+    Transforma timpul ramas in formatul mm : ss, adica minute : secunde, pentru a fi afisat in 
+    portiunea de timer a paginii. Pentru numere formate dintr-o singura cifra, se adauga un 0
+    in fata lor pentru a pastra un format unitar. 
+
+*/
+
 function timerString(timeLeft){
     console.log(timeLeft);
     let minutes = Math.floor(timeLeft/60);
@@ -27,6 +34,15 @@ function timerString(timeLeft){
     }
     return minutes+ " : " + seconds
 }
+
+/*
+
+    Porneste un timer care scade in fiecare secunda, si actualizeaza portiunea de timer a paginii
+    cu timpul ramas. La expirarea timpului, timerul este oprit, iar testul este trimis automat.
+    Daca durata de timp a testului este negativa, aceasta va fi infinita, fiind specifica
+    administratorilor.
+
+*/
 
 function startTimer(duration, time_of_start) {
 
@@ -42,7 +58,7 @@ function startTimer(duration, time_of_start) {
   
 
   const interval = setInterval(() => {
-    timerEl.textContent = timerString(timeLeft);
+    timerEl.textContent = timerString(timeLeft >= 0 ? timeLeft : 0);
 
     timeLeft--;
 

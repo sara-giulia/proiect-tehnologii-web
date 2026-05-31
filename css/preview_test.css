@@ -80,10 +80,11 @@
 
 .preview_imagine_intrebare_container{
     position: relative;
-    width: 55%;
-    height: 240px;
+    width: min(75%, 650px);
+    aspect-ratio: 16 / 9;
+    height: auto;
     margin: 40px auto;
-    overflow: hidden;
+    box-sizing: border-box;
     overflow: hidden;
     box-shadow: 3px 3px 4px 0px rgb(0, 0, 0);
     border-radius: 10px;
@@ -128,4 +129,11 @@
     accent-color: #114e36;
     margin: 1vh 1vh;
     transform: scale(2);
+}
+
+@media (max-width: 1200px) {
+    .preview_imagine_intrebare_container{
+        margin-left: 90px;
+        width: min(65%, 550px);
+    }
 }
