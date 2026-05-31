@@ -54,7 +54,14 @@ class ApiModel {
 
         $sql = "
             SELECT l.id, l.titlu, l.descriere, l.dificultate, l.slug,
-                   l.data_publicare, l.moment_propice, l.imagine_banner,
+                   l.data_publicare, l.moment_propice,
+                   COALESCE(
+                       NULLIF(l.imagine_banner, ''),
+                       (SELECT cl.imagine FROM campuri_lectie cl
+                        WHERE cl.id_lectie = l.id
+                          AND cl.imagine IS NOT NULL AND cl.imagine != ''
+                        ORDER BY cl.ordine ASC LIMIT 1)
+                   ) AS imagine_banner,
                    c.nume AS categorie, c.slug AS slug_categorie
             FROM lectii l
             JOIN categorii c ON c.id = l.id_categorie
