@@ -31,6 +31,10 @@
     box-sizing: border-box;
 }
 
+.formular textarea {
+    resize: vertical;
+}
+
 input[type="checkbox"] {
     display: inline;
     width: auto;
@@ -47,7 +51,6 @@ input[type="checkbox"] {
     padding: 12px;
     text-align: left;
     margin-top: 8px;
-    transition: background 0.2s;
 }
 
 .field{

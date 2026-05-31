@@ -189,8 +189,8 @@ nav a {
     border:  #275c27 solid 3px;
     background-color:  #2d6a2d;
     color: white;
-    font-size: 1.5vw;
-    padding: 2px 5px;
+    font-size: 14px;
+    padding: 8px 16px;
     border-radius: 16px;
     box-shadow: 3px 3px 4px 0px rgb(0, 0, 0);
 }
@@ -217,11 +217,10 @@ nav a {
 
 .imagine_intrebare_container{
     position: relative;
-    margin-top: 5vh;
-    margin-bottom: 5vh;
-    margin-right: 30vw;
-    margin-left: 30vw;
-    height: 35vh;
+    width: min(55vw, 650px);
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 5vh auto;
     overflow: hidden;
     box-shadow: 3px 3px 4px 0px rgb(0, 0, 0);
     border-radius: 10px;
@@ -242,15 +241,16 @@ nav a {
     align-content: center;
     row-gap: 1vh;
     column-gap: 40px;
-    margin-left: 70px;
+    padding: 70px;
+    padding-top: 0px;
 }
 
 
 .option_field_test {
     display: flex;
-    flex: 0 0 calc((95% - 40px) / 2);
+    flex: 0 0 calc((100% - 40px) / 2);
     min-width: 0;
-    max-width: calc((95% - 40px) / 2);
+    max-width: calc((100% - 40px) / 2);
 }
 
 .option_field_test:last-child:nth-child(odd) {
@@ -273,7 +273,7 @@ nav a {
     padding-top: 0.5vh;
     overflow: hidden;
     color: white;
-    font-size: 1.5vw;
+    font-size: 24px;
     border-radius: 10px;
 }
 
@@ -354,7 +354,15 @@ nav a {
     box-shadow: 2px 2px 2px 0px rgb(0, 0, 0);
 }
 
-.question_display button:hover, #submitButton button:hover{
+.question_display button[disabled] {
+    background-color: #787878;
+    border-color: #727272;
+    color: #d0d0d0;
+    cursor: default;
+    box-shadow: none;
+}
+
+.question_display button:hover:not([disabled]), #submitButton button:hover {
     border:  #275c27 solid 3px;
     background-color:  #4a8a4a;
     box-shadow: 2px 2px 7px 0px rgb(7, 52, 2);
@@ -368,8 +376,14 @@ nav a {
 }
 
 @media (max-width: 768px) {
+
     main {
-        padding: 20px 16px;
+        padding-left: 50px;
+        padding-right: 50px;
+    }
+
+    .question_box{
+        width: 90%;
     }
 
     .option_field_label {
@@ -378,28 +392,46 @@ nav a {
         padding-left: 12px;
     }
 
-    .question_display button {
-        width: 36px;
-        font-size: 20px;
+    .question_counter{
+        font-size: 14px;
+        max-width: 100px;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
     }
 
-    #submitButton button {
-        font-size: 14px;
-        padding: 8px 16px;
+    .question_counter .question_score {
+        display: inline-block;
     }
+
+
 
     .imagine_intrebare_container {
-        margin: 16px 8vw;
-        height: 25vh;
+        margin: 20px auto;
+        width: 50%;
+        aspect-ratio: 16 / 9;
     }
 
     .option_container {
         flex-direction: column;
-        align-items: center;
+        align-items: left;
+        margin-left: 0;
+        width: 100%;
+        padding: 0px;
     }
 }
 
 @media (max-width: 480px) {
+
+    #submitButton button{
+        font-size: 10px;
+        padding: 6px 10px;
+    }
+
+    main {
+        padding-left: 0px;
+        padding-right: 0px;
+    }
     nav {
         display: flex;
         flex-wrap: wrap;
@@ -411,23 +443,25 @@ nav a {
     }
 
     .option_field_label {
-        width: 94vw;
+        width: 100vw;
         font-size: 14px;
         min-height: 44px;
-        padding-left: 14px;
+        padding-left: 10px;
         padding-top: 8px;
         padding-bottom: 8px;
     }
 
-    #submitButton button {
-        min-height: 44px;
-        font-size: 14px;
-        padding: 10px 18px;
+    .option_container {
+        width: 100%;
+        padding: 0px;
     }
 
     .imagine_intrebare_container {
-        margin: 12px 4vw;
-        height: 20vh;
+        margin: 0px auto;
+        margin-bottom: 20px;
+        margin-top: 20px;
+        width: 45%;
+        aspect-ratio: 16 / 9;
     }
 
     .timer {

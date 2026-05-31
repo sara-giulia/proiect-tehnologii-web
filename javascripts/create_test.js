@@ -723,11 +723,15 @@ function renderQuestion(question, index){
             <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
             <div class=${contentClass}>
                 <div class="preview_question_display">
-                    <button type="button" onclick="previousQuestion()">${LEFT_ARROW}</button>
+                    <button type="button" 
+                            onclick="previousQuestion()"
+                            ${index==0 ? `disabled` : ``}>${LEFT_ARROW}</button>
                     <div class="preview_question_box">
                     <p>${text_intrebare}</p>
                     </div>
-                    <button type="button" onclick="nextQuestion()">${RIGHT_ARROW}</button>
+                    <button type="button" 
+                            onclick="nextQuestion()"
+                            ${index==questionCount-1 ? `disabled` : ``}>${RIGHT_ARROW}</button>
                 </div>
                 ${hasImage ? 
                 `<div class = "preview_imagine_intrebare_container">

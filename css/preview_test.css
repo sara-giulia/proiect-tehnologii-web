@@ -20,6 +20,14 @@
     box-shadow: 2px 2px 2px 0px rgb(0, 0, 0);
 }
 
+.preview_question_display button[disabled] {
+    background-color: #787878;
+    border-color: #727272;
+    color: #d0d0d0;
+    cursor: default;
+    box-shadow: none;
+}
+
 .preview_question_box{
     flex: 1 1 auto;
     min-width: 0;
@@ -39,7 +47,7 @@
     margin-left: 1vw;
 }
 
-.preview_question_display button:hover{
+.preview_question_display button:hover:not([disabled]) {
     border:  #275c27 solid 3px;
     background-color:  #4a8a4a;
     box-shadow: 2px 2px 7px 0px rgb(7, 52, 2);

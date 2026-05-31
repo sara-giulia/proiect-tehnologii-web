@@ -135,14 +135,21 @@ function renderQuestion(question, index){
     div.className = 'question_field';
 
     container.innerHTML = `
-            <p class="question_counter">Intrebarea ${index+1} (${question.punctaj} puncte)</p>
+            <p class="question_counter">
+                <span>Intrebarea ${index+1} </span>
+                <span class="question_score">(${question.punctaj} puncte) </span>
+            </p>
             <div class=${contentClass}>
                 <div class="question_display">
-                    <button type="button" onclick="previousQuestion()">←</button>
+                    <button type="button"  
+                            onclick="previousQuestion()"
+                            ${index==0 ? `disabled` : ``}>←</button>
                     <div class="question_box">
                     <p>${text_intrebare}</p>
                     </div>
-                    <button type="button" onclick="nextQuestion()">→</button>
+                    <button type="button" 
+                            onclick="nextQuestion()"
+                            ${index==questionCount-1 ? `disabled` : ``}>→</button>
                 </div>
                 ${hasImage ?
                 `<div class = "imagine_intrebare_container">
