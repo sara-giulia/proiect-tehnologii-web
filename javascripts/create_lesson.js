@@ -246,6 +246,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                         <option value="imagine">Imagine</option>
                     </select>
                     <textarea name="col_stanga_text[]" rows="4" placeholder="Text stânga..."></textarea>
+                    <input type="file" name="col_stanga_imagine[]" accept="image/*" style="display:none;">
                     <input type="hidden" name="col_stanga_tip[]" value="text">
                 </div>
                 <div class="coloana">
@@ -254,6 +255,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                         <option value="imagine">Imagine</option>
                     </select>
                     <textarea name="col_dreapta_text[]" rows="4" placeholder="Text dreapta..."></textarea>
+                    <input type="file" name="col_dreapta_imagine[]" accept="image/*" style="display:none;">
                     <input type="hidden" name="col_dreapta_tip[]" value="text">
                 </div>
             </div>
@@ -269,33 +271,18 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
     function schimbaTip(select) {
         const coloana = select.parentElement;
         const tip = select.value;
-        const hiddenTip = coloana.querySelector('input[type="hidden"]');
-        
-        coloana.querySelectorAll('textarea, input[type="file"]').forEach(el => el.remove());
-        
+        const hiddenTip = coloana.querySelector('input[type="hidden"][name$="_tip[]"]');
+        const textarea = coloana.querySelector('textarea');
+        const fileInput = coloana.querySelector('input[type="file"]');
+
         if (tip === 'text') {
-            const textarea = document.createElement('textarea');
-            textarea.rows = 4;
-            textarea.placeholder = 'Text...';
-            const name = hiddenTip.name.replace('tip', 'text');
-            textarea.name = name;
-            coloana.appendChild(textarea);
-            textarea.addEventListener('input', actualizeazaPreview);
+            textarea.style.display = '';
+            fileInput.style.display = 'none';
         } else {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'image/*';
-            const name = hiddenTip.name.replace('tip', 'imagine');
-            input.name = name;
-            coloana.appendChild(input);
-            input.addEventListener('change', function() {
-                if (this.files && this.files[0]) {
-                    this.dataset.previewUrl = URL.createObjectURL(this.files[0]);
-                }
-                actualizeazaPreview();
-            });
+            textarea.style.display = 'none';
+            fileInput.style.display = '';
         }
-        
+
         hiddenTip.value = tip;
         actualizeazaPreview();
     }
