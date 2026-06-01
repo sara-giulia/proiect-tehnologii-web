@@ -59,6 +59,7 @@ document.querySelectorAll('input[type="file"]').forEach(input => {
             const errorBox = document.getElementById('mesaj_eroare');
             errorBox.style.display = 'block';
             errorBox.innerHTML = `<p>${responseData?.eroare || responseData?.message || 'Datele invalide.'}</p>`;
+            errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
 
