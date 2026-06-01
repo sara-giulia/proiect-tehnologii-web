@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ro" prefix="schema: http://schema.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Specificația Cerințelor Software (SRS) — GaT: Gardening Tutor</title>
+    <meta name="description" content="Documentul de specificare a cerințelor software pentru aplicația GaT (Gardening Tutor), în format Scholarly HTML conform machetei IEEE SRS.">
+    <meta name="author" content="Mătăsel Sara-Giulia, Pleșca George-Claude">
+    <link rel="stylesheet" href="css/requirements.css">
+</head>
+<body>
+
+<article resource="#" typeof="schema:ScholarlyArticle" vocab="http://schema.org/">
+
+    <header>
+        <h1 property="schema:name">Specificația Cerințelor Software</h1>
+        <p class="subtitle" property="schema:about">pentru aplicația GaT — Gardening Tutor</p>
+        <p class="authors">
+            <span property="schema:author" typeof="schema:Person">
+                <span property="schema:name">Mătăsel Sara-Giulia</span>
+            </span>,
+            <span property="schema:author" typeof="schema:Person">
+                <span property="schema:name">Pleșca George-Claude</span>
+            </span>
+        </p>
+        <p class="meta">
+            <span>Versiune <span property="schema:version">1.0</span></span>·
+            <span>Data: <time property="schema:datePublished" datetime="2026-06-02">2 iunie 2026</time></span>·
+            <span>Facultatea de Informatică, UAIC Iași</span>·
+            <span>Disciplina: Tehnologii Web</span>
+        </p>
+    </header>
+
+    <section id="abstract" role="doc-abstract">
+        <h2>Rezumat</h2>
+        <p property="schema:abstract">
+            Prezentul document descrie cerințele funcționale și nefuncționale pentru aplicația web
+            <strong>GaT (Gardening Tutor)</strong>, o platformă educațională dedicată învățării interactive
+            a conceptelor și activităților specifice grădinăritului. Documentul respectă structura
+            machetei IEEE Std 830-1998 (System Requirements Specification) și este formatat conform
+            principiilor Scholarly HTML stabilite de W3C, asigurând semantică curată, accesibilitate
+            și posibilitatea de prelucrare automată. Specificațiile sunt structurate în șase capitole
+            principale și trei anexe, acoperind perspectiva produsului, interfețele cu utilizatorul,
+            funcționalitățile sistemului, atributele de calitate și regulile de domeniu.
+        </p>
+    </section>
+
+    <section id="revision-history">
+        <h2>Istoric revizii</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Versiune</th>
+                    <th>Data</th>
+                    <th>Autori</th>
+                    <th>Motivul modificărilor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0.1</td>
+                    <td>15 martie 2026</td>
+                    <td>Echipa GaT</td>
+                    <td>Schiță inițială a cerințelor funcționale.</td>
+                </tr>
+                <tr>
+                    <td>0.5</td>
+                    <td>20 aprilie 2026</td>
+                    <td>Mătăsel S.-G.</td>
+                    <td>Adăugare cerințe nefuncționale, reguli de domeniu, glosar.</td>
+                </tr>
+                <tr>
+                    <td>1.0</td>
+                    <td>2 iunie 2026</td>
+                    <td>Mătăsel S.-G., Pleșca G.-C.</td>
+                    <td>Versiune finală pentru evaluare. Aliniat cu implementarea.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <nav role="doc-toc" id="table-of-contents">
+        <h2>Cuprins</h2>
+        <ol>
+            <li><a href="#introduction">Introducere</a>
+                <ol>
+                    <li><a href="#purpose">Scop</a></li>
+                    <li><a href="#document-conventions">Convenții de documentare</a></li>
+                    <li><a href="#intended-audience">Public țintă și sugestii de lectură</a></li>
+                    <li><a href="#product-scope">Domeniul produsului</a></li>
+                    <li><a href="#references">Referințe</a></li>
+                </ol>
+            </li>
+            <li><a href="#overall-description">Descriere generală</a>
+                <ol>
+                    <li><a href="#product-perspective">Perspectiva produsului</a></li>
+                    <li><a href="#product-functions">Funcțiile produsului</a></li>
+                    <li><a href="#user-classes">Clase de utilizatori și caracteristici</a></li>
+                    <li><a href="#operating-environment">Mediu de operare</a></li>
+                    <li><a href="#design-constraints">Constrângeri de proiectare și implementare</a></li>
+                    <li><a href="#user-documentation">Documentație pentru utilizatori</a></li>
+                    <li><a href="#assumptions">Ipoteze și dependințe</a></li>
+                </ol>
+            </li>
+            <li><a href="#external-interfaces">Cerințe pentru interfețe externe</a>
+                <ol>
+                    <li><a href="#user-interfaces">Interfețe cu utilizatorul</a></li>
+                    <li><a href="#hardware-interfaces">Interfețe hardware</a></li>
+                    <li><a href="#software-interfaces">Interfețe software</a></li>
+                    <li><a href="#communications-interfaces">Interfețe de comunicare</a></li>
+                </ol>
+            </li>
+            <li><a href="#system-features">Funcționalități ale sistemului</a>
+                <ol>
+                    <li><a href="#feature-auth">Autentificare și gestionare cont</a></li>
+                    <li><a href="#feature-lessons">Managementul lecțiilor</a></li>
+                    <li><a href="#feature-difficulty">Niveluri de dificultate</a></li>
+                    <li><a href="#feature-tests">Testare interactivă</a></li>
+                    <li><a href="#feature-progress">Progres utilizator</a></li>
+                    <li><a href="#feature-leaderboard">Clasament</a></li>
+                    <li><a href="#feature-rss">Flux RSS</a></li>
+                    <li><a href="#feature-export">Export de date (CSV/JSON)</a></li>
+                    <li><a href="#feature-profile">Profil utilizator</a></li>
+                    <li><a href="#feature-garden">Grădina personală</a></li>
+                    <li><a href="#feature-admin">Administrare</a></li>
+                    <li><a href="#feature-help">Pagină de ajutor</a></li>
+                </ol>
+            </li>
+            <li><a href="#nonfunctional">Cerințe nefuncționale</a>
+                <ol>
+                    <li><a href="#performance">Performanță</a></li>
+                    <li><a href="#safety">Siguranță</a></li>
+                    <li><a href="#security">Securitate</a></li>
+                    <li><a href="#quality">Atribute de calitate software</a></li>
+                    <li><a href="#business-rules">Reguli de domeniu</a></li>
+                </ol>
+            </li>
+            <li><a href="#other-requirements">Alte cerințe</a></li>
+            <li><a href="#appendix-glossary">Anexa A: Glosar</a></li>
+            <li><a href="#appendix-models">Anexa B: Modele de analiză</a></li>
+            <li><a href="#appendix-tbd">Anexa C: Lista TBD</a></li>
+            <li><a href="#bibliography">Bibliografie</a></li>
+        </ol>
+    </nav>
+
+    <section id="introduction">
+        <h2>1. Introducere</h2>
+
+        <section id="purpose">
+            <h3>1.1 Scop</h3>
+            <p>
+                Documentul de față specifică cerințele software pentru aplicația web
+                <strong>GaT — Gardening Tutor</strong>, versiunea 1.0. GaT este o platformă educațională
+                destinată utilizatorilor interesați de grădinărit, care oferă lecții interactive structurate
+                pe categorii și niveluri de dificultate, teste de verificare a cunoștințelor, monitorizare
+                a progresului individual și un clasament al celor mai sârguincioși utilizatori. Acest
+                document descrie integral funcționalitatea sistemului — atât cea destinată utilizatorilor
+                obișnuiți, cât și cea oferită administratorilor și creatorilor de conținut.
+            </p>
+        </section>
+
+        <section id="document-conventions">
+            <h3>1.2 Convenții de documentare</h3>
+            <ul>
+                <li>Cerințele funcționale sunt identificate cu prefixul <code>FR-X.Y</code>, unde
+                    <code>X</code> este numărul funcționalității și <code>Y</code> numărul cerinței.</li>
+                <li>Cerințele nefuncționale sunt identificate cu prefixul <code>NFR-X.Y</code>.</li>
+                <li>Prioritățile sunt marcate folosind metoda <strong>MoSCoW</strong>:
+                    <span class="priority priority-must">Must</span>,
+                    <span class="priority priority-should">Should</span>,
+                    <span class="priority priority-could">Could</span>.</li>
+                <li>Verbele modale urmează RFC 2119: <em>trebuie</em> (obligatoriu), <em>ar trebui</em>
+                    (recomandat), <em>poate</em> (opțional).</li>
+                <li>Rutele aplicației sunt scrise în format <code>/ruta</code>, iar endpoint-urile API
+                    în format <code>METODA /api/resursa</code>.</li>
+                <li>Codul sursă, numele de fișiere și valorile sunt formatate <code>monospace</code>.</li>
+            </ul>
+        </section>
+
+        <section id="intended-audience">
+            <h3>1.3 Public țintă și sugestii de lectură</h3>
+            <p>Documentul este destinat următoarelor categorii de cititori:</p>
+            <ul>
+                <li><strong>Echipa de dezvoltare</strong> — pentru implementarea cerințelor și verificarea
+                    completitudinii livrabilelor (se recomandă parcurgerea integrală).</li>
+                <li><strong>Evaluatorii disciplinei Tehnologii Web</strong> — pentru verificarea conformității
+                    cu enunțul proiectului (focalizare pe capitolele 4, 5 și 6).</li>
+                <li><strong>Testeri</strong> — pentru construirea cazurilor de test pe baza cerințelor
+                    măsurabile (focalizare pe capitolul 4).</li>
+                <li><strong>Utilizatori tehnici</strong> care instalează aplicația — pentru înțelegerea
+                    mediului de operare și a dependențelor (focalizare pe secțiunile 2.4, 2.7, 3.3).</li>
+            </ul>
+            <p>
+                Pentru o introducere rapidă, se recomandă lectura secțiunilor 1.4 (Domeniul produsului),
+                2.2 (Funcțiile produsului) și 2.3 (Clase de utilizatori). Cititorii interesați de
+                implementare pot trece direct la capitolele 3 și 4.
+            </p>
+        </section>
+
+        <section id="product-scope">
+            <h3>1.4 Domeniul produsului</h3>
+            <p>
+                <strong>GaT (Gardening Tutor)</strong> este o aplicație web auto-conținută, dezvoltată
+                ca proiect educațional pentru disciplina Tehnologii Web. Aplicația permite utilizatorilor
+                să învețe interactiv concepte și tehnici de grădinărit prin lecții organizate pe categorii
+                (semănat, irigare, îngrijire, sol și îngrășăminte, unelte), să-și verifice cunoștințele prin
+                teste cu punctaj, să își monitorizeze progresul personal și să participe la un clasament
+                competitiv. Sistemul oferă, de asemenea, un panou de administrare cu trei niveluri de
+                privilegii și expune un flux RSS 2.0 pentru top utilizatori, în conformitate cu cerințele
+                proiectului.
+            </p>
+            <p>
+                Obiectivele principale ale produsului sunt: (a) consolidarea unui ecosistem informațional
+                accesibil despre grădinărit, (b) motivarea utilizatorilor prin gamificare (puncte,
+                clasament), (c) crearea unui set extensibil de conținut educațional editat colaborativ
+                de creatori autorizați.
+            </p>
+        </section>
+
+        <section id="references">
+            <h3>1.5 Referințe</h3>
+            <ol>
+                <li>IEEE Std 830-1998, <em>IEEE Recommended Practice for Software Requirements Specifications</em>,
+                    Institute of Electrical and Electronics Engineers, 1998.</li>
+                <li>W3C, <em>Scholarly HTML Community Group</em>,
+                    <a href="https://w3c.github.io/scholarly-html/">https://w3c.github.io/scholarly-html/</a>,
+                    accesat 2 iunie 2026.</li>
+                <li>Bradner, S., <em>Key words for use in RFCs to Indicate Requirement Levels</em>,
+                    RFC 2119, IETF, 1997.</li>
+                <li>Clegg, D. și Barker, R., <em>Case Method Fast-Track: A RAD Approach</em> (sursa
+                    metodologiei MoSCoW), Addison-Wesley, 1994.</li>
+                <li>RSS Advisory Board, <em>RSS 2.0 Specification</em>,
+                    <a href="https://www.rssboard.org/rss-specification">https://www.rssboard.org/rss-specification</a>,
+                    accesat 2 iunie 2026.</li>
+                <li>Documentația proiectului GaT —
+                    <a href="README.md">README.md</a> din directorul rădăcină al aplicației.</li>
+                <li>Enunțul proiectului „Gardening Tutor”, disciplina Tehnologii Web, Facultatea de
+                    Informatică, UAIC Iași.</li>
+            </ol>
+        </section>
+    </section>
+
+    <section id="overall-description">
+        <h2>2. Descriere generală</h2>
+
+        <section id="product-perspective">
+            <h3>2.1 Perspectiva produsului</h3>
+            <p>
+                GaT este un produs nou, auto-conținut, fără sistem-predecesor. Aplicația funcționează în
+                arhitectură client-server clasică: un server Apache rulează codul PHP care expune atât
+                pagini HTML (folosind un motor de template-uri propriu), cât și un API REST în format JSON.
+                Clientul (browser) consumă acest API prin apeluri asincrone Fetch/AJAX pentru a actualiza
+                dinamic conținutul.
+            </p>
+            <p>
+                Componentele majore ale sistemului:
+            </p>
+            <ul>
+                <li><strong>Router central</strong> (<code>router.php</code>) — entry point unic care
+                    dispecerizează cererile către controllere pe baza segmentelor URL.</li>
+                <li><strong>Strat MVC manual</strong> — directoarele <code>controllers/</code>,
+                    <code>models/</code>, <code>views/</code>, <code>templates/</code>.</li>
+                <li><strong>Wrapper PDO</strong> (<code>bd/DB.php</code>) — strat unic de acces la baza
+                    de date, cu prepared statements pentru toate interogările.</li>
+                <li><strong>Modul de autentificare</strong> — bazat pe JWT semnat HMAC, stocat într-un
+                    cookie <code>HttpOnly</code> cu <code>SameSite=Strict</code>.</li>
+                <li><strong>API REST JSON</strong> (<code>controllers/ApiController.php</code>) — expune
+                    toate resursele aplicației sub prefixul <code>/api/</code>.</li>
+                <li><strong>Generator RSS</strong> (<code>controllers/RssController.php</code>) — produce
+                    flux RSS 2.0 pentru topul utilizatorilor folosind <code>XMLWriter</code>.</li>
+            </ul>
+        </section>
+
+        <section id="product-functions">
+            <h3>2.2 Funcțiile produsului</h3>
+            <p>La nivel înalt, aplicația oferă următoarele grupuri funcționale:</p>
+            <ul>
+                <li>Gestionarea conturilor utilizatorilor (înregistrare, autentificare, deconectare,
+                    actualizare profil).</li>
+                <li>Consultarea categoriilor și a lecțiilor publicate, cu filtrare după categorie și
+                    nivel de dificultate.</li>
+                <li>Parcurgerea conținutului educațional modular (paragrafe, imagini, sfaturi practice,
+                    secțiuni pe două coloane).</li>
+                <li>Susținerea testelor asociate lecțiilor, cu calcularea automată a scorului și
+                    salvarea progresului.</li>
+                <li>Vizualizarea profilului personal și a grădinii personale (sumar progres).</li>
+                <li>Generarea clasamentului utilizatorilor după punctaj.</li>
+                <li>Exportul clasamentului în formate deschise: CSV și JSON.</li>
+                <li>Sindicarea topului utilizatorilor prin flux RSS 2.0.</li>
+                <li>Crearea și editarea de lecții și teste (pentru utilizatorii cu rol de creator).</li>
+                <li>Administrarea utilizatorilor (banare, debanare) și a administratorilor (promovare,
+                    retrogradare).</li>
+                <li>Furnizarea unei pagini de ajutor cu informații de orientare.</li>
+            </ul>
+        </section>
+
+        <section id="user-classes">
+            <h3>2.3 Clase de utilizatori și caracteristici</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Clasă</th>
+                        <th>Frecvență</th>
+                        <th>Privilegii / Funcții accesibile</th>
+                        <th>Prioritate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Vizitator anonim</strong></td>
+                        <td>Ridicată</td>
+                        <td>Consultă lecții publice, categorii, clasament public, flux RSS, pagină de ajutor.</td>
+                        <td>Importantă</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Utilizator autentificat</strong></td>
+                        <td>Ridicată</td>
+                        <td>Toate drepturile vizitatorului + parcurgere teste, salvare progres, vizualizare
+                            profil și grădină personală, actualizare cont.</td>
+                        <td>Critică</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Creator de lecții</strong> (admin rank 1)</td>
+                        <td>Medie</td>
+                        <td>Toate drepturile utilizatorului + creare/editare lecții, creare teste,
+                            gestionare draft-uri proprii.</td>
+                        <td>Importantă</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Administrator</strong> (admin rank 2)</td>
+                        <td>Scăzută</td>
+                        <td>Toate drepturile creatorului + banare/debanare utilizatori, ștergere conținut
+                            al altor autori.</td>
+                        <td>Importantă</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Admin maxim</strong> (admin rank 3)</td>
+                        <td>Foarte scăzută</td>
+                        <td>Toate drepturile + gestionarea altor administratori (promovare, retrogradare,
+                            eliminare), modificarea permisiunilor granulare.</td>
+                        <td>Importantă</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="operating-environment">
+            <h3>2.4 Mediu de operare</h3>
+            <p>Aplicația rulează în următorul mediu:</p>
+            <ul>
+                <li><strong>Server</strong>: Apache HTTP Server ≥ 2.4 cu modulul <code>mod_rewrite</code>
+                    activat.</li>
+                <li><strong>Limbaj server</strong>: PHP ≥ 8.0 cu extensiile <code>pdo_mysql</code>,
+                    <code>xmlwriter</code>, <code>fileinfo</code>, <code>openssl</code>.</li>
+                <li><strong>Bază de date</strong>: MySQL ≥ 8.0 sau MariaDB ≥ 10.4, cu encoding
+                    <code>utf8mb4_unicode_ci</code>.</li>
+                <li><strong>Distribuție recomandată</strong>: XAMPP pentru dezvoltare locală pe
+                    Windows / macOS / Linux.</li>
+                <li><strong>Manager dependințe</strong>: Composer (pentru biblioteca
+                    <code>firebase/php-jwt</code>).</li>
+                <li><strong>Client</strong>: orice browser modern cu suport HTML5, CSS3 și ECMAScript 6
+                    (Chrome ≥ 90, Firefox ≥ 88, Edge ≥ 90, Safari ≥ 14).</li>
+            </ul>
+        </section>
+
+        <section id="design-constraints">
+            <h3>2.5 Constrângeri de proiectare și implementare</h3>
+            <p>
+                Următoarele constrângeri sunt impuse de enunțul disciplinei Tehnologii Web și ghidează
+                deciziile de proiectare:
+            </p>
+            <ul>
+                <li>Implementarea pe partea de server <em>trebuie</em> realizată exclusiv în PHP, fără
+                    framework-uri Web (Laravel, Symfony, Slim etc.).</li>
+                <li>Implementarea pe partea de client <em>trebuie</em> realizată în JavaScript vanilla,
+                    fără framework-uri sau biblioteci (jQuery, React, Vue, Angular).</li>
+                <li>Aplicația <em>trebuie</em> să expună o arhitectură bazată pe servicii Web, cu
+                    invocare asincronă prin AJAX/Fetch.</li>
+                <li>Persistența datelor <em>trebuie</em> realizată într-o bază de date relațională (SQL).</li>
+                <li>Interfața <em>trebuie</em> construită cu HTML5 semantic și CSS, folosind un sistem
+                    propriu de template-uri.</li>
+                <li>Aplicația <em>trebuie</em> să respecte principiile responsive design.</li>
+                <li>Codul sursă <em>trebuie</em> publicat sub o licență liberă (MIT), iar conținutul
+                    sub Creative Commons.</li>
+                <li>Codul sursă <em>trebuie</em> gestionat printr-un sistem de versionare (Git).</li>
+                <li>Aplicația <em>trebuie</em> să prevină atacuri uzuale (SQL injection, XSS).</li>
+                <li>Aplicația <em>trebuie</em> să includă un modul propriu de administrare.</li>
+            </ul>
+        </section>
+
+        <section id="user-documentation">
+            <h3>2.6 Documentație pentru utilizatori</h3>
+            <p>
+                Următoarele componente de documentație sunt livrate împreună cu aplicația:
+            </p>
+            <ul>
+                <li><code>README.md</code> — ghid de instalare, configurare, utilizare și descriere
+                    arhitecturală a proiectului.</li>
+                <li><code>requirements.html</code> — prezentul document (Scholarly HTML), disponibil la
+                    URL-ul <code>/Proiect-Tehnologii-Web/requirements.html</code>.</li>
+                <li>Pagina <code>/help</code> din aplicație — informații de orientare pentru
+                    utilizatorul final, încărcate din <code>data/help.txt</code>.</li>
+                <li>Comentarii inline în codul sursă PHP și JavaScript.</li>
+            </ul>
+        </section>
+
+        <section id="assumptions">
+            <h3>2.7 Ipoteze și dependințe</h3>
+            <p><strong>Ipoteze:</strong></p>
+            <ul>
+                <li>Utilizatorii dispun de o conexiune la Internet stabilă și de un browser modern.</li>
+                <li>Serverul local rulează aplicația sub path-ul <code>/Proiect-Tehnologii-Web/</code>.</li>
+                <li>Extensiile PHP necesare (<code>pdo_mysql</code>, <code>xmlwriter</code>) sunt activate
+                    în configurația serverului.</li>
+                <li>Baza de date <code>gat</code> a fost creată și populată cu schemele din directorul
+                    <code>bd/</code>.</li>
+            </ul>
+            <p><strong>Dependințe externe:</strong></p>
+            <ul>
+                <li><code>firebase/php-jwt ^7.0</code> — bibliotecă terță pentru generarea și verificarea
+                    token-urilor JWT (instalată prin Composer).</li>
+                <li>Distribuții stabile de Apache, MySQL/MariaDB și PHP (de obicei prin XAMPP).</li>
+            </ul>
+        </section>
+    </section>
+
+    <section id="external-interfaces">
+        <h2>3. Cerințe pentru interfețe externe</h2>
+
+        <section id="user-interfaces">
+            <h3>3.1 Interfețe cu utilizatorul</h3>
+            <p>
+                Interfața grafică este construită exclusiv în HTML5 semantic și CSS3, fără biblioteci
+                externe. Se respectă principiile de responsive web design, asigurând compatibilitatea
+                pe ecrane de la 320 px până la desktop larg, prin <code>@media</code> queries cu
+                breakpoint-uri la 480 px, 768 px, 900 px și 1200 px. Bara de navigație devine meniu
+                hamburger pe ecrane mici.
+            </p>
+            <p>Aplicația include următoarele interfețe distincte:</p>
+            <ul>
+                <li><strong>Pagina principală</strong> (<code>/</code>) — listă categorii, lecții
+                    recente, link-uri rapide.</li>
+                <li><strong>Autentificare / Înregistrare</strong> (<code>/login</code>,
+                    <code>/register</code>) — formulare cu validare client și server.</li>
+                <li><strong>Lista lecțiilor</strong> (<code>/lectii</code>) — afișare paginată cu filtru
+                    pe categorie și dificultate (apelat asincron via AJAX).</li>
+                <li><strong>Pagina de lecție</strong> (<code>/lectie/{slug}</code>) — randare a câmpurilor
+                    modulare (text, imagine, sfat, două coloane).</li>
+                <li><strong>Pagina de test</strong> (<code>/test/{id}</code>) — afișare întrebări,
+                    cronometru, calculare scor la finalizare.</li>
+                <li><strong>Rezultat test</strong> (<code>/test-result/{id}</code>) — scor, întrebări
+                    corecte/greșite, premiu obținut.</li>
+                <li><strong>Profil personal</strong> (<code>/profil</code>) — date cont, lecții finalizate,
+                    schimbare parolă, upload poză.</li>
+                <li><strong>Grădina personală</strong> (<code>/gradina</code>) — vizualizare grafică
+                    a progresului.</li>
+                <li><strong>Clasament</strong> (<code>/clasament</code>) — tabel utilizatori, butoane
+                    export CSV/JSON.</li>
+                <li><strong>Panou administrare</strong> (<code>/admin-panel</code>) — interfețe diferite
+                    în funcție de rangul administratorului.</li>
+                <li><strong>Creare lecție / test</strong> (<code>/create-lesson</code>,
+                    <code>/create-test/{id}</code>) — formulare complexe cu adăugare dinamică de câmpuri.</li>
+                <li><strong>Ciorne</strong> (<code>/drafts</code>) — listă lecții în lucru.</li>
+                <li><strong>Ajutor</strong> (<code>/help</code>) — text static cu indicații.</li>
+                <li><strong>Pagini de eroare</strong>: <code>404</code> (resursă inexistentă) și
+                    <code>/banned</code> (cont blocat).</li>
+            </ul>
+            <p>
+                Toate mesajele de eroare sunt afișate consistent: erorile globale într-un container
+                <code>.message-container</code>, iar erorile de formular lângă câmpurile respective.
+                Pe paginile de creare, mesajele de eroare declanșează un scroll automat către prima
+                eroare, pentru a îmbunătăți vizibilitatea pe ecrane mici.
+            </p>
+        </section>
+
+        <section id="hardware-interfaces">
+            <h3>3.2 Interfețe hardware</h3>
+            <p>
+                Aplicația nu necesită interfețe hardware speciale. Este suficient un dispozitiv capabil
+                să ruleze un browser modern: calculator (desktop / laptop), tabletă sau smartphone.
+                Pentru upload-ul pozei de profil este necesară permisiunea de acces la sistemul de
+                fișiere local al dispozitivului utilizatorului (gestionată standard de browser).
+            </p>
+        </section>
+
+        <section id="software-interfaces">
+            <h3>3.3 Interfețe software</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Componentă</th>
+                        <th>Versiune</th>
+                        <th>Scop</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MySQL / MariaDB</td>
+                        <td>≥ 8.0 / ≥ 10.4</td>
+                        <td>Stocarea persistentă a datelor (utilizatori, lecții, teste, progres).</td>
+                    </tr>
+                    <tr>
+                        <td>PDO (driver <code>pdo_mysql</code>)</td>
+                        <td>nativ PHP</td>
+                        <td>Acces parametrizat la baza de date (prepared statements).</td>
+                    </tr>
+                    <tr>
+                        <td><code>firebase/php-jwt</code></td>
+                        <td>^7.0</td>
+                        <td>Generare și verificare token-uri JWT (HMAC-SHA256).</td>
+                    </tr>
+                    <tr>
+                        <td><code>XMLWriter</code></td>
+                        <td>nativ PHP</td>
+                        <td>Generarea fluxului RSS 2.0 pentru clasament.</td>
+                    </tr>
+                    <tr>
+                        <td>Composer</td>
+                        <td>≥ 2.0</td>
+                        <td>Manager de dependințe pentru pachetele PHP.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="communications-interfaces">
+            <h3>3.4 Interfețe de comunicare</h3>
+            <p>
+                Comunicarea client-server folosește protocolul <strong>HTTP/1.1</strong> (sau HTTPS în
+                deployment cu certificat). API-ul aplicației respectă convențiile REST și acceptă
+                metodele HTTP: <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>,
+                <code>DELETE</code> și <code>OPTIONS</code> (preflight CORS).
+            </p>
+            <p>
+                Răspunsurile API sunt în format <strong>JSON</strong> cu <code>Content-Type:
+                application/json; charset=utf-8</code>, iar endpoint-ul RSS răspunde cu
+                <code>Content-Type: application/rss+xml; charset=UTF-8</code>. Exportul clasamentului
+                folosește <code>text/csv; charset=utf-8</code> sau <code>application/json; charset=utf-8</code>,
+                cu header <code>Content-Disposition: attachment</code> pentru descărcare directă.
+            </p>
+            <p>
+                Autentificarea API se face prin cookie <code>gat_token</code> (browser) sau prin header
+                <code>Authorization: Bearer &lt;token&gt;</code> (clienți externi).
+            </p>
+        </section>
+    </section>
+
+    <section id="system-features">
+        <h2>4. Funcționalități ale sistemului</h2>
+
+        <section id="feature-auth">
+            <h3>4.1 Autentificare și gestionare cont</h3>
+            <p><strong>Descriere și prioritate:</strong> <span class="priority priority-must">Must</span>
+                Funcționalitate critică ce condiționează accesul la testare, progres și profil personal.</p>
+
+            <h4>4.1.1 Secvențe stimul/răspuns</h4>
+            <p>
+                <strong>Scenariu — Înregistrare:</strong> Utilizatorul accesează <code>/register</code>,
+                completează formularul (username, email, parolă), trimite cererea POST către
+                <code>/api/auth/register</code>. Serverul validează datele, verifică unicitatea
+                username-ului și a email-ului, hash-uiește parola cu bcrypt și creează contul.
+                În caz de succes, utilizatorul este redirecționat către pagina de autentificare.
+            </p>
+            <p>
+                <strong>Scenariu — Autentificare:</strong> Utilizatorul completează formularul de login,
+                trimite POST către <code>/api/auth/login</code>. Serverul verifică credențialele cu
+                <code>password_verify()</code>, generează un token JWT semnat HMAC-SHA256 și îl trimite
+                ca cookie <code>HttpOnly</code> cu <code>SameSite=Strict</code>. Tokenul are valabilitate
+                limitată (TTL configurabil).
+            </p>
+
+            <h4>4.1.2 Cerințe funcționale</h4>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.1.1</span> Sistemul <em>trebuie</em> să permită
+                    înregistrarea unui cont nou prin furnizarea unui username unic, a unui email unic
+                    valid și a unei parole de minim 6 caractere.</li>
+                <li><span class="req-id">FR-4.1.2</span> Sistemul <em>trebuie</em> să stocheze parolele
+                    exclusiv sub formă de hash bcrypt, generat cu <code>password_hash($parola,
+                    PASSWORD_DEFAULT)</code>.</li>
+                <li><span class="req-id">FR-4.1.3</span> Sistemul <em>trebuie</em> să respingă cererile
+                    de înregistrare în care username-ul sau email-ul există deja, returnând cod HTTP 409.</li>
+                <li><span class="req-id">FR-4.1.4</span> La autentificare, sistemul <em>trebuie</em>
+                    să verifice parola folosind <code>password_verify()</code> și să răspundă cu cod
+                    401 pentru credențiale invalide.</li>
+                <li><span class="req-id">FR-4.1.5</span> După autentificare reușită, sistemul
+                    <em>trebuie</em> să emită un token JWT semnat și să-l plaseze într-un cookie
+                    <code>HttpOnly</code> cu <code>SameSite=Strict</code>, protejând astfel împotriva
+                    atacurilor XSS și CSRF.</li>
+                <li><span class="req-id">FR-4.1.6</span> Sistemul <em>trebuie</em> să refuze autentificarea
+                    pentru conturile cu <code>status_cont = 'Banned'</code>, returnând codul 403.</li>
+                <li><span class="req-id">FR-4.1.7</span> Sistemul <em>trebuie</em> să permită deconectarea
+                    prin POST către <code>/api/auth/logout</code>, ștergând cookie-ul de autentificare.</li>
+            </ul>
+        </section>
+
+        <section id="feature-lessons">
+            <h3>4.2 Managementul lecțiilor</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-must">Must</span> Conținutul
+                educațional este nucleul aplicației.</p>
+
+            <h4>4.2.1 Cerințe funcționale</h4>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.2.1</span> Sistemul <em>trebuie</em> să afișeze toate
+                    categoriile disponibile la accesarea paginii principale.</li>
+                <li><span class="req-id">FR-4.2.2</span> Sistemul <em>trebuie</em> să afișeze lista
+                    lecțiilor publicate la <code>/lectii</code>, cu posibilitatea de filtrare după
+                    categorie și nivel de dificultate.</li>
+                <li><span class="req-id">FR-4.2.3</span> Fiecare lecție <em>trebuie</em> accesată
+                    printr-un URL curat de tipul <code>/lectie/{slug}</code>, unde <code>slug</code>
+                    este unic în baza de date.</li>
+                <li><span class="req-id">FR-4.2.4</span> Conținutul unei lecții <em>trebuie</em>
+                    structurat modular prin câmpuri de patru tipuri: (1) paragraf text, (2) imagine,
+                    (3) sfat practic, (4) secțiune pe două coloane.</li>
+                <li><span class="req-id">FR-4.2.5</span> Câmpurile <em>trebuie</em> afișate în ordinea
+                    indicată de coloana <code>ordine</code> din tabela <code>campuri_lectie</code>.</li>
+                <li><span class="req-id">FR-4.2.6</span> Doar lecțiile cu <code>status = 'publicata'</code>
+                    <em>trebuie</em> afișate în zona publică; cele cu <code>status = 'draft'</code>
+                    sunt accesibile doar autorului și administratorilor.</li>
+            </ul>
+        </section>
+
+        <section id="feature-difficulty">
+            <h3>4.3 Niveluri de dificultate</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-must">Must</span></p>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.3.1</span> Fiecare lecție <em>trebuie</em> marcată cu unul
+                    dintre nivelurile: <em>Începător</em>, <em>Intermediar</em>, <em>Avansat</em>.</li>
+                <li><span class="req-id">FR-4.3.2</span> Utilizatorul <em>trebuie</em> să poată filtra
+                    lecțiile după nivel, prin parametrul de query <code>?dificultate={nivel}</code>.</li>
+                <li><span class="req-id">FR-4.3.3</span> Nivelul de dificultate <em>trebuie</em> afișat
+                    vizibil pe cardul lecției în liste și pe pagina de detaliu.</li>
+            </ul>
+        </section>
+
+        <section id="feature-tests">
+            <h3>4.4 Testare interactivă</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-must">Must</span></p>
+
+            <h4>4.4.1 Secvențe stimul/răspuns</h4>
+            <p>
+                Utilizatorul accesează <code>/test/{id}</code>, sistemul creează un
+                <code>test_attempt</code> nou cu <code>started_at = NOW()</code>, încarcă întrebările
+                și opțiunile, pornește cronometrul pe client. La submit (sau la expirarea timpului),
+                clientul trimite răspunsurile către <code>POST /api/test-attempt/{id}/submit</code>.
+                Serverul calculează scorul, marchează atempt-ul ca <code>FINALIZAT</code>, actualizează
+                <code>progres</code> și punctele utilizatorului.
+            </p>
+
+            <h4>4.4.2 Cerințe funcționale</h4>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.4.1</span> Fiecare test <em>trebuie</em> asociat exact
+                    unei lecții (relație 1:1) și <em>trebuie</em> să aibă: punctaj maxim (≤ 100),
+                    punctaj minim (prag promovare), timp limită (secunde) și opțional un premiu.</li>
+                <li><span class="req-id">FR-4.4.2</span> Întrebările <em>pot</em> avea răspuns unic sau
+                    multiplu, controlat prin flag-ul <code>alegeri_multiple</code>.</li>
+                <li><span class="req-id">FR-4.4.3</span> Întrebările <em>pot</em> conține o imagine
+                    asociată, afișată în paralel cu textul.</li>
+                <li><span class="req-id">FR-4.4.4</span> Sistemul <em>trebuie</em> să calculeze scorul
+                    pe server (nu pe client), pentru a preveni manipularea.</li>
+                <li><span class="req-id">FR-4.4.5</span> Sistemul <em>trebuie</em> să marcheze testul
+                    ca <em>promovat</em> (<code>passed = TRUE</code>) dacă scorul ≥ <code>punctaj_minim</code>.</li>
+                <li><span class="req-id">FR-4.4.6</span> La promovare, punctele <em>trebuie</em>
+                    adăugate la totalul utilizatorului în tabela <code>utilizatori_normali</code>.</li>
+                <li><span class="req-id">FR-4.4.7</span> Sistemul <em>trebuie</em> să afișeze rezultatul
+                    detaliat la <code>/test-result/{id}</code> după finalizare.</li>
+            </ul>
+        </section>
+
+        <section id="feature-progress">
+            <h3>4.5 Progres utilizator</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-must">Must</span></p>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.5.1</span> Sistemul <em>trebuie</em> să salveze progresul
+                    pentru fiecare pereche (utilizator, lecție) în tabela <code>progres</code>, cu
+                    constrângerea <code>UNIQUE(id_utilizator, id_lectie)</code> pentru a evita
+                    duplicatele.</li>
+                <li><span class="req-id">FR-4.5.2</span> O lecție <em>trebuie</em> marcată ca finalizată
+                    (<code>finalizat = TRUE</code>) după promovarea testului asociat.</li>
+                <li><span class="req-id">FR-4.5.3</span> Scorul cel mai mare obținut pentru fiecare
+                    lecție <em>trebuie</em> păstrat în câmpul <code>scor</code> al progresului.</li>
+                <li><span class="req-id">FR-4.5.4</span> Sistemul <em>trebuie</em> să actualizeze
+                    <code>data_ultima_actualizare</code> la fiecare modificare a progresului.</li>
+            </ul>
+        </section>
+
+        <section id="feature-leaderboard">
+            <h3>4.6 Clasament</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-must">Must</span> Element
+                competitiv esențial conform enunțului.</p>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.6.1</span> Sistemul <em>trebuie</em> să calculeze
+                    clasamentul utilizatorilor ordonat descrescător după coloana <code>puncte</code>
+                    din tabela <code>utilizatori_normali</code>.</li>
+                <li><span class="req-id">FR-4.6.2</span> Clasamentul <em>trebuie</em> accesibil la
+                    <code>/clasament</code> pentru orice vizitator (inclusiv anonim).</li>
+                <li><span class="req-id">FR-4.6.3</span> API-ul <em>trebuie</em> să expună clasamentul
+                    și prin <code>GET /api/clasament?limit={n}</code>, cu <code>n</code> maxim 50.</li>
+                <li><span class="req-id">FR-4.6.4</span> Lista <em>trebuie</em> să includă: poziția,
+                    username-ul, totalul de puncte și numărul de lecții finalizate.</li>
+            </ul>
+        </section>
+
+        <section id="feature-rss">
+            <h3>4.7 Flux RSS</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-must">Must</span> Cerință
+                explicită din enunțul disciplinei.</p>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.7.1</span> Sistemul <em>trebuie</em> să expună un flux
+                    RSS 2.0 al topului utilizatorilor la URL-ul <code>/rss</code>.</li>
+                <li><span class="req-id">FR-4.7.2</span> Numărul implicit de elemente în flux <em>trebuie</em>
+                    să fie 10. Endpoint-ul <code>/api/rss/clasament/{count}</code> <em>trebuie</em> să
+                    permită parametrizarea numărului.</li>
+                <li><span class="req-id">FR-4.7.3</span> Fluxul <em>trebuie</em> să conțină elementele
+                    standard: <code>title</code>, <code>link</code>, <code>description</code>,
+                    <code>pubDate</code> și câte un <code>item</code> per utilizator cu
+                    <code>title</code>, <code>description</code>, <code>link</code> și <code>guid</code>.</li>
+                <li><span class="req-id">FR-4.7.4</span> Generarea XML-ului <em>trebuie</em> să folosească
+                    extensia PHP <code>XMLWriter</code> pentru a asigura escape-ul corect al caracterelor
+                    speciale.</li>
+            </ul>
+        </section>
+
+        <section id="feature-export">
+            <h3>4.8 Export de date (CSV/JSON)</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-must">Must</span> Conformitate
+                cu cerința de exportabilitate a datelor în formate deschise.</p>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.8.1</span> Pagina <code>/clasament</code> <em>trebuie</em>
+                    să ofere două butoane vizibile pentru descărcarea clasamentului în format CSV și JSON.</li>
+                <li><span class="req-id">FR-4.8.2</span> URL-ul <code>GET /clasament?action=exportCSV</code>
+                    <em>trebuie</em> să returneze un fișier CSV cu coloanele <code>Pozitie</code>,
+                    <code>Username</code>, <code>Puncte</code>, <code>Lectii completate</code>, generat
+                    cu <code>fputcsv()</code> pentru escape automat al delimitatorilor.</li>
+                <li><span class="req-id">FR-4.8.3</span> URL-ul <code>GET /clasament?action=exportJSON</code>
+                    <em>trebuie</em> să returneze un array JSON serializat cu
+                    <code>JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE</code>.</li>
+                <li><span class="req-id">FR-4.8.4</span> Ambele exporturi <em>trebuie</em> să includă
+                    header-ul <code>Content-Disposition: attachment</code> pentru a forța descărcarea.</li>
+            </ul>
+        </section>
+
+        <section id="feature-profile">
+            <h3>4.9 Profil utilizator</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-should">Should</span></p>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.9.1</span> Utilizatorul autentificat <em>trebuie</em>
+                    să-și poată vizualiza profilul la <code>/profil</code>.</li>
+                <li><span class="req-id">FR-4.9.2</span> Utilizatorul <em>trebuie</em> să-și poată
+                    actualiza username-ul și email-ul (cu verificare unicitate).</li>
+                <li><span class="req-id">FR-4.9.3</span> Utilizatorul <em>trebuie</em> să-și poată
+                    schimba parola, furnizând parola veche pentru confirmare.</li>
+                <li><span class="req-id">FR-4.9.4</span> Utilizatorul <em>poate</em> încărca o poză
+                    de profil în formatele <code>jpg</code>, <code>jpeg</code>, <code>png</code> sau
+                    <code>webp</code>; sistemul validează extensia la upload.</li>
+            </ul>
+        </section>
+
+        <section id="feature-garden">
+            <h3>4.10 Grădina personală</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-should">Should</span></p>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.10.1</span> Pagina <code>/gradina</code> <em>trebuie</em>
+                    să afișeze grafic lecțiile finalizate de utilizator.</li>
+                <li><span class="req-id">FR-4.10.2</span> Pagina <em>trebuie</em> accesibilă doar
+                    utilizatorilor autentificați; vizitatorii anonimi primesc redirect către
+                    <code>/login</code>.</li>
+            </ul>
+        </section>
+
+        <section id="feature-admin">
+            <h3>4.11 Administrare</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-must">Must</span> Cerință
+                din enunțul disciplinei privind modulul propriu de administrare.</p>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.11.1</span> Panoul <code>/admin-panel</code> <em>trebuie</em>
+                    accesibil doar utilizatorilor cu rang admin ≥ 1.</li>
+                <li><span class="req-id">FR-4.11.2</span> Adminul cu rang 1 (creator de lecții)
+                    <em>trebuie</em> să poată crea lecții (<code>/create-lesson</code>) și teste
+                    (<code>/create-test/{id}</code>), inclusiv în mod ciornă.</li>
+                <li><span class="req-id">FR-4.11.3</span> Adminul cu rang ≥ 2 <em>trebuie</em> să poată
+                    bana și debana utilizatori normali și să poată șterge lecții/teste ale altor autori.</li>
+                <li><span class="req-id">FR-4.11.4</span> Adminul cu rang 3 (maxim) <em>trebuie</em>
+                    să poată modifica rangul altor administratori și să-i poată elimina; nu poate
+                    modifica conturi de rang egal sau superior.</li>
+                <li><span class="req-id">FR-4.11.5</span> Lista ciornelor <em>trebuie</em> accesibilă
+                    la <code>/drafts</code>, vizibilă doar autorului și administratorilor.</li>
+                <li><span class="req-id">FR-4.11.6</span> Toate acțiunile administrative <em>trebuie</em>
+                    expuse prin endpoint-uri JSON sub <code>/api/admin-panel/*</code>.</li>
+            </ul>
+        </section>
+
+        <section id="feature-help">
+            <h3>4.12 Pagină de ajutor</h3>
+            <p><strong>Prioritate:</strong> <span class="priority priority-could">Could</span></p>
+            <ul class="requirements-list">
+                <li><span class="req-id">FR-4.12.1</span> Sistemul <em>poate</em> oferi o pagină
+                    <code>/help</code> cu informații de orientare, încărcate din fișierul
+                    <code>data/help.txt</code>.</li>
+            </ul>
+        </section>
+    </section>
+
+    <section id="nonfunctional">
+        <h2>5. Cerințe nefuncționale</h2>
+
+        <section id="performance">
+            <h3>5.1 Cerințe de performanță</h3>
+            <ul class="requirements-list">
+                <li><span class="req-id">NFR-5.1.1</span> Paginile principale (index, listă lecții,
+                    clasament) <em>trebuie</em> să se încarce în mai puțin de 2 secunde pe o conexiune
+                    de 10 Mbps.</li>
+                <li><span class="req-id">NFR-5.1.2</span> Interogările pentru clasament și liste de
+                    lecții <em>trebuie</em> limitate și ordonate; limita implicită este 10 elemente,
+                    iar limita maximă a parametrului <code>limit</code> este 50.</li>
+                <li><span class="req-id">NFR-5.1.3</span> Conexiunea PDO <em>trebuie</em> reutilizată
+                    per cerere prin pattern Singleton (clasa <code>DB</code> în <code>bd/DB.php</code>),
+                    pentru a evita overhead-ul reconectării.</li>
+                <li><span class="req-id">NFR-5.1.4</span> Resursele statice (CSS, JS, imagini) <em>trebuie</em>
+                    să fie servite direct de Apache, ocolind PHP-ul (configurat prin <code>.htaccess</code>
+                    cu condiția <code>!-f</code>).</li>
+            </ul>
+        </section>
+
+        <section id="safety">
+            <h3>5.2 Cerințe de siguranță</h3>
+            <ul class="requirements-list">
+                <li><span class="req-id">NFR-5.2.1</span> Ștergerea entităților relaționate <em>trebuie</em>
+                    să respecte regulile de cascadă: <code>ON DELETE CASCADE</code> pentru date dependente
+                    (campuri lecție, întrebări, opțiuni, progres, atempts) și <code>ON DELETE SET NULL</code>
+                    pentru relațiile slabe (lecție → categorie).</li>
+                <li><span class="req-id">NFR-5.2.2</span> Conținutul cu <code>status = 'draft'</code>
+                    <em>nu trebuie</em> să apară în nicio listă publică sau în feed-uri.</li>
+                <li><span class="req-id">NFR-5.2.3</span> Tranzacțiile SQL <em>trebuie</em> folosite
+                    pentru operațiile multi-tabelă (ex. creare lecție cu câmpuri).</li>
+            </ul>
+        </section>
+
+        <section id="security">
+            <h3>5.3 Cerințe de securitate</h3>
+            <ul class="requirements-list">
+                <li><span class="req-id">NFR-5.3.1</span> Parolele <em>trebuie</em> stocate exclusiv
+                    sub formă de hash bcrypt prin <code>password_hash()</code>, niciodată în clar.</li>
+                <li><span class="req-id">NFR-5.3.2</span> Toate interogările către baza de date
+                    <em>trebuie</em> să folosească prepared statements PDO cu parametri legați; este
+                    interzisă concatenarea de string-uri SQL cu input de la utilizator.</li>
+                <li><span class="req-id">NFR-5.3.3</span> Toate datele afișate provenite de la utilizator
+                    <em>trebuie</em> escape-uite cu <code>htmlspecialchars($value, ENT_QUOTES, 'UTF-8')</code>
+                    înainte de inserarea în HTML; motorul de template-uri din <code>views/View.php</code>
+                    aplică automat acest escape pentru placeholder-urile <code>{{var}}</code>.</li>
+                <li><span class="req-id">NFR-5.3.4</span> Token-urile JWT <em>trebuie</em> semnate
+                    HMAC-SHA256 cu un secret stocat în afara codului versionat
+                    (<code>includes/config/secrets.php</code>, exclus din Git).</li>
+                <li><span class="req-id">NFR-5.3.5</span> Cookie-ul de autentificare <em>trebuie</em>
+                    setat cu atributele <code>HttpOnly</code> (împotriva XSS) și <code>SameSite=Strict</code>
+                    (împotriva CSRF).</li>
+                <li><span class="req-id">NFR-5.3.6</span> Accesul la rutele administrative <em>trebuie</em>
+                    protejat prin verificarea rolului în <code>ApiController::requireAdmin()</code> și
+                    <code>AdminPanelController::requireAdmin()</code>, folosind
+                    <code>UserModel::isAdministrator()</code> și verificarea rangului în
+                    <code>AdminPanelModel::getAdminRank()</code>.</li>
+                <li><span class="req-id">NFR-5.3.7</span> Conturile banate <em>trebuie</em> imediat
+                    deconectate: la prima cerere după banare, cookie-ul JWT se șterge și utilizatorul
+                    este redirecționat către <code>/banned</code>.</li>
+                <li><span class="req-id">NFR-5.3.8</span> Upload-urile de fișiere <em>trebuie</em>
+                    să valideze extensia în lista albă (<code>jpg</code>, <code>jpeg</code>,
+                    <code>png</code>, <code>webp</code>) și să stocheze fișierul sub un nume generat
+                    cu <code>uniqid()</code>, niciodată cu numele original.</li>
+            </ul>
+        </section>
+
+        <section id="quality">
+            <h3>5.4 Atribute de calitate software</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Atribut</th>
+                        <th>Descriere</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Modularitate</td>
+                        <td>Cod organizat strict MVC: controllere, modele, view-uri, template-uri în
+                            directoare distincte. Fiecare entitate are propriul controller și model.</td>
+                    </tr>
+                    <tr>
+                        <td>Mentenabilitate</td>
+                        <td>Fișiere SQL grupate pe domenii (utilizatori, lecții, teste). Autoload PSR-like
+                            cu listă explicită de căi. Comentarii inline în PHP și JS.</td>
+                    </tr>
+                    <tr>
+                        <td>Extensibilitate</td>
+                        <td>Adăugarea de noi categorii / lecții / teste se face prin INSERT-uri SQL,
+                            fără modificare de cod. Endpoint-urile noi necesită doar un case în switch-ul
+                            din <code>ApiController</code>.</td>
+                    </tr>
+                    <tr>
+                        <td>Portabilitate</td>
+                        <td>Aplicația rulează pe orice stack Apache + PHP + MySQL, indiferent de OS
+                            (Windows, Linux, macOS).</td>
+                    </tr>
+                    <tr>
+                        <td>Utilizabilitate</td>
+                        <td>URL-uri curate (<code>/lectie/cum-sa-semeni-rosii</code>), navigație
+                            ierarhică pe categorii, mesaje de eroare contextuale, design responsive
+                            cu meniu hamburger pe mobil.</td>
+                    </tr>
+                    <tr>
+                        <td>Testabilitate</td>
+                        <td>API REST clar definit, răspunsuri JSON standardizate cu câmpurile
+                            <code>success</code> și <code>data</code>/<code>eroare</code>, permițând
+                            scriere ușoară de teste end-to-end.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="business-rules">
+            <h3>5.5 Reguli de domeniu</h3>
+            <ul class="requirements-list">
+                <li><span class="req-id">BR-5.5.1</span> Doar lecțiile cu <code>status = 'publicata'</code>
+                    apar în zona publică și în filtrele de căutare.</li>
+                <li><span class="req-id">BR-5.5.2</span> Un utilizator are exact un singur progres
+                    pentru fiecare lecție (constrângerea <code>UNIQUE(id_utilizator, id_lectie)</code>).</li>
+                <li><span class="req-id">BR-5.5.3</span> Punctele unui utilizator sunt suma punctajelor
+                    obținute la testele promovate; ele determină ordinea în clasament.</li>
+                <li><span class="req-id">BR-5.5.4</span> Utilizatorii banați nu pot accesa nicio funcție
+                    autentificată; cookie-ul lor este șters la prima cerere după banare.</li>
+                <li><span class="req-id">BR-5.5.5</span> Un administrator nu poate modifica un alt
+                    administrator de rang egal sau superior celui propriu.</li>
+                <li><span class="req-id">BR-5.5.6</span> Punctajul maxim al unui test este limitat la
+                    100 prin constrângerea <code>CHECK (punctaj_maxim &lt;= 100)</code>.</li>
+                <li><span class="req-id">BR-5.5.7</span> Slug-urile de lecții și categorii sunt unice
+                    în baza de date și nu se modifică după publicare (pentru a păstra URL-urile stabile).</li>
+            </ul>
+        </section>
+    </section>
+
+    <section id="other-requirements">
+        <h2>6. Alte cerințe</h2>
+
+        <section id="legal-requirements">
+            <h3>6.1 Cerințe legale și de licențiere</h3>
+            <ul class="requirements-list">
+                <li><span class="req-id">OR-6.1.1</span> Codul sursă al aplicației <em>trebuie</em>
+                    publicat sub o licență liberă; proiectul folosește <strong>MIT License</strong>
+                    (vezi fișierul <code>LICENSE</code>).</li>
+                <li><span class="req-id">OR-6.1.2</span> Conținutul educațional (texte de lecții,
+                    imagini, materiale didactice) <em>trebuie</em> distribuit sub o licență Creative
+                    Commons; proiectul folosește <strong>CC BY 4.0</strong>.</li>
+                <li><span class="req-id">OR-6.1.3</span> Surse externe folosite (biblioteci, fonturi)
+                    <em>trebuie</em> menționate cu atribuire și licență în secțiunea „Acknowledgements”
+                    din <code>README.md</code>.</li>
+            </ul>
+        </section>
+
+        <section id="versioning-requirements">
+            <h3>6.2 Cerințe de versionare</h3>
+            <ul class="requirements-list">
+                <li><span class="req-id">OR-6.2.1</span> Codul sursă <em>trebuie</em> versionat în Git,
+                    cu commit-uri descriptive, pe un repository public.</li>
+                <li><span class="req-id">OR-6.2.2</span> Fișierele de configurare cu secrete
+                    (<code>secrets.php</code>) <em>nu trebuie</em> commitate; este obligatoriu un
+                    <code>secrets.example.php</code> ca șablon.</li>
+            </ul>
+        </section>
+
+        <section id="documentation-requirements">
+            <h3>6.3 Cerințe de documentare</h3>
+            <ul class="requirements-list">
+                <li><span class="req-id">OR-6.3.1</span> Proiectul <em>trebuie</em> să livreze un
+                    <code>README.md</code> complet, cu instrucțiuni de instalare și utilizare.</li>
+                <li><span class="req-id">OR-6.3.2</span> Specificarea cerințelor <em>trebuie</em>
+                    livrată în formatul Scholarly HTML (prezentul document), conform machetei IEEE SRS.</li>
+            </ul>
+        </section>
+    </section>
+
+    <section id="appendix-glossary">
+        <h2>Anexa A: Glosar</h2>
+        <dl>
+            <dt>AJAX</dt>
+            <dd>Asynchronous JavaScript and XML — tehnică de actualizare asincronă a paginilor web.
+                În GaT este implementată prin Fetch API.</dd>
+
+            <dt>bcrypt</dt>
+            <dd>Funcție de hashing pentru parole bazată pe Blowfish, cu factor de cost ajustabil.
+                Folosită prin <code>password_hash()</code> cu algoritmul <code>PASSWORD_DEFAULT</code>.</dd>
+
+            <dt>CC BY 4.0</dt>
+            <dd>Creative Commons Attribution 4.0 International — licență care permite redistribuirea
+                și modificarea conținutului cu obligația de atribuire a autorilor.</dd>
+
+            <dt>CSRF</dt>
+            <dd>Cross-Site Request Forgery — atac în care un site malițios trimite cereri în numele
+                utilizatorului autentificat. Mitigat prin atributul <code>SameSite=Strict</code> al
+                cookie-ului.</dd>
+
+            <dt>FR</dt>
+            <dd>Functional Requirement — cerință funcțională, descrie ce trebuie să facă sistemul.</dd>
+
+            <dt>HttpOnly</dt>
+            <dd>Atribut de cookie care interzice accesul din JavaScript, protejând împotriva atacurilor
+                XSS care încearcă să fure tokenul de autentificare.</dd>
+
+            <dt>JWT</dt>
+            <dd>JSON Web Token — standard pentru transmiterea sigură a informațiilor între părți, sub
+                forma unui obiect JSON semnat. GaT folosește algoritmul HMAC-SHA256.</dd>
+
+            <dt>MoSCoW</dt>
+            <dd>Metodă de prioritizare a cerințelor în patru categorii: <em>Must have</em>,
+                <em>Should have</em>, <em>Could have</em>, <em>Won't have</em>.</dd>
+
+            <dt>MVC</dt>
+            <dd>Model-View-Controller — pattern arhitectural care separă datele (Model), prezentarea
+                (View) și logica de control (Controller). În GaT este implementat manual, fără framework.</dd>
+
+            <dt>NFR</dt>
+            <dd>Non-Functional Requirement — cerință nefuncțională, descrie cum trebuie să se comporte
+                sistemul (performanță, securitate, calitate).</dd>
+
+            <dt>PDO</dt>
+            <dd>PHP Data Objects — extensie PHP care oferă o interfață uniformă pentru acces la baze
+                de date, cu suport nativ pentru prepared statements.</dd>
+
+            <dt>Prepared statement</dt>
+            <dd>Interogare SQL parametrizată în care valorile sunt transmise separat de structura
+                interogării, prevenind atacurile SQL injection.</dd>
+
+            <dt>RSS 2.0</dt>
+            <dd>Really Simple Syndication, versiunea 2.0 — format XML pentru distribuirea conținutului
+                actualizat (feed-uri).</dd>
+
+            <dt>Slug</dt>
+            <dd>Identificator URL-friendly al unei resurse, derivat din titlu (ex.
+                <code>cum-sa-semeni-rosii</code> pentru o lecție).</dd>
+
+            <dt>SQL injection</dt>
+            <dd>Atac care exploatează concatenarea nesigură de string-uri SQL pentru a injecta cod
+                malițios. Mitigat prin folosirea exclusivă a prepared statements.</dd>
+
+            <dt>XSS</dt>
+            <dd>Cross-Site Scripting — atac care injectează cod JavaScript în paginile vizitate de
+                alți utilizatori. Mitigat prin escape HTML cu <code>htmlspecialchars()</code>.</dd>
+        </dl>
+    </section>
+
+    <section id="appendix-models">
+        <h2>Anexa B: Modele de analiză</h2>
+
+        <section id="erd-diagram">
+            <h3>B.1 Diagrama entitate-relație (ER)</h3>
+            <figure>
+                <pre><code>utilizatori 1 ─── 1 utilizatori_normali
+       │
+       ├─ 1 ─── 1 admin ─── 1 ─── 1 permisiuni
+       │
+       ├─ 1 ─── N lectii (id_autor)
+       │           │
+       │           ├─ N campuri_lectie
+       │           └─ 1 ─── 1 teste
+       │                       │
+       │                       ├─ N intrebare ─── N optiuni_intrebare
+       │                       └─ N test_attempt
+       │
+       └─ 1 ─── N progres ─── N 1 lectii
+
+categorii 1 ─── N lectii</code></pre>
+                <figcaption>Figura B.1: Modelul relațional al bazei de date GaT.</figcaption>
+            </figure>
+        </section>
+
+        <section id="user-flow">
+            <h3>B.2 Fluxul tipic al utilizatorului</h3>
+            <figure>
+                <pre><code>┌──────────────┐    ┌──────────────┐    ┌──────────────┐
+│  Înregistrare├───►│ Autentificare├───►│ Pagină       │
+│              │    │              │    │ principală   │
+└──────────────┘    └──────────────┘    └──────┬───────┘
+                                               │
+                              ┌────────────────┼────────────────┐
+                              ▼                ▼                ▼
+                       ┌────────────┐  ┌────────────┐  ┌────────────┐
+                       │ Categorie  │  │ Clasament  │  │ Profil /   │
+                       │            │  │            │  │ Grădină    │
+                       └─────┬──────┘  └─────┬──────┘  └────────────┘
+                             │               │
+                             ▼               ▼
+                       ┌────────────┐  ┌────────────┐
+                       │ Lecție     │  │ Export     │
+                       │            │  │ CSV/JSON   │
+                       └─────┬──────┘  └────────────┘
+                             ▼
+                       ┌────────────┐
+                       │ Test       │
+                       └─────┬──────┘
+                             ▼
+                       ┌────────────┐
+                       │ Rezultat   │──► Progres + Puncte
+                       └────────────┘</code></pre>
+                <figcaption>Figura B.2: Fluxul principal de interacțiune al unui utilizator autentificat.</figcaption>
+            </figure>
+        </section>
+
+        <section id="component-diagram">
+            <h3>B.3 Diagrama de componente</h3>
+            <figure>
+                <pre><code>┌────────────────────────────────────────────────────────┐
+│                       Browser                          │
+│   ┌──────────────┐   ┌──────────────┐   ┌───────────┐  │
+│   │ HTML pages   │   │ JS (Fetch)   │   │ CSS       │  │
+│   └──────┬───────┘   └──────┬───────┘   └───────────┘  │
+└──────────┼──────────────────┼──────────────────────────┘
+           │                  │
+           │ HTTP/HTTPS       │ AJAX / JSON
+           ▼                  ▼
+┌────────────────────────────────────────────────────────┐
+│              Apache + mod_rewrite                      │
+│              .htaccess  →  router.php                  │
+└─────────────────────────┬──────────────────────────────┘
+                          │
+              ┌───────────┴───────────┐
+              ▼                       ▼
+       ┌────────────┐          ┌─────────────────┐
+       │ Controllers│          │ ApiController   │
+       │ (HTML)     │          │ (JSON / RSS)    │
+       └─────┬──────┘          └────────┬────────┘
+             │                          │
+             └───────────┬──────────────┘
+                         ▼
+                 ┌────────────────┐
+                 │ Models (PDO)   │
+                 └────────┬───────┘
+                          ▼
+                 ┌────────────────┐
+                 │ MySQL: gat     │
+                 └────────────────┘</code></pre>
+                <figcaption>Figura B.3: Arhitectura de componente a aplicației GaT.</figcaption>
+            </figure>
+        </section>
+    </section>
+
+    <section id="appendix-tbd">
+        <h2>Anexa C: Lista TBD</h2>
+        <p>Următoarele elemente urmează să fie definite (To Be Determined) în versiunile viitoare:</p>
+        <ol>
+            <li><strong>TBD-1:</strong> Extinderea exportului către lecții și progres individual,
+                nu doar clasament.</li>
+            <li><strong>TBD-2:</strong> Suport pentru internaționalizare (RO/EN).</li>
+            <li><strong>TBD-3:</strong> Validarea HTML/CSS cu instrumente W3C și raport de conformitate
+                inclus în deliverable.</li>
+            <li><strong>TBD-4:</strong> Acoperire de teste automate (PHPUnit pentru server, Jest pentru
+                client) cu un prag minim de 60% line coverage.</li>
+            <li><strong>TBD-5:</strong> Audit de accesibilitate WCAG 2.1 nivel AA pentru toate paginile.</li>
+        </ol>
+    </section>
+
+    <section id="bibliography" role="doc-bibliography">
+        <h2>Bibliografie</h2>
+        <ol>
+            <li property="schema:citation">
+                IEEE, <em>IEEE Recommended Practice for Software Requirements Specifications</em>,
+                IEEE Std 830-1998, Institute of Electrical and Electronics Engineers, 1998.
+            </li>
+            <li property="schema:citation">
+                W3C Scholarly HTML Community Group, <em>Scholarly HTML</em>, draft,
+                <a href="https://w3c.github.io/scholarly-html/">https://w3c.github.io/scholarly-html/</a>.
+            </li>
+            <li property="schema:citation">
+                Bradner, S., <em>Key words for use in RFCs to Indicate Requirement Levels</em>,
+                RFC 2119, IETF, 1997,
+                <a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>.
+            </li>
+            <li property="schema:citation">
+                Clegg, D. și Barker, R., <em>Case Method Fast-Track: A RAD Approach</em>,
+                Addison-Wesley Longman, 1994 — introducerea metodologiei MoSCoW.
+            </li>
+            <li property="schema:citation">
+                RSS Advisory Board, <em>RSS 2.0 Specification</em>,
+                <a href="https://www.rssboard.org/rss-specification">https://www.rssboard.org/rss-specification</a>.
+            </li>
+            <li property="schema:citation">
+                IEEE Template (adaptare GitHub), <em>IEEE-SRS-Template</em>,
+                <a href="https://github.com/rick4470/IEEE-SRS-Tempate">https://github.com/rick4470/IEEE-SRS-Tempate</a>.
+            </li>
+            <li property="schema:citation">
+                OWASP Foundation, <em>OWASP Top Ten Web Application Security Risks</em>,
+                <a href="https://owasp.org/www-project-top-ten/">https://owasp.org/www-project-top-ten/</a>.
+            </li>
+            <li property="schema:citation">
+                PHP Group, <em>password_hash — Manual</em>,
+                <a href="https://www.php.net/manual/en/function.password-hash.php">https://www.php.net/manual/en/function.password-hash.php</a>.
+            </li>
+            <li property="schema:citation">
+                Disciplina Tehnologii Web, Facultatea de Informatică UAIC Iași — enunțul proiectului
+                „Gardening Tutor”,
+                <a href="https://edu.info.uaic.ro/web-technologies/web-projects.html">https://edu.info.uaic.ro/web-technologies/web-projects.html</a>.
+            </li>
+        </ol>
+    </section>
+
+    <footer>
+        <p>
+            Document elaborat pentru proiectul <strong>GaT — Gardening Tutor</strong>,
+            disciplina Tehnologii Web, Facultatea de Informatică, UAIC Iași.<br>
+            Cod sursă licențiat MIT · Conținut licențiat CC BY 4.0 ·
+            <a href="README.md">README.md</a> · Versiune 1.0 · 2 iunie 2026
+        </p>
+    </footer>
+
+</article>
+
+</body>
+</html>

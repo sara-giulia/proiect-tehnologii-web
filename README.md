@@ -337,7 +337,9 @@ Toate endpoint-urile cer rol de administrator (rank ≥ 1). Endpoint-urile pentr
 
 ## Specificatia cerintelor software
 
-Aceasta sectiune urmeaza structura IEEE SRS, adaptata pentru proiectul GaT.
+> **Raport complet:** Specificarea detaliata a cerintelor in format **Scholarly HTML** (conform machetei IEEE SRS) este disponibila la [`requirements.html`](requirements.html). Documentul HTML respecta principiile W3C Scholarly HTML (semantica bruta, fara stiluri inline, identificatori unici pentru ancore) si poate fi accesat dupa instalare la URL-ul `/Proiect-Tehnologii-Web/requirements.html`.
+
+Sectiunea de fata ofera o sinteza in format Markdown a aceluiasi document, urmand structura IEEE SRS.
 
 ### 1. Introducere
 
