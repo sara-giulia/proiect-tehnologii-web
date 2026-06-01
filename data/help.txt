@@ -125,10 +125,10 @@ TITLU: Creare lecții
 ICON: ✏️
 
 Q: Cum creez o lecție nouă?
-A: Din meniu mergi la Drafturi → butonul "Lecție nouă" sau direct la /create-lesson. Completează titlul, descrierea, categoria și dificultatea. Adaugă câmpuri de conținut și salvează.
+A: Din profil mergi la Panou administrativ → Lecțiile mele → "Lecție nouă". Completează titlul, descrierea, categoria și dificultatea. Adaugă câmpuri de conținut și publică.
 
-Q: Ce tipuri de câmpuri pot adăuga la o lecție?
-A: Poți adăuga 4 tipuri de câmpuri: 1) Paragraf text, 2) Imagine, 3) Sfat practic (cu fundal verde), 4) Secțiune cu 2 coloane (combinații text+text, text+imagine, imagine+imagine).
+Q: Ce câmpuri de conținut poate conține o lecție?
+A: Poți adăuga 4 tipuri de câmpuri: 1) Paragraf text, 2) Imagine, 3) Sfat practic, 4) Secțiune cu 2 coloane (combinații text+text, text+imagine, imagine+imagine).
 
 Q: Cum funcționează secțiunea cu 2 coloane?
 A: La adăugarea unei secțiuni cu 2 coloane alegi tipul fiecărei coloane (text sau imagine) din dropdown. Conținutul apare în preview în timp real.
@@ -165,29 +165,35 @@ Q: Cine poate vedea draft-urile?
 A: Doar administratorii. Utilizatorii normali nu văd lecțiile cu statusul "Draft" în nicio pagină a aplicației.
 
 [panou_admin]
-TITLU: Panou admin
+TITLU: Panou administrativ
 ICON: ⚙️
 
 Q: Cum accesez panoul de administrare?
-A: Din Contul meu → "Panou de administrare" sau direct la /admin-panel.
+A: Din Contul meu → "Panou de administrare".
 
-Q: Ce pot face din panoul de administrare?
-A: Poți gestiona utilizatorii (ban/unban), poți vedea și modifica administratorii, poți șterge lecții și poți vedea statistici generale.
+Q: Ce semnificație au rangurile administrorilor?
+A: Rang 1 = Creator de conținut (poate gestiona conținutul propriu). Rank 2 = Administrator (poate gestiona conținutul propriu si al altor admini de rang 1. Poate gestiona utilizatori si administratori de rang 1). Rang 3 = Super Admin (Control total asupra conținutului site-ului și al utilizatorii, cu excepția altor admini de rang 3)
 
-Q: Cum ban-ez un utilizator?
-A: Panoul admin → secțiunea Utilizatori → găsești userul în listă → apasă "Ban". Utilizatorul banat nu mai poate accesa aplicația.
+Q: Ce poate face din panoul de administrare un admin de rang 1?
+A: Acesta poate vedea lecțiile și drafturile de lecție create. Să creeze și să șteargă lecții. Să creeze și să șteargă teste asociate unei lecții. Să vadă administratorii site-ului.
 
-Q: Cum deblochez un utilizator banat?
-A: Panoul admin → secțiunea Utilizatori Banați → găsești userul → apasă "Unban". Utilizatorul își recapătă accesul imediat.
+Q: Ce poate face din panoul de administrare un admin de rang 2?
+A: Acesta are access la aceleași facilitatăți ca un admin de rang 1. Pe lângă acestea, acesta poate gestiona utilizatorii (banare, debanare), să vadă lecțiile celorlalți administratori inferiori și să le steargă, să promoveze utilizatorii ca admini de rang 1, sau să-i retrogradeze.
+
+Q: Ce poate face din panoul de administrare un admin de rang 3?
+A: Acesta are access la aceleași facilitatăți ca un admin de rang 2, gestionându-i la randul lui și pe aceștia. Acest rang este disponibil exclusiv persoanelor încrezute de către dezvolatori.
+
+Q: Cum banez un utilizator?
+A: Panou administrativ → secțiunea Utilizatori → găsești userul în listă → apasă "Banează". Utilizatorul banat nu mai poate accesa contul. Doar administratorii de rang 2 sau mai înalt au access la aceasta facilitate.
+
+Q: Cum debanez un utilizator banat?
+A: Panou administrativ → secțiunea 'Gestionează utilizatori banați' → găsești userul → apasă "Restaurează". Utilizatorul își recapătă accesul imediat. Doar administratorii de rang 2 sau mai înalt au access la aceasta facilitate.
 
 Q: Cum promovez un utilizator la rang de admin?
-A: Panoul admin → secțiunea Administratori → găsești utilizatorul normal și îl promovezi. Poți seta permisiunile: manage users, manage content, manage admins.
-
-Q: Ce înseamnă rank-ul administratorului?
-A: Rank 1 = admin normal (poate gestiona conținut și useri conform permisiunilor). Rank 2 = super admin (are toate permisiunile, nu poate fi retrogradat de alți admini).
+A: Panou administrativ → secțiunea Administratori → găsești utilizatorul normal și îl promovezi. Adminii adăugați pot fi mai departe promovați la rangul 2, sau retrogradați la un rang inferior, de către un Super Admin.
 
 Q: Cum șterg o lecție?
-A: Panoul admin → secțiunea Lecții → găsești lecția → apasă "Șterge". Atenție: se șterg și testul, întrebările și opțiunile asociate. Acțiunea e ireversibilă.
+A: Panou administrativ → secțiunea Lecții → găsești lecția → apasă "Șterge". Atenție: se șterge și testul asociat. Acțiunea e ireversibilă.
 
-Q: Pot modifica rankul unui alt super admin?
-A: Nu. Super adminii (rank 2) nu pot fi modificați sau șterși de către alți administratori. Doar un alt super admin poate face asta.
+Q: Cum șterg un test?
+A: Panou administrativ → secțiunea Lecții → găsești lecția → apasă " - Test". Atenție: Acțiunea e ireversibilă.
