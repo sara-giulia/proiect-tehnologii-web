@@ -174,7 +174,7 @@ async function loadLessons() {
             <div class="actiuni">
                 <a href="/Proiect-Tehnologii-Web/lectie/${lectie.slug}" class = "btn-link">Vezi lectie</a>
             ${lectie.id_test === null ?  
-                `<a href="/Proiect-Tehnologii-Web/create-test" class="btn-link">+ Test</a>` 
+                `<a href="/Proiect-Tehnologii-Web/create-test/${lectie.id_lectie}" class="btn-link">+ Test</a>` 
                 : 
                 `<button class="btn-delete-test" onclick="deleteTest(${lectie.id_test})"> - Test</button>`}
                 <button class="btn-delete-lesson" onclick="deleteLesson(${lectie.id_lectie})">Sterge</button>

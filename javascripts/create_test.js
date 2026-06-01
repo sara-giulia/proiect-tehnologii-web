@@ -62,7 +62,10 @@ document.querySelectorAll('input[type="file"]').forEach(input => {
             return;
         }
 
-        window.location.href = base_path + testApiPath
+        const lectieSlug = responseData?.lectie_slug;
+        window.location.href = lectieSlug
+            ? base_path + '/lectie/' + encodeURIComponent(lectieSlug)
+            : base_path + testApiPath;
     
     });
 

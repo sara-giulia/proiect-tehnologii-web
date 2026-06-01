@@ -7,6 +7,7 @@ class CreateTestController extends Controller{
 
     private $error;
     private $success;
+    private $lessonId;
     private $display_succes;
     private $display_eroare;
 
@@ -17,10 +18,12 @@ class CreateTestController extends Controller{
 
     $this->requiresAdmin();
 
+
     $this->error   = '';
     $this->success = '';
     $this->display_succes = 'none';
     $this->display_eroare = 'none';
+    $this->lessonId = $_GET['id'] ?? null;
 
     switch ($action){
         case 'renderTemplate':      $this->renderTemplate();    break;
@@ -50,18 +53,26 @@ class CreateTestController extends Controller{
         $this->user = (int)($auth->user_id ?? 0);
     }
 
-    private function buildOptions($lectii) {
-        $options = '';
-        foreach ($lectii as $lectie) {
-            $options = $options . "<option value='{$lectie['id']}'>" . htmlspecialchars($lectie['titlu']) . "</option>";
+    private function buildOptions() {
+        $lessonOptions = [];
+        if($this->lessonId !== null){
+            $lesson = $this->model->getLessonIfAuthor($this->lessonId, $this->user) ?? 0;
+            if($lesson){
+                $lessonOptions[] = [
+                    'lectie_id' => $lesson['id'],
+                    'titlu' => $lesson['titlu']
+                ];
+                return $lessonOptions;
+            }
         }
-        return $options;
+        $lessonOptions = $this->model->buildLessonOptions();
+        return $lessonOptions;
+        
     }
 
     private function renderTemplate(){
-        $lectii = $this->model->getLectii();
         $data = [
-            'lectii' => $this->buildOptions($lectii),
+            'lectii' => $this->buildOptions(),
             'eroare' =>  $this->error,
             'display_eroare' => $this->display_eroare,
             'succes' =>  $this->success,
@@ -83,7 +94,8 @@ class CreateTestController extends Controller{
         if($submitTest['success'] == true){
             $this->model->createFullTest($data);
             $this->view->sendApiJson([
-                "success" => true
+                "success" => true,
+                "lectie_slug" => (new LectieModel())->getLessonSlug($data['lectie'])
             ]);
         }
         else{

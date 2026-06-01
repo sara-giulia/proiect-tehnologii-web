@@ -42,4 +42,10 @@ class LectieModel {
             WHERE id_test = ? AND id_utilizator = ?
             ORDER BY id DESC LIMIT 1", [$id_test, $user_id]);
     }
+
+    public function getLessonSlug($id) {
+        $row = DB::getRow("SELECT slug FROM lectii WHERE id = ?", [$id]);
+        return $row ? $row['slug'] : '';
+    }
+
 }

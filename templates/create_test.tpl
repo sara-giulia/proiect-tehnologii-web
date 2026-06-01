@@ -24,10 +24,12 @@
 
             <form autocomplete="off" id="formTest" enctype="multipart/form-data">
 
-                <!-- selecteaza lectia pentru care se creeaza testul -->
+                
                 <label>Lecția</label>
                 <select name="lectie" id="lectie">
-                    {{{lectii}}}
+                    {{#foreach lectii}}
+                        <option value="{{lectie_id}}">{{titlu}}</option>
+                    {{/foreach}}
                 </select>
 
                 <label>Punctaj maxim</label>
@@ -39,7 +41,7 @@
                 <label>Timp limită (secunde)</label>
                 <input type="number" name="timp_limita" placeholder="ex: 120" value="{{timp_limita}}">
 
-                <!-- campurile dinamice pentru intrebari si premiu -->
+                
                 <div id="fields-container"></div>
 
                 <div class="buttons">

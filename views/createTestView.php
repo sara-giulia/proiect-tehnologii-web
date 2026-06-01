@@ -33,6 +33,7 @@ class CreateTestView extends View {
             'punctaj_minim'  => $data['punctaj_minim'] ?? '',
             'punctaj_maxim'  => $data['punctaj_maxim'] ?? '',
             'lectie'         => $data['lectie'],
+            'lectie_slug'    => $data['lectie_slug'] ?? '',
             'premiu'         => $data['premiu'] ?? ''
         ];
     }

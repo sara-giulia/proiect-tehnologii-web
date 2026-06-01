@@ -31,6 +31,19 @@
     box-sizing: border-box;
 }
 
+.formular textarea {
+    resize: vertical;
+}
+
+.field, .field.sectiune-2col{
+    width: auto;
+    height: auto;
+    border: 0.5px solid #7e8b70;
+    border-radius: 6px;
+    margin-top: 8px;
+    padding: 8px;
+}
+
 .formular button {
     min-width: 150px;
     padding: 12px;

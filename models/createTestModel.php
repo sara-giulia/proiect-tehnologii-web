@@ -13,6 +13,28 @@
             return DB::getData($query, $params);
         }
 
+        public function getLessonIfAuthor($lessonId, $userId){
+            $query = "SELECT id, titlu from lectii l
+                      WHERE id_autor = ? AND id = ?
+                      AND id NOT IN
+                      (SELECT l.id FROM lectii l 
+                      JOIN teste t ON l.id = t.id_lectie)";
+            $params = [$userId, $lessonId];
+            return DB::getRow($query, $params);
+        }
+
+        public function buildLessonOptions() {
+            $lectii = $this->getLectii();
+            $continutOptiuni = [];
+            foreach ($lectii as $lectie) {
+                $continutOptiuni[] = [
+                    'lectie_id' => $lectie['id'],
+                    'titlu' => htmlspecialchars($lectie['titlu'])
+                ];
+            }
+            return $continutOptiuni;
+        }
+
 
         public function createFullTest($data){ 
             try{
@@ -147,13 +169,10 @@
                 return ['message' => $message, 'success' => $success];
             }
 
-            $queryLessonExists = "SELECT * FROM lectii WHERE id_autor = ? AND id = ?";
-            $lessonExistsParam = [$session_user, $lectie];
+            $lessonExists = $this->getLessonIfAuthor($lectie, $session_user) ?? 0;
 
-            $count = DB::getRow($queryLessonExists, $lessonExistsParam) ?? 0;
-
-            if($count == 0){
-                $message = 'Doar autorul lectiei ii poate asocia un test!';
+            if(!$lessonExists){
+                $message = 'Lectie invalida!';
                 
                 return ['message' => $message, 'success' => $success];
             }
@@ -236,7 +255,8 @@
         $imagini_preview = $this->createImagePreview(count($intrebari));
 
         return [
-            'lectie' => $_POST['lectie'] ?? '',
+            'lectie' => $_POST['lectie'] ?? 0,
+            'lectie_slug' => (new LectieModel())->getLessonSlug($_POST['lectie'] ?? 0), 
             'timp_limita' => $_POST['timp_limita'] ?? '',
             'punctaj_maxim' => $_POST['punctaj_maxim'] ?? '',
             'punctaj_minim' => $_POST['punctaj_minim'] ?? '',

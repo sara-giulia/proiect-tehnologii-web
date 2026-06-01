@@ -123,6 +123,13 @@
     box-shadow: 2px 2px 7px 0px rgb(7, 52, 2);
 }
 
+.question_counter{
+    text-align: center;
+    color: #27500a;
+    font-size: 20px;
+    font-weight: bolder;
+}
+
 .preview_option_field_label input{
     flex: 0 0 auto;
     border: #10422e solid 3px;

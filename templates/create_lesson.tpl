@@ -43,10 +43,10 @@
                 <div id="fields-container"></div>
 
                 <div class="buttons">
-                    <button type="button" onclick="adaugaParagraf()">Adaugă paragraf</button>
-                    <button type="button" onclick="adaugaImagine()">Adaugă imagine</button>
-                    <button type="button" onclick="adaugaSfat()">Adaugă sfat</button>
-                    <button type="button" onclick="adaugaSectiune2Col()">Adaugă secțiune cu 2 coloane</button>
+                    <button type="button" onclick="adaugaParagraf()">+ Paragraf</button>
+                    <button type="button" onclick="adaugaImagine()">+ Imagine</button>
+                    <button type="button" onclick="adaugaSfat()">+ Sfat</button>
+                    <button type="button" onclick="adaugaSectiune2Col()">+ Secțiune cu 2 coloane</button>
                 </div>
 
                 <label>Momentul propice</label>

@@ -140,6 +140,7 @@ switch($route) {
         break;
 
     case 'create-test':
+        if($param) $_GET['id'] = (int)$param;
         new CreateTestController($action, []);
         break;
 
