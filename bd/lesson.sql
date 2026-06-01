@@ -4,7 +4,7 @@ CREATE TABLE categorii (
     descriere TEXT,
     imagine VARCHAR(200),
     imagine_banner VARCHAR(200),
-    lug VARCHAR(100) UNIQUE
+    slug VARCHAR(100) UNIQUE
 );
 
 CREATE TABLE lectii (

@@ -14,7 +14,11 @@ GaT este o aplicatie Web educationala pentru invatarea interactiva a conceptelor
 - [Instalare si rulare](#instalare-si-rulare)
 - [Utilizare](#utilizare)
 - [Referinta API](#referinta-api)
+- [Roluri si drepturi](#roluri-si-drepturi)
 - [Specificatia cerintelor software](#specificatia-cerintelor-software)
+- [Design responsiv](#design-responsiv)
+- [Masuri de securitate](#masuri-de-securitate)
+- [Import si export date](#import-si-export-date)
 - [Structura proiectului](#structura-proiectului)
 - [Model de date](#model-de-date)
 - [Directii viitoare](#directii-viitoare)
@@ -55,29 +59,40 @@ Aplicatia include urmatoarele categorii initiale:
 
 ## Tehnologii
 
-Client:
+### Backend
 
-- HTML
-- CSS
-- JavaScript
-- Ajax / Fetch API
+| Componenta | Tehnologie | Versiune |
+|---|---|---|
+| Limbaj server | PHP | 8.x |
+| Web server | Apache (cu `mod_rewrite`) | — |
+| Baza de date | MySQL / MariaDB | 8.x / 10.x |
+| Driver BD | PDO cu `pdo_mysql` | — |
+| Autentificare | JWT HMAC (`firebase/php-jwt`) | ^7.0 |
+| Hash parole | bcrypt prin `password_hash` (PHP nativ) | — |
+| RSS | `XMLWriter` (extensie PHP) | — |
+| Export CSV | `fputcsv` (PHP nativ) | — |
+| Autoloading | implementare proprie (`includes/config/Autoload.php`) | — |
+| Manager dependinte | Composer | — |
+| Mediu local | XAMPP (Apache + MySQL + PHP) | — |
 
-Server:
+Nu este utilizat niciun framework PHP (fara Laravel, Symfony, Slim sau similar). Routerul (`router.php`), clasa de baza `Controller`, autoload-ul si helper-ul JWT sunt implementate integral in cod propriu.
 
-- PHP, fara framework Web
-- Router propriu prin `router.php`
-- Arhitectura de tip MVC simplificat: `controllers`, `models`, `views`, `templates`
-- Servicii Web JSON prin ruta `/api`
+### Frontend
 
-Baza de date:
+| Componenta | Tehnologie |
+|---|---|
+| Marcare | HTML5 semantic (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`) |
+| Stilizare | CSS3 cu Flexbox, Grid si `@media` queries |
+| Scripting | Vanilla JavaScript ES6+ (Fetch API, async/await) |
 
-- MySQL / MariaDB
-- SQL pentru creare si populare in directorul `bd/`
+Nu este utilizat niciun framework sau biblioteca JavaScript (fara jQuery, React, Vue sau similar). Nu este utilizat Bootstrap sau alt framework CSS.
 
-Dependinte:
+### Arhitectura
 
-- `firebase/php-jwt` pentru autentificare JWT
-- `XMLWriter` pentru generarea fluxului RSS
+- MVC manual: `controllers/`, `models/`, `views/`, `templates/`
+- Rutare bazata pe segmente URL in `router.php`
+- Servicii Web JSON sub prefixul `/api/`
+- Flux RSS 2.0 sub `/rss` si `/api/rss/clasament`
 
 ## Functionalitati
 
@@ -97,6 +112,7 @@ Dependinte:
 - Gestionare draft-uri pentru continut educational.
 - API JSON pentru resursele principale ale aplicatiei.
 - Pagina de ajutor bazata pe continut din `data/help.txt`.
+- Export clasament in format **CSV** si **JSON** descarcabile direct din pagina `/clasament`.
 
 ## Instalare si rulare
 
@@ -144,7 +160,7 @@ bd/test.sql
 bd/populate.sql
 ```
 
-5. Verifica datele de conectare in `bd/DB.config.php`:
+5. Verifica datele de conectare in `bd/db.config.php`:
 
 ```php
 define('DB_HOST', 'localhost');
@@ -190,82 +206,134 @@ Parola este salvata ca hash in baza de date si trebuie cunoscuta din setul de te
 
 ## Utilizare
 
-Un utilizator neautentificat poate consulta lectii publice, categorii si clasamentul. Pentru testare, progres personal, profil si gradina proprie, utilizatorul trebuie sa se autentifice.
+### Vizitator neautentificat
 
-Flux tipic:
+Un vizitator poate accesa zona publica fara cont:
+
+- **Pagina principala** (`/`) — prezentare categorii si lectii recente.
+- **Lista lectiilor** (`/lectii`) — toate lectiile publicate, cu filtru pe categorie si dificultate.
+- **Lectie individuala** (`/lectie/{slug}`) — continutul complet al unei lectii.
+- **Clasament** (`/clasament`) — topul utilizatorilor cu butoane de export CSV/JSON.
+- **Flux RSS** (`/rss`) — sindicare a top 10 utilizatori.
+- **Ajutor** (`/help`) — pagina de orientare.
+
+### Utilizator autentificat
+
+Dupa autentificare la `/login`, utilizatorul obisnuit poate in plus:
+
+- **Sa parcurga teste** (`/test/{id}`) — pornire test cu timp limita, raspuns la intrebari, calculare scor.
+- **Sa vada rezultatul** (`/test-result/{id}`) — scor, intrebari corecte/gresite, premiu.
+- **Sa-si vada progresul** (`/profil`) — lectii finalizate, scor cumulat.
+- **Gradina personala** (`/gradina`) — vizualizare grafica a lectiilor finalizate.
+- **Sa-si editeze profilul** — username, email, poza, schimbare parola.
+
+**Flux tipic de invatare:**
 
 1. Utilizatorul isi creeaza cont sau se autentifica.
-2. Alege o categorie, de exemplu `Semanat` sau `Irigare`.
+2. Alege o categorie (de ex. `Semanat`, `Irigare`).
 3. Parcurge lectia si citeste sfaturile practice.
 4. Porneste testul asociat lectiei.
-5. La final, primeste scorul si progresul este actualizat.
-6. Punctele obtinute contribuie la pozitia din clasament.
+5. La final primeste scorul, iar progresul si punctele sunt actualizate.
+6. Punctele determina pozitia in clasament.
 
-Administratorul poate crea lectii, edita continut, crea teste, vedea draft-uri, sterge lectii/teste si gestiona utilizatori in functie de permisiuni.
+### Creator de lectii (admin rank 1)
+
+- **Creare lectie** (`/create-lesson`) — formular cu titlu, descriere, dificultate, moment propice, categorie si campuri modulare (text, imagine, sfat practic, sectiune pe 2 coloane).
+- **Creare test** (`/create-test/{id_lectie}`) — adaugare intrebari, optiuni, premiu, timp limita, punctaj maxim/minim.
+- **Draft-uri** (`/drafts`) — vizualizare si publicare a lectiilor in lucru.
+
+### Administrator (rank 2)
+
+Acceseaza panoul `/admin-panel` si poate:
+
+- Gestiona lectiile (vizualizare, stergere).
+- Gestiona testele (vizualizare, stergere).
+- Bana/debana utilizatori normali.
+
+### Administrator cu drepturi maxime (rank 3)
+
+Toate drepturile de admin rank 2 plus:
+
+- Gestionarea altor administratori (promovare, retrogradare, eliminare).
+- Modificarea permisiunilor granulare (`can_manage_users`, `can_manage_content`, `can_manage_admins`).
+
+## Roluri si drepturi
+
+| Rol | Drepturi |
+|---|---|
+| **Vizitator anonim** | Vizualizare lectii publice, categorii, clasament, RSS, pagina de ajutor |
+| **Utilizator autentificat** | Toate drepturile vizitatorului + teste, progres, profil personal, gradina |
+| **Creator lectii (admin rank 1)** | Toate drepturile utilizatorului + creare/editare lectii si teste, draft-uri |
+| **Administrator (admin rank 2)** | Toate drepturile creatorului + gestionare utilizatori (ban/unban), stergere continut |
+| **Admin max (admin rank 3)** | Toate drepturile + gestionare administratori, modificare permisiuni |
 
 ## Referinta API
 
-Endpoint-urile principale sunt expuse sub `/api`. Majoritatea raspunsurilor API sunt JSON, iar serviciul Web pentru RSS raspunde in format XML/RSS.
+Endpoint-urile principale sunt expuse sub prefixul `/api`. Majoritatea raspunsurilor sunt JSON; serviciul Web pentru RSS raspunde in format XML/RSS, iar exporturile pentru clasament raspund cu `text/csv` sau `application/json`. Endpoint-urile marcate [AUTH] necesita un cookie de sesiune valid; cele marcate [ADMIN] necesita rol de administrator.
 
 ### Autentificare
 
-```http
-POST /api/auth/register
-POST /api/auth/login
-POST /api/auth/logout
-```
+| Metoda | Endpoint | Descriere |
+|---|---|---|
+| POST | `/api/auth/register` | Inregistrare cont nou (`username`, `email`, `parola`) |
+| POST | `/api/auth/login` | Autentificare; raspuns: cookie `HttpOnly` cu JWT |
+| POST | `/api/auth/logout` | Deconectare (sterge cookie-ul) |
 
 ### Resurse publice de invatare
 
-```http
-GET /api/categorii
-GET /api/categorii/{slug}
-GET /api/lectii
-GET /api/lectii?categorie={slug}&dificultate={nivel}
-GET /api/lectii/{slug}
-GET /api/categorie/{slug}
-GET /api/lectie/{slug}
-```
+| Metoda | Endpoint | Descriere |
+|---|---|---|
+| GET | `/api/categorii` | Lista tuturor categoriilor |
+| GET | `/api/categorii/{slug}` | Detalii categorie + lectii |
+| GET | `/api/lectii` | Lista lectiilor publicate |
+| GET | `/api/lectii?categorie={slug}&dificultate={nivel}` | Lectii filtrate dupa categorie si dificultate |
+| GET | `/api/lectii/{slug}` | Detalii lectie cu campuri |
+| GET | `/api/categorie/{slug}` | Alias pentru categorie individuala |
+| GET | `/api/lectie/{slug}` | Alias pentru lectie individuala |
 
-### Teste si progres
+### Teste si progres [AUTH]
 
-```http
-GET  /api/test/{id}/start
-POST /api/test-attempt/{id}/submit
-GET  /api/gradina
-GET  /api/profil
-PUT  /api/profil
-PUT  /api/profil/parola
-POST /api/profil/photo
-```
+| Metoda | Endpoint | Descriere |
+|---|---|---|
+| GET | `/api/test/{id}/start` | Pornire incercare de test (creaza `test_attempt`) |
+| POST | `/api/test-attempt/{id}/submit` | Submit raspunsuri; calculeaza scor si progres |
+| GET | `/api/gradina` | Date pentru gradina personala (lectii finalizate) |
+| GET | `/api/profil` | Date profil utilizator |
+| PUT | `/api/profil` | Actualizare username/email |
+| PUT | `/api/profil/parola` | Schimbare parola (verifica parola veche) |
+| POST | `/api/profil/photo` | Upload poza de profil |
 
-### Clasament si RSS
+### Clasament, export si RSS
 
-```http
-GET /api/clasament
-GET /api/rss/clasament
-GET /api/rss/clasament/{count}
-GET /rss
-```
+| Metoda | Endpoint | Descriere |
+|---|---|---|
+| GET | `/api/clasament?limit={n}` | Top utilizatori (JSON, `n` max 50) |
+| GET | `/clasament?action=exportCSV` | **Export clasament in format CSV** (descarcare) |
+| GET | `/clasament?action=exportJSON` | **Export clasament in format JSON** (descarcare) |
+| GET | `/api/rss/clasament` | Flux RSS 2.0 cu top 10 utilizatori |
+| GET | `/api/rss/clasament/{count}` | Flux RSS parametrizat (numar elemente) |
+| GET | `/rss` | Alias direct pentru fluxul RSS |
 
-### Administrare
+### Administrare [ADMIN]
 
-```http
-GET    /api/admin-panel/me
-GET    /api/admin-panel/lessons
-GET    /api/admin-panel/lessons/other
-GET    /api/admin-panel/drafts
-GET    /api/admin-panel/users
-GET    /api/admin-panel/users/banned
-GET    /api/admin-panel/admins
-GET    /api/admin-panel/admins/inferior
-PATCH  /api/admin-panel/admins/rank
-PATCH  /api/admin-panel/admins/remove
-PATCH  /api/admin-panel/users/ban
-PATCH  /api/admin-panel/users/unban
-DELETE /api/admin-panel/lessons
-DELETE /api/admin-panel/tests
-```
+Toate endpoint-urile cer rol de administrator (rank ≥ 1). Endpoint-urile pentru gestionarea utilizatorilor cer rank ≥ 2, iar cele pentru modificarea altor administratori cer rang superior celui modificat. Verificarea exacta se face in metodele din `AdminPanelController.php`.
+
+| Metoda | Endpoint | Descriere |
+|---|---|---|
+| GET | `/api/admin-panel/me` | Informatii cont admin curent (rank, permisiuni) |
+| GET | `/api/admin-panel/lessons` | Lectiile create de admin-ul curent |
+| GET | `/api/admin-panel/lessons/other` | Lectii ale altor autori |
+| GET | `/api/admin-panel/drafts` | Lista draft-uri |
+| GET | `/api/admin-panel/users` | Lista utilizatori normali |
+| GET | `/api/admin-panel/users/banned` | Lista utilizatori banati |
+| GET | `/api/admin-panel/admins` | Lista tuturor administratorilor |
+| GET | `/api/admin-panel/admins/inferior` | Admini de rang inferior celui curent |
+| PATCH | `/api/admin-panel/admins/rank` | Modificare rang admin |
+| PATCH | `/api/admin-panel/admins/remove` | Eliminare administrator |
+| PATCH | `/api/admin-panel/users/ban` | Banare utilizator |
+| PATCH | `/api/admin-panel/users/unban` | Debanare utilizator |
+| DELETE | `/api/admin-panel/lessons` | Stergere lectie |
+| DELETE | `/api/admin-panel/tests` | Stergere test |
 
 ## Specificatia cerintelor software
 
@@ -320,6 +388,7 @@ GaT este o aplicatie Web autonoma, rulata pe server Apache/PHP si conectata la o
 - Afisarea profilului si a gradinii personale.
 - Generarea clasamentului utilizatorilor.
 - Generarea fluxului RSS pentru clasament.
+- Exportul clasamentului in format CSV si JSON.
 - Administrarea continutului si utilizatorilor.
 
 #### 2.3 Clase de utilizatori si caracteristici
@@ -437,6 +506,10 @@ Utilizatorul autentificat poate vedea si actualiza datele personale, parola si p
 
 Sistemul ofera o pagina de ajutor pentru orientarea utilizatorilor.
 
+#### FR11 - Export date
+
+Sistemul permite descarcarea clasamentului in formate deschise (CSV si JSON) direct din pagina `/clasament`, prin parametrul `action=exportCSV` sau `action=exportJSON`. Implementarea foloseste `fputcsv()` pentru CSV si `json_encode()` cu suport UTF-8 pentru JSON.
+
 ### 5. Alte cerinte nefunctionale
 
 #### 5.1 Cerinte de performanta
@@ -491,53 +564,362 @@ Conform cerintelor disciplinei Tehnologii Web, proiectul urmareste:
 - modul propriu de administrare;
 - surse gestionate intr-un sistem de versionare.
 
-Importul/exportul in formate deschise este sustinut partial prin servicii Web JSON si prin serviciul Web RSS. Pentru conformitate completa cu cerinta CSV, se recomanda adaugarea unui export CSV pentru clasament, lectii sau progres.
+Importul/exportul in formate deschise este sustinut prin: (a) serviciile Web JSON sub `/api/`, (b) exportul clasamentului in format CSV si JSON din pagina `/clasament`, (c) fluxul RSS 2.0 pentru topul utilizatorilor.
+
+## Design responsiv
+
+Aplicatia este responsive, cu suport pentru ecrane de la 320px pana la desktop larg.
+
+- **33 de reguli `@media`** distribuite pe **16 fisiere CSS** din directorul `css/`.
+- **Breakpoint-uri principale**:
+  - `480px` — telefon
+  - `768px` — tableta portret
+  - `900px` — tableta landscape / desktop mic
+  - `1200px` — desktop larg (folosit pentru pagina de preview test)
+- Toate cele 18 template-uri din `templates/` includ tag-ul `<meta name="viewport" content="width=device-width, initial-scale=1">`.
+- Layout-urile folosesc **Flexbox** si **CSS Grid**.
+- Bara de navigatie se transforma in meniu hamburger pe ecrane mici prin clasa `nav.nav-open` definita in `css/global.css`.
+- Imaginile sunt setate cu `max-width: 100%` pentru a nu depasi containerul.
+
+## Import si export date
+
+Aplicatia ofera export al clasamentului in formate deschise (CSV si JSON) si serializare RSS 2.0 a topului utilizatorilor. Aceasta functionalitate respecta cerinta din enunt privind generarea fluxului RSS si exportul de date in formate standard.
+
+### Export clasament
+
+Din pagina `/clasament`, doua butoane permit descarcarea topului complet al utilizatorilor:
+
+| Format | URL | Tip MIME | Continut |
+|---|---|---|---|
+| CSV | `/clasament?action=exportCSV` | `text/csv; charset=utf-8` | Coloane: `Pozitie`, `Username`, `Puncte`, `Lectii completate` |
+| JSON | `/clasament?action=exportJSON` | `application/json; charset=utf-8` | Array de obiecte cu `pozitie`, `username`, `puncte`, `lectii_completate` |
+
+Implementarea foloseste `fputcsv()` pentru CSV (escape automat al delimitatorilor) si `json_encode()` cu flag-urile `JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE` pentru JSON. Codul se afla in `controllers/ClasamentController.php`, metodele `exportCSV()` si `exportJSON()`.
+
+**Exemplu CSV:**
+
+```csv
+Pozitie,Username,Puncte,"Lectii completate"
+1,ana_gardenia,1250,18
+2,vlad_botanist,980,14
+3,maria_seeds,820,12
+```
+
+**Exemplu JSON:**
+
+```json
+[
+  {
+    "pozitie": 1,
+    "username": "ana_gardenia",
+    "puncte": 1250,
+    "lectii_completate": 18
+  }
+]
+```
+
+### Flux RSS
+
+Top 10 cei mai sarguinciosi utilizatori este expus ca flux RSS 2.0 prin `XMLWriter` la `/rss`. Endpoint-ul `/api/rss/clasament/{count}` permite parametrizarea numarului de elemente. Fluxul respecta specificatia RSS 2.0 si include `title`, `link`, `description`, `pubDate` si `item`-uri individuale pentru fiecare utilizator.
+
+## Masuri de securitate
+
+Aplicatia implementeaza urmatoarele masuri pentru protejarea datelor si a sesiunilor:
+
+- **Hash-uirea parolelor** — toate parolele sunt stocate ca hash bcrypt prin `password_hash($parola, PASSWORD_DEFAULT)` la inregistrare si la schimbarea parolei. Verificarea la login se face cu `password_verify()` (vezi `controllers/ApiController.php`).
+- **Autentificare JWT** — dupa login, serverul genereaza un token JWT semnat cu un secret incarcat din `includes/config/secrets.php`. Tokenul este salvat intr-un cookie `HttpOnly` cu atributul `SameSite=Strict`, ceea ce previne accesul din JavaScript si reduce riscul de CSRF.
+- **Prevenire SQL injection** — toate interogarile catre baza de date trec prin wrapper-ul `DB` (`bd/DB.php`), care foloseste exclusiv PDO cu prepared statements si parametri legati. Nu se face concatenare de string-uri SQL cu valori introduse de utilizator.
+- **Prevenire XSS** — motorul de template-uri (`views/View.php`) aplica automat `htmlspecialchars($value, ENT_QUOTES, 'UTF-8')` pentru orice placeholder de forma `{{var}}` (folosit pentru date provenite de la utilizator). Sintaxa `{{{var}}}` este folosita doar pentru HTML construit pe server, considerat sigur.
+- **Control acces** — `includes/AuthHelper.php` (`getAuthUser()`) valideaza tokenul JWT si verifica statusul de cont (banat sau nu) la fiecare cerere. Verificarea rolului de administrator se face in controllere prin `ApiController::requireAdmin()` si `AdminPanelController::requireAdmin()`, folosind `UserModel::isAdministrator()` si `AdminPanelModel::getAdminRank()`. Metodele admin individuale verifica rang-ul minim necesar (≥ 2 pentru gestionarea utilizatorilor, ≥ 3 pentru gestionarea altor administratori).
+- **Conturi banate** — utilizatorii cu `status_cont = 'Banned'` au cookie-ul JWT sters imediat si sunt redirectati catre pagina `/banned`. Cererile API primesc raspuns JSON cu codul `ACCOUNT_BANNED`.
+- **Validare upload imagini** — uploadurile de poze de profil (`ApiController::updatePhoto`) verifica extensia fisierului (`jpg`, `jpeg`, `png`, `webp`) inainte de a-l salva in `images/profil/` sub un nume unic generat cu `uniqid()`.
 
 ## Structura proiectului
 
 ```text
-.
-|-- bd/                 # Configurare DB, scheme SQL si date initiale
-|-- controllers/        # Logica de rutare pe actiuni
-|-- css/                # Stiluri pentru pagini
-|-- data/               # Continut text auxiliar
-|-- diagrams/           # Diagrame arhitecturale
-|-- images/             # Resurse vizuale
-|-- includes/           # Autoload, autentificare, JWT, configurari
-|-- javascripts/        # Logica client-side si apeluri Ajax
-|-- models/             # Acces la date
-|-- templates/          # Template-uri HTML
-|-- util/               # Composer si dependinte PHP
-|-- views/              # Randare view-uri
-|-- router.php          # Router principal
-|-- .htaccess           # Rewrite catre router
-`-- README.md
+Proiect-Tehnologii-Web/
+|
+|-- router.php                       # Entry point: rutare pe segmente URL
+|-- .htaccess                        # Rewrite catre router.php
+|-- README.md
+|-- LICENSE                          # Licenta MIT pentru cod sursa
+|
+|-- bd/                              # Baza de date
+|   |-- db.config.php                # Credentiale conexiune MySQL
+|   |-- DB.php                       # Wrapper PDO static (getData, getRow, execute, lastInsertId)
+|   |-- user.sql                     # Schema tabele utilizatori si admin
+|   |-- lesson.sql                   # Schema tabele lectii, categorii, campuri, progres
+|   |-- test.sql                     # Schema tabele teste, intrebari, optiuni, attempts
+|   `-- populate.sql                 # Date initiale demonstrative
+|
+|-- includes/
+|   |-- AuthHelper.php               # Verificare token JWT + extragere user din cookie
+|   |-- JwtHelper.php                # Wrapper firebase/php-jwt
+|   `-- config/
+|       |-- Autoload.php             # Autoload manual din controllers/, models/, views/, bd/
+|       |-- Config.php               # Constante globale
+|       |-- JwtConfig.php            # Configurare emitent JWT, expirare
+|       |-- secrets.example.php      # Exemplu de cheie JWT (commit-uit)
+|       `-- secrets.php              # Cheia JWT efectiva (NU se commit-eaza)
+|
+|-- controllers/                     # Logica de rutare pe actiuni
+|   |-- Controller.php               # Clasa de baza abstracta (instantiaza Model + View)
+|   |-- IndexController.php
+|   |-- AuthController.php           # Login, register, logout
+|   |-- ApiController.php            # Toate endpoint-urile JSON sub /api/
+|   |-- ProfilController.php
+|   |-- ClasamentController.php      # Pagina clasament + export CSV/JSON
+|   |-- RssController.php            # Generare RSS 2.0 cu XMLWriter
+|   |-- GradinaController.php
+|   |-- lectieController.php
+|   |-- ListaLectiiController.php
+|   |-- ToateLectiiController.php
+|   |-- testController.php
+|   |-- TestResultController.php
+|   |-- CreateLessonController.php   # Creare lectie + ciorne
+|   |-- createTestController.php
+|   |-- AdminPanelController.php
+|   |-- DraftsController.php
+|   |-- HelpController.php
+|   `-- userController.php
+|
+|-- models/                          # Acces la date (cate un model per controller)
+|   |-- AuthModel.php
+|   |-- ApiModel.php
+|   |-- clasamentModel.php
+|   |-- ProfilModel.php
+|   |-- lectieModel.php
+|   |-- testModel.php
+|   |-- AdminPanelModel.php
+|   `-- ... (cate un model per controller)
+|
+|-- views/                           # Randare HTML (cate o vedere per controller)
+|   |-- View.php                     # Clasa de baza: procesare template + escape {{var}} cu htmlspecialchars
+|   `-- *View.php
+|
+|-- templates/                       # Template-uri .tpl cu inlocuiri {{var}} (escape XSS) si {{{var}}} (raw)
+|   |-- index.tpl
+|   |-- login.tpl, register.tpl
+|   |-- lectie.tpl, lista_lectii.tpl, toate_lectiile.tpl
+|   |-- test.tpl, test_result.tpl
+|   |-- clasament.tpl                # Include butoane export CSV/JSON
+|   |-- profil.tpl, gradina.tpl
+|   |-- create_lesson.tpl, create_test.tpl
+|   |-- admin_panel.tpl, drafts.tpl
+|   |-- help.tpl, 404.tpl, banned.tpl
+|   `-- partials/
+|       |-- nav.tpl                  # Bara de navigatie + meniu hamburger
+|       `-- sidebar_lectie.tpl       # Sidebar afisat pe pagina de lectie
+|
+|-- css/                             # Stiluri per pagina (16 fisiere)
+|   |-- global.css                   # Navigatie, footer, hamburger menu
+|   `-- *.css                        # Cate un fisier per pagina
+|
+|-- javascripts/                     # Logica client-side per pagina
+|   |-- global.js
+|   `-- *.js                         # Apeluri AJAX, validari client
+|
+|-- images/                          # Resurse vizuale
+|   |-- index/                       # Banner si pictograme pagina principala
+|   |-- categorii/                   # Imagini categorii
+|   |-- lectii/                      # Imagini lectii
+|   |-- profil/                      # Poze de profil utilizatori
+|   `-- misc/
+|
+|-- data/
+|   `-- help.txt                     # Continut pagina de ajutor
+|
+`-- util/
+    |-- composer.json                # Dependinta: firebase/php-jwt ^7.0
+    |-- composer.lock
+    `-- vendor/                      # Dependinte instalate de Composer
 ```
 
 ## Model de date
 
-Entitati principale:
+Baza de date `gat` (MySQL / MariaDB, encoding `utf8mb4_unicode_ci`) este definita in fisierele din directorul `bd/`. Schema este impartita in trei domenii: utilizatori si roluri (`user.sql`), continut educational (`lesson.sql`) si testare (`test.sql`).
 
-- `utilizatori` - conturi, credentiale, email, poza si status.
-- `utilizatori_normali` - punctaj pentru utilizatorii obisnuiti.
-- `admin` - administratori si ranguri.
-- `permisiuni` - drepturi administrative.
-- `categorii` - domenii de invatare.
-- `lectii` - lectii publicate sau draft.
-- `campuri_lectie` - blocuri de continut pentru lectii.
-- `teste` - teste asociate lectiilor.
-- `intrebare` - intrebari din teste.
-- `optiuni_intrebare` - variante de raspuns.
-- `test_attempt` - incercari de test.
-- `progres` - progresul utilizatorului pentru fiecare lectie.
+### Tabele utilizatori si roluri
+
+#### `utilizatori`
+
+| Coloana | Tip | Restrictii | Descriere |
+|---|---|---|---|
+| `id` | INT | PK, AUTO_INCREMENT | Identificator unic |
+| `username` | VARCHAR(50) | UNIQUE NOT NULL | Nume utilizator |
+| `parola` | VARCHAR(255) | NOT NULL | Hash bcrypt (`password_hash`) |
+| `email` | VARCHAR(100) | NOT NULL | Adresa email |
+| `poza_profil` | VARCHAR(200) | — | Cale catre poza |
+| `data_inregistrare` | DATETIME | DEFAULT NOW() | Data crearii contului |
+| `status_cont` | ENUM(`Activ`, `Banned`) | DEFAULT `Activ` | Status cont |
+
+#### `utilizatori_normali`
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `id_utilizator` | INT | FK → `utilizatori(id)` ON DELETE CASCADE |
+| `puncte` | INT | DEFAULT 0 — folosit pentru clasament |
+
+#### `admin`
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `id_utilizator` | INT | FK → `utilizatori(id)` ON DELETE CASCADE |
+| `rank` | INT | 1 = creator lectii, 2 = admin, 3 = admin maxim |
+
+#### `permisiuni`
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `id_admin` | INT | FK → `admin(id)` |
+| `can_manage_users` | BOOLEAN | DEFAULT FALSE |
+| `can_manage_content` | BOOLEAN | DEFAULT FALSE |
+| `can_manage_admins` | BOOLEAN | DEFAULT FALSE |
+
+### Tabele continut educational
+
+#### `categorii`
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `nume` | VARCHAR(100) NOT NULL | Numele categoriei |
+| `descriere` | TEXT | Descriere lunga |
+| `imagine` | VARCHAR(200) | Iconita |
+| `imagine_banner` | VARCHAR(200) | Banner |
+| `slug` | VARCHAR(100) UNIQUE | URL friendly |
+
+#### `lectii`
+
+| Coloana | Tip | Restrictii | Descriere |
+|---|---|---|---|
+| `id` | INT PK | — | — |
+| `titlu` | VARCHAR(128) NOT NULL | DEFAULT 'Lectie fara titlu' | Titlul lectiei |
+| `descriere` | TEXT | DEFAULT 'Adauga descriere' | Scurta descriere |
+| `dificultate` | ENUM | `Începător` / `Intermediar` / `Avansat` | Nivel |
+| `id_categorie` | INT | FK → `categorii(id)` ON DELETE SET NULL | — |
+| `id_autor` | INT | FK → `utilizatori(id)` ON DELETE CASCADE | Creator |
+| `moment_propice` | VARCHAR(100) | — | Sezon/luna recomandata |
+| `data_publicare` | DATETIME | DEFAULT NOW() | — |
+| `status` | ENUM | `draft` / `publicata`, DEFAULT `draft` | Vizibilitate publica |
+| `imagine_banner` | VARCHAR(200) | — | Banner lectie |
+| `slug` | VARCHAR(150) UNIQUE | — | URL friendly |
+
+#### `campuri_lectie`
+
+Blocuri modulare de continut pentru lectii.
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `id_lectie` | INT | FK → `lectii(id)` ON DELETE CASCADE |
+| `imagine` | VARCHAR(200) | Cale imagine (pentru tip 2) |
+| `pozitionare_imagine` | ENUM | `Stanga` / `Dreapta` / `Mijloc` |
+| `continut` | TEXT | Text liber sau JSON (pentru tip 4) |
+| `sfat_practic` | TEXT | Text sfat (pentru tip 3) |
+| `ordine` | INT NOT NULL | Ordinea afisarii in lectie |
+| `tip` | INT | 1 = paragraf text, 2 = imagine, 3 = sfat practic, 4 = sectiune pe 2 coloane |
+
+Pentru tipul 4, coloana `continut` stocheaza un JSON cu structura:
+
+```json
+{
+  "tip_stanga": "text|imagine",
+  "tip_dreapta": "text|imagine",
+  "text_stanga": "...",
+  "text_dreapta": "...",
+  "img_stanga": "...",
+  "img_dreapta": "..."
+}
+```
+
+#### `progres`
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `id_utilizator` | INT | FK → `utilizatori(id)` ON DELETE CASCADE |
+| `id_lectie` | INT | FK → `lectii(id)` ON DELETE CASCADE |
+| `scor` | INT | DEFAULT 0 |
+| `data_ultima_actualizare` | DATETIME | DEFAULT NOW() |
+| `finalizat` | BOOLEAN | DEFAULT FALSE |
+| **UNIQUE** | `(id_utilizator, id_lectie)` | Un singur progres per pereche |
+
+### Tabele teste
+
+#### `teste`
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `id_lectie` | INT NOT NULL | FK → `lectii(id)` ON DELETE CASCADE |
+| `premiu` | VARCHAR(200) | Descriere premiu |
+| `timp_limita` | INT NOT NULL | Secunde |
+| `punctaj_maxim` | INT NOT NULL | CHECK (≤ 100) |
+| `punctaj_minim` | INT NOT NULL | Prag de promovare |
+
+#### `intrebare`
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `id_test` | INT NOT NULL | FK → `teste(id)` ON DELETE CASCADE |
+| `textul_intrebarii` | VARCHAR(200) NOT NULL | — |
+| `imagine_asociata` | VARCHAR(200) | Imagine optionala |
+| `alegeri_multiple` | BOOLEAN | DEFAULT FALSE (raspuns unic / multiplu) |
+| `punctaj` | INT NOT NULL | Punctaj acordat la raspuns corect |
+
+#### `optiuni_intrebare`
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `id_intrebare` | INT NOT NULL | FK → `intrebare(id)` ON DELETE CASCADE |
+| `textul_optiunii` | VARCHAR(200) NOT NULL | — |
+| `este_corecta` | BOOLEAN | DEFAULT FALSE |
+
+#### `test_attempt`
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `id_test` | INT NOT NULL | FK → `teste(id)` ON DELETE CASCADE |
+| `id_utilizator` | INT NOT NULL | FK → `utilizatori(id)` ON DELETE CASCADE |
+| `score` | INT | DEFAULT 0 |
+| `passed` | BOOLEAN | DEFAULT FALSE |
+| `started_at` | TIMESTAMP | DEFAULT NOW() |
+| `completed_at` | TIMESTAMP | NULL pana la finalizare |
+| `attempt_status` | ENUM | `FINALIZAT` / `IN_PROGRES`, DEFAULT `IN_PROGRES` |
+
+### Diagrama relatiilor
+
+```text
+utilizatori 1 ─── 1 utilizatori_normali
+       \
+        └─ 1 ─── 1 admin ─── 1 ─── 1 permisiuni
+        \
+         └─ 1 ─── N lectii (id_autor)
+                    \
+                     ├─ N campuri_lectie
+                     └─ 1 ─── 1 teste
+                                \
+                                 ├─ N intrebare ─── N optiuni_intrebare
+                                 └─ N test_attempt
+
+utilizatori 1 ─── N progres ─── N 1 lectii
+categorii   1 ─── N lectii
+```
 
 ## Directii viitoare
 
-- Adaugarea exportului CSV pentru clasament si progres.
+- Extinderea exportului si la lectii/progres in formate CSV si JSON.
 - Normalizarea completa a textelor cu diacritice in fisierele SQL existente.
 - Validarea HTML/CSS cu instrumente W3C.
 - Adaugarea de teste automate pentru API.
-- Documentatie Scholarly HTML separata pentru raportul final.
+- Documentatie Scholarly HTML separata pentru raportul final IEEE SRS.
 - Extinderea continutului educational cu sezoane, plante si activitati noi.
 
 ## Licenta
