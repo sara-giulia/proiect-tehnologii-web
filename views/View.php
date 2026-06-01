@@ -1,20 +1,17 @@
 <?php
 
-// Mini motor de sabloane pentru proiect - suporta include-uri, variabile, if-uri si foreach
 // Toate fisierele .tpl din templates/ sunt procesate prin aceasta clasa
 class View {
 
     // Citeste un fisier template si returneaza HTML-ul final cu datele inlocuite
-    // $file - calea catre .tpl, $data - array asociativ cu variabile
     public function renderTemplate($file, $data = []) {
         $content = file_get_contents($file);             // citim continutul brut
         return $this->processTemplate($content, $data);  // procesam placeholder-urile
     }
 
-    // Procesarea propriu-zisa - apeleaza pasii in ordinea critica de mai jos
+    // Procesarea propriu-zisa
     protected function processTemplate($content, $data) {
-        // === Pas 1: {{#include path}} - include alte template-uri inainte de orice altceva ===
-        // Partial-ul inclus poate contine la randul lui {{var}}, foreach, etc. - vor fi procesate dupa
+        // {{#include path}} - include alte template-uri inainte de orice altceva
         $templatesDir = dirname(__DIR__) . '/templates/';
         $content = preg_replace_callback(
             '/\{\{#include ([^}]+)\}\}/',                     // regex: {{#include cale}}
@@ -25,19 +22,18 @@ class View {
             $content
         );
 
-        // === Pas 2: {{{var}}} - substituire RAW (fara escape HTML) ===
-        // Folosit pentru HTML construit pe server (NU pentru date de la utilizator!)
-        // Ex: {{{html_lectii}}} -> "<ul><li>...</li></ul>" pastrat ca atare
+        // {{{var}}}
+        // Folosit pentru HTML construit pe server
         foreach ($data as $key => $value) {
             if (!is_array($value)) {  // sarim peste array-uri (ele sunt pentru foreach)
                 $content = str_replace('{{{' . $key . '}}}', (string)($value ?? ''), $content);
             }
         }
 
-        // === Pas 3: {{#foreach items}} ... {{/foreach}} - loop-uri (cu suport pentru nesting) ===
+        // {{#foreach items}} ... {{/foreach}} - loop-uri
         $content = $this->expandForeach($content, $data);
 
-        // === Pas 4: {{#if var}} ... {{else}} ... {{/if}} - conditii ===
+        // {{#if var}} ... {{else}} ... {{/if}} - conditii
         // Loop pentru a procesa if-uri imbricate (max 20 nivele - protectie anti-bucla)
         $max = 20;
         while ($max-- > 0 && preg_match('/\{\{#if \w+\}\}/', $content)) {
@@ -46,14 +42,13 @@ class View {
                 '/\{\{#if (\w+)\}\}((?:(?!\{\{#if ).)*?)(?:\{\{else\}\}((?:(?!\{\{#if ).)*?))?\{\{\/if\}\}/s',
                 function ($matches) use ($data) {
                     $value = $data[$matches[1]] ?? '';
-                    // truthy -> ramura {{#if}}, falsy -> ramura {{else}} (sau gol daca lipseste)
                     return $value ? $matches[2] : ($matches[3] ?? '');
                 },
                 $content
             );
         }
 
-        // === Pas 5: {{var}} - substituire CU escape HTML (protectie XSS) ===
+        // {{var}} - substituire CU escape HTML (protectie XSS)
         // Mereu folosit pentru date de la utilizator - converteste <, >, &, " in entitati HTML
         foreach ($data as $key => $value) {
             if (!is_array($value)) {
@@ -66,7 +61,6 @@ class View {
     }
 
     // Procesare foreach manuala (nu regex) pentru a suporta loop-uri IMBRICATE
-    // Regex-urile nu pot urmari corect adancimea {{#foreach}}/{{/foreach}}
     private function expandForeach($content, $data) {
         $result = '';
         $pos    = 0;
