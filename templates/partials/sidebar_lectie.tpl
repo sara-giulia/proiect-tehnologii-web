@@ -1,5 +1,5 @@
 <div class="sidebar-card">
-    <h3>Cuprins</h3>
+    <h2>Cuprins</h2>
     <ul class="cuprins-lista">
         {{#foreach cuprins_items}}
         <li><a href="#{{anchor}}">{{label}}</a></li>
@@ -8,7 +8,7 @@
 </div>
 
 <div class="sidebar-card">
-    <h3>Test</h3>
+    <h2>Test</h2>
     {{#if test_inexistent}}
     <p class="sidebar-text" style="color:#aaa">Această lecție nu are test</p>
     {{/if}}

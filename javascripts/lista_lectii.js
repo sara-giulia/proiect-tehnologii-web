@@ -32,10 +32,12 @@ async function init() {
 }
 
 function renderBanner(data) {
-    if (!data.imagine_banner) return;
+    const imgHtml = data.imagine_banner
+        ? `<img src="/Proiect-Tehnologii-Web/${encodeHTML(data.imagine_banner)}" alt="${encodeHTML(data.categorie)}">`
+        : '';
     document.getElementById('banner-container').innerHTML = `
         <div class="banner-categorie">
-            <img src="/Proiect-Tehnologii-Web/${encodeHTML(data.imagine_banner)}" alt="${encodeHTML(data.categorie)}">
+            ${imgHtml}
             <div class="banner-text">
                 <h1>${encodeHTML(data.categorie)}</h1>
                 <p>${encodeHTML(data.descriere ?? '')}</p>

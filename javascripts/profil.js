@@ -62,7 +62,7 @@ function renderStatistici(data) {
 function renderActivitate(activitate) {
     const container = document.getElementById('activitate-container');
     if (!container || activitate.length === 0) return;
-    container.innerHTML = '<div class="profil-sectiune"><h3 class="sectiune-titlu">Activitate recentă</h3>' +
+    container.innerHTML = '<div class="profil-sectiune"><h2 class="sectiune-titlu">Activitate recentă</h2>' +
         activitate.map(act =>
             `<div class="activitate-rand"><a href="/Proiect-Tehnologii-Web/lectie/${encodeHTML(act.slug)}" class="activitate-lectie">${encodeHTML(act.titlu)}</a><span class="activitate-data">${formatData(act.data_ultima_actualizare)}</span></div>`
         ).join('') +
@@ -72,7 +72,7 @@ function renderActivitate(activitate) {
 function renderProgres(progres) {
     const container = document.getElementById('progres-container');
     if (!container || progres.length === 0) return;
-    container.innerHTML = '<div class="profil-sectiune"><h3 class="sectiune-titlu">Progres pe categorii</h3>' +
+    container.innerHTML = '<div class="profil-sectiune"><h2 class="sectiune-titlu">Progres pe categorii</h2>' +
         progres.map(cat => {
             const procent = cat.total_lectii > 0 ? Math.round((cat.lectii_completate / cat.total_lectii) * 100) : 0;
             return `<div class="categorie-progres"><div class="categorie-info"><span class="categorie-nume">${encodeHTML(cat.nume)}</span><span class="categorie-cifre">${encodeHTML(cat.lectii_completate)}/${encodeHTML(cat.total_lectii)}</span></div><div class="progress-bar-container"><div class="progress-bar" style="width:${procent}%"></div></div></div>`;

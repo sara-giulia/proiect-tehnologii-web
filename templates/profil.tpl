@@ -13,6 +13,7 @@
     </header>
 
     <main>
+        <h1 class="sr-only">Contul meu</h1>
 
         <div class="profil-layout">
 
