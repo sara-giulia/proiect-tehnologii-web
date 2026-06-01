@@ -119,7 +119,8 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             el.addEventListener('change', function() {
                 if (this.files && this.files[0]) {
                     this.dataset.previewUrl = URL.createObjectURL(this.files[0]);
-                    const p = this.closest('.image_field').querySelector('p');
+                    const wrapper = this.closest('.image_field');
+                    const p = wrapper && wrapper.querySelector('p');
                     if(p) p.style.display = 'none';
                 }
                 actualizeazaPreview();
