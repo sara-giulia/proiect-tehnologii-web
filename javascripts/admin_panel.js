@@ -250,9 +250,9 @@ async function loadOtherLessons() {
             <p class="dificultate">${encodeHTML(lectie.dificultate)}</p>
             <div class="actiuni">
                 <a href="/Proiect-Tehnologii-Web/lectie/${encodeURIComponent(lectie.slug)}" class = "btn-link">Vezi lectie</a>
-                ${lectie.id_test != null ?  
-                `<button class="btn-delete-test" onclick="deleteTest(${lectie.id_test})"> - Test </button>`
-                :   ``}
+                <button class="btn-delete-test" 
+                        onclick="deleteTest(${lectie.id_test})"
+                        ${lectie.id_test === null ? `disabled` : ``}> - Test </button>
                 <button class="btn-delete-lesson" onclick="deleteLesson(${lectie.id_lectie})">Sterge</button>
             </div>
         `;
@@ -329,7 +329,8 @@ async function loadDrafts() {
                 <a href="/Proiect-Tehnologii-Web/create-lesson/${draft.id_draft}"
                                                             class="btn-edit">Editează</a>
                 ${draft.id_test === null ?  
-                `<a href="/Proiect-Tehnologii-Web/create-test/${draft.id_draft}" 
+                `<a class="btn-link" aria-disabled="true">Vezi Test</a>
+                <a href="/Proiect-Tehnologii-Web/create-test/${draft.id_draft}" 
                     class="btn-link">+ Test</a>` 
                 : 
                 `<a href="/Proiect-Tehnologii-Web/test/${draft.id_test}" 

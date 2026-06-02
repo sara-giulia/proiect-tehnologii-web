@@ -30,12 +30,21 @@ nav a:hover {
     cursor: pointer;
 }
 
+.btn-delete-test:disabled, .btn-link[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border: 1px solid #5d5d5d;
+    color: #323232;
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+}
+
 .btn-delete-test{
     font-size: 12px;
     padding: 5px 10px;
 }
 
-.btn-delete-lesson:hover, .btn-delete-test:hover {
+.btn-delete-lesson:hover, .btn-delete-test:hover:not([disabled]) {
     color: #5d0606;
     background-color: rgb(224, 176, 176);
 }
@@ -173,7 +182,7 @@ main h1 {
     cursor: pointer;
 }
 
-.btn-link:hover {
+.btn-link:hover:not([aria-disabled="true"]) {
     background: #eaf3de;
 }
 
@@ -294,6 +303,11 @@ main h1 {
     text-overflow: ellipsis;
 }
 
+.filler-test {
+    min-width: 50px;
+    max-width: 50px;
+}
+
 .rand p {
     font-size: 13px;
     color: #555;
@@ -406,6 +420,11 @@ main h1 {
     .rand .autor, .rand .username, .rand .email, .rand .filler {
         min-width: 120px;
         max-width: 120px;
+    }
+
+    .filler-test {
+        min-width: 0px;
+        max-width: 0px
     }
 
     .rand .username, .rand .email {
