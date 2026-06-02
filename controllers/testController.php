@@ -51,6 +51,10 @@ class TestController extends Controller{
     }
 
     private function verifyTest($test_id){
+        if($this->model->isLessonDraft($test_id) && !$this->isAdmin){
+            header("Location: /Proiect-Tehnologii-Web/");
+            exit();
+        }
         if($this->model->userFirstTest($test_id, $this->user)==false){
             $attempt_id = $this->model->getCompletedAttemptId($test_id, $this->user);
             if($attempt_id) {

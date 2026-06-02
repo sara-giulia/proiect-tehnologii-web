@@ -130,10 +130,14 @@ class CreateTestController extends Controller{
         $data = $this->model->getTestData();
         $submitTest = $this->model->verifyTestData($data, $this->user);
         if($submitTest['success'] == true){
+            $lectieSlug = (new LectieModel())->getLessonSlug($data['lectie']);
+            $lectieStatus = (new LectieModel())->getLessonStatus($data['lectie']);
             $this->model->createFullTest($data);
             $this->view->sendApiJson([
                 "success" => true,
-                "lectie_slug" => (new LectieModel())->getLessonSlug($data['lectie'])
+                "redirect" => $lectieStatus == 'draft'
+                                 ? "/Proiect-Tehnologii-Web/admin-panel#drafts"
+                                 : "/Proiect-Tehnologii-Web/lectie/" . $lectieSlug
             ]);
         }
         else{

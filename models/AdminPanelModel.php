@@ -210,10 +210,11 @@ class AdminPanelModel {
 
 
     public function getDrafts($userId){
-        $query = 'SELECT l.id, l.titlu, l.dificultate, l.imagine_banner,
-                         c.nume as categorie, l.data_publicare
+        $query = 'SELECT l.id as id_draft, l.titlu, l.dificultate, l.imagine_banner,
+                         c.nume as categorie, l.data_publicare, t.id AS id_test
                   FROM lectii l
                   LEFT JOIN categorii c ON c.id = l.id_categorie
+                  LEFT JOIN teste t ON l.id = t.id_lectie
                   WHERE l.id_autor = ? AND l.status = ?
                   ORDER BY l.data_publicare DESC';
         return DB::getData($query, [$userId, 'draft']);

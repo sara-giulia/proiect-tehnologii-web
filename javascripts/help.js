@@ -43,7 +43,7 @@ function buildSidebar() {
     categoriiUser.forEach(key => {
         const cat = faqData[key];
         html += `<button class="help-cat-btn${key === categorieActiva ? ' activ' : ''}" data-key="${key}">
-            <span>${cat.icon}</span> ${cat.titlu}
+            <span>${encodeHTML(cat.icon)}</span> ${encodeHTML(cat.titlu)}
         </button>`;
     });
 
@@ -52,7 +52,7 @@ function buildSidebar() {
         categoriiAdmin.forEach(key => {
             const cat = faqData[key];
             html += `<button class="help-cat-btn admin-btn${key === categorieActiva ? ' activ' : ''}" data-key="${key}">
-                <span>${cat.icon}</span> ${cat.titlu}
+                <span>${encodeHTML(cat.icon)}</span> ${encodeHTML(cat.titlu)}
             </button>`;
         });
     }
@@ -74,7 +74,7 @@ function renderContinut() {
     const isAdmin  = categoriiAdmin.includes(categorieActiva);
     const continut = document.getElementById('help-continut');
 
-    let html = `<h2 class="help-cat-titlu">${cat.icon} ${cat.titlu}</h2>`;
+    let html = `<h2 class="help-cat-titlu">${encodeHTML(cat.icon)} ${encodeHTML(cat.titlu)}</h2>`;
     if (isAdmin) {
         html += `<p class="help-cat-subtitlu">Secțiune disponibilă doar pentru administratori <span class="help-admin-badge">Admin</span></p>`;
     } else {
@@ -85,10 +85,10 @@ function renderContinut() {
         const open = i === 0 ? ' open' : '';
         html += `<div class="help-faq-item${open}">
             <div class="help-faq-q">
-                <span>${item.q}</span>
+                <span>${encodeHTML(item.q)}</span>
                 <span class="help-faq-arrow">▾</span>
             </div>
-            <div class="help-faq-a">${item.a}</div>
+            <div class="help-faq-a">${encodeHTML(item.a)}</div>
         </div>`;
     });
 
@@ -108,3 +108,21 @@ fetch('/Proiect-Tehnologii-Web/data/help.txt')
         buildSidebar();
         renderContinut();
     });
+
+
+function encodeHTML(str) {
+    if(str==null){
+        return "";
+    }
+    //Construieste un dictionar care traduce caracterele special HTML in forma lor special encodata
+  const encodedCharacters = {
+    '&': '&amp;',
+    '<': '&lt;',    
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+
+  //inlocuieste caracterele specifice la nivel (g)lobal cu echivalentul din map
+  return str.replace(/[&<>"']/g, function(character) { return encodedCharacters [character]; });
+}

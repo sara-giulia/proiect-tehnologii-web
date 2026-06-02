@@ -48,4 +48,9 @@ class LectieModel {
         return $row ? $row['slug'] : '';
     }
 
+    public function getLessonStatus($id) {
+        $row = DB::getRow("SELECT status FROM lectii WHERE id = ?", [$id]);
+        return $row ? $row['status'] : 'publicata';
+    }
+
 }

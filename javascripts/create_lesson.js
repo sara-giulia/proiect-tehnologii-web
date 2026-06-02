@@ -316,8 +316,8 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
 
             } else if(tip == 2) {
                 const url = data['img_preview_' + img_idx] || imagePathForPreview(data['imagine_existenta_' + img_idx]);
-                html += url
-                    ? `<img src="${url}" class="imagine-mijloc">`
+                html += isSafeImageUrl(url)
+                    ? `<img src="${encodeHTML(url)}" class="imagine-mijloc">`
                     : `<div class="imagine-placeholder">Imagine ${img_idx + 1}</div>`;
                 img_idx++;
 
@@ -351,11 +351,17 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
 
                 const colStanga = tipStanga === 'text'
                     ? `<p>${textStanga || '<span class="text-placeholder">Text stânga...</span>'}</p>`
-                    : (imgStanga ? `<img src="${imgStanga}" class="imagine-lateral">` : `<div class="imagine-placeholder">Imagine stânga</div>`);
+                    : ( isSafeImageUrl(imgStanga) 
+                        ? `<img src="${imgStanga}" class="imagine-lateral">` 
+                        : `<div class="imagine-placeholder">Imagine stânga</div>`
+                    );
 
                 const colDreapta = tipDreapta === 'text'
                     ? `<p>${textDreapta || '<span class="text-placeholder">Text dreapta...</span>'}</p>`
-                    : (imgDreapta ? `<img src="${imgDreapta}" class="imagine-lateral">` : `<div class="imagine-placeholder">Imagine dreapta</div>`);
+                    : ( isSafeImageUrl(imgDreapta) 
+                        ? `<img src="${imgDreapta}" class="imagine-lateral">` 
+                        : `<div class="imagine-placeholder">Imagine dreapta</div>`
+                    );
 
                 html += `
                 <div class="sectiune-2col-preview">
@@ -407,6 +413,14 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         }
 
         return `${base_path}/${path}`;
+    }
+
+    function isSafeImageUrl(url) {
+        if (!url) return false;
+
+        return url.startsWith('blob:')
+            || url.startsWith('/')
+            || url.startsWith('images/');
     }
 
     function reloadData(campuri) {

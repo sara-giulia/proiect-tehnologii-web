@@ -58,14 +58,15 @@ document.querySelectorAll('input[type="file"]').forEach(input => {
         if (responseData?.success === false) {
             const errorBox = document.getElementById('mesaj_eroare');
             errorBox.style.display = 'block';
-            errorBox.innerHTML = `<p>${responseData?.eroare || responseData?.message || 'Datele invalide.'}</p>`;
+            errorBox.innerHTML = '';
+            const paragraph = document.createElement('p');
+            paragraph.textContent = responseData?.eroare || responseData?.message || 'Datele invalide.';
+            errorBox.appendChild(paragraph);
             errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
-
-        const lectieSlug = responseData?.lectie_slug;
-        window.location.href = lectieSlug
-            ? base_path + '/lectie/' + encodeURIComponent(lectieSlug)
+        window.location.href = responseData.redirect !== null
+            ? responseData.redirect
             : base_path + testApiPath;
     
     });
@@ -738,13 +739,22 @@ function renderQuestion(question, index){
                             ${index==questionCount-1 ? `disabled` : ``}>${RIGHT_ARROW}</button>
                 </div>
                 ${hasImage ? 
-                `<div class = "preview_imagine_intrebare_container">
-                    <img src="${imagine_intrebare}" class="imagine_intrebare" alt="prize_icon">
-                </div>` : ''
+                `<div class = "preview_imagine_intrebare_container" id="preview_image_container_${index}"></div>` : ''
                 }
                 <div class = "preview_option_container" id = "option_field_${index}"></div>
             </div>
             `;
+
+    if (hasImage) {
+        const imageContainer = document.getElementById(`preview_image_container_${index}`);
+
+        const img = document.createElement('img');
+        img.src = imagine_intrebare;
+        img.className = 'imagine_intrebare';
+        img.alt = 'Imagine intrebare';
+
+        imageContainer.appendChild(img);
+    }
     //console.log(imagine_intrebare);
 
     let index_optiune = 0;

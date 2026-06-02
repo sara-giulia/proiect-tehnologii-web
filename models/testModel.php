@@ -44,6 +44,14 @@ class TestModel{
         return DB::getRow($getLessonTitleQuery, [$test]);
     }
 
+    public function isLessonDraft($test){
+        $draftQuery = 'SELECT status FROM lectii l 
+                        JOIN teste t ON l.id = t.id_lectie
+                        WHERE t.id = ?';
+        $status = DB::getRow($draftQuery, [$test])['status'] ?? 'publicata';
+        return $status == 'draft';
+    }
+
     public function startAttempt($test_id, $user_id){
         $lastAttemptQuery = 'SELECT id, attempt_status, passed 
                              FROM test_attempt 

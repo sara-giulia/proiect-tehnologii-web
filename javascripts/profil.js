@@ -29,7 +29,15 @@ async function init() {
     } catch (err) {
         console.error(err);
         const container = document.getElementById('statistici-container');
-        if (container) container.innerHTML = `<p style="color:#c0392b">${err.message}</p>`;
+        if (container){
+            const paragraph = document.createElement('p');  
+            paragraph.textContent = err.message;
+            paragraph.style.color = '#c0392b';
+            container.innerHTML = '';
+            container.appendChild(paragraph);
+            
+            //container.innerHTML = `<p style="color:#c0392b">${err.message}</p>`;
+        }
     }
 }
 

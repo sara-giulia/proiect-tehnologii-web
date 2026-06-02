@@ -20,7 +20,18 @@ async function init() {
         renderClasament(data);
     } catch (err) {
         console.error(err);
-        if (tbody) tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#c0392b">${err.message}</td></tr>`;
+        if (tbody) {
+            const tableRow = document.createElement('tr');
+            const tableCell = document.createElement('td');
+            tableCell.colSpan = 4;
+            tableCell.style.textAlign = 'center';
+            tableCell.style.color = '#c0392b';
+            tableCell.textContent = err.message;
+            tableRow.appendChild(tableCell);
+            tbody.innerHTML = '';
+            tbody.appendChild(tableRow);
+            //tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#c0392b">${err.message}</td></tr>`;
+        }
     }
 }
 

@@ -172,7 +172,7 @@ async function loadLessons() {
             <p class="categorie">${encodeHTML(lectie.categorie) ?? '-'}</p>
             <p class="dificultate">${encodeHTML(lectie.dificultate)}</p>
             <div class="actiuni">
-                <a href="/Proiect-Tehnologii-Web/lectie/${lectie.slug}" class = "btn-link">Vezi lectie</a>
+                <a href="/Proiect-Tehnologii-Web/lectie/${encodeURIComponent(lectie.slug)}" class = "btn-link">Vezi lectie</a>
                 <a href="/Proiect-Tehnologii-Web/create-lesson/${lectie.id_lectie}" class="btn-link">Editează</a> 
             ${lectie.id_test === null ?  
                 `<a href="/Proiect-Tehnologii-Web/create-test/${lectie.id_lectie}" class="btn-link">+ Test</a>` 
@@ -249,7 +249,7 @@ async function loadOtherLessons() {
             <p class="categorie">${encodeHTML(lectie.categorie) ?? '-'}</p>
             <p class="dificultate">${encodeHTML(lectie.dificultate)}</p>
             <div class="actiuni">
-                <a href="/Proiect-Tehnologii-Web/lectie/${lectie.slug}" class = "btn-link">Vezi lectie</a>
+                <a href="/Proiect-Tehnologii-Web/lectie/${encodeURIComponent(lectie.slug)}" class = "btn-link">Vezi lectie</a>
                 ${lectie.id_test != null ?  
                 `<button class="btn-delete-test" onclick="deleteTest(${lectie.id_test})"> - Test </button>`
                 :   ``}
@@ -321,13 +321,23 @@ async function loadDrafts() {
             `<img src="${basePath}/${encodeHTML(draft.imagine_banner)}" alt="poza" class="thumbnail-lectie ">` 
             :
              `<img src="${basePath}/images/misc/no_thumbnail.png" alt="poza" class="thumbnail-lectie">`}
-            <p class="titlu">${draft.titlu}</p>
+            <p class="titlu">${encodeHTML(draft.titlu)}</p>
             <p class="filler"></p>
-            <p class="categorie">${draft.categorie ?? '-'}</p>
-            <p class="dificultate">${draft.dificultate}</p>
+            <p class="categorie">${encodeHTML(draft.categorie ?? '-')}</p>
+            <p class="dificultate">${encodeHTML(draft.dificultate)}</p>
             <div class="actiuni">
-            <a href="/Proiect-Tehnologii-Web/create-lesson/${draft.id}"
-               class="btn-edit">Continua editarea</a>
+                <a href="/Proiect-Tehnologii-Web/create-lesson/${draft.id_draft}"
+                                                            class="btn-edit">Editează</a>
+                ${draft.id_test === null ?  
+                `<a href="/Proiect-Tehnologii-Web/create-test/${draft.id_draft}" 
+                    class="btn-link">+ Test</a>` 
+                : 
+                `<a href="/Proiect-Tehnologii-Web/test/${draft.id_test}" 
+                    class="btn-link">Vezi Test</a>
+                <button class="btn-delete-test" 
+                         onclick="deleteTest(${draft.id_test})">- Test</button>`}
+                <button class="btn-delete-lesson" 
+                        onclick="deleteLesson(${draft.id_draft})">Șterge</button>
             </div>
         `;
         container.appendChild(div);
@@ -537,8 +547,8 @@ async function loadAllAdmins() {
             `<img src="/Proiect-Tehnologii-Web/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
             :
             `<div class="poza-mica-placeholder">${encodeHTML(admin.username.charAt(0).toUpperCase())}</div>`}
-            <p class="username">${admin.username}</p>
-            <p class="email">${admin.email}</p>
+            <p class="username">${encodeHTML(admin.username)}</p>
+            <p class="email">${encodeHTML(admin.email)}</p>
             <span class="badge">Rang ${admin.rank}</span>
         `;
         container.appendChild(div);
@@ -608,8 +618,8 @@ async function loadAdmins() {
             `<img src="/Proiect-Tehnologii-Web/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
             :
             `<div class="poza-mica-placeholder">${encodeHTML(admin.username.charAt(0).toUpperCase())}</div>`}
-            <p class="username">${admin.username}</p>
-            <p class="email">${admin.email}</p>
+            <p class="username">${encodeHTML(admin.username)}</p>
+            <p class="email">${encodeHTML(admin.email)}</p>
             <span class="badge">Rang ${admin.rank}</span>
             <div class="actiuni">
                 ${(ADMIN_RANK > 2 && admin.rank === 1) ? 
