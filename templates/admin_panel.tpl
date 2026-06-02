@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panou Admin - GaT</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/clasament.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/admin_panel.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/clasament.css">
+    <link rel="stylesheet" href="{{base_path}}/css/admin_panel.css">
 </head>
 <body>
     <header>
@@ -22,8 +22,8 @@
         <div class="sectiune">
             <h2>Lecțiile mele publice</h2>
             <div class="sectiune-header">
-                <a href="/Proiect-Tehnologii-Web/create-lesson" class="btn-nou">+ Lecție nouă</a>
-                <a href="/Proiect-Tehnologii-Web/create-test" class="btn-nou">+ Test nou</a>
+                <a href="{{base_path}}/create-lesson" class="btn-nou">+ Lecție nouă</a>
+                <a href="{{base_path}}/create-test" class="btn-nou">+ Test nou</a>
             </div>
             <div id="tabel-lectii" class="tabel">
                 <p class="loading">Se încarcă...</p>
@@ -80,7 +80,7 @@
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
-    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
-    <script src="/Proiect-Tehnologii-Web/javascripts/admin_panel.js"></script>
+    <script src="{{base_path}}/javascripts/global.js"></script>
+    <script src="{{base_path}}/javascripts/admin_panel.js"></script>
 </body>
 </html>

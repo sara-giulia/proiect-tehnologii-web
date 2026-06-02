@@ -13,7 +13,7 @@ async function apiGet(url) {
 async function init() {
     const container = document.getElementById('drafts-container');
     try {
-        const drafts = await apiGet('/Proiect-Tehnologii-Web/api/drafts');
+        const drafts = await apiGet(`${window.APP_BASE_PATH}/api/drafts`);
         renderDrafts(drafts);
     } catch (err) {
         container.innerHTML = '<p class="eroare" style="padding:20px">Nu s-au putut încărca drafturile.</p>';
@@ -28,7 +28,7 @@ function renderDrafts(drafts) {
         return;
     }
     container.innerHTML = drafts.map(d => `
-        <a href="/Proiect-Tehnologii-Web/create-lesson/${encodeHTML(String(d.id))}" class="card-lectie">
+        <a href="${window.APP_BASE_PATH}/create-lesson/${encodeHTML(String(d.id))}" class="card-lectie">
             <div class="card-lectie-info">
                 <h2>${encodeHTML(d.titlu)}</h2>
                 <p>${encodeHTML(d.descriere ?? '')}</p>

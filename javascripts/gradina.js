@@ -12,7 +12,7 @@ async function apiGet(url) {
 
 async function init() {
     try {
-        const data = await apiGet('/Proiect-Tehnologii-Web/api/gradina');
+        const data = await apiGet(`${window.APP_BASE_PATH}/api/gradina`);
         renderGradina(data);
     } catch (err) {
         document.getElementById('gradina-sectiuni').innerHTML =
@@ -42,9 +42,9 @@ function renderGradina(data) {
                 <h2>${encodeHTML(categorie)}</h2>
                 <div class="gradina-grid">
                     ${planteCat.map(p => `
-                        <a href="/Proiect-Tehnologii-Web/lectie/${encodeHTML(p.slug)}" class="planta ${p.castigat ? 'castigata' : 'blocata'}">
+                        <a href="${window.APP_BASE_PATH}/lectie/${encodeHTML(p.slug)}" class="planta ${p.castigat ? 'castigata' : 'blocata'}">
                             <div class="planta-imagine">
-                                <img src="/Proiect-Tehnologii-Web/${encodeHTML(p.premiu)}" alt="${encodeHTML(p.titlu)}"${p.castigat ? '' : ' style="filter: grayscale(100%)"'}>
+                                <img src="${window.APP_BASE_PATH}/${encodeHTML(p.premiu)}" alt="${encodeHTML(p.titlu)}"${p.castigat ? '' : ' style="filter: grayscale(100%)"'}>
                                 ${p.castigat ? '' : '<div class="lacat">🔒</div>'}
                             </div>
                             <p class="planta-nume">${encodeHTML(p.titlu)}</p>

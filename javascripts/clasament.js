@@ -1,4 +1,4 @@
-const apiPath = window.location.pathname.split('/').slice(0, 2).join('/') + '/api';
+const apiPath = window.APP_BASE_PATH + '/api';
 const currentUsername = document.getElementById('tabel-clasament')?.dataset.username ?? '';
 
 function encodeHTML(str) {
@@ -48,7 +48,7 @@ function renderClasament(randuri) {
             ? `<span class="medalie-emoji">${emoji[pozitie]}</span>`
             : pozitie;
         const poza = row.poza_profil
-            ? `<img src="/Proiect-Tehnologii-Web/${encodeHTML(row.poza_profil)}" alt="poza" class="poza-mica">`
+            ? `<img src="${window.APP_BASE_PATH}/${encodeHTML(row.poza_profil)}" alt="poza" class="poza-mica">`
             : `<div class="poza-mica-placeholder">${encodeHTML(row.username.charAt(0).toUpperCase())}</div>`;
 
         return `<tr class="${clasa}">

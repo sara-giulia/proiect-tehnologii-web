@@ -1,14 +1,13 @@
 DirectoryIndex router.php
 
 RewriteEngine On
-RewriteBase /Proiect-Tehnologii-Web/
 
 # Redirecteaza accesul direct la fisiere .php din radacina catre URL curat
 RewriteCond %{REQUEST_URI} !router\.php$
 RewriteRule ^([^/]+)\.php$ $1 [R=301,L]
 
 # Redirecteaza accesul direct la fisiere .html din radacina catre URL curat
-RewriteCond %{DOCUMENT_ROOT}/Proiect-Tehnologii-Web/$1.html -f
+RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^([^/]+)$ $1.html [L]
 
 # Ruteaza totul prin router.php

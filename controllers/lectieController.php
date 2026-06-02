@@ -13,7 +13,7 @@ class LectieController extends Controller {
         }
 
         if(!isset($_GET['id'])) {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
 
@@ -26,7 +26,7 @@ class LectieController extends Controller {
         $lectie = $this->model->getLectie($id);
 
         if(!$lectie) {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
 
@@ -43,7 +43,7 @@ class LectieController extends Controller {
 
 
         if($user_id && $test && $userModel->hasActiveAttempt($user_id, $id)) {
-            header("Location: /Proiect-Tehnologii-Web/test/" . $test['id']);
+            header("Location: " . app_url('/test/' . $test['id']));
             exit();
         }
 

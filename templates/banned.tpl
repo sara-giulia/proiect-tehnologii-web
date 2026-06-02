@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>403 - Cont banat | GaT</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/error_pages.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/error_pages.css">
 </head>
 <body>
     <header>
@@ -25,6 +25,7 @@
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
-    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
+    <script src="{{base_path}}/javascripts/global.js"></script>
 </body>
 </html>
+

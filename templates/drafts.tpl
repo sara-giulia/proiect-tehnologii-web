@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GaT - Drafturi</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/lista_lectii.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/lista_lectii.css">
 </head>
 <body>
     <header>
@@ -19,7 +19,8 @@
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
-    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
-    <script src="/Proiect-Tehnologii-Web/javascripts/drafts.js"></script>
+    <script src="{{base_path}}/javascripts/global.js"></script>
+    <script src="{{base_path}}/javascripts/drafts.js"></script>
 </body>
 </html>
+

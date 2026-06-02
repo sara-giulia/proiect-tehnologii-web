@@ -167,7 +167,7 @@ class AdminPanelModel {
                   LEFT JOIN admin a ON u.id = a.id_utilizator
                   WHERE l.id_autor != ?
                   AND l.status = ?
-                  AND a.rank < ?
+                  AND coalesce(a.rank, 0) < ?
                   ORDER BY l.data_publicare DESC';
         return DB::getData($query, [$userId, 'publicata', $rank]);
     }

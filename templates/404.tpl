@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - Pagina nu a fost găsită | GaT</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/error_pages.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/error_pages.css">
 </head>
 <body>
     <header>
@@ -20,8 +20,8 @@
             <p>Se pare că pagina pe care o cauți s-a ofilit și a dispărut din grădina noastră. Poate a fost mutată sau nu a existat niciodată.</p>
             <div class="floare-ofilita">🥀</div>
             <div class="butoane-404">
-                <a href="/Proiect-Tehnologii-Web/" class="buton-primar">Înapoi acasă</a>
-                <a href="/Proiect-Tehnologii-Web/lectii" class="buton-secundar">Explorează lecțiile</a>
+                <a href="{{base_path}}/" class="buton-primar">Înapoi acasă</a>
+                <a href="{{base_path}}/lectii" class="buton-secundar">Explorează lecțiile</a>
             </div>
         </div>
     </main>
@@ -29,6 +29,7 @@
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
-    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
+    <script src="{{base_path}}/javascripts/global.js"></script>
 </body>
 </html>
+

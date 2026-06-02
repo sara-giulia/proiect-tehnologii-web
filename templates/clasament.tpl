@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GaT - Clasament</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/clasament.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/clasament.css">
 </head>
 <body>
     <header>
@@ -29,15 +29,16 @@
         </table>
 
         <div class="export-butoane">
-            <a href="/Proiect-Tehnologii-Web/clasament?action=exportCSV" class="btn-export">Export CSV</a>
-            <a href="/Proiect-Tehnologii-Web/clasament?action=exportJSON" class="btn-export">Export JSON</a>
-            <a href="/Proiect-Tehnologii-Web/api/rss/clasament" class="btn-export">Feed RSS</a>
+            <a href="{{base_path}}/clasament?action=exportCSV" class="btn-export">Export CSV</a>
+            <a href="{{base_path}}/clasament?action=exportJSON" class="btn-export">Export JSON</a>
+            <a href="{{base_path}}/api/rss/clasament" class="btn-export">Feed RSS</a>
         </div>
     </main>
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
-    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
-    <script src="/Proiect-Tehnologii-Web/javascripts/clasament.js"></script>
+    <script src="{{base_path}}/javascripts/global.js"></script>
+    <script src="{{base_path}}/javascripts/clasament.js"></script>
 </body>
 </html>
+

@@ -31,7 +31,7 @@ nav a:hover {
 }
 
 .banner {
-    background-image: url('/Proiect-Tehnologii-Web/images/index/banner.png');
+    background-image: url('../images/index/banner.png');
     background-size: cover;
     background-position: center;
     height: 500px;

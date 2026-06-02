@@ -9,7 +9,7 @@
 
         private function verifyIfAdmin($parameters){
             if($this->model->verifyIfAdmin() == false){
-                header("Location: /Proiect-Tehnologii-Web/");
+                header("Location: " . app_url('/'));
                 exit();
             }
             $auth = getAuthUser();

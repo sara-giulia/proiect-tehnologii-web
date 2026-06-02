@@ -18,7 +18,7 @@ class AuthController extends Controller {
 
         // daca e deja logat redirecteaza la index
         if(getAuthUser() !== null) {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
 
@@ -37,7 +37,7 @@ class AuthController extends Controller {
             'httponly' => true,
             'samesite' => 'Strict'
         ]);
-        header("Location: /Proiect-Tehnologii-Web/");
+        header("Location: " . app_url('/'));
         exit();
     }
 

@@ -1,7 +1,18 @@
 /*
-    Wrapper global pentru fetch, care asigura ca raspunsul primit este JSON dar si faptul ca
-    utilizatorii banati sunt redirectionati catre o pagina corespunzatoare
+    Path global pentru toate fisierele Javascript, utilizat de toate celelalte scripturi pentru a
+    nu depinde de o locatie hardcodata. 
+
+    Pentru a realiza acest lucru, se extrage valoarea atributului "src" al tag-ului <script> 
+    care include acest fisier, se elimina partea "/javascripts/global.js" si se pastreaza restul 
+    ca fiind path-ul de baza global al aplicatiei.
+
 */
+
+const globalScriptSrc = document.currentScript?.getAttribute('src') || '';
+const globalBasePath = globalScriptSrc.endsWith('/javascripts/global.js')
+    ? globalScriptSrc.slice(0, -'/javascripts/global.js'.length)
+    : '';
+window.APP_BASE_PATH = window.APP_BASE_PATH || globalBasePath;
 
 // Wrapper peste fetch() folosit de aproape toate cererile API din aplicatie
 // Pe langa fetch obisnuit, detecteaza raspunsuri ACCOUNT_BANNED si redirectioneaza utilizatorul
@@ -20,7 +31,7 @@ window.globalApiFetch = async function(url, options = {}) {
     // Detectie ban: server-ul trimite 403 + {code: 'ACCOUNT_BANNED', redirect: '/banned'}
     // (?. = optional chaining, evita crash daca data e null)
     if (response.status === 403 && data?.code === 'ACCOUNT_BANNED') {
-        window.location.href = data.redirect || '/Proiect-Tehnologii-Web/banned';
+        window.location.href = data.redirect || `${window.APP_BASE_PATH}/banned`;
         return null;
     }
 
@@ -37,8 +48,8 @@ document.addEventListener('click', function(e) {
     e.preventDefault();  // opreste navigarea default (browser-ul ar fi mers la /logout)
 
     // Trimite cerere API si redirect la home indiferent de rezultat (.finally ruleaza mereu)
-    fetch('/Proiect-Tehnologii-Web/api/auth/logout', { method: 'POST' })
-        .finally(() => { window.location.href = '/Proiect-Tehnologii-Web/'; });
+    fetch(`${window.APP_BASE_PATH}/api/auth/logout`, { method: 'POST' })
+        .finally(() => { window.location.href = `${window.APP_BASE_PATH}/`; });
 });
 
 // Toggle pentru meniul mobil (hamburger). Pe desktop butonul e ascuns via CSS.

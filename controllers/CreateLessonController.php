@@ -37,7 +37,7 @@ class CreateLessonController extends Controller {
     // verifica daca utilizatorul e admin
     private function requiresAdmin() {
         if(!$this->userModel->verifyIfAdmin()) {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
         $auth = getAuthUser();
@@ -102,8 +102,8 @@ class CreateLessonController extends Controller {
             'eroare'             => $eroare,
             'display_eroare'     => $display_eroare,
             'action_url'         => $this->lectie_editata
-                ? '/Proiect-Tehnologii-Web/create-lesson/' . $this->lectie_editata['id'] . '?action=storeData'
-                : '/Proiect-Tehnologii-Web/create-lesson?action=storeData',
+                ? app_url('/create-lesson/' . $this->lectie_editata['id'] . '?action=storeData')
+                : app_url('/create-lesson?action=storeData'),
             'banner_existent' => $this->lectie_editata['imagine_banner'] ?? ''
         ];
 

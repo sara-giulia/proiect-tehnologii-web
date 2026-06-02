@@ -1,4 +1,4 @@
-const basePath = window.location.pathname.split('/').slice(0, 2).join('/');
+const basePath = window.APP_BASE_PATH;
 const apiPath  = basePath + '/api';
 
 const adminDataCall = '/admin-panel/me';
@@ -172,10 +172,10 @@ async function loadLessons() {
             <p class="categorie">${encodeHTML(lectie.categorie) ?? '-'}</p>
             <p class="dificultate">${encodeHTML(lectie.dificultate)}</p>
             <div class="actiuni">
-                <a href="/Proiect-Tehnologii-Web/lectie/${encodeURIComponent(lectie.slug)}" class = "btn-link">Vezi lectie</a>
-                <a href="/Proiect-Tehnologii-Web/create-lesson/${lectie.id_lectie}" class="btn-link">Editează</a> 
+                <a href="${window.APP_BASE_PATH}/lectie/${encodeURIComponent(lectie.slug)}" class = "btn-link">Vezi lectie</a>
+                <a href="${window.APP_BASE_PATH}/create-lesson/${lectie.id_lectie}" class="btn-link">Editează</a> 
             ${lectie.id_test === null ?  
-                `<a href="/Proiect-Tehnologii-Web/create-test/${lectie.id_lectie}" class="btn-link">+ Test</a>` 
+                `<a href="${window.APP_BASE_PATH}/create-test/${lectie.id_lectie}" class="btn-link">+ Test</a>` 
                 : 
                 `<button class="btn-delete-test" onclick="deleteTest(${lectie.id_test})">- Test</button>`}
                 <button class="btn-delete-lesson" onclick="deleteLesson(${lectie.id_lectie})">Sterge</button>
@@ -249,7 +249,7 @@ async function loadOtherLessons() {
             <p class="categorie">${encodeHTML(lectie.categorie) ?? '-'}</p>
             <p class="dificultate">${encodeHTML(lectie.dificultate)}</p>
             <div class="actiuni">
-                <a href="/Proiect-Tehnologii-Web/lectie/${encodeURIComponent(lectie.slug)}" class = "btn-link">Vezi lectie</a>
+                <a href="${window.APP_BASE_PATH}/lectie/${encodeURIComponent(lectie.slug)}" class = "btn-link">Vezi lectie</a>
                 <button class="btn-delete-test" 
                         onclick="deleteTest(${lectie.id_test})"
                         ${lectie.id_test === null ? `disabled` : ``}> - Test </button>
@@ -326,14 +326,14 @@ async function loadDrafts() {
             <p class="categorie">${encodeHTML(draft.categorie ?? '-')}</p>
             <p class="dificultate">${encodeHTML(draft.dificultate)}</p>
             <div class="actiuni">
-                <a href="/Proiect-Tehnologii-Web/create-lesson/${draft.id_draft}"
+                <a href="${window.APP_BASE_PATH}/create-lesson/${draft.id_draft}"
                                                             class="btn-edit">Editează</a>
                 ${draft.id_test === null ?  
                 `<a class="btn-link" aria-disabled="true">Vezi Test</a>
-                <a href="/Proiect-Tehnologii-Web/create-test/${draft.id_draft}" 
+                <a href="${window.APP_BASE_PATH}/create-test/${draft.id_draft}" 
                     class="btn-link">+ Test</a>` 
                 : 
-                `<a href="/Proiect-Tehnologii-Web/test/${draft.id_test}" 
+                `<a href="${window.APP_BASE_PATH}/test/${draft.id_test}" 
                     class="btn-link">Vezi Test</a>
                 <button class="btn-delete-test" 
                          onclick="deleteTest(${draft.id_test})">- Test</button>`}
@@ -403,7 +403,7 @@ async function loadUsers() {
         div.className = 'rand';
         div.innerHTML = `
             ${user.poza_profil !== null ?
-            `<img src="/Proiect-Tehnologii-Web/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
+            `<img src="${window.APP_BASE_PATH}/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
             :
              `<div class="poza-mica-placeholder">${encodeHTML(user.username.charAt(0).toUpperCase())}</div>`}
             <p class="username">${encodeHTML(user.username)}</p>
@@ -473,7 +473,7 @@ async function loadBannedUsers() {
         div.className = 'rand';
         div.innerHTML = `
             ${user.poza_profil !== null ?
-            `<img src="/Proiect-Tehnologii-Web/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
+            `<img src="${window.APP_BASE_PATH}/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
             :
              `<div class="poza-mica-placeholder">${encodeHTML(user.username.charAt(0).toUpperCase())}</div>`}
             <p class="username">${encodeHTML(user.username)}</p>
@@ -545,7 +545,7 @@ async function loadAllAdmins() {
         div.className = 'rand';
         div.innerHTML = `
             ${admin.poza_profil !== null ?
-            `<img src="/Proiect-Tehnologii-Web/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
+            `<img src="${window.APP_BASE_PATH}/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
             :
             `<div class="poza-mica-placeholder">${encodeHTML(admin.username.charAt(0).toUpperCase())}</div>`}
             <p class="username">${encodeHTML(admin.username)}</p>
@@ -616,7 +616,7 @@ async function loadAdmins() {
         div.className = 'rand';
         div.innerHTML = `
             ${admin.poza_profil !== null ?
-            `<img src="/Proiect-Tehnologii-Web/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
+            `<img src="${window.APP_BASE_PATH}/${encodeHTML(admin.poza_profil)}" alt="poza" class="poza-mica">`
             :
             `<div class="poza-mica-placeholder">${encodeHTML(admin.username.charAt(0).toUpperCase())}</div>`}
             <p class="username">${encodeHTML(admin.username)}</p>

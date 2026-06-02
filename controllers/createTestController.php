@@ -60,7 +60,7 @@ class CreateTestController extends Controller{
 
     private function requiresAdmin(){
         if($this->userModel->verifyIfAdmin()==false){
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
         $auth = getAuthUser();
@@ -136,8 +136,8 @@ class CreateTestController extends Controller{
             $this->view->sendApiJson([
                 "success" => true,
                 "redirect" => $lectieStatus == 'draft'
-                                 ? "/Proiect-Tehnologii-Web/admin-panel#drafts"
-                                 : "/Proiect-Tehnologii-Web/lectie/" . $lectieSlug
+                                 ? app_url('/admin-panel#drafts')
+                                 : app_url('/lectie/' . $lectieSlug)
             ]);
         }
         else{

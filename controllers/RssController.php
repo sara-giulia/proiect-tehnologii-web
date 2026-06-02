@@ -4,11 +4,13 @@
     require_once  __DIR__ . "/Controller.php";
     class RssController extends Controller{
         private $items;
-        private $CLASSAMENT_LINK = "http://localhost/Proiect-Tehnologii-Web/clasament";
-        private $clasamentFeedLink = "http://localhost/Proiect-Tehnologii-Web/api/rss/clasament";
+        private $CLASSAMENT_LINK;
+        private $clasamentFeedLink;
 
         public function __construct($action="clasament", $count=10){
             parent::__construct();
+            $this->CLASSAMENT_LINK = app_absolute_url('/clasament');
+            $this->clasamentFeedLink = app_absolute_url('/api/rss/clasament');
             
             if($action=="clasament"){
                 $this->buildClasamentRss($count, $this->clasamentFeedLink);

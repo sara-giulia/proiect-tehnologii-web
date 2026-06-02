@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Toate lecțiile - GaT</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/toate_lectiile.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/toate_lectiile.css">
 </head>
 <body>
     <header>
@@ -39,7 +39,8 @@
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
-    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
-    <script src="/Proiect-Tehnologii-Web/javascripts/toate_lectiile.js"></script>
+    <script src="{{base_path}}/javascripts/global.js"></script>
+    <script src="{{base_path}}/javascripts/toate_lectiile.js"></script>
 </body>
 </html>
+

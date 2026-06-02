@@ -9,7 +9,7 @@ class TestResultController extends Controller {
         $this->userModel = new UserModel();
 
         if(!$this->userModel->verifyIfConnected()) {
-            header("Location: /Proiect-Tehnologii-Web/login");
+            header("Location: " . app_url('/login'));
             exit();
         }
 
@@ -28,7 +28,7 @@ class TestResultController extends Controller {
         $prizeDisplay = ($prizePath !== null && $passed) ? 'block' : 'none';
 
         if(!$result || $result['attempt_status'] !== 'FINALIZAT') {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
 
@@ -45,7 +45,7 @@ class TestResultController extends Controller {
             'result_class'      => $passed ? 'passed' : 'failed',
             'slug_lectie'       => $result['slug_lectie'],
             'display_prize'     => $prizeDisplay,
-            'prize_path'        => '/Proiect-Tehnologii-Web/' . '/' . ($prizePath ?? ''),
+            'prize_path'        => app_url('/' . ($prizePath ?? '')),
             'display_penalty'   => $display_penalty,
             'punctaj_final'     => $result['punctaj_final'],
             'total_attempts'    => (new TestModel())->totalAttemptCount($result['id'], $this->user)

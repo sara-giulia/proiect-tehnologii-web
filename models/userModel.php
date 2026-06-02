@@ -5,7 +5,7 @@
         public function verifyIfConnected(){
             $auth = getAuthUser();
             if(!$auth || !$auth->user_id) {
-            header("Location: /Proiect-Tehnologii-Web/login");
+            header("Location: " . app_url('/login'));
             exit();
 
             }

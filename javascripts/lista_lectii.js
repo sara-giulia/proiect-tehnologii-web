@@ -20,7 +20,7 @@ async function apiGet(url) {
 async function init() {
     const slug = document.getElementById('lista-lectii-page').dataset.slug;
     try {
-        const data = await apiGet(`/Proiect-Tehnologii-Web/api/categorie/${slug}`);
+        const data = await apiGet(`${window.APP_BASE_PATH}/api/categorie/${slug}`);
         renderBanner(data);
         state.toateLectiile = data.lectii ?? [];
         renderLectii();
@@ -33,7 +33,7 @@ async function init() {
 
 function renderBanner(data) {
     const imgHtml = data.imagine_banner
-        ? `<img src="/Proiect-Tehnologii-Web/${encodeHTML(data.imagine_banner)}" alt="${encodeHTML(data.categorie)}">`
+        ? `<img src="${window.APP_BASE_PATH}/${encodeHTML(data.imagine_banner)}" alt="${encodeHTML(data.categorie)}">`
         : '';
     document.getElementById('banner-container').innerHTML = `
         <div class="banner-categorie">
@@ -60,10 +60,10 @@ function renderLectii() {
     const pagina = state.toateLectiile.slice(start, start + PER_PAGE);
 
     container.innerHTML = pagina.map(l => `
-        <a href="/Proiect-Tehnologii-Web/lectie/${encodeHTML(l.slug)}" class="card-lectie">
+        <a href="${window.APP_BASE_PATH}/lectie/${encodeHTML(l.slug)}" class="card-lectie">
             <div class="card-lectie-imagine">
                 ${l.poza_card
-                    ? `<img src="/Proiect-Tehnologii-Web/${encodeHTML(l.poza_card)}" alt="${encodeHTML(l.titlu)}">`
+                    ? `<img src="${window.APP_BASE_PATH}/${encodeHTML(l.poza_card)}" alt="${encodeHTML(l.titlu)}">`
                     : '<div class="imagine-placeholder-card"></div>'}
             </div>
             <div class="card-lectie-info">

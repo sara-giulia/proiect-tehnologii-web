@@ -15,11 +15,11 @@ const state = {
 function renderCard(lectie) {
     const completat   = state.lectiiCompletate.includes(lectie.slug);
     const imagineHtml = lectie.imagine_banner
-        ? `<img src="/Proiect-Tehnologii-Web/${encodeHTML(lectie.imagine_banner)}" alt="${encodeHTML(lectie.titlu)}" loading="lazy">`
+        ? `<img src="${window.APP_BASE_PATH}/${encodeHTML(lectie.imagine_banner)}" alt="${encodeHTML(lectie.titlu)}" loading="lazy">`
         : '';
 
     return `
-        <a href="/Proiect-Tehnologii-Web/lectie/${encodeHTML(lectie.slug)}" class="tl-card${completat ? ' completat' : ''}">
+        <a href="${window.APP_BASE_PATH}/lectie/${encodeHTML(lectie.slug)}" class="tl-card${completat ? ' completat' : ''}">
             <div class="tl-card-imagine">${imagineHtml}</div>
             <div class="tl-card-info">
                 <div class="tl-card-badges">
@@ -168,7 +168,7 @@ async function init() {
 
     try {
         const [r] = await Promise.all([
-            globalApiFetch('/Proiect-Tehnologii-Web/api/lectii'),
+            globalApiFetch(`${window.APP_BASE_PATH}/api/lectii`),
             new Promise(res => setTimeout(res, 800))
         ]);
         const json = await r.json();
@@ -183,7 +183,7 @@ async function init() {
 
     if (userId) {
         try {
-            const r    = await globalApiFetch('/Proiect-Tehnologii-Web/api/gradina');
+            const r    = await globalApiFetch(`${window.APP_BASE_PATH}/api/gradina`);
             const json = await r.json();
             if (json.success) {
                 state.lectiiCompletate = (json.data.plante ?? [])

@@ -5,6 +5,9 @@ class View {
 
     // Citeste un fisier template si returneaza HTML-ul final cu datele inlocuite
     public function renderTemplate($file, $data = []) {
+        $data = array_merge([
+            'base_path' => function_exists('app_base_path') ? app_base_path() : '',
+        ], $data);
         $content = file_get_contents($file);             // citim continutul brut
         return $this->processTemplate($content, $data);  // procesam placeholder-urile
     }

@@ -14,7 +14,7 @@ class ListaLectiiController extends Controller {
         }
 
         if(!isset($_GET['categorie'])) {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
 
@@ -22,7 +22,7 @@ class ListaLectiiController extends Controller {
         $categorie = $this->model->getCategorie($id_categorie);
 
         if(!$categorie) {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
 

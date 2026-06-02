@@ -1,4 +1,4 @@
-const apiPath = window.location.pathname.split('/').slice(0, 2).join('/') + '/api';
+const apiPath = window.APP_BASE_PATH + '/api';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -72,7 +72,7 @@ function renderActivitate(activitate) {
     if (!container || activitate.length === 0) return;
     container.innerHTML = '<div class="profil-sectiune"><h2 class="sectiune-titlu">Activitate recentă</h2>' +
         activitate.map(act =>
-            `<div class="activitate-rand"><a href="/Proiect-Tehnologii-Web/lectie/${encodeHTML(act.slug)}" class="activitate-lectie">${encodeHTML(act.titlu)}</a><span class="activitate-data">${formatData(act.data_ultima_actualizare)}</span></div>`
+            `<div class="activitate-rand"><a href="${window.APP_BASE_PATH}/lectie/${encodeHTML(act.slug)}" class="activitate-lectie">${encodeHTML(act.titlu)}</a><span class="activitate-data">${formatData(act.data_ultima_actualizare)}</span></div>`
         ).join('') +
         '</div>';
 }
@@ -179,7 +179,7 @@ document.addEventListener('submit', async function(e) {
                 // înlocuiește placeholder-ul sau img-ul existent cu img nou
                 const vechi = document.getElementById('img-profil');
                 const img = document.createElement('img');
-                img.src = '/Proiect-Tehnologii-Web/' + poza;
+                img.src = `${window.APP_BASE_PATH}/` + poza;
                 img.alt = 'Poza profil';
                 img.className = 'poza-profil';
                 img.id = 'img-profil';

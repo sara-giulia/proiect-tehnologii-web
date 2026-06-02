@@ -7,7 +7,7 @@ require_once __DIR__ . SLASH . 'includes' . SLASH . 'AuthHelper.php';
 
 // ia URL ul curent fara base path
 $request = $_SERVER['REQUEST_URI'];
-$base = '/Proiect-Tehnologii-Web/';
+$base = app_url('/');
 $path = substr($request, strlen($base));
 $path = strtok($path, '?'); // elimina query string
 $path = trim($path, '/');
@@ -43,11 +43,11 @@ switch($route) {
         break;
 
     case 'index':
-        header("Location: /Proiect-Tehnologii-Web/");
+        header("Location: " . app_url('/'));
         exit();
     
     case 'requirements':
-        header("Location: /Proiect-Tehnologii-Web/requirements.html");
+        header("Location: " . app_url('/requirements.html'));
         exit();
 
     case 'login':
@@ -96,7 +96,7 @@ switch($route) {
                 render404();
             }
         } else {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
         break;
@@ -113,7 +113,7 @@ switch($route) {
                 render404();
             }
         } else {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
         break;
@@ -124,7 +124,7 @@ switch($route) {
         if($testId) {
             new TestController($action, $testId);
         } else {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
         break;
@@ -133,7 +133,7 @@ switch($route) {
         if($param) {
             new TestResultController($param);
         } else {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
     break;

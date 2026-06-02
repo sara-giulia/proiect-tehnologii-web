@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GaT - Contul meu</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/profil.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/profil.css">
 </head>
 <body>
     <header>
@@ -18,18 +18,18 @@
         <div class="profil-layout">
 
             <div class="profil-stanga">
-                {{#if poza_src}}<img src="/Proiect-Tehnologii-Web/{{poza_src}}" alt="Poza profil" class="poza-profil" id="img-profil">{{else}}<div class="poza-placeholder" id="img-profil">{{poza_initiala}}</div>{{/if}}
+                {{#if poza_src}}<img src="{{base_path}}/{{poza_src}}" alt="Poza profil" class="poza-profil" id="img-profil">{{else}}<div class="poza-placeholder" id="img-profil">{{poza_initiala}}</div>{{/if}}
                 <p class="profil-nume" id="display-profil-nume">{{username}}</p>
                 <span class="badge">{{badge}}</span>
 
                 <div class="profil-butoane">
                     <button id="btn-modifica-profil" class="btn-actiune">Modifică profilul</button>
-                    <a href="/Proiect-Tehnologii-Web/gradina" class="btn-actiune">Grădina mea</a>
-                    <a href="/Proiect-Tehnologii-Web/rss" class="btn-actiune">Feed RSS</a>
+                    <a href="{{base_path}}/gradina" class="btn-actiune">Grădina mea</a>
+                    <a href="{{base_path}}/rss" class="btn-actiune">Feed RSS</a>
                     {{#if is_admin}}
-                    <a href="/Proiect-Tehnologii-Web/admin-panel" class="btn-actiune">Panou de administrare</a>
+                    <a href="{{base_path}}/admin-panel" class="btn-actiune">Panou de administrare</a>
                     {{/if}}
-                    <a href="/Proiect-Tehnologii-Web/logout" class="btn-actiune btn-logout">Ieșire din cont</a>
+                    <a href="{{base_path}}/logout" class="btn-actiune btn-logout">Ieșire din cont</a>
                 </div>
             </div>
 
@@ -97,7 +97,8 @@
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
-    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
-    <script src="/Proiect-Tehnologii-Web/javascripts/profil.js"></script>
+    <script src="{{base_path}}/javascripts/global.js"></script>
+    <script src="{{base_path}}/javascripts/profil.js"></script>
 </body>
 </html>
+

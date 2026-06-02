@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GaT - Înregistrare</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/login.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/login.css">
 </head>
 <body class="registerbody">
     <main>
@@ -22,13 +22,14 @@
             <label for="parola_confirmare" class="label-ascuns">Confirmă parola</label>
             <input type="password" id="parola_confirmare" name="parola_confirmare" placeholder="Confirmă parola">
             <button type="submit">Creează cont</button>
-            <p class="textul-meu">Ai deja cont? <a href="/Proiect-Tehnologii-Web/login">Autentifică-te</a></p>
+            <p class="textul-meu">Ai deja cont? <a href="{{base_path}}/login">Autentifică-te</a></p>
         </form>
     </div>
     </main>
-    <script src="/Proiect-Tehnologii-Web/javascripts/register.js"></script>
+    <script src="{{base_path}}/javascripts/register.js"></script>
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
 </body>
 </html>
+

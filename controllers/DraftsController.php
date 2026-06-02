@@ -17,12 +17,12 @@ class DraftsController extends Controller {
 
         $auth = getAuthUser();
         if(!$auth || !$auth->user_id) {
-            header("Location: /Proiect-Tehnologii-Web/login");
+            header("Location: " . app_url('/login'));
             exit();
         }
 
         if(!$this->userModel->verifyIfAdmin()) {
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
 

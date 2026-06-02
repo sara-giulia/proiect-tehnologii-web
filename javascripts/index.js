@@ -7,7 +7,7 @@ async function fetchTopGradinari() {
     if (!container) return;
 
     try {
-        const result = await globalApiFetch('/Proiect-Tehnologii-Web/api/clasament?limit=3');
+        const result = await globalApiFetch(`${window.APP_BASE_PATH}/api/clasament?limit=3`);
         const response = await result.json();
         const top = response?.data ?? [];
 
@@ -15,7 +15,7 @@ async function fetchTopGradinari() {
 
         container.innerHTML = top.slice(0, 3).map((user, i) => {
             const poza = user.poza_profil
-                ? `<img src="/Proiect-Tehnologii-Web/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
+                ? `<img src="${window.APP_BASE_PATH}/${encodeHTML(user.poza_profil)}" alt="poza" class="poza-mica">`
                 : `<div class="poza-mica-placeholder">${encodeHTML((user.username ?? '?')[0].toUpperCase())}</div>`;
             return `<div class="top-rand">
                 <span class="medalie">${emoji[i]}</span>

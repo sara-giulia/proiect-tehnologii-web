@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rezultat test - GaT</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/test_result.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/test_result.css">
 </head>
 <body>
     <main class="result-page">
@@ -29,15 +29,15 @@
 
 
             <div id="btn-result">
-                <a class="btn-link" href="/Proiect-Tehnologii-Web/lectie/{{slug_lectie}}">Înapoi la lecție</a>
-                <a class="btn-link" href="/Proiect-Tehnologii-Web/clasament">Vezi clasamentul</a>
-                <a class="btn-link" href="/Proiect-Tehnologii-Web/gradina">Vizitează grădina</a>
+                <a class="btn-link" href="{{base_path}}/lectie/{{slug_lectie}}">Înapoi la lecție</a>
+                <a class="btn-link" href="{{base_path}}/clasament">Vezi clasamentul</a>
+                <a class="btn-link" href="{{base_path}}/gradina">Vizitează grădina</a>
             </div>
         </div>
     </main>
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
-    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
+    <script src="{{base_path}}/javascripts/global.js"></script>
 </body>
 </html>

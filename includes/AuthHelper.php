@@ -11,6 +11,26 @@ function clearAuthCookie(){
     ]);
 }
 
+function app_base_path(): string {
+    $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+    $basePath = rtrim(dirname($scriptName), '/');
+
+    if($basePath === ''){
+        return '';
+    }
+    return $basePath === '.' ? '' : $basePath;
+}
+
+function app_url(string $path = ''): string {
+    return app_base_path() . '/' . ltrim($path, '/');
+}
+
+function app_absolute_url(string $path = ''): string {
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    return $scheme . '://' . $host . app_url($path);
+}
+
 /*
     Functie care returneaza informatiile despre utilizatorul logat pe baza tokenului JWT din cookie
     sau header. Daca tokenul e invalid returneaza null. In cazul utilizatorilor banati, va returna
@@ -23,8 +43,8 @@ function clearAuthCookie(){
 // Tipul de retur ?object inseamna "object SAU null"
 function getAuthUser(): ?object {
     $tokens = [];                                                          // colectam toate tokenurile gasite
-    $apiPath = '/Proiect-Tehnologii-Web/api/';                              // prefix pentru cereri API
-    $banPagePath = '/Proiect-Tehnologii-Web/banned';                        // pagina de banned (evitam redirect infinit)
+    $apiPath = app_url('/api/');                                            // prefix pentru cereri API
+    $banPagePath = app_url('/banned');                                      // pagina de banned (evitam redirect infinit)
     $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);  // path-ul curent fara query string
 
     // Sursa 1: cookie (folosita de browser la navigare normala)
@@ -59,7 +79,7 @@ function getAuthUser(): ?object {
                     echo json_encode([
                         'success' => false,
                         'code' => 'ACCOUNT_BANNED',
-                        'redirect' => '/Proiect-Tehnologii-Web/banned'
+                        'redirect' => app_url('/banned')
                     ]);
                     exit();
                 }
@@ -67,7 +87,7 @@ function getAuthUser(): ?object {
                 // Daca e o cerere HTML normala si NU suntem deja pe /banned, redirectionam acolo
                 // Verificarea evita redirect infinit (banned -> banned -> banned ...)
                 if (parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) !== $banPagePath) {
-                    header('Location: /Proiect-Tehnologii-Web/banned');
+                    header('Location: ' . app_url('/banned'));
                     exit();
                 }
 

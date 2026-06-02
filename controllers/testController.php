@@ -42,7 +42,7 @@ class TestController extends Controller{
                     //echo 'SUNT ADMIN!' . '<br>';
                 }
                 else{
-                    header("Location: /Proiect-Tehnologii-Web/");
+                    header("Location: " . app_url('/'));
                     exit();
                 }
         }
@@ -52,15 +52,15 @@ class TestController extends Controller{
 
     private function verifyTest($test_id){
         if($this->model->isLessonDraft($test_id) && !$this->isAdmin){
-            header("Location: /Proiect-Tehnologii-Web/");
+            header("Location: " . app_url('/'));
             exit();
         }
         if($this->model->userFirstTest($test_id, $this->user)==false){
             $attempt_id = $this->model->getCompletedAttemptId($test_id, $this->user);
             if($attempt_id) {
-                header("Location: /Proiect-Tehnologii-Web/test-result/" . $attempt_id);
+                header("Location: " . app_url('/test-result/' . $attempt_id));
             } else {
-                header("Location: /Proiect-Tehnologii-Web/");
+                header("Location: " . app_url('/'));
             }
             exit();
         }
@@ -126,7 +126,7 @@ class TestController extends Controller{
         if($success){
             $this->view->sendJson([
                 'success' => true,
-                'redirect' => '/Proiect-Tehnologii-Web/test-result/' . $test_attempt,
+                'redirect' => app_url('/test-result/' . $test_attempt),
                 'totalScore' => $score
             ]);
         }

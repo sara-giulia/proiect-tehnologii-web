@@ -1,4 +1,4 @@
-const base_path = window.location.pathname.split('/').slice(0, 2).join('/'); 
+const base_path = window.APP_BASE_PATH; 
 const apiPath = base_path + "/api";
 
 const testApiPath = "/create-test";

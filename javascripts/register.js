@@ -1,4 +1,8 @@
-const apiBase = '/Proiect-Tehnologii-Web/api';
+const registerScriptSrc = document.currentScript?.getAttribute('src') || '';
+const basePath = registerScriptSrc.endsWith('/javascripts/register.js')
+    ? registerScriptSrc.slice(0, -'/javascripts/register.js'.length)
+    : '';
+const apiBase = `${basePath}/api`;
 
 document.getElementById('form-register').addEventListener('submit', async function(e) {
     e.preventDefault();
@@ -22,7 +26,7 @@ document.getElementById('form-register').addEventListener('submit', async functi
     }
 
     try {
-        const response = await globalApiFetch(apiBase + '/auth/register', {
+        const response = await fetch(apiBase + '/auth/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username, email, parola })
@@ -31,7 +35,7 @@ document.getElementById('form-register').addEventListener('submit', async functi
         const data = await response.json();
 
         if (data.success) {
-            window.location.href = '/Proiect-Tehnologii-Web/';
+            window.location.href = `${basePath}/`;
         } else {
             eroareEl.textContent = data.eroare ?? 'Eroare la înregistrare.';
         }

@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Creează test - GaT</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/create_test.css">    
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/test.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/preview_test.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/create_test.css">    
+    <link rel="stylesheet" href="{{base_path}}/css/test.css">
+    <link rel="stylesheet" href="{{base_path}}/css/preview_test.css">
 </head>
 <body>
     <header>
@@ -74,7 +74,7 @@
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
-    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
-    <script src="/Proiect-Tehnologii-Web/javascripts/create_test.js"></script>
+    <script src="{{base_path}}/javascripts/global.js"></script>
+    <script src="{{base_path}}/javascripts/create_test.js"></script>
 </body>
 </html>

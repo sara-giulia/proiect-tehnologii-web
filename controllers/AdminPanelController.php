@@ -38,13 +38,13 @@ class AdminPanelController extends Controller {
     private function requireAdmin(){
         $auth = getAuthUser();
         if(!$auth || !$auth->user_id) {
-            header('Location: /Proiect-Tehnologii-Web/');
+            header('Location: ' . app_url('/'));
             exit();
         }
 
         $rank = $this->model->getAdminRank($auth->user_id);
         if($rank == null) {
-            header('Location: /Proiect-Tehnologii-Web/');
+            header('Location: ' . app_url('/'));
             exit();
         }
 

@@ -86,7 +86,7 @@ class ApiController {
                         $this->respond(403, [
                             'success' => false,
                             'code' => 'ACCOUNT_BANNED',
-                            'redirect' => '/Proiect-Tehnologii-Web/banned'
+                            'redirect' => app_url('/banned')
                         ], 'Cont banat');
                         exit();
                     }

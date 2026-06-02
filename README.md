@@ -127,7 +127,7 @@ Nu este utilizat niciun framework sau biblioteca JavaScript (fara jQuery, React,
 Proiectul este configurat implicit pentru rulare in:
 
 ```text
-http://localhost/Proiect-Tehnologii-Web/
+http://localhost/nume-folder-proiect/
 ```
 
 ### Instalare
@@ -135,7 +135,7 @@ http://localhost/Proiect-Tehnologii-Web/
 1. Cloneaza sau copiaza proiectul in directorul serverului local:
 
 ```bash
-C:\xampp\htdocs\Proiect-Tehnologii-Web
+C:\xampp\htdocs\nume-folder-proiect
 ```
 
 2. Instaleaza dependintele PHP:
@@ -180,7 +180,7 @@ includes/config/secrets.example.php
 Porneste Apache si MySQL din XAMPP, apoi acceseaza:
 
 ```text
-http://localhost/Proiect-Tehnologii-Web/
+http://localhost/nume-folder-proiect/
 ```
 
 Rutele sunt gestionate de `.htaccess` si `router.php`, deci accesarea directa a paginilor se face prin URL-uri curate precum:
@@ -337,7 +337,7 @@ Toate endpoint-urile cer rol de administrator (rank ≥ 1). Endpoint-urile pentr
 
 ## Specificatia cerintelor software
 
-> **Raport complet:** Specificarea detaliata a cerintelor in format **Scholarly HTML** (conform machetei IEEE SRS) este disponibila la [`requirements.html`](requirements.html). Documentul HTML respecta principiile W3C Scholarly HTML (semantica bruta, fara stiluri inline, identificatori unici pentru ancore) si poate fi accesat dupa instalare la URL-ul `/Proiect-Tehnologii-Web/requirements.html`.
+> **Raport complet:** Specificarea detaliata a cerintelor in format **Scholarly HTML** (conform machetei IEEE SRS) este disponibila la [`requirements.html`](requirements.html). Documentul HTML respecta principiile W3C Scholarly HTML (semantica bruta, fara stiluri inline, identificatori unici pentru ancore) si poate fi accesat dupa instalare la URL-ul `/nume-folder-proiect/requirements.html`.
 
 Sectiunea de fata ofera o sinteza in format Markdown a aceluiasi document, urmand structura IEEE SRS.
 
@@ -425,7 +425,7 @@ Utilizatorul are la dispozitie pagina `/help`, iar dezvoltatorii folosesc acest 
 
 #### 2.7 Ipoteze si dependinte
 
-- Serverul local ruleaza proiectul sub path-ul `/Proiect-Tehnologii-Web/`.
+- Serverul local ruleaza proiectul sub path-ul `/nume-folder-proiect/`.
 - Extensiile PHP necesare pentru PDO/MySQL si XMLWriter sunt activate.
 - Composer instaleaza dependinta `firebase/php-jwt`.
 - Baza de date `gat` exista si contine tabelele importate din directorul `bd/`.
@@ -639,7 +639,7 @@ Aplicatia implementeaza urmatoarele masuri pentru protejarea datelor si a sesiun
 ## Structura proiectului
 
 ```text
-Proiect-Tehnologii-Web/
+nume-folder-proiect/
 |
 |-- router.php                       # Entry point: rutare pe segmente URL
 |-- .htaccess                        # Rewrite catre router.php
@@ -936,3 +936,4 @@ Proiect realizat de studenti , anul  II, Facultatea de Informatica, UAIC Iasi, i
 
 *Matasel Sara-Giulia*
 *Plesca George-Claude*
+

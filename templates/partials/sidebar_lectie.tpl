@@ -15,14 +15,14 @@
     {{#if test_neautentificat}}
     <p class="sidebar-info">Timp limită: {{test_minute}} minute</p>
     <p class="sidebar-info">Punctaj maxim: {{test_punctaj_maxim}} puncte</p>
-    <a href="/Proiect-Tehnologii-Web/login" class="btn-sidebar btn-sidebar-verde">Autentifică-te pentru test</a>
+    <a href="{{base_path}}/login" class="btn-sidebar btn-sidebar-verde">Autentifică-te pentru test</a>
     {{/if}}
     {{#if test_neinceput}}
     <p class="sidebar-text">Nu ai dat încă testul</p>
     <p class="sidebar-info">Timp limită: {{test_minute}} minute</p>
     <p class="sidebar-info">Punctaj maxim: {{test_punctaj_maxim}} puncte</p>
     <p class="sidebar-info">Minim de trecere: {{test_punctaj_minim}} puncte</p>
-    <a href="/Proiect-Tehnologii-Web/test/{{test_id}}" class="btn-sidebar btn-sidebar-verde">Începe testul</a>
+    <a href="{{base_path}}/test/{{test_id}}" class="btn-sidebar btn-sidebar-verde">Începe testul</a>
     {{/if}}
     {{#if test_trecut}}
     <span class="sidebar-badge badge-verde">Test trecut</span>
@@ -36,6 +36,7 @@
     <div class="sidebar-scor">{{attempt_score}} / {{test_punctaj_maxim}} puncte</div>
     <p class="sidebar-info">Încercări totale: {{total_attempts}}</p>
     <p class="sidebar-info">Minim necesar: {{test_punctaj_minim}} puncte</p>
-    <a href="/Proiect-Tehnologii-Web/test/{{test_id}}" class="btn-sidebar btn-sidebar-contur">Încearcă din nou</a>
+    <a href="{{base_path}}/test/{{test_id}}" class="btn-sidebar btn-sidebar-contur">Încearcă din nou</a>
     {{/if}}
 </div>
+

@@ -101,7 +101,7 @@ function renderContinut() {
     });
 }
 
-fetch('/Proiect-Tehnologii-Web/data/help.txt')
+fetch(`${window.APP_BASE_PATH}/data/help.txt`)
     .then(r => r.text())
     .then(text => {
         faqData = parseFaqText(text);

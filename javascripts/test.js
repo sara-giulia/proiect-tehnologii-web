@@ -1,4 +1,4 @@
-const base_path = window.location.pathname.split('/').slice(0, 2).join('/');  //Ia locatia curenta, o desparte la /, pastreaza doar primele doua cuvinte, si le uneste cu /
+const base_path = window.APP_BASE_PATH;
 //Primul element va fi gol deoarece il ia ca fiind /, care este eliminat.
 const apiPath = base_path + "/api";
 const testApiPath = "/test"

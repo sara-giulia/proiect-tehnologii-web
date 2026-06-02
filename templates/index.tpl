@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GaT - Acasă</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/index.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/index.css">
 </head>
 <body class="homebody">
     <header>
@@ -13,7 +13,7 @@
             <div class="banner-text">
                 <h1>Gardening Tutor</h1>
                 <p>Învață grădinăritul pas cu pas - descoperă tehnici, sfaturi și activități pentru orice nivel.</p>
-                <a href="/Proiect-Tehnologii-Web/lectii" class="buton">Începe acum</a>
+                <a href="{{base_path}}/lectii" class="buton">Începe acum</a>
             </div>
         </div>
 
@@ -23,8 +23,8 @@
     <main>
         <div class="categorii" id="categorii">
             {{#foreach categorii}}
-            <a href="/Proiect-Tehnologii-Web/categorie/{{slug}}" class="card">
-                <img src="/Proiect-Tehnologii-Web/{{imagine}}" alt="{{nume}}">
+            <a href="{{base_path}}/categorie/{{slug}}" class="card">
+                <img src="{{base_path}}/{{imagine}}" alt="{{nume}}">
                 <span>{{nume}}</span>
             </a>
             {{/foreach}}
@@ -61,7 +61,8 @@
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
-    <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
-    <script src="/Proiect-Tehnologii-Web/javascripts/index.js"></script>
+    <script src="{{base_path}}/javascripts/global.js"></script>
+    <script src="{{base_path}}/javascripts/index.js"></script>
 </body>
 </html>
+

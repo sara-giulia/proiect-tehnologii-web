@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GaT - Login</title>
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/global.css">
-    <link rel="stylesheet" href="/Proiect-Tehnologii-Web/css/login.css">
+    <link rel="stylesheet" href="{{base_path}}/css/global.css">
+    <link rel="stylesheet" href="{{base_path}}/css/login.css">
 </head>
 <body class="loginbody">
     <main>
@@ -18,13 +18,14 @@
             <label for="parola" class="label-ascuns">Parolă</label>
             <input type="password" id="parola" name="parola" placeholder="Parolă">
             <button type="submit">Autentifică-te</button>
-            <p class="textul-meu">Nu ai cont? <a href="/Proiect-Tehnologii-Web/register">Înregistrează-te</a></p>
+            <p class="textul-meu">Nu ai cont? <a href="{{base_path}}/register">Înregistrează-te</a></p>
         </form>
     </div>
     </main>
-    <script src="/Proiect-Tehnologii-Web/javascripts/login.js"></script>
+    <script src="{{base_path}}/javascripts/login.js"></script>
     <footer>
         {{#include partials/global_footer.tpl}}
     </footer>
 </body>
 </html>
+

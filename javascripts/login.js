@@ -1,4 +1,8 @@
-const apiBase = '/Proiect-Tehnologii-Web/api';
+const loginScriptSrc = document.currentScript?.getAttribute('src') || '';
+const basePath = loginScriptSrc.endsWith('/javascripts/login.js')
+    ? loginScriptSrc.slice(0, -'/javascripts/login.js'.length)
+    : '';
+const apiBase = `${basePath}/api`;
 
 document.getElementById('form-login').addEventListener('submit', async function(e) {
     e.preventDefault();
@@ -24,7 +28,7 @@ document.getElementById('form-login').addEventListener('submit', async function(
         const data = await response.json();
 
         if (data.success) {
-            window.location.href = '/Proiect-Tehnologii-Web/';
+            window.location.href = `${basePath}/`;
         } else {
             eroareEl.textContent = data.eroare ?? 'Eroare la autentificare.';
         }
