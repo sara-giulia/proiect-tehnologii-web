@@ -35,7 +35,7 @@
         </div>
     </main>
     <footer>
-        <p>© 2026 GaT - Gardening Tutor. Toate drepturile rezervate.</p>
+        {{#include partials/global_footer.tpl}}
     </footer>
     <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
     <script src="/Proiect-Tehnologii-Web/javascripts/clasament.js"></script>

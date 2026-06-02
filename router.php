@@ -45,6 +45,10 @@ switch($route) {
     case 'index':
         header("Location: /Proiect-Tehnologii-Web/");
         exit();
+    
+    case 'requirements':
+        header("Location: /Proiect-Tehnologii-Web/requirements.html");
+        exit();
 
     case 'login':
         new AuthController('login');

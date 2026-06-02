@@ -30,6 +30,8 @@
             </div>
         </div>
 
+        <div id="drafts"><div>
+
         <div class="sectiune">
             <h2>Drafturile mele</h2>
             <div id="tabel-drafturi" class="tabel">
@@ -76,7 +78,7 @@
     </main>
 
     <footer>
-        <p>© 2026 GaT - Gardening Tutor. Toate drepturile rezervate.</p>
+        {{#include partials/global_footer.tpl}}
     </footer>
     <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
     <script src="/Proiect-Tehnologii-Web/javascripts/admin_panel.js"></script>

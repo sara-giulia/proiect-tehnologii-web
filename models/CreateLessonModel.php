@@ -188,7 +188,7 @@ class CreateLessonModel {
                 }
             }
         }
-        return '';
+        return $_POST[$field . '_existenta'][$col_idx] ?? '';
     }
 
     // ia datele din POST pentru salvare

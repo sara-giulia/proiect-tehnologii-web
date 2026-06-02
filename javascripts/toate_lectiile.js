@@ -27,7 +27,7 @@ function renderCard(lectie) {
                     <span class="badge-dificultate">${encodeHTML(lectie.dificultate)}</span>
                     ${completat ? '<span class="badge-completat">Completat</span>' : ''}
                 </div>
-                <h3>${encodeHTML(lectie.titlu)}</h3>
+                <h2>${encodeHTML(lectie.titlu)}</h2>
                 <p>${encodeHTML(lectie.descriere ?? '')}</p>
             </div>
             <span class="tl-arrow">›</span>

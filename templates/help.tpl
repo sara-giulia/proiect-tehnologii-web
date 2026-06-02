@@ -19,7 +19,9 @@
             <div class="help-continut" id="help-continut"></div>
         </div>
     </main>
-    <footer><p>© 2026 GaT - Gardening Tutor. Toate drepturile rezervate.</p></footer>
+    <footer>
+        {{#include partials/global_footer.tpl}}
+    </footer>
     <script>const IS_ADMIN = {{is_admin}};</script>
     <script src="/Proiect-Tehnologii-Web/javascripts/global.js"></script>
     <script src="/Proiect-Tehnologii-Web/javascripts/help.js"></script>

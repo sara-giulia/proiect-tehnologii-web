@@ -71,7 +71,8 @@ class CreateLessonController extends Controller {
                     $col = json_decode($c['continut'], true);
                     return ['tip' => 4,
                         'tip_stanga' => $col['tip_stanga'], 'tip_dreapta' => $col['tip_dreapta'],
-                        'text_stanga' => $col['text_stanga'], 'text_dreapta' => $col['text_dreapta']];
+                        'text_stanga' => $col['text_stanga'], 'text_dreapta' => $col['text_dreapta'],
+                        'img_stanga' => $col['img_stanga'] ?? '', 'img_dreapta' => $col['img_dreapta'] ?? ''];
                 }
             }, $this->campuri_editare)
         );

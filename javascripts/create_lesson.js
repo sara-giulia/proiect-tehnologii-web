@@ -31,8 +31,8 @@ if (formLectie) {
             }
 
             if (json.success) {
-                if (json.editare || json.status === 'draft') {
-                    window.location.href = base_path + '/drafts';
+                if (json.status === 'draft') {
+                    window.location.href = base_path + '/admin-panel#drafts';
                 } else {
                     window.location.href = base_path + '/lectie/' + json.slug;
                 }
@@ -79,7 +79,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         });
 
         let imgIdx = 0;
-        document.querySelectorAll('#formLectie input[type="file"]').forEach((input) => {
+        document.querySelectorAll('#formLectie input[name="imageField[]"]').forEach((input) => {
             if (input.dataset.previewUrl) {
                 date.append('img_preview_' + imgIdx, input.dataset.previewUrl);
             }
@@ -315,7 +315,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                 p_idx++;
 
             } else if(tip == 2) {
-                const url = data['img_preview_' + img_idx] || '';
+                const url = data['img_preview_' + img_idx] || imagePathForPreview(data['imagine_existenta_' + img_idx]);
                 html += url
                     ? `<img src="${url}" class="imagine-mijloc">`
                     : `<div class="imagine-placeholder">Imagine ${img_idx + 1}</div>`;
@@ -344,8 +344,10 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                 const textStanga = encodeHTML((Array.isArray(rawTextStanga) ? rawTextStanga[col_idx] : rawTextStanga) || '');
                 const textDreapta = encodeHTML((Array.isArray(rawTextDreapta) ? rawTextDreapta[col_idx] : rawTextDreapta) || '');
 
-                const imgStanga = data['col_stanga_imagine_preview_' + col_idx] || '';
-                const imgDreapta = data['col_dreapta_imagine_preview_' + col_idx] || '';
+                const imgStangaExistenta = getIndexedValue(data.col_stanga_imagine_existenta, col_idx);
+                const imgDreaptaExistenta = getIndexedValue(data.col_dreapta_imagine_existenta, col_idx);
+                const imgStanga = data['col_stanga_imagine_preview_' + col_idx] || imagePathForPreview(imgStangaExistenta);
+                const imgDreapta = data['col_dreapta_imagine_preview_' + col_idx] || imagePathForPreview(imgDreaptaExistenta);
 
                 const colStanga = tipStanga === 'text'
                     ? `<p>${textStanga || '<span class="text-placeholder">Text stânga...</span>'}</p>`
@@ -383,6 +385,30 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         return str.replace(/[&<>"']/g, c => encodedCharacters[c]);
     }
 
+    function getIndexedValue(value, index) {
+        if(!value) return '';
+
+        if(Array.isArray(value)) {
+            return value[index] || '';
+        }
+
+        if(typeof value === 'object') {
+            return value[String(index)] || '';
+        }
+
+        return '';
+    }
+
+    function imagePathForPreview(path) {
+        if(!path) return '';
+
+        if(path.startsWith('blob:') || path.startsWith('/')) {
+            return path;
+        }
+
+        return `${base_path}/${path}`;
+    }
+
     function reloadData(campuri) {
     document.getElementById('fields-container').innerHTML = '';
     
@@ -394,14 +420,15 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         } else if(camp.tip == 2) {
             adaugaImagine();
             if(camp.imagine_existenta) {
-                const campuri_img = document.querySelectorAll('.image_field');
-                const ultimul = campuri_img[campuri_img.length - 1];
+                const imaginiLectie = document.querySelectorAll('input[name="imageField[]"]');
+                const imagineIndex = imaginiLectie.length - 1;
+                const ultimul = imaginiLectie[imagineIndex].closest('.image_field');
                 const text = document.createElement('p');
                 text.textContent = 'Imagine salvată: ' + camp.imagine_existenta;
                 ultimul.appendChild(text);
                 const hidden = document.createElement('input');
                 hidden.type = 'hidden';
-                hidden.name = 'imagine_existenta_' + (document.querySelectorAll('.image_field').length - 1);
+                hidden.name = 'imagine_existenta_' + imagineIndex;
                 hidden.value = camp.imagine_existenta;
                 ultimul.appendChild(hidden);
             }
@@ -413,6 +440,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             adaugaSectiune2Col();
             const sectiuni = document.querySelectorAll('.sectiune-2col');
             const sectiune = sectiuni[sectiuni.length - 1];
+            const sectiuneIndex = sectiuni.length - 1;
             const coloane = sectiune.querySelectorAll('.coloana');
             
             const selectStanga = coloane[0].querySelector('select');
@@ -420,6 +448,8 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             schimbaTip(selectStanga);
             if(camp.tip_stanga === 'text') {
                 coloane[0].querySelector('textarea').value = camp.text_stanga || '';
+            } else if(camp.img_stanga) {
+                adaugaImagineExistentaColoana(coloane[0], 'col_stanga_imagine_existenta', sectiuneIndex, camp.img_stanga);
             }
             
             const selectDreapta = coloane[1].querySelector('select');
@@ -427,9 +457,23 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             schimbaTip(selectDreapta);
             if(camp.tip_dreapta === 'text') {
                 coloane[1].querySelector('textarea').value = camp.text_dreapta || '';
+            } else if(camp.img_dreapta) {
+                adaugaImagineExistentaColoana(coloane[1], 'col_dreapta_imagine_existenta', sectiuneIndex, camp.img_dreapta);
             }
         }
     });
     actualizeazaPreview();
 }
 
+function adaugaImagineExistentaColoana(coloana, hiddenBaseName, index, cale) {
+    const fileInput = coloana.querySelector('input[type="file"]');
+    const text = document.createElement('p');
+    text.textContent = 'Imagine salvată: ' + cale;
+    fileInput.insertAdjacentElement('afterend', text);
+
+    const hidden = document.createElement('input');
+    hidden.type = 'hidden';
+    hidden.name = `${hiddenBaseName}[${index}]`;
+    hidden.value = cale;
+    fileInput.insertAdjacentElement('afterend', hidden);
+}

@@ -117,7 +117,7 @@
     border-radius: 10px;
 }
 
-.tl-card-info h3 {
+.tl-card-info h2 {
     font-size: 14px;
     font-weight: 500;
     color: #1a1a1a;
@@ -262,7 +262,7 @@
         display: none;
     }
 
-    .tl-card-info h3 {
+    .tl-card-info h2 {
         font-size: 13px;
     }
 }
