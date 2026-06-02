@@ -397,7 +397,7 @@
                 <li><code>README.md</code> — ghid de instalare, configurare, utilizare și descriere
                     arhitecturală a proiectului.</li>
                 <li><code>requirements.html</code> — prezentul document (Scholarly HTML), disponibil la
-                    URL-ul <code>/nume-folder-proiect/requirements.html</code>.</li>
+                    URL-ul <code>/Proiect-Tehnologii-Web/requirements.html</code>.</li>
                 <li>Pagina <code>/help</code> din aplicație — informații de orientare pentru
                     utilizatorul final, încărcate din <code>data/help.txt</code>.</li>
                 <li>Comentarii inline în codul sursă PHP și JavaScript.</li>
@@ -409,7 +409,7 @@
             <p><strong>Ipoteze:</strong></p>
             <ul>
                 <li>Utilizatorii dispun de o conexiune la Internet stabilă și de un browser modern.</li>
-                <li>Serverul local rulează aplicația sub path-ul <code>/nume-folder-proiect/</code>.</li>
+                <li>Serverul local rulează aplicația sub path-ul <code>/Proiect-Tehnologii-Web/</code>.</li>
                 <li>Extensiile PHP necesare (<code>pdo_mysql</code>, <code>xmlwriter</code>) sunt activate
                     în configurația serverului.</li>
                 <li>Baza de date <code>gat</code> a fost creată și populată cu schemele din directorul
@@ -663,6 +663,15 @@
                     adăugate la totalul utilizatorului în tabela <code>utilizatori_normali</code>.</li>
                 <li><span class="req-id">FR-4.4.7</span> Sistemul <em>trebuie</em> să afișeze rezultatul
                     detaliat la <code>/test-result/{id}</code> după finalizare.</li>
+                <li><span class="req-id">FR-4.4.8</span> Editorul de teste <em>trebuie</em> să ofere
+                    previzualizare live prin <code>POST /api/create-test/preview</code>, fără salvarea
+                    datelor în baza de date.</li>
+                <li><span class="req-id">FR-4.4.9</span> Editorul de teste <em>poate</em> importa
+                    structura unui test din fișiere CSV sau JSON, completând automat lecția, punctajele,
+                    întrebările și opțiunile.</li>
+                <li><span class="req-id">FR-4.4.10</span> La salvarea unui test, serverul <em>trebuie</em>
+                    să returneze un URL de redirect: către pagina lecției pentru conținut publicat sau
+                    către <code>/admin-panel#drafts</code> pentru testele asociate ciornelor.</li>
             </ul>
         </section>
 
@@ -736,6 +745,9 @@
                     <code>JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE</code>.</li>
                 <li><span class="req-id">FR-4.8.4</span> Ambele exporturi <em>trebuie</em> să includă
                     header-ul <code>Content-Disposition: attachment</code> pentru a forța descărcarea.</li>
+                <li><span class="req-id">FR-4.8.5</span> Exporturile CSV/JSON <em>trebuie</em> să poată
+                    fi consumate ca endpoint-uri HTTP de export, separat de randarea HTML a paginii de
+                    clasament.</li>
             </ul>
         </section>
 
@@ -786,6 +798,9 @@
                     la <code>/drafts</code>, vizibilă doar autorului și administratorilor.</li>
                 <li><span class="req-id">FR-4.11.6</span> Toate acțiunile administrative <em>trebuie</em>
                     expuse prin endpoint-uri JSON sub <code>/api/admin-panel/*</code>.</li>
+                <li><span class="req-id">FR-4.11.7</span> Panoul de administrare <em>trebuie</em> să
+                    afișeze separat acțiunile pentru ciorne cu test și fără test: creare test, vizualizare
+                    test sau ștergere test, după caz.</li>
             </ul>
         </section>
 
@@ -847,6 +862,10 @@
                     <em>trebuie</em> escape-uite cu <code>htmlspecialchars($value, ENT_QUOTES, 'UTF-8')</code>
                     înainte de inserarea în HTML; motorul de template-uri din <code>views/View.php</code>
                     aplică automat acest escape pentru placeholder-urile <code>{{var}}</code>.</li>
+                <li><span class="req-id">NFR-5.3.3a</span> Codul JavaScript <em>trebuie</em> să evite
+                    inserarea directă a mesajelor sau datelor API nefiltrate în <code>innerHTML</code>.
+                    Pentru text dinamic se folosesc <code>textContent</code> sau funcții locale de
+                    escape precum <code>encodeHTML()</code>.</li>
                 <li><span class="req-id">NFR-5.3.4</span> Token-urile JWT <em>trebuie</em> semnate
                     HMAC-SHA256 cu un secret stocat în afara codului versionat
                     (<code>includes/config/secrets.php</code>, exclus din Git).</li>
@@ -1212,4 +1231,5 @@ categorii 1 ─── N lectii</code></pre>
 
 </body>
 </html>
+
 

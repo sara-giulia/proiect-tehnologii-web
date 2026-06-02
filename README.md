@@ -127,7 +127,7 @@ Nu este utilizat niciun framework sau biblioteca JavaScript (fara jQuery, React,
 Proiectul este configurat implicit pentru rulare in:
 
 ```text
-http://localhost/nume-folder-proiect/
+http://localhost/Proiect-Tehnologii-Web/
 ```
 
 ### Instalare
@@ -135,7 +135,7 @@ http://localhost/nume-folder-proiect/
 1. Cloneaza sau copiaza proiectul in directorul serverului local:
 
 ```bash
-C:\xampp\htdocs\nume-folder-proiect
+C:\xampp\htdocs\Proiect-Tehnologii-Web
 ```
 
 2. Instaleaza dependintele PHP:
@@ -180,7 +180,7 @@ includes/config/secrets.example.php
 Porneste Apache si MySQL din XAMPP, apoi acceseaza:
 
 ```text
-http://localhost/nume-folder-proiect/
+http://localhost/Proiect-Tehnologii-Web/
 ```
 
 Rutele sunt gestionate de `.htaccess` si `router.php`, deci accesarea directa a paginilor se face prin URL-uri curate precum:
@@ -239,8 +239,8 @@ Dupa autentificare la `/login`, utilizatorul obisnuit poate in plus:
 ### Creator de lectii (admin rank 1)
 
 - **Creare lectie** (`/create-lesson`) — formular cu titlu, descriere, dificultate, moment propice, categorie si campuri modulare (text, imagine, sfat practic, sectiune pe 2 coloane).
-- **Creare test** (`/create-test/{id_lectie}`) — adaugare intrebari, optiuni, premiu, timp limita, punctaj maxim/minim.
-- **Draft-uri** (`/drafts`) — vizualizare si publicare a lectiilor in lucru.
+- **Creare test** (`/create-test/{id_lectie}`) — adaugare intrebari, optiuni, imagini asociate intrebarilor, premiu, timp limita, punctaj maxim/minim, cu preview live si import de structura din CSV/JSON.
+- **Draft-uri** (`/drafts`) — vizualizare si publicare a lectiilor in lucru; testele pot fi asociate si draft-urilor, iar dupa salvarea unui test pentru o ciorna utilizatorul este intors in panoul de draft-uri.
 
 ### Administrator (rank 2)
 
@@ -297,6 +297,8 @@ Endpoint-urile principale sunt expuse sub prefixul `/api`. Majoritatea raspunsur
 |---|---|---|
 | GET | `/api/test/{id}/start` | Pornire incercare de test (creaza `test_attempt`) |
 | POST | `/api/test-attempt/{id}/submit` | Submit raspunsuri; calculeaza scor si progres |
+| POST | `/api/create-test/preview` | Preview live pentru formularul de creare test |
+| POST | `/api/create-test/save` | Salvare test; raspunsul include URL-ul de redirect potrivit pentru lectie publicata sau draft |
 | GET | `/api/gradina` | Date pentru gradina personala (lectii finalizate) |
 | GET | `/api/profil` | Date profil utilizator |
 | PUT | `/api/profil` | Actualizare username/email |
@@ -337,7 +339,7 @@ Toate endpoint-urile cer rol de administrator (rank ≥ 1). Endpoint-urile pentr
 
 ## Specificatia cerintelor software
 
-> **Raport complet:** Specificarea detaliata a cerintelor in format **Scholarly HTML** (conform machetei IEEE SRS) este disponibila la [`requirements.html`](requirements.html). Documentul HTML respecta principiile W3C Scholarly HTML (semantica bruta, fara stiluri inline, identificatori unici pentru ancore) si poate fi accesat dupa instalare la URL-ul `/nume-folder-proiect/requirements.html`.
+> **Raport complet:** Specificarea detaliata a cerintelor in format **Scholarly HTML** (conform machetei IEEE SRS) este disponibila la [`requirements.html`](requirements.html). Documentul HTML respecta principiile W3C Scholarly HTML (semantica bruta, fara stiluri inline, identificatori unici pentru ancore) si poate fi accesat dupa instalare la URL-ul `/Proiect-Tehnologii-Web/requirements.html`.
 
 Sectiunea de fata ofera o sinteza in format Markdown a aceluiasi document, urmand structura IEEE SRS.
 
@@ -425,7 +427,7 @@ Utilizatorul are la dispozitie pagina `/help`, iar dezvoltatorii folosesc acest 
 
 #### 2.7 Ipoteze si dependinte
 
-- Serverul local ruleaza proiectul sub path-ul `/nume-folder-proiect/`.
+- Serverul local ruleaza proiectul sub path-ul `/Proiect-Tehnologii-Web/`.
 - Extensiile PHP necesare pentru PDO/MySQL si XMLWriter sunt activate.
 - Composer instaleaza dependinta `firebase/php-jwt`.
 - Baza de date `gat` exista si contine tabelele importate din directorul `bd/`.
@@ -484,6 +486,8 @@ Lectiile sunt marcate cu niveluri de dificultate: Incepator, Intermediar si Avan
 
 Sistemul permite pornirea unui test, trimiterea raspunsurilor si calcularea rezultatului. Testele includ punctaj maxim, punctaj minim, limita de timp si optiuni corecte.
 
+Editorul de teste include preview live prin `/api/create-test/preview`, import de date din fisiere CSV/JSON si raspuns de salvare cu redirect calculat pe server. Daca testul este creat pentru o lectie publicata, redirectul merge catre pagina lectiei; daca este creat pentru o ciorna, redirectul revine la `/admin-panel#drafts`, deoarece drafturile nu sunt afisate in zona publica.
+
 #### FR5 - Progres utilizator
 
 Sistemul salveaza progresul pentru fiecare pereche utilizator-lectie, evitand duplicatele prin constrangere unica.
@@ -511,6 +515,8 @@ Sistemul ofera o pagina de ajutor pentru orientarea utilizatorilor.
 #### FR11 - Export date
 
 Sistemul permite descarcarea clasamentului in formate deschise (CSV si JSON) direct din pagina `/clasament`, prin parametrul `action=exportCSV` sau `action=exportJSON`. Implementarea foloseste `fputcsv()` pentru CSV si `json_encode()` cu suport UTF-8 pentru JSON.
+
+Aceste exporturi functioneaza ca endpoint-uri HTTP de export: returneaza date standardizate, descarcabile de browser sau consumabile de clienti externi, fara a depinde de randarea HTML a paginii.
 
 ### 5. Alte cerinte nefunctionale
 
@@ -632,6 +638,7 @@ Aplicatia implementeaza urmatoarele masuri pentru protejarea datelor si a sesiun
 - **Autentificare JWT** — dupa login, serverul genereaza un token JWT semnat cu un secret incarcat din `includes/config/secrets.php`. Tokenul este salvat intr-un cookie `HttpOnly` cu atributul `SameSite=Strict`, ceea ce previne accesul din JavaScript si reduce riscul de CSRF.
 - **Prevenire SQL injection** — toate interogarile catre baza de date trec prin wrapper-ul `DB` (`bd/DB.php`), care foloseste exclusiv PDO cu prepared statements si parametri legati. Nu se face concatenare de string-uri SQL cu valori introduse de utilizator.
 - **Prevenire XSS** — motorul de template-uri (`views/View.php`) aplica automat `htmlspecialchars($value, ENT_QUOTES, 'UTF-8')` pentru orice placeholder de forma `{{var}}` (folosit pentru date provenite de la utilizator). Sintaxa `{{{var}}}` este folosita doar pentru HTML construit pe server, considerat sigur.
+- **Prevenire XSS in client** — mesajele dinamice si datele venite din API sunt afisate cu `textContent` sau trecute prin `encodeHTML()` inainte de includerea in fragmente HTML. Panoul de administrare encodeaza titluri, categorii, username-uri si email-uri in randarile dinamice.
 - **Control acces** — `includes/AuthHelper.php` (`getAuthUser()`) valideaza tokenul JWT si verifica statusul de cont (banat sau nu) la fiecare cerere. Verificarea rolului de administrator se face in controllere prin `ApiController::requireAdmin()` si `AdminPanelController::requireAdmin()`, folosind `UserModel::isAdministrator()` si `AdminPanelModel::getAdminRank()`. Metodele admin individuale verifica rang-ul minim necesar (≥ 2 pentru gestionarea utilizatorilor, ≥ 3 pentru gestionarea altor administratori).
 - **Conturi banate** — utilizatorii cu `status_cont = 'Banned'` au cookie-ul JWT sters imediat si sunt redirectati catre pagina `/banned`. Cererile API primesc raspuns JSON cu codul `ACCOUNT_BANNED`.
 - **Validare upload imagini** — uploadurile de poze de profil (`ApiController::updatePhoto`) verifica extensia fisierului (`jpg`, `jpeg`, `png`, `webp`) inainte de a-l salva in `images/profil/` sub un nume unic generat cu `uniqid()`.
@@ -639,7 +646,7 @@ Aplicatia implementeaza urmatoarele masuri pentru protejarea datelor si a sesiun
 ## Structura proiectului
 
 ```text
-nume-folder-proiect/
+Proiect-Tehnologii-Web/
 |
 |-- router.php                       # Entry point: rutare pe segmente URL
 |-- .htaccess                        # Rewrite catre router.php
@@ -936,4 +943,5 @@ Proiect realizat de studenti , anul  II, Facultatea de Informatica, UAIC Iasi, i
 
 *Matasel Sara-Giulia*
 *Plesca George-Claude*
+
 
