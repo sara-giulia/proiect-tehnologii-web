@@ -2,6 +2,12 @@
 
 class CreateTestView extends View {
 
+    /*
+        Metoda ajutatoare pentru a construi raspunsul JSON care va fi trimis catre client, in urma unei cereri de
+        previzualizare sau de incarcare a datelor.
+
+    */
+
     private function buildJson($data) {
         $intrebari = $data['intrebari'] ?? [];
         $optiuni   = $data['optiuni'] ?? [];
@@ -38,11 +44,26 @@ class CreateTestView extends View {
         ];
     }
 
+    /*
+        Metoda pentru a trimite un raspuns JSON catre client, in urma unei cereri de previzualizare sau de incarcare
+        a datelor din formularul de creare a testului. Aceasta metoda va construi raspunsul JSON folosind metoda
+        buildJson, care organizeaza datele intr-un format structurat, si apoi va trimite acest raspuns catre client,
+        setand header-ul corespunzator
+
+    */
+
     public function sendJson($data) {
         header('Content-Type: application/json');
         echo json_encode($this->buildJson($data));
         exit();
     }
+
+    /*
+        Metoda generica pentru un raspuns JSON, folosita pentru a trimite raspunsuri simple catre client,
+        cum ar fi mesaje de succes sau eroare, fara a necesita o structura complexa a datelor. Aceasta metoda poate
+        fi folosita pentru a transmite informatii
+        
+    */
 
     public function sendApiJson($message) {
         header('Content-Type: application/json');

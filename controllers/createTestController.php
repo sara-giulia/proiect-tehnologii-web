@@ -11,6 +11,15 @@ class CreateTestController extends Controller{
     private $display_succes;
     private $display_eroare;
 
+    /*
+        Controler pentru crearea unui test. Doar utilizatorii cu rol de admin pot accesa aceasta pagina.
+        Primeste ca parametru actiunea primite din API sau ruta, si apeleaza functia corespunzatoare.
+        Daca actiunea nu este valida, returneaza un mesaj de eroare.
+        Daca utilizatorul nu este admin, redirectioneaza catre pagina principala.
+        Daca pagina include si un id de lectie, atunci se va incarca doar acea lectie in optiuni, altfel se vor 
+        incarca toate lectiile disponibile pentru utilizator.
+    */
+
     function __construct($action, $parameters){
         parent::__construct();
 
@@ -43,6 +52,11 @@ class CreateTestController extends Controller{
 }
 
 
+    /*
+
+        Verifica daca utilizatorul este admin. Daca nu este, redirectioneaza catre pagina principala.
+
+    */
 
     private function requiresAdmin(){
         if($this->userModel->verifyIfAdmin()==false){
@@ -52,6 +66,14 @@ class CreateTestController extends Controller{
         $auth = getAuthUser();
         $this->user = (int)($auth->user_id ?? 0);
     }
+
+    /*
+
+        Functie pentru a construi optiunile de lectii. Daca se primeste un id de lectie valid, se va incarca doar 
+        acea lectie, altfel se vor incarca toate lectiile disponibile pentru utilizator. Doar lectiile autorului
+        pentru care nu exista deja un test asociat vor fi incarcate in optiuni.
+
+    */
 
     private function buildOptions() {
         $lessonOptions = [];
@@ -70,6 +92,14 @@ class CreateTestController extends Controller{
         
     }
 
+    /*
+        Functie pentru a incarca template-ul de creare test, cu datele necesare pentru afisare. Datele includ 
+        optiunile de lectii, mesajele de eroare sau succes, si informatii despre utilizator.
+        O pagina intial incarcata va avea toate campurile goale, iar mesajele de eroare sau succes vor fi ascunse.
+        Acestea vor fi afisate doar dupa o actiune de submit a testului, in functie de rezultat.
+
+    */
+
     private function renderTemplate(){
         $data = [
             'lectii' => $this->buildOptions(),
@@ -86,6 +116,14 @@ class CreateTestController extends Controller{
 
         echo $this->view->renderTemplate(__DIR__. "/../templates/create_test.tpl" ,$data);
     }
+
+    /*
+
+        Functie pentru a prelua datele de la formularul de creare test, a le verifica si a le salva in baza de date.
+        Daca datele sunt valide, se va crea testul si se va returna un mesaj de succes. Daca datele sunt invalide,
+        se va returna un mesaj de eroare cu detalii despre problema intampinata, care vor fi afisate utilizatorului.
+
+    */
 
 
     private function storeData(){
@@ -106,10 +144,25 @@ class CreateTestController extends Controller{
         }
     }
 
+    /*
+        Functie pentru a prelua datele necesare pentru previzualizarea testului, pe baza datelor introduse in 
+        formular. Aceste date vor fi returnate ca raspuns JSON, care va fi folosit pentru a afisa o previzualizare a
+        testului in interfata utilizatorului, inainte de a-l salva definitiv.
+
+    */
+
     private function previewTest(){
         $data = $this->model->getPreviewData();
         $this->view->sendJson($data);
     }
+
+    /*
+        Depecrated method. Inainte, metoda era folosita pentru a reincarca continutul paginii la fiecare submit,
+        in caz ca aveau loc erori. Eventual s-a renuntat la acest mod de lucru, in favoarea unei abordari mai 
+        flexibile, prin intermediul javascript-ului, care permite actualizarea dinamica a continutului paginii 
+        fara a fi nevoie de reincarcari complete.
+
+    */
 
     private function loadData(){
         $this->view->sendJson(['message' => 'No data']);

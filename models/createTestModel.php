@@ -2,6 +2,10 @@
 
     require_once(dirname(__FILE__) ."/../bd/DB.php");
     class CreateTestModel{
+
+    /*
+        Returneaza toate lectiile disponibile pentru utilizatorul curent, care nu au deja un test asociat.
+    */
         public function getLectii(){
             $query = "SELECT id, titlu from lectii l
                       WHERE id_autor = ? AND id NOT IN
@@ -13,6 +17,12 @@
             return DB::getData($query, $params);
         }
 
+    
+        /*
+            Returneaza o lectie specifica daca aceasta exista, este disponibila pentru utilizatorul curent si nu are 
+            deja un test asociat.
+        */
+
         public function getLessonIfAuthor($lessonId, $userId){
             $query = "SELECT id, titlu from lectii l
                       WHERE id_autor = ? AND id = ?
@@ -22,6 +32,10 @@
             $params = [$userId, $lessonId];
             return DB::getRow($query, $params);
         }
+
+        /*
+            Construieste optiunile de lectii disponibile pentru utilizatorul curent, care nu au deja un test asociat.
+        */
 
         public function buildLessonOptions() {
             $lectii = $this->getLectii();
@@ -34,6 +48,13 @@
             }
             return $continutOptiuni;
         }
+
+        /*
+            Creeaza un test complet, inserand datele in baza de date. Aceasta functie este apelata dupa ce datele au fost validate cu 
+            succes. Va avea loc o tranzactie pentru a asigura integritatea datelor, astfel incat daca apare 
+            vreo eroare in timpul procesului de inserare, toate modificarile vor fi anulate.
+
+        */
 
 
         public function createFullTest($data){ 
@@ -72,6 +93,11 @@
 
 
         }
+
+        /*
+            Metoda ajutatoare pentru a construi testul, inserand intai datele generale ale testului. Va returna
+            id-ul testului creat, care va fi folosit pentru a lega intrebarile de testul respectiv.
+        */
         
         public function insertTest($lectie, $premiu, $timp_limita, $punctaj_minim, $punctaj_maxim){
             $insertTestQuery = "INSERT INTO teste (id_lectie, premiu, timp_limita, punctaj_minim, punctaj_maxim)
@@ -80,6 +106,11 @@
             DB::execute($insertTestQuery, $parameters);
             return DB::lastInsertId();
         }
+        
+        /*
+            Metoda ajutatoare pentru a insera intrebarile unui test, legandu-le de testul creat anterior. Va returna
+            id-ul intrebarii create, care va fi folosit pentru a lega optiunile de intrebare.
+        */
 
         public function insertQuestionsIntoTest($test_id, $text_intrebare, $img, $alegeri_multiple, $punctaj_intrebare){
             $insertQuestionQuery = "INSERT INTO intrebare (id_test, textul_intrebarii, imagine_asociata, alegeri_multiple, punctaj)
@@ -90,6 +121,11 @@
             
         }
 
+        /*
+            Metoda ajutatoare pentru a insera optiunile unei intrebari, legandu-le de intrebarea cu care sunt 
+            asociate.
+        */
+
         public function insertQuestionsOptionsIntoQuestions($question_id, $text_optiune, $este_corecta){
             $insertOptionQuery = "INSERT INTO optiuni_intrebare (id_intrebare, textul_optiunii, este_corecta)
                                                         VALUES (?, ?, ?)";
@@ -97,6 +133,17 @@
             DB::execute($insertOptionQuery, $parameters);
             return DB::lastInsertId();
         }
+
+        /*
+            Metoda pentru a valida datele primite de la formularul de creare test. Aceasta va verifica daca datele 
+            respecta o serie de reguli prestabilite, cum ar fi: numarul minim de intrebari, punctajul maxim permis, 
+            timpul limita minim etc. Daca datele sunt valide, va returna un mesaj de succes, altfel va returna un 
+            mesaj de eroare specific problemei intalnite.
+
+            Aceste reguli pot fi configurate in clasa Config, pentru a permite o ajustare usoara a acestora fara 
+            a fi nevoie de modificari in codul sursa.
+
+        */
 
 
         public function verifyTestData($data, $session_user){
@@ -182,6 +229,15 @@
             return ['message' => $message, 'success' => $success];
         }
 
+    
+    /*
+
+        Functie pentru a prelua datele necesare pentru previzualizarea testului, pe baza datelor introduse in 
+        formular. Aceste date vor fi returnate ca raspuns JSON, care va fi folosit pentru a afisa o previzualizare a
+        testului in interfata utilizatorului, inainte de a-l salva definitiv.
+
+    */
+
 
     public function getTestData(){
         $lectie = $_POST['lectie'];
@@ -198,18 +254,42 @@
 
         $optiuni = $_POST['optiuni'] ?? [];
 
-            
+        
+        /*
+            Preia imaginea asociata premiului, daca aceasta a fost incarcata, si o salveaza in folderul corespunzator,
+            returnand calea acesteia pentru a fi stocata in baza de date.
+
+            Prima data se verifica daca premiul exista, nu a intampinat erori la upload si daca fisierul nu este gol.
+            Preia apoi extensia fisierului si o converteste la litere mici pentru a asigura consistenta.
+            Apoi se verifica daca extensia fisierului este una dintre cele acceptate (jpg, jpeg, png, webp).
+            Daca toate aceste conditii sunt indeplinite, fisierul este mutat in folderul "images/premii/" cu un nume
+            unic generat, iar calea acestuia este returnata pentru a fi stocata in baza de date.
+
+
+
+        */
 
         $premiu = null;
         if(isset($_FILES['premiu']) && $_FILES['premiu']['error'] === 0 && $_FILES['premiu']['size'] > 0){
-            // if ul verifica daca exista premiu, daca nu a fost eroare la upload si daca fisierul nu e gol
-            $ext = strtolower(pathinfo($_FILES['premiu']['name'], PATHINFO_EXTENSION));  // ia extensia gen png si asa
-            if(in_array($ext, ['jpg','jpeg','png','webp'])){ // daca e din astea pe care le acceptamn noi
-                $nume = uniqid() . '.' . $ext; // genereaza un numeunic.extensie
-                $premiu = 'images/premii/' . $nume;  // pune calea 
-                move_uploaded_file($_FILES['premiu']['tmp_name'], $premiu); // si muta fisierul in folder
+            $extensie = strtolower(pathinfo($_FILES['premiu']['name'], PATHINFO_EXTENSION)); 
+            if(in_array($extensie, ['jpg','jpeg','png','webp'])){ 
+                $nume = uniqid() . '.' . $extensie; 
+                $premiu = 'images/premii/' . $nume;  
+                move_uploaded_file($_FILES['premiu']['tmp_name'], $premiu); 
             }
         }
+
+        /*
+
+            Preia imaginile asociate intrebarilor, daca acestea au fost incarcate, si le salveaza in folderul 
+            corespunzator, returnand calea acestora pentru a fi stocata in baza de date.
+
+            Se va verifica integritatea imaginilor asociate intrebarilor, daca acestea au fost incarcate fara erori
+            si daca nu sunt goale. Mai apoi se preia extensia, iar daca aceasta este valida, imaginea este salvata
+            in folderul "images/teste/" cu un nume unic generat, iar calea acesteia este stocata pentru a fi 
+            returnata si stocata in baza de date.
+
+        */
 
         $imagini_salvate = [];
         for($index_intrebare=0;$index_intrebare<count($intrebari);$index_intrebare++){
@@ -221,9 +301,9 @@
             $error = $_FILES['imagine_asociata']['error'][$index_intrebare];
             $size = $_FILES['imagine_asociata']['size'][$index_intrebare];
             if($error == 0 && $size >0){
-                $ext = strtolower(pathinfo($_FILES['imagine_asociata']['name'][$index_intrebare], PATHINFO_EXTENSION));
-                if(in_array($ext, ['jpg','jpeg','png','webp'])){ // daca e din astea pe care le acceptamn noi
-                    $nume = uniqid() . '.' . $ext; // genereaza un numeunic.extensie
+                $extensie = strtolower(pathinfo($_FILES['imagine_asociata']['name'][$index_intrebare], PATHINFO_EXTENSION));
+                if(in_array($extensie, ['jpg','jpeg','png','webp'])){ // daca e din astea pe care le acceptamn noi
+                    $nume = uniqid() . '.' . $extensie; // genereaza un numeunic.extensie
                     $cale = 'images/teste/' . $nume;  // pune calea
                     move_uploaded_file($_FILES['imagine_asociata']['tmp_name'][$index_intrebare], $cale); // si muta fisierul in folder
                     $imagini_salvate[$index_intrebare] = $cale;
@@ -250,6 +330,16 @@
         ];
     }
 
+    /*
+        Metoda pentru a prelua datele din formularul de creere de teste, pentru a le trimite catre previzualizare.
+        Aceasta metoda va prelua aceleasi date ca si metoda getTestData, dar nu va include logica de validare a acestora,
+        pentru a permite afisarea unei previzualizari cat mai fidele a testului creat de utilizator,
+        chiar daca datele introduse nu respecta toate regulile impuse pentru crearea unui test valid.
+        Aceste date vor fi returnate ca raspuns JSON, care va fi folosit pentru a afisa o previzualizare a testului in
+        interfata utilizatorului, inainte de a-l salva definitiv.
+
+    */
+
     public function getPreviewData() {
         $intrebari = $_POST['intrebari'] ?? [];
         $imagini_preview = $this->createImagePreview(count($intrebari));
@@ -270,6 +360,12 @@
         ];
     }
 
+    /*
+
+        Metoda ajutatoare, pentru a construi previzualizarea imaginilor asociate intrebarilor.
+
+    */
+
     private function createImagePreview($question_count){
         $imagini_preview = [];
         for($index_intrebare = 0; $index_intrebare<$question_count; $index_intrebare++){
@@ -280,9 +376,13 @@
 
 
     /*
-    Preia datele din formular si le verifica corectitudinea. Daca nu respecta standardele impuse, ele 
-    vor fi resetate. Folosit pentru a preveni resetarea datelor la reincarcarea paginii atunci cand
-    datele introduse sunt gresite 
+        Metoda deprecatata. Inainte, metoda era folosita pentru a reincarca continutul paginii la fiecare submit,
+        in caz ca aveau loc erori. Eventual s-a renuntat la acest mod de lucru, in favoarea unei abordari mai
+        flexibile, prin intermediul javascript-ului, care permite actualizarea dinamica a continutului paginii.
+    
+        Initial, prelua datele din formular si le verifica corectitudinea. Daca nu respecta standardele impuse, ele 
+        erau resetate. Era folosit pentru resetarea datelor din formular in caz de erori, pentru a obliga
+        utilizatorul sa le corecteze. 
     */
 
     public function getFormData(){
