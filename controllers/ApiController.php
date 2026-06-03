@@ -112,10 +112,19 @@ class ApiController {
         $user_id = $this->requireAuth();
         $userModel = new UserModel();
         if (!$userModel->isAdministrator($user_id)) {
-            $this->respond(403, null, 'Acces interzis — necesită drepturi de administrator');
+            $this->respond(403, null, 'Acces interzis - necesită drepturi de administrator');
             exit();
         }
         return $user_id;
+    }
+
+    private function requireRank($rank, $admin_id){
+        $currentRank = (new AdminPanelModel())->getAdminRank($admin_id);
+        if($rank > $currentRank){
+            $this->respond(403, null, 'Acces interzis - necesită rang cel puțin egal cu ' . $rank);
+            exit();
+        }
+        return $currentRank;
     }
 
     private function field(string $key): string {
@@ -289,6 +298,7 @@ class ApiController {
         }
 
         if ($this->method === 'GET' && $sub === 'start') {
+            $this->requireAuth();
             new TestController('startTest', $id);
             return;
         }
@@ -297,6 +307,7 @@ class ApiController {
 
     }
     private function handleCreateTest($action, $sub = null): void {
+        $this->requireAdmin();
         $path = $action;
 
         if ($path === null) {
@@ -326,17 +337,18 @@ class ApiController {
     }
     
     private function handleTestAttempts($id, $sub){
-    if (!$id) {
-        $this->respond(404, null, 'ID inexistent');
-        return;
-    }
+        if (!$id) {
+            $this->respond(404, null, 'ID inexistent');
+            return;
+        }
 
-    if ($this->method === 'POST' && $sub === 'submit') {
-        new TestController('submitTest', $id);
-        return;
-    }
+        if ($this->method === 'POST' && $sub === 'submit') {
+            $this->requireAuth();
+            new TestController('submitTest', $id);
+            return;
+        }
 
-    $this->respond(405, null, 'Metoda inexistenta');
+        $this->respond(405, null, 'Metoda inexistenta');
 }
 
 
@@ -488,6 +500,7 @@ class ApiController {
     //  POST /api/create-lesson/save/{id}   (editare)
 
     private function handleCreateLesson($action, $sub = null): void {
+        $this->requireAdmin();
         if ($action === null) {
             $this->respond(404, null, 'Actiune inexistenta');
             return;
@@ -510,12 +523,32 @@ class ApiController {
         $this->respond(405, null, 'Actiune inexistenta');
     }
 
-    /*
-        Functia preia endpointurile apelate prin GET, PATCH sau DELETE si apeleaza functia corespunzatoare
-        din AdminPanelController pentru indeplinirea serviciului dorit
-    */
+
+
+    // ── Admin Panel ───────────────────────────────────────────────────────────
+    //
+    // ── NECESITA RANG >= 1 ─────────────────────────────────────────────────────
+    //
+    //  GET     /api/admin-panel/me              - rang-ul adminului
+    //  GET     /api/admin-panel/lessons         - lectiile adminului
+    //  GET     /api/admin-panel/admins          - lista de administratori ai sitelui
+    //  GET     /api/admin-panel/drafts          - ciornele adminului
+    //  DELETE  /api/admin-panel/lessons         - sterge o lectie (primit in body)
+    //  DELETE  /api/admin-panel/tests           - sterge un test  (primit in body)
+    //
+    // ── NECESITA RANG >= 2 ─────────────────────────────────────────────────────
+    //
+    //  GET     /api/admin-panel/users           - lista utilizatorilor de pe site
+    //  GET     /api/admin-panel/users/banned    - lista utilizatorilor banati
+    //  GET     /api/admin-panel/lessons/other   - lectiile adminilor inferior
+    //  GET     /api/admin-panel/admins/inferior - lista adminilor inferiori
+    //  PATCH   /api/admin-panel/admins/rank     - actualizeaza rangul unui admin (primite in body)
+    //  PATCH   /api/admin-panel/admins/remove   - elimina un admin (primit in body)
+    //  PATCH   /api/admin-panel/users/ban       - baneaza utilizator (primit in body)
+    //  PATCH   /api/admin-panel/users/unban     - debaneaza utilizator (primit in body)
 
     private function handleAdminPanel($action, $sub=null){
+        $admin = $this->requireAdmin();
         $path = $action;
 
         if($action === null){
@@ -533,12 +566,28 @@ class ApiController {
             switch ($path) {
                 case 'me':              new AdminPanelController('getAdminData');       break;
                 case 'lessons':         new AdminPanelController('getLessons');         break;
-                case 'lessons/other':   new AdminPanelController('getOtherLessons');    break;
-                case 'drafts':          new AdminPanelController('getDrafts');          break;
-                case 'users':           new AdminPanelController('getNormalUsers');     break;
-                case 'users/banned':    new AdminPanelController('getBannedUsers');     break;
-                case 'admins/inferior': new AdminPanelController('getInferiorAdmins');  break;
                 case 'admins':          new AdminPanelController('getAllAdmins');       break;
+                case 'drafts':          new AdminPanelController('getDrafts');          break;
+                case 'lessons/other':   
+                    $this->requireRank(2, $admin); 
+                    new AdminPanelController('getOtherLessons');    
+                    break;
+
+                case 'users':           
+                    $this->requireRank(2, $admin); 
+                    new AdminPanelController('getNormalUsers');     
+                    break;
+
+                case 'users/banned':    
+                    $this->requireRank(2, $admin); 
+                    new AdminPanelController('getBannedUsers');     
+                    break;
+
+                case 'admins/inferior': 
+                    $this->requireRank(2, $admin); 
+                    new AdminPanelController('getInferiorAdmins');  
+                    break;
+                
 
                 default:
                     $this->respond(404, null, 'Actiune GET admin inexistenta');
@@ -547,7 +596,7 @@ class ApiController {
         
         elseif  ($this->method === 'PATCH'){
             $_POST = $this->body;
-            
+            $this->requireRank(2, $admin);
             switch ($path) {
                 
                 case 'admins/rank':     new AdminPanelController('updateRank');     break;

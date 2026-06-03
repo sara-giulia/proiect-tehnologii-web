@@ -1,17 +1,24 @@
 <?php
 require_once __DIR__ . '/Controller.php';
 
+
+    /*
+        Controler pentru panoul administrativ al site-ului.
+        Primeste ca parametru actiunea primite din API sau ruta, si apeleaza functia corespunzatoare.
+        Daca actiunea nu este valida, returneaza un mesaj de eroare.
+        Daca utilizatorul nu este admin, redirectioneaza catre pagina principala.
+    */
+
 class AdminPanelController extends Controller {
     private $userModel;
     private $user;
     private $adminRank;
-    private $permisiuni;
 
     function __construct($action, $parameters = []) {
         parent::__construct();
         $this->userModel = new UserModel();
         $this->requireAdmin();
-
+        
         switch ($action) {
             case 'renderTemplate':      $this->renderTemplate();    break;
             case 'getNormalUsers':      $this->getNormalUsers();    break;
@@ -35,6 +42,13 @@ class AdminPanelController extends Controller {
         }
     }
 
+    /*
+        Verifica permisiunile utilizatorului. Daca acesta nu este admin, sau are un rang invalid, acesta intors la
+        pagina de pornire.
+
+        Daca trece de verificari, se salveaza rang-ul si id-ul utilizatorului apelant.
+    */
+
     private function requireAdmin(){
         $auth = getAuthUser();
         if(!$auth || !$auth->user_id) {
@@ -50,8 +64,13 @@ class AdminPanelController extends Controller {
 
         $this->user = $auth->user_id;
         $this->adminRank  = $rank;
-        $this->permisiuni = $rank;
     }
+
+    /*
+        Functia de randare a paginii. Unele sectiuni ale paginii vor fi randate doar daca anumite conditii sunt 
+        implinite. In momentul actual, spre exemplu, doar un admin de rang mai mare ca 1 poate vedea panoul de
+        gestionare al utilizatorilor si al adminilor. 
+    */
 
     private function renderTemplate(){
         $data = [
@@ -67,6 +86,9 @@ class AdminPanelController extends Controller {
         );
     }
 
+    /*
+        Va trimite lista utilizatoriilor de pe site, daca apelantul are permiusiunea de a-i gestiona. 
+    */
 
     private function getNormalUsers(){
         if($this->adminRank<2) {
@@ -77,6 +99,12 @@ class AdminPanelController extends Controller {
         $this->view->sendJson($users);
     }
 
+    /*
+        Va trimite lista adminilor de rang inferior, daca apelantul are rang suficient de mare incat sa poata
+        sa-i administreze.
+
+    */
+
     private function getInferiorAdmins(){
         if($this->adminRank< 2) {
             $this->view->sendError('Acces interzis', 403);
@@ -85,6 +113,10 @@ class AdminPanelController extends Controller {
         $admini = $this->model->getInferiorAdmins($this->adminRank);
         $this->view->sendJson($admini);
     }
+
+    /*
+
+    */
 
     private function getAllAdmins(){
         $admini = $this->model->getAllAdmins();

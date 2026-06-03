@@ -10,7 +10,9 @@ class AdminPanelView extends View {
     }
 
     public function sendError($message, $status = 400) {
-        $this->sendJson(['success' => false, 'message' => $message], $status);
+        $this->sendJson(['success' => false, 
+                         'message' => $message],
+                          $status);
     }
 
     public function sendSuccess($message, $data = []) {
