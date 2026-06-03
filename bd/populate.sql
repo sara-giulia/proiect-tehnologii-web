@@ -1,4 +1,5 @@
 SET FOREIGN_KEY_CHECKS = 0;
+DELETE FROM comentarii;
 DELETE FROM progres;
 DELETE FROM optiuni_intrebare;
 DELETE FROM intrebare;
@@ -380,4 +381,28 @@ UPDATE lectii SET dificultate = 'Avansat' WHERE id IN (8, 10);
 
 ALTER TABLE utilizatori
   ADD COLUMN status_cont ENUM('Activ', 'Banned') NOT NULL DEFAULT 'Activ';
+
+INSERT INTO comentarii (id_lectie, id_utilizator, continut, data_publicare) VALUES
+-- Lectia 1 (Cum sa semeni rosii)
+(1, 3, 'Ghid foarte clar, am reușit să obțin răsaduri viguroase chiar de prima dată. Mulțumesc!', '2026-04-11 09:15:00'),
+(1, 5, 'Sfatul cu înmuierea semințelor în apă caldă chiar funcționează — au răsărit în 6 zile.', '2026-04-12 18:42:00'),
+(1, 2, 'Eu am pus 3 semințe per ghiveci și am rărit după. A mers perfect.', '2026-04-16 11:05:00'),
+(1, 4, 'Aș vrea mai multe poze cu răsadurile în diferite faze de creștere.', '2026-05-11 08:30:00'),
+-- Lectia 2 (Semanatul ardeilor)
+(2, 5, 'Confirm, ardeii germinează mult mai greu. Covorașul termic chiar face diferența.', '2026-03-26 19:20:00'),
+(2, 3, 'Am ratat călirea răsadurilor anul trecut și s-au ofilit imediat. Anul ăsta urmez pașii ca la carte.', '2026-04-13 10:00:00'),
+-- Lectia 4 (Irigare prin picurare)
+(4, 2, 'Am instalat sistemul anul trecut, economia de apă e reală. Recomand programatorul automat.', '2026-04-21 07:50:00'),
+(4, 5, 'Atenție la filtru, mi s-au înfundat picurătorii și nu mi-am dat seama două săptămâni.', '2026-04-06 14:15:00'),
+-- Lectia 5 (Udarea rosiilor)
+(5, 3, 'Putregaiul apical chiar e un coșmar. De când ud constant, nu mai am probleme.', '2026-04-26 16:30:00'),
+-- Lectia 6 (Copilit)
+(6, 5, 'Am început să copilesc săptămânal și producția s-a dublat față de anul trecut.', '2026-04-16 17:00:00'),
+-- Lectia 8 (Pregatirea solului)
+(8, 2, 'Testul cu pumnul de pământ chiar funcționează, simplu și eficient.', '2026-05-02 12:10:00'),
+-- Lectia 9 (Compost)
+(9, 3, 'Lista cu ce NU se pune mi-a salvat compostul. Aruncasem produse lactate înainte.', '2026-05-06 09:45:00'),
+-- Lectia 10 (Unelte)
+(10, 6, 'Mulțumesc pentru recomandări, mi-am luat un set de bază și sunt foarte mulțumit.', '2026-05-13 11:25:00'),
+(10, 4, 'Foarte util sfatul cu uleiul mineral pentru piesele metalice.', '2026-05-14 15:00:00');
   

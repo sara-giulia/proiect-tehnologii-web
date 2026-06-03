@@ -36,6 +36,7 @@ class ApiController {
             case 'lectie':          $this->handleLectiePage($id);           break;
             case 'create-lesson':   $this->handleCreateLesson($id, $sub);   break;
             case 'admin-panel':     $this->handleAdminPanel($id, $sub);     break;
+            case 'comentarii':      $this->handleComentarii($id);           break;
             case 'rss':             $this->handleRss($id, $sub);            break;
             default:                $this->respond(404, null, 'Resursa nu există');
         }
@@ -569,6 +570,59 @@ class ApiController {
                 }
             }
             $this->respond(405, null, 'Metoda inexistenta');
+    }
+
+    // ── Comentarii ───────────────────────────────────────────────────────────
+    //  GET    /api/comentarii/{id_lectie}    - lista comentarii (public)
+    //  POST   /api/comentarii/{id_lectie}    - adauga comentariu (autentificat)
+    //  DELETE /api/comentarii/{id_comentariu} - sterge comentariu (admin)
+
+    private function handleComentarii($id): void {
+        if ($id === null || !ctype_digit((string)$id)) {
+            $this->respond(400, null, 'ID lipsa sau invalid');
+            return;
+        }
+        $id = (int)$id;
+        $model = new ComentariiModel();
+
+        if ($this->method === 'GET') {
+            $user_id = null;
+            $auth = getAuthUser();
+            if ($auth && $auth->user_id) $user_id = (int)$auth->user_id;
+            $is_admin = $user_id !== null && (new UserModel())->isAdministrator($user_id);
+            $this->respond(200, [
+                'user_id'     => $user_id,
+                'is_admin'    => (bool)$is_admin,
+                'comentarii'  => $model->getComentarii($id),
+            ]);
+            return;
+        }
+
+        if ($this->method === 'POST') {
+            $user_id  = $this->requireAuth();
+            $continut = trim($this->body['continut'] ?? '');
+            if ($continut === '') {
+                $this->respond(400, null, 'Comentariul nu poate fi gol');
+                return;
+            }
+            if (mb_strlen($continut) > 1000) {
+                $this->respond(422, null, 'Comentariul este prea lung (maxim 1000 caractere)');
+                return;
+            }
+            $new_id = $model->addComentariu($id, $user_id, $continut);
+            $com    = $model->getComentariu((int)$new_id);
+            $this->respond(201, $com);
+            return;
+        }
+
+        if ($this->method === 'DELETE') {
+            $this->requireAdmin();
+            $model->deleteComentariu($id);
+            $this->respond(200, ['mesaj' => 'Comentariul a fost sters']);
+            return;
+        }
+
+        $this->respond(405, null, 'Metoda nepermisa');
     }
 
     private function handleRss($action, $sub = null){

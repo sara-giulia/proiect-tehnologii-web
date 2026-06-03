@@ -278,6 +278,88 @@ main {
     border: 0.5px solid #2d6a2d;
 }
 
+.comentarii-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 320px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}
+
+.comentariu {
+    background: #f7faf2;
+    border: 0.5px solid #eaf3de;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.comentariu-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.comentariu-autor {
+    font-size: 12px;
+    font-weight: 500;
+    color: #27500a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.comentariu-sterge {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 2px 4px;
+    color: #a32d2d;
+    border-radius: 4px;
+}
+
+.comentariu-sterge:hover {
+    background: #fde8e8;
+}
+
+.comentariu-text {
+    font-size: 13px;
+    color: #444;
+    margin: 4px 0 4px;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+.comentariu-data {
+    font-size: 11px;
+    color: #888;
+}
+
+.comentariu-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.comentariu-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 0.5px solid #d0d0d0;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.comentariu-input:focus {
+    outline: none;
+    border-color: #2d6a2d;
+}
+
 @media (max-width: 768px) {
     main {
         padding: 24px 20px;
@@ -289,11 +371,11 @@ main {
     }
 
     .lectie-sidebar {
-        display: none;
+        position: static;
     }
 
-    .buton-test-mobile {
-        display: block;
+    .lectie-sidebar > :not(#comentarii-card):not(#test-card) {
+        display: none;
     }
 
     .sectiune-imagine-stanga, .sectiune-imagine-dreapta {

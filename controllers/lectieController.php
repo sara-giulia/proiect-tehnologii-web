@@ -79,6 +79,7 @@ class LectieController extends Controller {
         }
 
         $data = [
+            'id'                => (int)$lectie['id'],
             'titlu'             => $lectie['titlu'],
             'categorie'         => $lectie['categorie'],
             'slug_categorie'    => $lectie['slug_categorie'],

@@ -7,7 +7,7 @@
     </ul>
 </div>
 
-<div class="sidebar-card">
+<div class="sidebar-card" id="test-card">
     <h2>Test</h2>
     {{#if test_inexistent}}
     <p class="sidebar-text" style="color:#aaa">Această lecție nu are test</p>
@@ -38,5 +38,22 @@
     <p class="sidebar-info">Minim necesar: {{test_punctaj_minim}} puncte</p>
     <a href="{{base_path}}/test/{{test_id}}" class="btn-sidebar btn-sidebar-contur">Încearcă din nou</a>
     {{/if}}
+</div>
+
+<div class="sidebar-card" id="comentarii-card">
+    <h2>Comentarii</h2>
+    <div id="comentarii-lista" class="comentarii-lista">
+        <p class="sidebar-text" style="color:#aaa">Se încarcă...</p>
+    </div>
+    <form id="comentariu-form" class="comentariu-form" style="display:none">
+        <textarea id="comentariu-input" class="comentariu-input"
+                  maxlength="1000" rows="3"
+                  placeholder="Scrie un comentariu..."></textarea>
+        <button type="submit" class="btn-sidebar btn-sidebar-verde">Trimite</button>
+        <p id="comentariu-eroare" class="sidebar-text" style="color:#a32d2d;display:none"></p>
+    </form>
+    <p id="comentariu-login" class="sidebar-text" style="display:none">
+        <a href="{{base_path}}/login">Autentifică-te</a> pentru a comenta
+    </p>
 </div>
 

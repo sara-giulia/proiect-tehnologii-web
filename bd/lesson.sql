@@ -47,13 +47,21 @@ CREATE TABLE progres(
     id_utilizator INT, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
     id_lectie INT, FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE,
     scor INT DEFAULT 0,
-    data_ultima_actualizare DATETIME DEFAULT CURRENT_TIMESTAMP, 
-    finalizat BOOLEAN DEFAULT FALSE, 
+    data_ultima_actualizare DATETIME DEFAULT CURRENT_TIMESTAMP,
+    finalizat BOOLEAN DEFAULT FALSE,
 
     -- Progresul este gestionat unic, pentru a evita duplicatele si a mentine o evidenta clara
-    -- a progresului fiecarui utilizator pentru fiecare lectie. 
+    -- a progresului fiecarui utilizator pentru fiecare lectie.
 
-    UNIQUE(id_utilizator, id_lectie) 
+    UNIQUE(id_utilizator, id_lectie)
 
+);
+
+CREATE TABLE comentarii(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_lectie INT NOT NULL, FOREIGN KEY (id_lectie) REFERENCES lectii(id) ON DELETE CASCADE,
+    id_utilizator INT NOT NULL, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
+    continut TEXT NOT NULL,
+    data_publicare DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 

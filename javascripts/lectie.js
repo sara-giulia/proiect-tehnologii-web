@@ -19,10 +19,113 @@ async function init() {
     try {
         const data = await apiGet(`${window.APP_BASE_PATH}/api/lectie/${slug}`);
         renderLectie(data);
+        if (data.id) initComentarii(data.id);
     } catch (err) {
         document.getElementById('lectie-header').innerHTML =
             '<p class="eroare" style="padding:20px">Nu s-au putut încărca datele lecției.</p>';
         console.error(err);
+    }
+}
+
+let comentariiState = { id_lectie: null, is_admin: false, user_id: null };
+
+async function initComentarii(id_lectie) {
+    comentariiState.id_lectie = id_lectie;
+    try {
+        const data = await apiGet(`${window.APP_BASE_PATH}/api/comentarii/${id_lectie}`);
+        comentariiState.is_admin = !!data.is_admin;
+        comentariiState.user_id = data.user_id;
+        renderComentarii(data.comentarii ?? []);
+        if (data.user_id) {
+            document.getElementById('comentariu-form').style.display = '';
+            document.getElementById('comentariu-form').addEventListener('submit', trimiteComentariu);
+        } else {
+            document.getElementById('comentariu-login').style.display = '';
+        }
+        document.getElementById('comentarii-lista').addEventListener('click', stergeComentariuClick);
+    } catch (err) {
+        document.getElementById('comentarii-lista').innerHTML =
+            '<p class="sidebar-text" style="color:#a32d2d">Eroare la încărcare</p>';
+        console.error(err);
+    }
+}
+
+function formatDataComentariu(isoStr) {
+    if (!isoStr) return '';
+    const d = new Date(isoStr.replace(' ', 'T'));
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('ro-RO', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+           ' ' + d.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' });
+}
+
+function comentariuHtml(c) {
+    const stergeBtn = comentariiState.is_admin
+        ? `<button type="button" class="comentariu-sterge" data-id="${c.id}" title="Șterge" aria-label="Șterge comentariul">🗑</button>`
+        : '';
+    return `<div class="comentariu" data-id="${c.id}">
+                <div class="comentariu-head">
+                    <span class="comentariu-autor">${encodeHTML(c.username)}</span>
+                    ${stergeBtn}
+                </div>
+                <p class="comentariu-text">${nl2br(c.continut)}</p>
+                <span class="comentariu-data">${encodeHTML(formatDataComentariu(c.data_publicare))}</span>
+            </div>`;
+}
+
+function renderComentarii(comentarii) {
+    const lista = document.getElementById('comentarii-lista');
+    if (!comentarii.length) {
+        lista.innerHTML = '<p class="sidebar-text" style="color:#aaa">Niciun comentariu încă</p>';
+        return;
+    }
+    lista.innerHTML = comentarii.map(comentariuHtml).join('');
+}
+
+async function trimiteComentariu(e) {
+    e.preventDefault();
+    const input = document.getElementById('comentariu-input');
+    const eroare = document.getElementById('comentariu-eroare');
+    const continut = input.value.trim();
+    eroare.style.display = 'none';
+    if (!continut) return;
+
+    try {
+        const r = await globalApiFetch(`${window.APP_BASE_PATH}/api/comentarii/${comentariiState.id_lectie}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ continut })
+        });
+        const json = await r.json();
+        if (!r.ok || !json.success) throw new Error(json.eroare ?? 'Eroare server');
+
+        const lista = document.getElementById('comentarii-lista');
+        const placeholder = lista.querySelector('p.sidebar-text');
+        if (placeholder) lista.innerHTML = '';
+        lista.insertAdjacentHTML('afterbegin', comentariuHtml(json.data));
+        input.value = '';
+    } catch (err) {
+        eroare.textContent = err.message;
+        eroare.style.display = '';
+    }
+}
+
+async function stergeComentariuClick(e) {
+    const btn = e.target.closest('.comentariu-sterge');
+    if (!btn) return;
+    if (!confirm('Sigur ștergi comentariul?')) return;
+    const id = btn.dataset.id;
+    try {
+        const r = await globalApiFetch(`${window.APP_BASE_PATH}/api/comentarii/${id}`, { method: 'DELETE' });
+        const json = await r.json();
+        if (!r.ok || !json.success) throw new Error(json.eroare ?? 'Eroare server');
+        const el = document.querySelector(`.comentariu[data-id="${id}"]`);
+        if (el) el.remove();
+        const lista = document.getElementById('comentarii-lista');
+        if (!lista.querySelector('.comentariu')) {
+            lista.innerHTML = '<p class="sidebar-text" style="color:#aaa">Niciun comentariu încă</p>';
+        }
+    } catch (err) {
+        alert('Eroare: ' + err.message);
     }
 }
 
