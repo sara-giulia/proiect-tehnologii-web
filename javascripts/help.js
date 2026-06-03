@@ -1,5 +1,5 @@
 const categoriiUser  = ['cont', 'lectii', 'teste', 'gradina', 'clasament'];
-const categoriiAdmin = ['creare_lectii', 'drafturi', 'panou_admin'];
+const categoriiAdmin = ['general_admin', 'panou_admin', 'gestionare_lectii', 'gestionare_teste'];
 
 let categorieActiva = categoriiUser[0];
 let faqData = {};

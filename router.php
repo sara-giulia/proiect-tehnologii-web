@@ -77,9 +77,9 @@ switch($route) {
         new AdminPanelController($action);
         break;
 
-    case 'drafts':
-        new DraftsController();
-        break;
+    // case 'drafts':
+    //     new DraftsController();
+    //     break;
 
     case 'lectii':
         new ToateLectiiController();

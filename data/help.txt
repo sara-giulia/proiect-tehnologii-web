@@ -120,49 +120,22 @@ A: Butonul "Feed RSS" oferă un feed XML cu top utilizatori. Îl poți adăuga �
 Q: Se actualizează clasamentul în timp real?
 A: Da. De fiecare dată când cineva promovează un test, punctele și poziția se actualizează imediat.
 
-[creare_lectii]
-TITLU: Creare lecții
-ICON: ✏️
+[general_admin]
+TITLU: General
+ICON: 🛠️
 
-Q: Cum creez o lecție nouă?
-A: Din profil mergi la Panou administrativ → Lecțiile mele → "Lecție nouă". Completează titlul, descrierea, categoria și dificultatea. Adaugă câmpuri de conținut și publică.
+Q: Pot să dau teste?
+A: Puteți da teste, însă rezultatul nu va fi salvat, și nici nu veți fi luat în calcul in clasament. Rolul dumneavoastră e pur administrativ.
 
-Q: Ce câmpuri de conținut poate conține o lecție?
-A: Poți adăuga 4 tipuri de câmpuri: 1) Paragraf text, 2) Imagine, 3) Sfat practic, 4) Secțiune cu 2 coloane (combinații text+text, text+imagine, imagine+imagine).
+Q: De ce am timp nelimitat pe teste?
+A: Acesta are scopul de a vă permite vizualizarea unui test după publicare, dar și de vizualizare a testului al altor autori, fără a fi deranjați de limita de timp, util în testarea testelor.
 
-Q: Cum funcționează secțiunea cu 2 coloane?
-A: La adăugarea unei secțiuni cu 2 coloane alegi tipul fiecărei coloane (text sau imagine) din dropdown. Conținutul apare în preview în timp real.
+Q: De ce am toate premiile deblocate în grădină? 
+A: Administratorii nu pot câștiga premii, însă accesul la toate plantele le permite să vadă cum acestea ar trebui să arate în grădinile utilizatorilor, și, eventual, să semnaleze eventualele premii care au probleme.
 
-Q: Ce este preview-ul din editorul de lecții?
-A: Jumătatea dreaptă a editorului afișează în timp real cum va arăta lecția pentru utilizatori pe măsură ce completezi câmpurile. Se actualizează la fiecare modificare.
+Q: Ce semnificație au rangurile administrorilor?
+A: Rang 1 = Creator de conținut (poate gestiona conținutul propriu). Rank 2 = Administrator (poate gestiona conținutul propriu si al altor admini de rang 1. Poate gestiona utilizatori si administratori de rang 1). Rang 3 = Super Admin (Control total asupra conținutului site-ului și al utilizatorii, cu excepția altor admini de rang 3)
 
-Q: Pot salva o lecție ca draft?
-A: Da. La salvare alege statusul "Draft" pentru a o salva fără a o publica. Draft-urile sunt vizibile doar pentru administratori în pagina Drafturi.
-
-Q: Cum editez o lecție deja publicată?
-A: Din pagina Drafturi găsești atât lecțiile publicate cât și draft-urile. Apasă pe titlul lecției pentru a o edita. Poți modifica orice câmp și resalva.
-
-Q: Pot adăuga o imagine banner lecției?
-A: Da. În formularul de creare/editare există un câmp pentru imagine banner care apare în partea de sus a lecției și ca poză card în lista de lecții.
-
-Q: Cum se generează slug-ul lecției?
-A: Slug-ul se generează automat din titlul lecției la salvare (diacriticele sunt înlocuite, spațiile devin cratime). Ex: "Cum să semeni roșii" → "cum-sa-semeni-rosii".
-
-[drafturi]
-TITLU: Drafturi
-ICON: 📄
-
-Q: Unde găsesc toate draft-urile?
-A: În meniu apasă pe numele tău → "Drafturi". Vei vedea toate lecțiile cu statusul "Draft" pe care le-ai creat tu sau alți administratori.
-
-Q: Cum public un draft?
-A: Deschide lecția din pagina Drafturi, schimbă câmpul "Status" din "Draft" în "Publicată" și apasă "Salvează". Lecția apare imediat pentru toți utilizatorii.
-
-Q: Pot șterge o lecție?
-A: Da, din panoul de administrare → secțiunea Lecții poți șterge orice lecție. Atenție: ștergerea e permanentă și șterge și testul asociat.
-
-Q: Cine poate vedea draft-urile?
-A: Doar administratorii. Utilizatorii normali nu văd lecțiile cu statusul "Draft" în nicio pagină a aplicației.
 
 [panou_admin]
 TITLU: Panou administrativ
@@ -170,9 +143,6 @@ ICON: ⚙️
 
 Q: Cum accesez panoul de administrare?
 A: Din Contul meu → "Panou de administrare".
-
-Q: Ce semnificație au rangurile administrorilor?
-A: Rang 1 = Creator de conținut (poate gestiona conținutul propriu). Rank 2 = Administrator (poate gestiona conținutul propriu si al altor admini de rang 1. Poate gestiona utilizatori si administratori de rang 1). Rang 3 = Super Admin (Control total asupra conținutului site-ului și al utilizatorii, cu excepția altor admini de rang 3)
 
 Q: Ce poate face din panoul de administrare un admin de rang 1?
 A: Acesta poate vedea lecțiile și drafturile de lecție create. Să creeze și să șteargă lecții. Să creeze și să șteargă teste asociate unei lecții. Să vadă administratorii site-ului.
@@ -192,8 +162,64 @@ A: Panou administrativ → secțiunea 'Gestionează utilizatori banați' → gă
 Q: Cum promovez un utilizator la rang de admin?
 A: Panou administrativ → secțiunea Administratori → găsești utilizatorul normal și îl promovezi. Adminii adăugați pot fi mai departe promovați la rangul 2, sau retrogradați la un rang inferior, de către un Super Admin.
 
-Q: Cum șterg o lecție?
-A: Panou administrativ → secțiunea Lecții → găsești lecția → apasă "Șterge". Atenție: se șterge și testul asociat. Acțiunea e ireversibilă.
+Q: Cum gestionez lecțiile și testele altor administratori
+A: Panou administrativ → secțiunea Lecții → găsești lecția și aplică acțiunile dorite. Acest lucru necesită să fiți un admin de rang cel puțin 2. Puteți gestiona strict conținul adminilor de rang inferior. Nu aveți dreptul de a le edita conținul publicat. ATENȚIE! Ștergerea unei lecții sau unui test este o acțiune ireversibilă. 
 
-Q: Cum șterg un test?
-A: Panou administrativ → secțiunea Lecții → găsești lecția → apasă " - Test". Atenție: Acțiunea e ireversibilă.
+[gestionare_lectii]
+TITLU: Gestionare lecții
+ICON: ✏️
+
+Q: Cum creez o lecție nouă?
+A: Din profil mergi la Panou administrativ → Lecțiile mele → "Lecție nouă". Completează titlul, descrierea, categoria și dificultatea. Adaugă câmpuri de conținut și publică.
+
+Q: Ce câmpuri de conținut poate conține o lecție?
+A: Poți adăuga 4 tipuri de câmpuri: 1) Paragraf text, 2) Imagine, 3) Sfat practic, 4) Secțiune cu 2 coloane (combinații text+text, text+imagine, imagine+imagine) 5) Un moment propice.
+
+Q: Cum funcționează secțiunea cu 2 coloane?
+A: La adăugarea unei secțiuni cu 2 coloane alegi tipul fiecărei coloane (text sau imagine) din dropdown. Conținutul apare în preview în timp real.
+
+Q: Ce reprezintă preview-ul din editorul de lecții?
+A: Această secțiune a paginii afișează în timp real cum va arăta lecția pentru utilizatori pe măsură ce completezi câmpurile. Se actualizează la fiecare modificare.
+
+Q: Pot salva lecții ca ciorne?
+A: Desigur! La crearea unei lecții, aveți posibilitatea de a salva lecția ca "Draft". Acest lucru previne afișarea publică a lecții și permite editarea acesteia mai târziu.
+
+Q: Unde se pot să-mi văd drafturile proprii?
+A: Din profil mergi la Panou administrativ → Drafturile mele. Veți fi de asemenea redirecționat automat aici la completarea unui draft.
+
+Q: Cine are control asupra lecțiilor mele?
+A: Autorul lecției are control total asupra lecțiilor create. Acesta poate șterge lecțiile proprii si este singurul care poate edita conținutul deja existent sau să adauge un test nou asociat lecției, daca nu are deja unul. În schimb, un administrator de rang superior are de asemenea posibilitatea de vă șterge lecțiile publice și testele acestora.
+
+Q: Pot adăuga un thumbnail lecției?
+A: Da. În formularul de creare/editare există un câmp pentru "imagine banner" care permite încărcarea unui thumbnail, care va fi afișat pe paginile de navigare. Daca un test nu primește thumbnail, acesta va fi generat automat, luând prima imagine din lecție.
+
+Q: De ce lecția mea nu este vizibilă din grădină?
+A: Grădina este dedicată exclusiv lecțiilor publice care au un test și care premiază utilizatorii cu un sticker asociat lecției. Dacă lecția dumneavoastră nu respectă toate condițiile, aceasta nu va fi expusă în grădina, însă va fi accesibilă în continuare din pagina de lecții publică.
+
+[gestionare_teste]
+TITLU: Gestionare teste
+ICON: 📄
+
+Q: Cum creeze un test nou?
+A: Din profil mergi la Panou administrativ → Lecțiile mele → "Test nou". Dacă doriți să creați un test pentru o lecție specifică, apăsați " + Test " din dreptul lecției dorite. Selectați lecția dorită, punctajul minim/maxim, timpul limită, adaugați întrebări, imagini, opțiuni si eventual un premiu!
+
+Q: Ce conținut are editorul de teste?
+A: Pe lângă punctajul minim/maxim, timpul limită și lecția asociată, acesta permite adăugarea dinamică de întrebari, care la rândul lor au un punctaj, o imagine asocită optională și un număr de opțiuni la alegere, care pot fi multi/single choice si bifate ca reprezentând răspunsul corect. Opțional, Aveți posibilitate si de a include un premiu pentru cei ce trec pragul minim impus.
+
+Q: Ce reprezintă preview-ul din editorul de teste?
+A: Această secțiune a paginii afișează în timp real cum va arăta testul pentru utilizatori pe măsură ce completezi câmpurile. Se actualizează la fiecare modificare.
+
+Q: Cum pot să accesez un test creat?
+A: Pentru testele asociate lecțiilor publice, aveți posibilitatea de a face asta accesând lecția asociată testului și să începeți un test. Pentru lecțiile salvate ca Draft, accesați Panoul de administrare → Drafturile mele și apăsați pe butonul "Vezi test", dacă lecția are deja un test.
+
+Q: Cine are access la testele unei lecții în stagiul de draft?
+A: Doar autorul acestia și administratorii cu care împărtășiți linkul. Un utilizator normal nu va putea completa testul.
+
+Q: Cine are control asupra testelor mele?
+A: Autorul lecției este are posibilitate de șterge un test și este și singurul care poate creea un test pentru lecția sa. Administratorii de rang superior autorului au de asemenea posibilitatea de a șterge testele asociate unei lecții publice, însă nu și cele pentru lecții în stagiul de ciornă.
+
+Q: Cum arată conținutul JSON-ului pentru importul JSON din pagina de creere de teste?
+A: Conține câmpurile unice "lectie" (id-ul lectiei), "timp_limita", "punctaj maxim", "punctaj minim", "premiu" (nesuportat), și "intrebari". Campul "intrebari" este un array, iar fiecare element al array-ul contine campurile  "textul_intrebarii":, "imagine_asociata": (nesuportat), "alegeri_multiple", (boolean), "punctaj" și "optiuni". Acesta din urma este alcatuit din campurile "textul_optiunii" si "este_corecta" (boolean)
+
+Q: Cum arată header-ul pentru importul CSV din pagina de creere de teste?
+A: `lectie,timp_limita,punctaj_maxim,punctaj_minim,premiu,intrebare_index,textul_intrebarii,imagine_asociata,alegeri_multiple,punctaj,textul_optiunii,este_corecta`. Adăugarea de imagini sau premii nu este suportată.

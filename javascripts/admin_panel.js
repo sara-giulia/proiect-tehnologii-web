@@ -730,6 +730,7 @@ async function deleteLesson(targetId) {
         await apiDelete(deleteLessonCall, { target_id: targetId });
         loadLessons();
         loadOtherLessons();
+        loadDrafts();
     } catch (exception) {
         handleError(null, exception.message);
     }
@@ -742,6 +743,7 @@ async function deleteTest(targetId) {
         await apiDelete(deleteTestCall, { target_id: targetId });
         loadLessons();
         loadOtherLessons();
+        loadDrafts();
     } catch (exception) {
         handleError(null, exception.message);
     }
