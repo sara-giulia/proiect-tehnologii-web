@@ -115,7 +115,7 @@ class AdminPanelController extends Controller {
     }
 
     /*
-
+        Va returna toti adminii site-ului
     */
 
     private function getAllAdmins(){
@@ -123,27 +123,49 @@ class AdminPanelController extends Controller {
         $this->view->sendJson($admini);
     }
 
+    /*
+        Va returna lectiile detinute de utilizator si informatiile asociate lor, inclusiv categoria si id-ul testului,
+        daca acestea exista
+    */
+
 
     private function getLessons(){
         $lectii = $this->model->getOwnedLessons($this->user);
         $this->view->sendJson($lectii);
     }
 
+    /*
+        Va returna lectiile celorlalti utilizatori care pot fi gestionate de catre admin, adica ale autorilor
+        de un rang inferior. Informatiile returnate includ si id-ul testului, daca acesta exista.
+
+    */
+
     private function getOtherLessons(){
         $lectii = $this->model->getOtherManageableLessons($this->user, $this->adminRank);
         $this->view->sendJson($lectii);
     }
 
+    /*
+        Va returna toate ciornele lectiilor detinute de catre admin si infromatiile asociate lor, inclusiv id-ul testului,
+        daca acesta exista.
+
+    */
 
     private function getDrafts(){
         $drafturi = $this->model->getDrafts($this->user);
         $this->view->sendJson($drafturi);
     }
 
+    /*
+        Actualizeaza rangul unui utilizator. Disponibil doar adminilor de rang >= 2. Un admin nu poate oferi un rang 
+        mai mare decat rangul sau actual.
+
+    */
+
 
     private function updateRank(){
         if($_SERVER['REQUEST_METHOD'] !== 'PATCH') {
-            $this->view->sendError('Metoda invalida');
+            $this->view->sendError('Metoda invalida', 405);
             return;
         }
         if($this->adminRank < 2) {
@@ -174,9 +196,16 @@ class AdminPanelController extends Controller {
         $this->view->sendSuccess('Rang actualizat cu success');
     }
 
+    /*
+        Sterge o lectie asupra careia administratorul are drepturi. Un admin poate sterge propria lectie sau lectia
+        altui admin doar daca este de rang inferior (cu alte cuvinte, un admin de rang < 2 nu poate sterge lectiile
+        altor admini). Aceasta actiune va sterge implicit si testul asociat.
+
+    */
+
     private function deleteLesson(){
         if($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
-            $this->view->sendError('Metoda invalida');
+            $this->view->sendError('Metoda invalida', 405);
             return;
         }
         if($this->adminRank == null ) {
@@ -200,9 +229,16 @@ class AdminPanelController extends Controller {
         $this->view->sendSuccess('Lectie stearsa cu succes');
     }
 
+    /*
+        Sterge un test asupra caruia administratorul are drepturi. Un admin poate sterge propriul test sau testul
+        altui admin doar daca este de rang inferior (cu alte cuvinte, un admin de rang < 2 nu poate sterge testele
+        altor admini).
+
+    */
+
     private function deleteTest(){
         if($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
-            $this->view->sendError('Metoda invalida');
+            $this->view->sendError('Metoda invalida', 405);
             return;
         }
         if($this->adminRank == null ) {
@@ -234,9 +270,16 @@ class AdminPanelController extends Controller {
     }
 
 
+    /*
+        Retrogradeaza un admin inapoi la rangul de utilizator normal. Actiunea se poate executa doar asupra
+        administratorilor de rang inferior (cu alte cuvinte, este disponibila exclusiv administratorilor de
+        rang >= 2)
+
+    */
+
     private function removeAdmin(){
         if($_SERVER['REQUEST_METHOD'] !== 'PATCH') {
-            $this->view->sendError('Metoda invalida', 400);
+            $this->view->sendError('Metoda invalida', 405);
             return;
         }
 
@@ -259,10 +302,17 @@ class AdminPanelController extends Controller {
         $this->view->sendSuccess('Admin eliminat cu success!');
     }
 
+    /*
+        Baneaza un utilizator. Actiune disponibila doar administratorilor de rang >= 2. Administratorii nu pot fi
+        banati de pe platforma. Utilizatorii banati nu isi pierd contul cu totul: acesta poate fi eventual restaurat 
+        inapoi. Utilizatorii banati nu isi pierd nici progresul, insa acestia nu vor mai aparea in clasamente.
+
+    */
+
 
     private function banUser(): void {
         if($_SERVER['REQUEST_METHOD'] !== 'PATCH') {
-            $this->view->sendError('Metoda invalida');
+            $this->view->sendError('Metoda invalida', 405);
             return;
         }
         if(!$this->model->canBanUsers($this->adminRank)) {
@@ -295,6 +345,12 @@ class AdminPanelController extends Controller {
         $this->view->sendSuccess('Utilizator banat cu success');
     }
 
+    /*
+        Debaneaza un utilizator. Actiune disponibila doar administratorilor de rang >= 2. Utilizatorii debanati vor
+        reveni in clasament si isi vor pastra in considerare progresul.
+
+    */
+
         private function unbanUser(){
         if($_SERVER['REQUEST_METHOD'] !== 'PATCH') {
             $this->view->sendError('Metoda invalida');
@@ -320,11 +376,22 @@ class AdminPanelController extends Controller {
         $this->view->sendSuccess('Utilizator unbanat cu success');
     }
 
+    /*
+        Returneaza datele unui administrator, in momentul de fata, returneaza strict rangul, utilizat de frontend
+        pentru afisarea corespunzatoare a tabelelor la care acesta are access.
+
+    */
+
     private function getAdminData(){
         $this->view->sendJson([
             'rank' => $this->adminRank
         ]);
     }
+
+    /*
+        Returneaza lista utilizatorilor banati de pe platforma. Vizibila strict utilizatorilor de rang >= 2.
+
+    */
 
     private function getBannedUsers(){
         if($this->adminRank<2) {

@@ -1,23 +1,51 @@
 const basePath = window.APP_BASE_PATH;
 const apiPath  = basePath + '/api';
 
+//Endpoint pentru preluarea datelor specifice adminului
 const adminDataCall = '/admin-panel/me';
+
+//Endpoint pentru preluarea lectiilor proprii
 const lessonCall = '/admin-panel/lessons';
+
+//Endpoint pentru preluarea celorlalte lectii
 const otherLessonsCall = '/admin-panel/lessons/other';
+
+//Endpoint pentru preluarea ciornelor de lectie proprii
 const draftsCall = '/admin-panel/drafts';
+
+//Endpoint pentru preluarea utilizatorilor
 const userCall = '/admin-panel/users';
+
+//Endpoint pentru preluarea utilizatorilor banati
 const bannedUsersCall = '/admin-panel/users/banned';
+
+//Endpoint pentru preluarea administratorilor de rang inferior
 const adminCall = '/admin-panel/admins/inferior';
+
+//Endpoint pentru preluarea tuturor administratorilor de pe pagina
 const allAdminCall = '/admin-panel/admins'
 
+//Endpoint pentru actualizarea rangului unui administrator
 const updateRankCall = '/admin-panel/admins/rank';
+
+//Endpoint pentru eliminarea unui administrator
 const removeAdminCall = '/admin-panel/admins/remove';
+
+//Endpoint pentru banarea unui utilizator
 const banUserCall = '/admin-panel/users/ban';
+
+//Endpoint pentru debanarea unui utilizator
 const unbanUserCall = '/admin-panel/users/unban';
+
+//Endpoint pentru stergerea unei lectii
 const deleteLessonCall = '/admin-panel/lessons';
+
+//Endpoint pentru stergerea unui test
 const deleteTestCall = '/admin-panel/tests';
 
 let ADMIN_RANK = 0;
+
+//variabile utilizate pentru paginare
 const MAX_PAGE_LENGTH  = 5;
 const LEFT_ARROW = '<';
 const RIGHT_ARROW = '>';
@@ -50,6 +78,8 @@ let paginaCurentaLectieOthers = 0;
 let paginiTotaleLectieOthers = 0;
 let listaLectiiOthers  = [];
 
+//Functie helper pentru apelul unui entrypoint de tipul GET
+
 async function apiGet(apiCall) {
     const result = await globalApiFetch(`${apiPath}${apiCall}`);
 
@@ -66,6 +96,8 @@ async function apiGet(apiCall) {
 
     return response?.data ?? response;
 }
+
+//Functie helper pentru apelul unui entrypoint de tipul PATCH
 
 async function apiPatch(apiCall, body = {}) {
     const result = await globalApiFetch(`${apiPath}${apiCall}`, {
@@ -90,6 +122,8 @@ async function apiPatch(apiCall, body = {}) {
     return response?.data ?? response;
 }
 
+//Functie helper pentru apelul unui entrypoint de tipul DELETE
+
 async function apiDelete(apiCall, body = {}) {
     const result = await globalApiFetch(`${apiPath}${apiCall}`, {
         method: 'DELETE',
@@ -113,10 +147,14 @@ async function apiDelete(apiCall, body = {}) {
     return response?.data ?? response;
 }
 
+//Functie helper pentru gestionarea erorilor
+
 function handleError(status, message) {
     console.log(status);
     console.log(message);
 }
+
+//Functie pentru instantierea paginii, incarcand toate datele disponibile, in functie de rang-ul adminului.
 
 async function init() {
     const adminData = await apiGet(adminDataCall);
@@ -136,6 +174,11 @@ async function init() {
 
 init();
 
+/*
+    Functie pentru incarcarea lectiilor. Lectiile vor fi paginate daca exista suficiente ( > MAX_PAGE_LENGTH).
+    Lectiile se salveaza intr-un array si se randeaza maxim MAX_PAGE_LENGTH lectii deodata.
+*/
+
 async function loadLessons() {
     const container = document.getElementById('tabel-lectii');
     const lectii = await apiGet(lessonCall);
@@ -153,12 +196,29 @@ async function loadLessons() {
     }
 
     container.innerHTML = '';
+
+    /*
+        Randarea paginii are loc pana la numarul maxim permis de elemente pe o pagina sau pana cand nu mai exista
+        alte elemente de randat.
+    */
     
     for(let indexElement = 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
         let lectie = listaLectii[paginaCurentaLectie * MAX_PAGE_LENGTH + indexElement];
         if (!lectie) {
             break;
         }
+
+        /*
+            Se construieste dinamic fiecare rand asociat fiecarei lectii. Va contine thumbnail-ul (daca exista, alta
+            se pune unul default), titlul, categoria, dificultatea si actiunile disponibile.
+
+            Actiunile de care un autor dispune asupra lectiilor proprii:
+             - Vizualizarea paginii lectiei
+             - Editarea lectiei
+             - Adaugare/Eliminare de teste
+             - Stergerea lectiei
+
+        */
 
         const div = document.createElement('div');
         div.className = 'rand';
@@ -197,6 +257,8 @@ async function loadLessons() {
     }
 }
 
+// Functie helper pentru randarea urmatoarei pagini de lectii proprii
+
 async function nextLessonPage(){
     if(paginaCurentaLectie==paginiTotaleLectie-1){
         return;
@@ -205,6 +267,8 @@ async function nextLessonPage(){
     loadLessons();
 }
 
+// Functie helper pentru randarea paginii anterioare de lectii proprii
+
 async function previousLessonPage(){
     if(paginaCurentaLectie==0){
         return;
@@ -212,6 +276,12 @@ async function previousLessonPage(){
     paginaCurentaLectie--;
     loadLessons();
 }
+
+/*
+    Functie pentru incarcarea lectiilor celorlalti administratori, asupra caruia utilizatorul curent are drepturi.
+    Lectiile vor fi paginate daca exista suficiente ( > MAX_PAGE_LENGTH).
+    Lectiile se salveaza intr-un array si se randeaza maxim MAX_PAGE_LENGTH lectii deodata.
+*/
 
 async function loadOtherLessons() {
     const container = document.getElementById('tabel-lectii-others');
@@ -230,12 +300,28 @@ async function loadOtherLessons() {
     }
 
     container.innerHTML = '';
+
+    /*
+        Randarea paginii are loc pana la numarul maxim permis de elemente pe o pagina sau pana cand nu mai exista
+        alte elemente de randat.
+    */
     
     for(let indexElement = 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
         let lectie = listaLectiiOthers[paginaCurentaLectieOthers * MAX_PAGE_LENGTH + indexElement];
         if (!lectie) {
             break;
         }
+
+        /*
+            Se construieste dinamic fiecare rand asociat fiecarei lectii. Va contine thumbnail-ul (daca exista, altfel
+            se pune unul default), titlul, autorul, categoria, dificultatea si actiunile disponibile.
+
+            Actiunile de care un administrator dispune asupra altori lectii
+             - Vizualizarea paginii lectiei
+             - Eliminare testelor
+             - Stergerea lectiilor
+
+        */
 
         const div = document.createElement('div');
         div.className = 'rand';
@@ -272,6 +358,8 @@ async function loadOtherLessons() {
     }
 }
 
+// Functie helper pentru randarea urmatoarei pagini de lectii ale altor administratori
+
 async function nextOtherLessonPage(){
     if(paginaCurentaLectieOthers==paginiTotaleLectieOthers-1){
         return;
@@ -280,6 +368,8 @@ async function nextOtherLessonPage(){
     loadOtherLessons();
 }
 
+// Functie helper pentru randarea paginii anterioare de lectii ale altor administratori
+
 async function previousOtherLessonPage(){
     if(paginaCurentaLectieOthers==0){
         return;
@@ -287,6 +377,12 @@ async function previousOtherLessonPage(){
     paginaCurentaLectieOthers--;
     loadOtherLessons();
 }
+
+/*
+    Functie pentru incarcarea ciornelor de lectii proprii. 
+    Ciornele vor fi paginate daca exista suficiente ( > MAX_PAGE_LENGTH).
+    Ciornele se salveaza intr-un array si se randeaza maxim MAX_PAGE_LENGTH ciorne deodata.
+*/
 
 async function loadDrafts() {
     const container = document.getElementById('tabel-drafturi');
@@ -308,11 +404,28 @@ async function loadDrafts() {
 
     container.innerHTML = '';
 
+    /*
+        Randarea paginii are loc pana la numarul maxim permis de elemente pe o pagina sau pana cand nu mai exista
+        alte elemente de randat.
+    */
+
     for(let indexElement = 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
         let draft = listaDrafts[paginaCurentaDraft * MAX_PAGE_LENGTH + indexElement];
         if (!draft) {
             break;
         }
+
+        /*
+            Se construieste dinamic fiecare rand asociat fiecarei ciorne de lectii. Va contine thumbnail-ul 
+            (daca exista, altfel se pune unul default), titlul, categoria, dificultatea si actiunile disponibile.
+
+            Actiunile de care un administrator dispune asupra propriilor ciorne
+             - Editarea ciornei
+             - Vizualizarea testului
+             - Eliminarea/Adaugarea de teste
+             - Stergerea ciornei
+
+        */
 
         const div = document.createElement('div');
         div.className = 'rand';
@@ -358,6 +471,8 @@ async function loadDrafts() {
     }
 }
 
+// Functie helper pentru randarea urmatoarei pagini de ciorne proprii
+
 async function nextDraftPage(){
     if(paginaCurentaDraft==paginiTotaleDraft-1){
         return;
@@ -366,6 +481,8 @@ async function nextDraftPage(){
     loadDrafts();
 }
 
+// Functie helper pentru randarea paginilor anterioare de ciorne proprii
+
 async function previousDraftPage(){
     if(paginaCurentaDraft==0){
         return;
@@ -373,6 +490,13 @@ async function previousDraftPage(){
     paginaCurentaDraft--;
     loadDrafts();
 }
+
+/*
+    Functie pentru incarcarea utilizatorilor pe pagina.
+    Utilizatorii vor fi paginati daca exista suficienti ( > MAX_PAGE_LENGTH).
+    Utilizatorii se salveaza intr-un array si se randeaza maxim MAX_PAGE_LENGTH utilizatori deodata.
+    Camp disponibil exclusiv utilizatorilor de rang  >= 2
+*/
 
 async function loadUsers() {
     const container = document.getElementById('tabel-useri');
@@ -392,12 +516,27 @@ async function loadUsers() {
         paginaCurentaUser = paginiTotaleUser-1;
     }
 
+    /*
+        Randarea paginii are loc pana la numarul maxim permis de elemente pe o pagina sau pana cand nu mai exista
+        alte elemente de randat.
+    */
+
     container.innerHTML = '';
     for(let indexElement= 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
         user = listaUtilizatori[paginaCurentaUser * MAX_PAGE_LENGTH + indexElement];
         if(!user){
             break;
         }
+
+        /*
+            Se construieste dinamic fiecare rand asociat fiecarui utilizator. Va contine poza de profil, username-ul,
+            adresa de email, punctajul si actiunile disponibile de gestionare al utilizatorilor.
+
+            Actiunile de care un administrator dispune asupra utilizatorilor
+             - Banare
+             - Promovare la administrator de rang 1
+
+        */
 
         const div = document.createElement('div');
         div.className = 'rand';
@@ -429,6 +568,8 @@ async function loadUsers() {
     }
 }
 
+// Functie helper pentru randarea urmatoarei pagini de utilizatori
+
 async function nextUserPage(){
     if(paginaCurentaUser==paginiTotaleUser-1){
         return;
@@ -437,6 +578,8 @@ async function nextUserPage(){
     loadUsers();
 }
 
+// Functie helper pentru randarea paginii anterioare de utilizatori
+
 async function previousUserPage(){
     if(paginaCurentaUser==0){
         return;
@@ -444,6 +587,14 @@ async function previousUserPage(){
     paginaCurentaUser--;
     loadUsers();
 }
+
+/*
+    Functie pentru incarcarea utilizatorilor banati pe pagina
+    Utilizatorii vor fi paginati daca exista suficienti ( > MAX_PAGE_LENGTH).
+    Utilizatorii se salveaza intr-un array si se randeaza maxim MAX_PAGE_LENGTH utilizatori deodata.
+    Camp disponibil exclusiv utilizatorilor de rang  >= 2
+*/
+
 
 async function loadBannedUsers() {
     const container = document.getElementById('tabel-bannedUsers');
@@ -463,12 +614,28 @@ async function loadBannedUsers() {
         paginaCurentaBannedUsers = paginiTotaleBannedUsers-1;
     }
 
+    /*
+        Randarea paginii are loc pana la numarul maxim permis de elemente pe o pagina sau pana cand nu mai exista
+        alte elemente de randat.
+    */
+
     container.innerHTML = '';
     for(let indexElement= 0; indexElement < MAX_PAGE_LENGTH; indexElement++){
         const user = listaBannedUsers[paginaCurentaBannedUsers * MAX_PAGE_LENGTH + indexElement];
         if(!user){
             break;
         }
+
+        
+        /*
+            Se construieste dinamic fiecare rand asociat fiecarui utilizator banat. Va contine poza de profil,
+            username-ul, adresa de email, punctajul si actiunile disponibile de gestionare al utilizatorilor banati.
+
+            Actiunile de care un administrator dispune asupra utilizatorilor banati
+             - Debanare
+
+        */
+
         const div = document.createElement('div');
         div.className = 'rand';
         div.innerHTML = `
@@ -499,6 +666,8 @@ async function loadBannedUsers() {
     }
 }
 
+// Functie helper pentru randarea urmatoarei pagini de utilizatori banati
+
 async function nextBannedUserPage(){
     if(paginaCurentaBannedUsers==paginiTotaleBannedUsers-1){
         return;
@@ -507,6 +676,8 @@ async function nextBannedUserPage(){
     loadBannedUsers();
 }
 
+// Functie helper pentru randarea paginii anterioare de utilizatori banati
+
 async function previousBannedUserPage(){
     if(paginaCurentaBannedUsers==0){
         return;
@@ -514,6 +685,12 @@ async function previousBannedUserPage(){
     paginaCurentaBannedUsers--;
     loadBannedUsers();
 }
+
+/*
+    Functie pentru incarcarea tutoror administratorilor pe pagina
+    Administratorii vor fi paginati daca exista suficienti ( > MAX_PAGE_LENGTH).
+    Administratorii se salveaza intr-un array si se randeaza maxim MAX_PAGE_LENGTH utilizatori deodata.
+*/
 
 async function loadAllAdmins() {
     const container = document.getElementById('tabel-administratori');
@@ -535,11 +712,21 @@ async function loadAllAdmins() {
 
     container.innerHTML = '';
 
+    /*
+        Randarea paginii are loc pana la numarul maxim permis de elemente pe o pagina sau pana cand nu mai exista
+        alte elemente de randat.
+    */
+
     for(let indexElement=0; indexElement < MAX_PAGE_LENGTH; indexElement++){
         const admin = listaAdmin[paginaCurentaAdmin * MAX_PAGE_LENGTH + indexElement];
         if(!admin){
             break;
         }
+
+        /*
+            Se construieste dinamic fiecare rand asociat fiecarui administrator. Va contine poza de profil,
+            username-ul, adresa de email, punctajul si rangul administratorului
+        */
 
         const div = document.createElement('div');
         div.className = 'rand';
@@ -568,6 +755,7 @@ async function loadAllAdmins() {
     }
 }
 
+// Functie helper pentru randarea urmatoarei pagini de administratori
 
 async function nextAdminPage(){
     if(paginaCurentaAdmin==paginiTotaleAdmin-1){
@@ -577,6 +765,8 @@ async function nextAdminPage(){
     loadAllAdmins();
 }
 
+// Functie helper pentru randarea paginii anterioare de administratori
+
 async function previousAdminPage(){
     if(paginaCurentaAdmin==0){
         return;
@@ -585,6 +775,12 @@ async function previousAdminPage(){
     loadAllAdmins();
 }
 
+/*
+    Functie pentru incarcarea tutoror administratorilor de rang inferior pe pagina
+    Administratorii vor fi paginati daca exista suficienti ( > MAX_PAGE_LENGTH).
+    Administratorii se salveaza intr-un array si se randeaza maxim MAX_PAGE_LENGTH utilizatori deodata.
+    Disponibila exclusiv administratorilor de rang >= 2
+*/
 
 async function loadAdmins() {
     const container = document.getElementById('tabel-admini');
@@ -606,11 +802,27 @@ async function loadAdmins() {
 
     container.innerHTML = '';
 
+    /*
+        Randarea paginii are loc pana la numarul maxim permis de elemente pe o pagina sau pana cand nu mai exista
+        alte elemente de randat.
+    */
+
     for(let indexElement=0; indexElement < MAX_PAGE_LENGTH; indexElement++){
         const admin = listaAdminiInferiori[paginaCurentaAdminLow * MAX_PAGE_LENGTH + indexElement];
         if(!admin){
             break;
         }
+
+        /*
+            Se construieste dinamic fiecare rand asociat fiecarui aministrator inferor. Va contine poza de profil,
+            username-ul, adresa de email, punctajul, rangul si actiunile disponibile de gestionare al adminilor
+            de rang inferior
+
+            Actiunile de care un administrator dispune asupra administratorilor de rang inferior
+             - Eliminarea unui administor
+             - Scadere/Cresterea rangului (exclusiv adminilor de rang 3)
+        
+        */
 
         const div = document.createElement('div');
         div.className = 'rand';
@@ -648,6 +860,7 @@ async function loadAdmins() {
     }
 }
 
+// Functie helper pentru randarea urmatoarei pagini de administratori inferiori
 
 async function nextLowAdminPage(){
     if(paginaCurentaAdminLow==paginiTotaleAdminLow-1){
@@ -657,6 +870,8 @@ async function nextLowAdminPage(){
     loadAdmins();
 }
 
+// Functie helper pentru randarea paginii anterioare de administratori inferiori
+
 async function previousLowAdminPage(){
     if(paginaCurentaAdminLow==0){
         return;
@@ -664,6 +879,12 @@ async function previousLowAdminPage(){
     paginaCurentaAdminLow--;
     loadAdmins();
 }
+
+/*
+    Functie helper pentru actualizarea rangului de admin al unui utilizator. Administratorul este obligat de a confirma
+    actiunea, pentru a preveni schimbari de rang accidentale.
+
+*/
 
 async function updateRank(targetId, newRank) {
     if (!confirm(`Esti sigur ca doresti promovarea utilizatorului la admin de rang ${newRank}?`)) {
@@ -684,6 +905,12 @@ async function updateRank(targetId, newRank) {
     }
 }
 
+/*
+    Functie helper pentru eliminarea rolului de administrator al unui utilziat. Administratorul este obligat de a 
+    confirma actiunea, pentru a preveni eliminari accidentale
+
+*/
+
 async function removeAdmin(targetId) {
     if (!confirm('Ești sigur că dorești să elimini acest admin?')) return;
 
@@ -696,6 +923,12 @@ async function removeAdmin(targetId) {
         handleError(null, exception.message);
     }
 }
+
+/*
+    Functie helper pentru banarea unui utilizator. Administratorul este obligat de a confirma actiunea, pentru a 
+    preveni banari accidentale
+
+*/
 
 async function banUser(targetId) {
     if (!confirm('Esti sigur ca vrei sa banezi acest utilizator?')) return;
@@ -710,6 +943,12 @@ async function banUser(targetId) {
     }
 }
 
+/*
+    Functie helper pentru debanarea unui utilizator. Administratorul este obligat de a confirma actiunea, pentru a 
+    preveni debanari accidentale
+
+*/
+
 async function unbanUser(targetId) {
     if (!confirm('Esti sigur ca vrei sa restaurezi acest utilizator?')) return;
 
@@ -722,6 +961,13 @@ async function unbanUser(targetId) {
         handleError(null, exception.message);
     }
 }
+
+/*
+    Functie helper pentru stergerea unei lectii. Administratorul este obligat de a confirma actiunea, pentru a preveni
+    stergeri accidentale. Totodata, o lectie stearsa nu poate fi restaurata, deci o confirmare a actiunii este mai mult
+    decat necesara.
+
+*/
 
 async function deleteLesson(targetId) {
     if (!confirm('Esti sigur vrei sa stergi lectia?')) return;
@@ -736,6 +982,13 @@ async function deleteLesson(targetId) {
     }
 }
 
+/*
+    Functie helper pentru stergerea unui test. Administratorul este obligat de a confirma actiunea, pentru a preveni
+    stergeri accidentale. Totodata, un test sters nu poate fi restaurat, deci o confirmare a actiunii este mai mult
+    decat necesara.
+
+*/
+
 async function deleteTest(targetId) {
     if (!confirm('Esti sigur vrei sa stergi testul?')) return;
 
@@ -748,6 +1001,8 @@ async function deleteTest(targetId) {
         handleError(null, exception.message);
     }
 }
+
+// Functie helper pentru encodarea caracterelor speciale HTML pentru a preveni injectii XSS
 
 
 function encodeHTML(str) {
