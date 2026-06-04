@@ -57,7 +57,7 @@ class TestController extends Controller{
     }
 
     /*
-        Functia verifica daca lectia asociata testului este un draft sau daca utilizatorul a mai dat testul si l-a 
+        Functia verifica daca testul exista, lectia asociata testului este un draft sau daca utilizatorul a mai dat testul si l-a 
         trecut.
 
         Pentru testele asociate ciornelor, utilizatorii vor fi intorsi inapoi la pagina principa. In cazul testelor 
@@ -70,6 +70,10 @@ class TestController extends Controller{
             header("Location: " . app_url('/'));
             exit();
         }
+        if(!$this->model->testExistsById($test_id)){
+            header("Location: " . app_url('/'));
+            exit();
+        }
         if($this->model->userFirstTest($test_id, $this->user)==false){
             $attempt_id = $this->model->getCompletedAttemptId($test_id, $this->user);
             if($attempt_id) {
@@ -79,6 +83,7 @@ class TestController extends Controller{
             }
             exit();
         }
+        
     }
 
     /*

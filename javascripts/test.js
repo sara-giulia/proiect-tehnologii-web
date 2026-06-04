@@ -1,12 +1,11 @@
 const base_path = window.APP_BASE_PATH;
-//Primul element va fi gol deoarece il ia ca fiind /, care este eliminat.
 const apiPath = base_path + "/api";
 const testApiPath = "/test"
 const testAttemptApiPath = "/test-attempt"
 const submitTestApi = "/submit";
 const startTestApi = "/start"
 
-let firstQuestionId;
+
 let questionCount;
 let currQuestion = 0;
 let testData;
@@ -69,19 +68,33 @@ function startTimer(duration, time_of_start) {
   }, 1000);
 }
 
+
+/* 
+    Functie helper pentru a prelua id-ul din path. Se asigura ca id-ul este un numar valid. Se opreste cand gaseste prima valoare
+    numerica din link
+
+*/
+async function getTestId(){
+    const parts = window.location.pathname.split('/');
+
+    return testId = parts.find(part => {
+        const id = Number(part);
+        return Number.isInteger(id) && id > 0;
+    });
+}
+
+/*
+    Functie utilizata pentru a prelua informatiile despre testul actual si pentru a incepe un test attempt. Salveaza datele despre
+    intrebari, randeaza prima intrebare si timerul
+
+*/
+
 async function fetchData() {
-    console.log('testFetch');
+    //console.log('testFetch');
     let params = new URL(document.location.toString()).searchParams;
-    testId = params.get("id");
+    testId = await getTestId();
 
-    if (!testId) {
-        const pathMatch = window.location.pathname.match(/\/test\/([^\/\?#]+)/);
-        if (pathMatch) {
-            testId = pathMatch[1];
-        }
-    }
-
-    if (!testId) {
+    if (!testId || testId < 0) {
         console.error('Missing test id in URL');
         console.error('Current pathname:', window.location.pathname);
         return;
@@ -95,21 +108,22 @@ async function fetchData() {
     }
     testData = await testResponse.json();
 
-    console.log(testData);
+    //console.log(testData);
 
     setQuestionData(testData);
     renderQuestion(testData['question-field'][currQuestion], currQuestion);
-    startTimer(testData.timp_limita, new Date(testData.time_of_start.replace(" ", "T")).getTime()); // Transforma formatul primit din baza de date in unix time
+
+    // Transforma formatul primit din baza de date in unix time
+    startTimer(testData.timp_limita, new Date(testData.time_of_start.replace(" ", "T")).getTime()); 
 }
 
+// Functie helper pentru preluarea datelor specifice testului. Momentan, salveaza numarul total de intrebari.
 function setQuestionData(testData){
-    firstQuestionId = testData['question-field'][0].id;
     questionCount = testData['question-field'].length;
-    console.log(firstQuestionId);
-    console.log(questionCount);
 }
 
 
+// Functie helper pentru randarea urmatoarei intrebari, daca exista
 function nextQuestion(){
     if(currQuestion>=questionCount-1){
         return;
@@ -119,6 +133,7 @@ function nextQuestion(){
     renderQuestion(question, currQuestion);
 }
 
+// Functie helper pentru randarea intrebarii anterioare, daca exista
 function previousQuestion(){
     if(currQuestion==0){
         return;
@@ -128,6 +143,9 @@ function previousQuestion(){
     renderQuestion(question, currQuestion);
 }
 
+
+
+// Functie pentru randarea intrebarii
 function renderQuestion(question, index){
     if(question==null){
         console.log("No question");
@@ -147,13 +165,23 @@ function renderQuestion(question, index){
     const hasImage = imagine_intrebare && imagine_intrebare.length > 0;
     const contentClass = hasImage ? "question_content" : "no_image_question_content";
 
-    
+    /* 
+        Va randa counterul intrebarii + punctajul separat, fiind intr-un container separat de restul intrebarii, utilizat in randarea 
+        timerului, a butonului de finalizare si counterului intrebarii + punctajul acesteia. Acest lucru este util pentru pozitionarea
+        acestor elemente deasupra textului intrebarii
+
+    */
     const questionCounter = document.getElementById('question_counter');
     questionCounter.innerHTML = `
         <span>Intrebarea ${index+1} </span>
         <span class="question_score">(${question.punctaj} puncte) </span>`
     
+    /*
+        Randeaza continutul intrebarii in sine. Unele aspecte ale paginii vor fi diferite in functie de factori precum:
+            - Existenta unei imagini asociate intrebarii
+            - Intrebarea curenta
 
+    */
     const div = document.createElement('div');
     div.className = 'question_field';
 
@@ -179,8 +207,8 @@ function renderQuestion(question, index){
                 <div class = "option_container" id = "option_field_${index}"></div>
             </div>
             `;
-    //console.log(imagine_intrebare);
 
+    //  Randeaza fiecare optiune asociata intrebarii
     let index_optiune = 0;
     question['option-field'].forEach(option => {
         addOption(option, index, index_optiune, isMultiChoice, question.id);
@@ -189,12 +217,13 @@ function renderQuestion(question, index){
     renderSubmitButton();
 }
 
+// Functie pentru randarea optiunilor
 function addOption(option, index_intrebare, index_optiune, isMultiChoice){
     if(option==null){
         console.log("No option");
         return;
     }
-    console.log("Multichoice: " + isMultiChoice);
+    //console.log("Multichoice: " + isMultiChoice);
 
     const container = document.getElementById('option_field_' + index_intrebare);
 
@@ -206,6 +235,12 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
     const textOptiune = encodeHTML(option.textul_optiunii);
     const div = document.createElement('div');
     div.className = "option_field_test";
+
+    /*
+        Randeaza continutul optiunii in sine. Unele aspecte vor fi diferite in functie de te tipul intrebarii asociate
+        (single/multi choice)
+
+    */
 
     const type = isMultiChoice == 1 ? "checkbox" : "radio";
     const name = isMultiChoice == 1
@@ -225,11 +260,24 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
 
     container.appendChild(div);
 
+    /*
+        Bifeaza optiunea, daca exista deja raspunsuri pentru intrebarea aleasa si id-ul asociat optiunii este acelasi cu cel bifat
+        de utilizator anterior
+    */
+
     const input = div.querySelector('input');
     if(raspunsuri[index_intrebare] && raspunsuri[index_intrebare].includes(option.id)){
         input.checked = true;
     }
 
+    /*
+        Ataseaza un listener fiecarui input. Pentru intrebarile multichoice, sa creeaza un array de alegeri asociate intrebarii,
+        pentru intrebarile single choice se salveaza doar o singura optiune pentru fiecare intrebare.
+
+        Daca inputul este selectat, acesta va fi memorat in array. In caz controrar, va fi eliminat 
+        Util pentru salvarea raspunsurilor intre intrebari, altfel s-ar pierde de fiecare data cand schimbam intrebarea.
+
+    */
     input.addEventListener('change', () => {
         if(isMultiChoice == 1){
             if(!raspunsuri[index_intrebare]){
@@ -243,11 +291,11 @@ function addOption(option, index_intrebare, index_optiune, isMultiChoice){
         } else {
             raspunsuri[index_intrebare] = [option.id];
         }
-        console.log(raspunsuri);
     });
 
 }
 
+// Randeaza butonul de finalizare, pentru ultima intrebare din test
 function renderSubmitButton(){
     const container = document.getElementById("submitButton");
     if(currQuestion!=questionCount-1){
@@ -258,6 +306,13 @@ function renderSubmitButton(){
 
 }
 
+    /* 
+        Are loc submiterea testului, trimitand catre backend optiunile alese de utilizator, preluate din array-ul de raspunsuri,
+        utilizat pentru a memora optiunile alese de utilizator pe parcursul testului. Apoi, asteapta rezultatu final din backend
+        si redirectioneaza utilizatorul catre pagina cu rezultatul obtinut, sau pe pagina de pornire, daca a avut loc o eroare
+        in salvarea datelor.
+
+    */
 async function submitTest() {
     const response = await globalApiFetch(
         `${apiPath}${testAttemptApiPath}/${encodeURIComponent(testData['test_attempt'])}${submitTestApi}`,
@@ -281,33 +336,7 @@ async function submitTest() {
     }
 }
 
-
-
-function addPrize(prize){
-    if(prize==null){
-        console.log("No prize");
-        return;
-    }
-    const prize_adress = encodeHTML(prize);
-    const container = document.getElementById('prize_container');
-
-    if(!container){
-        console.log("ERROR! Nu exista containerul");
-        return;
-    }
-
-    const div = document.createElement('div');
-        div.className = 'prize-field';
-
-        div.innerHTML = `
-            <label>Premiul cel mare:
-            <div class="premiu">
-                <img src=${prize_adress} class="premiu_img" alt="prize_icon">
-            </div>
-            </label>
-            `;
-    container.appendChild(div);
-}
+// Functie helper pentru encodarea caracterelor speciale HTML pentru a preveni injectii XSS
 
 function encodeHTML(str) {
     if(str==null){

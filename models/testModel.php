@@ -6,6 +6,17 @@ class TestModel{
     public function __construct(){
     }
 
+
+        
+    //Verifica daca testul asociat unui ID exista in baza de date
+    public function testExistsById($test_id){
+        $testExistsQuery = 'SELECT COUNT(*) as cnt FROM teste WHERE id = ?';
+        $row = DB::getRow($testExistsQuery, [$test_id]) ?? 0;
+        $count = $row['cnt'] ?? 0;
+
+        return $count > 0;
+    }
+
     /*
         Numele e putin misleading; Functia verifica daca utilizatorul a mai avut incercari de a da testul anterior si
         daca macar una a fost un test pe care l-a trecut. Utilizatorii au dreptul de a da teste pana le trec.
@@ -45,7 +56,7 @@ class TestModel{
     */
     
     public function getTestData($test){
-        $getQuestionsQuery = 'SELECT * FROM intrebare WHERE id_test = ?';
+        $getQuestionsQuery = 'SELECT * FROM intrebare WHERE id_test = ? ORDER BY id';
         $getOptionQuery = 'SELECT * FROM optiuni_intrebare WHERE id_intrebare = ?';
         $testQuery = 'SELECT * FROM teste WHERE id = ?';
         $questions = DB::getData($getQuestionsQuery, [$test]);
@@ -144,7 +155,8 @@ class TestModel{
                                      o.id as id_optiune,
                                      o.este_corecta as valoare_adevar
                                 FROM intrebare q JOIN optiuni_intrebare o ON q.id = o.id_intrebare
-                                WHERE q.id_test = ?'; 
+                                WHERE q.id_test = ?
+                                ORDER BY q.id, o.id'; 
 
         $getTestIdQuery = 'SELECT id_test FROM test_attempt WHERE id = ?';
         $test_id = DB::getRow($getTestIdQuery, [$test_attempt])['id_test'];

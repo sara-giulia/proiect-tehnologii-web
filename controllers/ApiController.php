@@ -292,7 +292,7 @@ class ApiController {
     //  POST /api/create-test/preview
 
     private function handleTests($id, $sub){
-        if (!$id) {
+        if(!$id || !(new TestModel())->testExistsById($id)){
             $this->respond(404, null, 'ID inexistent');
             return;
         }
@@ -339,6 +339,10 @@ class ApiController {
     private function handleTestAttempts($id, $sub){
         if (!$id) {
             $this->respond(404, null, 'ID inexistent');
+            return;
+        }
+        if($id < 0){
+            $this->respond(404, null, 'ID invalid');
             return;
         }
 
