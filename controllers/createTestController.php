@@ -41,10 +41,10 @@ class CreateTestController extends Controller{
         case 'loadData':            $this->loadData();          break;
 
         default:
-            $this->view->sendJson([
+            $this->view->sendApiJson([
                 'success' => false,
                 'message' => 'Actiune invalida.'
-            ]);
+            ], 405);
         break;
     }
 
@@ -144,7 +144,7 @@ class CreateTestController extends Controller{
             $this->view->sendApiJson([
                 "success" => false,
                 "message" => $submitTest['message']
-            ]);
+            ], 400);
         }
     }
 
@@ -169,7 +169,7 @@ class CreateTestController extends Controller{
     */
 
     private function loadData(){
-        $this->view->sendJson(['message' => 'No data']);
+        $this->view->sendJson(['message' => 'No data'], 204);
     }
 
 

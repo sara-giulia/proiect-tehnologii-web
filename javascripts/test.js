@@ -5,6 +5,8 @@ const testAttemptApiPath = "/test-attempt"
 const submitTestApi = "/submit";
 const startTestApi = "/start"
 
+const RIGHT_ARROW = "→";
+const LEFT_ARROW = "←";
 
 let questionCount;
 let currQuestion = 0;
@@ -190,13 +192,13 @@ function renderQuestion(question, index){
                 <div class="question_display">
                     <button type="button"  
                             onclick="previousQuestion()"
-                            ${index==0 ? `disabled` : ``}>←</button>
+                            ${index==0 ? `disabled` : ``}>${LEFT_ARROW}</button>
                     <div class="question_box">
                     <p>${text_intrebare}</p>
                     </div>
                     <button type="button" 
                             onclick="nextQuestion()"
-                            ${index==questionCount-1 ? `disabled` : ``}>→</button>
+                            ${index==questionCount-1 ? `disabled` : ``}>${RIGHT_ARROW}</button>
                 </div>
                 ${hasImage ?
                 `<div class = "imagine_intrebare_container">

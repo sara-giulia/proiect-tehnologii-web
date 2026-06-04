@@ -52,7 +52,8 @@ class CreateTestView extends View {
 
     */
 
-    public function sendJson($data) {
+    public function sendJson($data, $status=200) {
+        http_response_code($status);
         header('Content-Type: application/json');
         echo json_encode($this->buildJson($data));
         exit();
@@ -65,7 +66,8 @@ class CreateTestView extends View {
         
     */
 
-    public function sendApiJson($message) {
+    public function sendApiJson($message, $status=200) {
+        http_response_code($status);
         header('Content-Type: application/json');
         echo json_encode($message);
         exit();

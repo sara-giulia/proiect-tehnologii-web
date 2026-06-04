@@ -160,6 +160,14 @@
             $message = '';
             $success = false;
 
+            $lessonExists = $this->getLessonIfAuthor($lectie, $session_user) ?? 0;
+
+            if(!$lessonExists){
+                $message = 'Lectie invalida!';
+                
+                return ['message' => $message, 'success' => $success];
+            }
+
             if($timp_limita < Config::TIMP_LIMITA_MINIM){
                 $message =  'Timpul limita pentru un test este de cel putin '. Config::TIMP_LIMITA_MINIM. ' secunde!';
                 return ['message' => $message, 'success' => $success];
@@ -216,14 +224,6 @@
                 return ['message' => $message, 'success' => $success];
             }
 
-            $lessonExists = $this->getLessonIfAuthor($lectie, $session_user) ?? 0;
-
-            if(!$lessonExists){
-                $message = 'Lectie invalida!';
-                
-                return ['message' => $message, 'success' => $success];
-            }
-
             $success = true;
 
             return ['message' => $message, 'success' => $success];
@@ -240,7 +240,7 @@
 
 
     public function getTestData(){
-        $lectie = $_POST['lectie'];
+        $lectie = $_POST['lectie'] ?? 0;
         $timp_limita = $_POST['timp_limita'];
         $punctaj_maxim = $_POST['punctaj_maxim'];
         $punctaj_minim = $_POST['punctaj_minim'];
