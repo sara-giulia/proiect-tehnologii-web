@@ -104,6 +104,7 @@ Nu este utilizat niciun framework sau biblioteca JavaScript (fara jQuery, React,
 - Recomandari de moment propice pentru activitati de gradinarit.
 - Teste cu intrebari, optiuni, punctaj maxim/minim, limita de timp si rezultat final.
 - Monitorizarea progresului per utilizator si lectie.
+- Comentarii pe pagina fiecarei lectii, cu adaugare pentru utilizatori autentificati si stergere pentru administratori.
 - Profil utilizator cu actualizare de date, parola si poza.
 - "Gradina" utilizatorului, folosita pentru sumarizarea progresului personal.
 - Clasament al utilizatorilor dupa punctaj.
@@ -239,8 +240,8 @@ Dupa autentificare la `/login`, utilizatorul obisnuit poate in plus:
 ### Creator de lectii (admin rank 1)
 
 - **Creare lectie** (`/create-lesson`) — formular cu titlu, descriere, dificultate, moment propice, categorie si campuri modulare (text, imagine, sfat practic, sectiune pe 2 coloane).
-- **Creare test** (`/create-test/{id_lectie}`) — adaugare intrebari, optiuni, imagini asociate intrebarilor, premiu, timp limita, punctaj maxim/minim, cu preview live si import de structura din CSV/JSON.
-- **Draft-uri** (`/drafts`) — vizualizare si publicare a lectiilor in lucru; testele pot fi asociate si draft-urilor, iar dupa salvarea unui test pentru o ciorna utilizatorul este intors in panoul de draft-uri.
+- **Creare test** (`/create-test` sau `/create-test/{id_lectie}`) — adaugare intrebari, optiuni, imagini asociate intrebarilor, premiu, timp limita, punctaj maxim/minim, cu preview live si import de structura din CSV/JSON.
+- **Draft-uri** (`/admin-panel#drafts`) — vizualizare si publicare a lectiilor in lucru; testele pot fi asociate si draft-urilor, iar dupa salvarea unui test pentru o ciorna utilizatorul este intors in panoul de draft-uri.
 
 ### Administrator (rank 2)
 
@@ -249,13 +250,13 @@ Acceseaza panoul `/admin-panel` si poate:
 - Gestiona lectiile (vizualizare, stergere).
 - Gestiona testele (vizualizare, stergere).
 - Bana/debana utilizatori normali.
+- Gestiona administratori de rang inferior, fara a putea modifica ranguri egale sau superioare.
 
 ### Administrator cu drepturi maxime (rank 3)
 
 Toate drepturile de admin rank 2 plus:
 
-- Gestionarea altor administratori (promovare, retrogradare, eliminare).
-- Modificarea permisiunilor granulare (`can_manage_users`, `can_manage_content`, `can_manage_admins`).
+- Gestionarea administratorilor de rang inferior (promovare, retrogradare, eliminare).
 
 ## Roluri si drepturi
 
@@ -264,8 +265,8 @@ Toate drepturile de admin rank 2 plus:
 | **Vizitator anonim** | Vizualizare lectii publice, categorii, clasament, RSS, pagina de ajutor |
 | **Utilizator autentificat** | Toate drepturile vizitatorului + teste, progres, profil personal, gradina |
 | **Creator lectii (admin rank 1)** | Toate drepturile utilizatorului + creare/editare lectii si teste, draft-uri |
-| **Administrator (admin rank 2)** | Toate drepturile creatorului + gestionare utilizatori (ban/unban), stergere continut |
-| **Admin max (admin rank 3)** | Toate drepturile + gestionare administratori, modificare permisiuni |
+| **Administrator (admin rank 2)** | Toate drepturile creatorului + gestionare utilizatori (ban/unban), stergere continut, administratori inferiori |
+| **Admin max (admin rank 3)** | Toate drepturile + gestionare administratori de rang inferior |
 
 ## Referinta API
 
@@ -291,19 +292,38 @@ Endpoint-urile principale sunt expuse sub prefixul `/api`. Majoritatea raspunsur
 | GET | `/api/categorie/{slug}` | Alias pentru categorie individuala |
 | GET | `/api/lectie/{slug}` | Alias pentru lectie individuala |
 
+### Comentarii lectii
+
+| Metoda | Endpoint | Descriere |
+|---|---|---|
+| GET | `/api/comentarii/{id_lectie}` | Lista comentariilor pentru lectie; include informatii despre utilizatorul curent |
+| POST | `/api/comentarii/{id_lectie}` | Adaugare comentariu pentru lectie [AUTH] |
+| DELETE | `/api/comentarii/{id_comentariu}` | Stergere comentariu [ADMIN] |
+
 ### Teste si progres [AUTH]
 
 | Metoda | Endpoint | Descriere |
 |---|---|---|
 | GET | `/api/test/{id}/start` | Pornire incercare de test (creaza `test_attempt`) |
 | POST | `/api/test-attempt/{id}/submit` | Submit raspunsuri; calculeaza scor si progres |
-| POST | `/api/create-test/preview` | Preview live pentru formularul de creare test |
-| POST | `/api/create-test/save` | Salvare test; raspunsul include URL-ul de redirect potrivit pentru lectie publicata sau draft |
+| GET | `/api/test-attempt/{id}` | Date JSON pentru rezultatul final al unei incercari |
 | GET | `/api/gradina` | Date pentru gradina personala (lectii finalizate) |
 | GET | `/api/profil` | Date profil utilizator |
 | PUT | `/api/profil` | Actualizare username/email |
 | PUT | `/api/profil/parola` | Schimbare parola (verifica parola veche) |
 | POST | `/api/profil/photo` | Upload poza de profil |
+
+### Creare continut [ADMIN]
+
+| Metoda | Endpoint | Descriere |
+|---|---|---|
+| GET | `/api/create-test/load` | Endpoint auxiliar/deprecated pentru incarcarea datelor de creare test |
+| POST | `/api/create-test/preview` | Preview live pentru formularul de creare test |
+| POST | `/api/create-test/save` | Salvare test; raspunsul include URL-ul de redirect potrivit pentru lectie publicata sau draft |
+| GET | `/api/create-lesson/load` | Endpoint auxiliar pentru formularul de creare lectie |
+| POST | `/api/create-lesson/preview` | Preview live pentru formularul de creare lectie |
+| POST | `/api/create-lesson/save` | Salvare lectie noua |
+| POST | `/api/create-lesson/save/{id}` | Salvare modificari pentru lectie existenta |
 
 ### Clasament, export si RSS
 
@@ -449,7 +469,8 @@ Aplicatia include interfete pentru:
 - panou de administrare;
 - creare lectie;
 - creare test;
-- draft-uri;
+- draft-uri in panoul de administrare;
+- comentarii pe lectii;
 - ajutor;
 - eroare 404 si cont banat.
 
@@ -578,13 +599,13 @@ Importul/exportul in formate deschise este sustinut prin: (a) serviciile Web JSO
 
 Aplicatia este responsive, cu suport pentru ecrane de la 320px pana la desktop larg.
 
-- **33 de reguli `@media`** distribuite pe **16 fisiere CSS** din directorul `css/`.
+- **33 de reguli `@media`** distribuite pe **18 fisiere CSS** din directorul `css/`.
 - **Breakpoint-uri principale**:
   - `480px` — telefon
   - `768px` — tableta portret
   - `900px` — tableta landscape / desktop mic
   - `1200px` — desktop larg (folosit pentru pagina de preview test)
-- Toate cele 18 template-uri din `templates/` includ tag-ul `<meta name="viewport" content="width=device-width, initial-scale=1">`.
+- Toate cele 17 template-uri de pagina din `templates/` includ tag-ul `<meta name="viewport" content="width=device-width, initial-scale=1.0">`.
 - Layout-urile folosesc **Flexbox** si **CSS Grid**.
 - Bara de navigatie se transforma in meniu hamburger pe ecrane mici prin clasa `nav.nav-open` definita in `css/global.css`.
 - Imaginile sunt setate cu `max-width: 100%` pentru a nu depasi containerul.
@@ -657,7 +678,7 @@ Proiect-Tehnologii-Web/
 |   |-- db.config.php                # Credentiale conexiune MySQL
 |   |-- DB.php                       # Wrapper PDO static (getData, getRow, execute, lastInsertId)
 |   |-- user.sql                     # Schema tabele utilizatori si admin
-|   |-- lesson.sql                   # Schema tabele lectii, categorii, campuri, progres
+|   |-- lesson.sql                   # Schema tabele lectii, categorii, campuri, progres, comentarii
 |   |-- test.sql                     # Schema tabele teste, intrebari, optiuni, attempts
 |   `-- populate.sql                 # Date initiale demonstrative
 |
@@ -714,13 +735,13 @@ Proiect-Tehnologii-Web/
 |   |-- clasament.tpl                # Include butoane export CSV/JSON
 |   |-- profil.tpl, gradina.tpl
 |   |-- create_lesson.tpl, create_test.tpl
-|   |-- admin_panel.tpl, drafts.tpl
+|   |-- admin_panel.tpl
 |   |-- help.tpl, 404.tpl, banned.tpl
 |   `-- partials/
 |       |-- nav.tpl                  # Bara de navigatie + meniu hamburger
 |       `-- sidebar_lectie.tpl       # Sidebar afisat pe pagina de lectie
 |
-|-- css/                             # Stiluri per pagina (16 fisiere)
+|-- css/                             # Stiluri per pagina (18 fisiere)
 |   |-- global.css                   # Navigatie, footer, hamburger menu
 |   `-- *.css                        # Cate un fisier per pagina
 |
@@ -857,6 +878,16 @@ Pentru tipul 4, coloana `continut` stocheaza un JSON cu structura:
 | `finalizat` | BOOLEAN | DEFAULT FALSE |
 | **UNIQUE** | `(id_utilizator, id_lectie)` | Un singur progres per pereche |
 
+#### `comentarii`
+
+| Coloana | Tip | Descriere |
+|---|---|---|
+| `id` | INT PK | — |
+| `id_lectie` | INT NOT NULL | FK → `lectii(id)` ON DELETE CASCADE |
+| `id_utilizator` | INT NOT NULL | FK → `utilizatori(id)` ON DELETE CASCADE |
+| `continut` | TEXT NOT NULL | Continutul comentariului |
+| `data_publicare` | DATETIME | DEFAULT NOW() |
+
 ### Tabele teste
 
 #### `teste`
@@ -910,13 +941,16 @@ utilizatori 1 ─── 1 utilizatori_normali
        \
         └─ 1 ─── 1 admin ─── 1 ─── 1 permisiuni
         \
-         └─ 1 ─── N lectii (id_autor)
-                    \
-                     ├─ N campuri_lectie
-                     └─ 1 ─── 1 teste
-                                \
-                                 ├─ N intrebare ─── N optiuni_intrebare
-                                 └─ N test_attempt
+         ├─ 1 ─── N lectii (id_autor)
+         │          \
+         │           ├─ N campuri_lectie
+         │           ├─ N comentarii
+         │           └─ 1 ─── 1 teste
+         │                      \
+         │                       ├─ N intrebare ─── N optiuni_intrebare
+         │                       └─ N test_attempt
+         \
+          └─ 1 ─── N comentarii
 
 utilizatori 1 ─── N progres ─── N 1 lectii
 categorii   1 ─── N lectii
@@ -928,7 +962,6 @@ categorii   1 ─── N lectii
 - Normalizarea completa a textelor cu diacritice in fisierele SQL existente.
 - Validarea HTML/CSS cu instrumente W3C.
 - Adaugarea de teste automate pentru API.
-- Documentatie Scholarly HTML separata pentru raportul final IEEE SRS.
 - Extinderea continutului educational cu sezoane, plante si activitati noi.
 
 ## Licenta
@@ -942,6 +975,4 @@ Continutul educational si resursele media create pentru proiect sunt distribuite
 Proiect realizat de studenti , anul  II, Facultatea de Informatica, UAIC Iasi, in cadrul disciplinei **Tehnologii Web**, anul universitar 2024–2025.
 
 *Matasel Sara-Giulia*
-*Plesca George-Claude*
-
-
+*Plesca George-Claudiu*

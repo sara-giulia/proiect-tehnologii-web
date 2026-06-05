@@ -330,14 +330,14 @@
                         <td><strong>Administrator</strong> (admin rank 2)</td>
                         <td>Scăzută</td>
                         <td>Toate drepturile creatorului + banare/debanare utilizatori, ștergere conținut
-                            al altor autori.</td>
+                            al altor autori și gestionarea administratorilor de rang inferior.</td>
                         <td>Importantă</td>
                     </tr>
                     <tr>
                         <td><strong>Admin maxim</strong> (admin rank 3)</td>
                         <td>Foarte scăzută</td>
-                        <td>Toate drepturile + gestionarea altor administratori (promovare, retrogradare,
-                            eliminare), modificarea permisiunilor granulare.</td>
+                        <td>Toate drepturile + gestionarea administratorilor de rang inferior
+                            (promovare, retrogradare, eliminare).</td>
                         <td>Importantă</td>
                     </tr>
                 </tbody>
@@ -445,7 +445,7 @@
                 <li><strong>Lista lecțiilor</strong> (<code>/lectii</code>) — afișare paginată cu filtru
                     pe categorie și dificultate (apelat asincron via AJAX).</li>
                 <li><strong>Pagina de lecție</strong> (<code>/lectie/{slug}</code>) — randare a câmpurilor
-                    modulare (text, imagine, sfat, două coloane).</li>
+                    modulare (text, imagine, sfat, două coloane) și comentarii.</li>
                 <li><strong>Pagina de test</strong> (<code>/test/{id}</code>) — afișare întrebări,
                     cronometru, calculare scor la finalizare.</li>
                 <li><strong>Rezultat test</strong> (<code>/test-result/{id}</code>) — scor, întrebări
@@ -459,8 +459,9 @@
                 <li><strong>Panou administrare</strong> (<code>/admin-panel</code>) — interfețe diferite
                     în funcție de rangul administratorului.</li>
                 <li><strong>Creare lecție / test</strong> (<code>/create-lesson</code>,
-                    <code>/create-test/{id}</code>) — formulare complexe cu adăugare dinamică de câmpuri.</li>
-                <li><strong>Ciorne</strong> (<code>/drafts</code>) — listă lecții în lucru.</li>
+                    <code>/create-test</code> sau <code>/create-test/{id}</code>) — formulare complexe
+                    cu adăugare dinamică de câmpuri.</li>
+                <li><strong>Ciorne</strong> (<code>/admin-panel#drafts</code>) — listă lecții în lucru.</li>
                 <li><strong>Ajutor</strong> (<code>/help</code>) — text static cu indicații.</li>
                 <li><strong>Pagini de eroare</strong>: <code>404</code> (resursă inexistentă) și
                     <code>/banned</code> (cont blocat).</li>
@@ -616,6 +617,10 @@
                 <li><span class="req-id">FR-4.2.6</span> Doar lecțiile cu <code>status = 'publicata'</code>
                     <em>trebuie</em> afișate în zona publică; cele cu <code>status = 'draft'</code>
                     sunt accesibile doar autorului și administratorilor.</li>
+                <li><span class="req-id">FR-4.2.7</span> Pagina unei lecții <em>trebuie</em> să afișeze
+                    comentariile existente prin <code>GET /api/comentarii/{id_lectie}</code>; utilizatorii
+                    autentificați <em>pot</em> adăuga comentarii, iar administratorii <em>pot</em> șterge
+                    comentarii.</li>
             </ul>
         </section>
 
@@ -643,7 +648,9 @@
                 și opțiunile, pornește cronometrul pe client. La submit (sau la expirarea timpului),
                 clientul trimite răspunsurile către <code>POST /api/test-attempt/{id}/submit</code>.
                 Serverul calculează scorul, marchează atempt-ul ca <code>FINALIZAT</code>, actualizează
-                <code>progres</code> și punctele utilizatorului.
+                <code>progres</code> și punctele utilizatorului. Rezultatul final poate fi afișat ca
+                pagină HTML la <code>/test-result/{id}</code> sau returnat ca JSON prin
+                <code>GET /api/test-attempt/{id}</code>.
             </p>
 
             <h4>4.4.2 Cerințe funcționale</h4>
@@ -662,7 +669,8 @@
                 <li><span class="req-id">FR-4.4.6</span> La promovare, punctele <em>trebuie</em>
                     adăugate la totalul utilizatorului în tabela <code>utilizatori_normali</code>.</li>
                 <li><span class="req-id">FR-4.4.7</span> Sistemul <em>trebuie</em> să afișeze rezultatul
-                    detaliat la <code>/test-result/{id}</code> după finalizare.</li>
+                    detaliat la <code>/test-result/{id}</code> după finalizare și să poată returna
+                    aceleași date în format JSON prin <code>GET /api/test-attempt/{id}</code>.</li>
                 <li><span class="req-id">FR-4.4.8</span> Editorul de teste <em>trebuie</em> să ofere
                     previzualizare live prin <code>POST /api/create-test/preview</code>, fără salvarea
                     datelor în baza de date.</li>
@@ -788,14 +796,14 @@
                     accesibil doar utilizatorilor cu rang admin ≥ 1.</li>
                 <li><span class="req-id">FR-4.11.2</span> Adminul cu rang 1 (creator de lecții)
                     <em>trebuie</em> să poată crea lecții (<code>/create-lesson</code>) și teste
-                    (<code>/create-test/{id}</code>), inclusiv în mod ciornă.</li>
+                    (<code>/create-test</code> sau <code>/create-test/{id}</code>), inclusiv în mod ciornă.</li>
                 <li><span class="req-id">FR-4.11.3</span> Adminul cu rang ≥ 2 <em>trebuie</em> să poată
                     bana și debana utilizatori normali și să poată șterge lecții/teste ale altor autori.</li>
-                <li><span class="req-id">FR-4.11.4</span> Adminul cu rang 3 (maxim) <em>trebuie</em>
-                    să poată modifica rangul altor administratori și să-i poată elimina; nu poate
-                    modifica conturi de rang egal sau superior.</li>
+                <li><span class="req-id">FR-4.11.4</span> Administratorii cu rang suficient <em>trebuie</em>
+                    să poată gestiona administratori de rang inferior; un administrator nu poate modifica
+                    sau elimina conturi de rang egal ori superior.</li>
                 <li><span class="req-id">FR-4.11.5</span> Lista ciornelor <em>trebuie</em> accesibilă
-                    la <code>/drafts</code>, vizibilă doar autorului și administratorilor.</li>
+                    în panoul <code>/admin-panel#drafts</code>, vizibilă doar autorului.</li>
                 <li><span class="req-id">FR-4.11.6</span> Toate acțiunile administrative <em>trebuie</em>
                     expuse prin endpoint-uri JSON sub <code>/api/admin-panel/*</code>.</li>
                 <li><span class="req-id">FR-4.11.7</span> Panoul de administrare <em>trebuie</em> să
@@ -1070,21 +1078,19 @@
         <section id="erd-diagram">
             <h3>B.1 Diagrama entitate-relație (ER)</h3>
             <figure>
-                <pre><code>utilizatori 1 ─── 1 utilizatori_normali
-       │
-       ├─ 1 ─── 1 admin ─── 1 ─── 1 permisiuni
-       │
-       ├─ 1 ─── N lectii (id_autor)
-       │           │
-       │           ├─ N campuri_lectie
-       │           └─ 1 ─── 1 teste
-       │                       │
-       │                       ├─ N intrebare ─── N optiuni_intrebare
-       │                       └─ N test_attempt
-       │
-       └─ 1 ─── N progres ─── N 1 lectii
+                <pre><code>utilizatori 1 --- 1 utilizatori_normali
+utilizatori 1 --- 1 admin 1 --- 1 permisiuni
+utilizatori 1 --- N lectii (id_autor)
+utilizatori 1 --- N progres
+utilizatori 1 --- N comentarii
 
-categorii 1 ─── N lectii</code></pre>
+categorii 1 --- N lectii
+lectii 1 --- N campuri_lectie
+lectii 1 --- N comentarii
+lectii 1 --- 1 teste
+teste 1 --- N intrebare
+intrebare 1 --- N optiuni_intrebare
+teste 1 --- N test_attempt</code></pre>
                 <figcaption>Figura B.1: Modelul relațional al bazei de date GaT.</figcaption>
             </figure>
         </section>
@@ -1231,5 +1237,3 @@ categorii 1 ─── N lectii</code></pre>
 
 </body>
 </html>
-
-
