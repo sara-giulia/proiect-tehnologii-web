@@ -1,6 +1,12 @@
 <?php
     class TestResultModel{
         public function __construct(){}
+
+        /*
+            Returneaza toate date necesare pentru randarea paginii cu rezultatul final. Scorul final este preluat direct din tabela de
+            progres, unde a fost calculat direct anterior, daca acesta a fost contorizat.
+
+        */
         public function getResult($attempt_id, $user_id) {
             $queryGetResult = 'SELECT 
                     ta.id,
@@ -21,6 +27,7 @@
             return DB::getRow($queryGetResult, [$attempt_id, $user_id]);
         }
 
+    // Returneaza path-ul catre premiul asociat testului.
     public function getPrizePath($attempt_id) {
         $queryGetPrizePathQuery = 
             'SELECT t.premiu AS prize_path 
@@ -28,7 +35,16 @@
              JOIN teste t ON ta.id_test = t.id
              WHERE ta.id = ?';
         return DB::getRow($queryGetPrizePathQuery, [$attempt_id])['prize_path'];
-    }   
+    }
+    
+    //Verifica daca un test attempt apartine unui apelant
+    public function isAttemptOwner($attempt_id, $user_id){
+        $queryAttemptOwner = 'SELECT * FROM test_attempt 
+                              WHERE id = ? 
+                              AND id_utilizator = ?';
+        return DB::getRow($queryAttemptOwner, [$attempt_id, $user_id]) !== null;
+
+    }
 
 
 

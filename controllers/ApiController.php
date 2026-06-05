@@ -351,6 +351,11 @@ class ApiController {
             new TestController('submitTest', $id);
             return;
         }
+        if($this->method === 'GET'){
+            $this->requireAuth();
+            new TestResultController($id, 'getResults');
+            return;
+        }
 
         $this->respond(405, null, 'Metoda inexistenta');
 }
