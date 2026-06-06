@@ -1,23 +1,34 @@
 <?php
-define('DIRECTORY_SITE', dirname(__FILE__));
-define('SLASH', DIRECTORY_SEPARATOR);
+// Entry point al aplicatiei: toate cererile HTTP cad aici (vezi .htaccess)
+// si sunt rutate manual catre controller-ul potrivit.
+
+define('DIRECTORY_SITE', dirname(__FILE__)); // calea absoluta a proiectului
+define('SLASH', DIRECTORY_SEPARATOR);        // separator de path portabil (\ pe Windows, / pe Linux)
+
+// Autoload manual pentru clasele proprii (controllers/, models/, views/, bd/)
 require_once __DIR__ . SLASH . 'includes' . SLASH . 'config' . SLASH . 'Autoload.php';
+// Autoload Composer pentru pachetele externe (ex: firebase/php-jwt)
 require_once __DIR__ . SLASH . 'util' . SLASH . 'vendor' . SLASH . 'autoload.php';
+// Helper-i de sesiune (porneste session, expune getAuthUser etc.)
 require_once __DIR__ . SLASH . 'includes' . SLASH . 'AuthHelper.php';
 
 // ia URL ul curent fara base path
-$request = $_SERVER['REQUEST_URI'];
-$base = app_url('/');
-$path = substr($request, strlen($base));
-$path = strtok($path, '?'); // elimina query string
-$path = trim($path, '/');
+$request = $_SERVER['REQUEST_URI'];          // ex: "/Proiect-Tehnologii-Web/lectie/tomate?x=1"
+$base = app_url('/');                         // ex: "/Proiect-Tehnologii-Web/" (definit in Config.php)
+$path = substr($request, strlen($base));      // taie prefixul → "lectie/tomate?x=1"
+$path = strtok($path, '?'); // elimina query string → "lectie/tomate"
+$path = trim($path, '/');                     // scoate / de la capete
 
 // imparte path ul in segmente
-$segments = explode('/', $path);
-$route = $segments[0] ?? '';
-$param = $segments[1] ?? null;
+$segments = explode('/', $path);              // "lectie/tomate" → ["lectie", "tomate"]
+$route = $segments[0] ?? '';                  // primul segment alege case-ul din switch
+$param = $segments[1] ?? null;                // al doilea segment = parametru (slug, id)
+// Metoda din controller care va fi apelata. Vine din ?action=... (GET sau POST).
+// Default: "renderTemplate" = afiseaza pagina HTML. Pentru AJAX se trimite alta valoare.
 $action = $_REQUEST['action'] ?? 'renderTemplate';
 
+// Afiseaza pagina 404 cu status HTTP corect.
+// Trimite si datele user-ului logat (daca exista) ca sa poata fi randat nav-ul cu username.
 function render404() {
     http_response_code(404);
     $user = getAuthUser();
@@ -31,25 +42,27 @@ function render404() {
     );
 }
 
+// Afiseaza pagina pentru conturi banate. Nu are nevoie de user (e o pagina statica de blocare).
 function renderBanned() {
     $view = new View();
     echo $view->renderTemplate(DIRECTORY_SITE . SLASH . 'templates' . SLASH . 'banned.tpl');
 }
 
-// rutare
+// rutare: $route = primul segment din URL → alege controller-ul
 switch($route) {
-    case '':
+    case '': // URL gol → pagina principala
         new IndexController();
         break;
 
-    case 'index':
+    case 'index': // /index nu mai exista ca pagina → redirect la /
         header("Location: " . app_url('/'));
         exit();
-    
-    case 'requirements':
+
+    case 'requirements': // ruta scurta catre fisierul static cu cerintele proiectului
         header("Location: " . app_url('/requirements.html'));
         exit();
 
+    // Login/register/logout folosesc acelasi controller, diferentiate prin parametrul din constructor
     case 'login':
         new AuthController('login');
         break;
@@ -81,19 +94,18 @@ switch($route) {
     //     new DraftsController();
     //     break;
 
-    case 'lectii':
+    case 'lectii': 
         new ToateLectiiController();
         break;
 
     case 'lectie':
-        // /lectie/slug-lectie
         if($param) {
             $lectie = DB::getRow("SELECT id FROM lectii WHERE slug = ?", [$param]);
             if($lectie) {
-                $_GET['id'] = $lectie['id'];
+                $_GET['id'] = $lectie['id']; 
                 new LectieController();
             } else {
-                render404();
+                render404(); 
             }
         } else {
             header("Location: " . app_url('/'));
@@ -102,12 +114,11 @@ switch($route) {
         break;
 
     case 'categorie':
-        // /categorie/slug-categorie
         if($param) {
             $categorie = DB::getRow("SELECT id FROM categorii WHERE slug = ?", [$param]);
             if($categorie) {
                 $_GET['categorie'] = $categorie['id'];
-                $_GET['slug'] = $param;
+                $_GET['slug'] = $param; 
                 new ListaLectiiController();
             } else {
                 render404();
@@ -163,7 +174,7 @@ switch($route) {
         renderBanned();
         break;
 
-    default:
+    default: 
         render404();
         break;
 }

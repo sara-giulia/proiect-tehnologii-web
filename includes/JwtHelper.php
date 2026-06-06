@@ -15,7 +15,7 @@ class JwtHelper {
         // Payload-ul tokenului - datele care vor fi codificate in JWT
         // Atentie: payload-ul NU e criptat, doar codificat base64 - oricine il poate citi
         $payload = [
-            'iss'      => JwtConfig::ISSUER,                  // emitatorul (serverul nostru)
+            'iss'      => JwtConfig::issuer(),                // emitatorul (serverul nostru)
             'iat'      => $now,                                // issued at - cand a fost creat
             'exp'      => $now + JwtConfig::EXPIRATION,        // expira peste 1 ora (3600 secunde)
             'user_id'  => $user_id,                            // claim custom - id utilizator din BD
