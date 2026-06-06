@@ -5,7 +5,7 @@
     flex-direction: column;
     min-height: 100vh;
     margin: 0;
-    background-image:   linear-gradient(rgba(217, 229, 177, 0.793),rgb(50, 107, 50)),
+    background-image:   linear-gradient( rgba(223, 232, 193, 0.793), rgb(145, 188, 145)),
                         url('../images/misc/Wallpaper_3.png');
     backdrop-filter: blur(2px);
     background-size: cover;
