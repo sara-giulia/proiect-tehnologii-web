@@ -125,7 +125,7 @@ Nu este utilizat niciun framework sau biblioteca JavaScript (fara jQuery, React,
 - Composer
 - XAMPP, WAMP sau o configuratie echivalenta
 
-Proiectul este configurat implicit pentru rulare in:
+Proiectul detecteaza automat path-ul de instalare, deci ruleaza in orice subfolder din `htdocs/`. Exemplul standard din ghid:
 
 ```text
 http://localhost/Proiect-Tehnologii-Web/
@@ -133,7 +133,7 @@ http://localhost/Proiect-Tehnologii-Web/
 
 ### Instalare
 
-1. Cloneaza sau copiaza proiectul in directorul serverului local:
+1. Cloneaza sau copiaza proiectul intr-un subfolder al serverului local (numele e la alegere):
 
 ```bash
 C:\xampp\htdocs\Proiect-Tehnologii-Web
@@ -359,7 +359,7 @@ Toate endpoint-urile cer rol de administrator (rank ≥ 1). Endpoint-urile pentr
 
 ## Specificatia cerintelor software
 
-> **Raport complet:** Specificarea detaliata a cerintelor in format **Scholarly HTML** (conform machetei IEEE SRS) este disponibila la [`requirements.html`](requirements.html). Documentul HTML respecta principiile W3C Scholarly HTML (semantica bruta, fara stiluri inline, identificatori unici pentru ancore) si poate fi accesat dupa instalare la URL-ul `/Proiect-Tehnologii-Web/requirements.html`.
+> **Raport complet:** Specificarea detaliata a cerintelor in format **Scholarly HTML** (conform machetei IEEE SRS) este disponibila la [`requirements.html`](requirements.html). Documentul HTML respecta principiile W3C Scholarly HTML (semantica bruta, fara stiluri inline, identificatori unici pentru ancore) si poate fi accesat dupa instalare la URL-ul `<path-instalare>/requirements.html` (ex: `/Proiect-Tehnologii-Web/requirements.html`).
 
 Sectiunea de fata ofera o sinteza in format Markdown a aceluiasi document, urmand structura IEEE SRS.
 
@@ -447,7 +447,7 @@ Utilizatorul are la dispozitie pagina `/help`, iar dezvoltatorii folosesc acest 
 
 #### 2.7 Ipoteze si dependinte
 
-- Serverul local ruleaza proiectul sub path-ul `/Proiect-Tehnologii-Web/`.
+- Aplicatia detecteaza automat path-ul de instalare (din `$_SERVER['SCRIPT_NAME']` in PHP si din `<script src>` in JS), deci ruleaza in orice subfolder din `htdocs/` fara configurare aditionala.
 - Extensiile PHP necesare pentru PDO/MySQL si XMLWriter sunt activate.
 - Composer instaleaza dependinta `firebase/php-jwt`.
 - Baza de date `gat` exista si contine tabelele importate din directorul `bd/`.
