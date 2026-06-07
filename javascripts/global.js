@@ -12,6 +12,9 @@ const globalBasePath = globalScriptSrc.endsWith('/javascripts/global.js')
 // "||" = nu suprascriem daca scriptul e inclus de doua ori
 window.APP_BASE_PATH = window.APP_BASE_PATH || globalBasePath;
 
+// numarul de lectii afisate pe o pagina (lista_lectii.js si toate_lectiile.js)
+window.LECTII_PER_PAGE = 5;
+
 // Escape XSS pentru valori inserate cu innerHTML
 function encodeHTML(str) {
     if (str == null) return '';

@@ -16,17 +16,19 @@
         <h1>Clasament</h1>
         <p class="subtitlu">Top grădinari GaT</p>
 
-        <table class="tabel-clasament" id="tabel-clasament" data-username="{{username}}">
-            <thead>
-                <tr>
-                    <th>Poziție</th>
-                    <th>Utilizator</th>
-                    <th>Lecții completate</th>
-                    <th>Puncte</th>
-                </tr>
-            </thead>
-            <tbody id="tbody-clasament"></tbody>
-        </table>
+        <div class="tabel-card">
+            <table class="tabel-clasament" id="tabel-clasament" data-username="{{username}}">
+                <thead>
+                    <tr>
+                        <th>Utilizator</th>
+                        <th>Poziție</th>
+                        <th>Lecții completate</th>
+                        <th>Puncte</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-clasament"></tbody>
+            </table>
+        </div>
 
         <div class="export-butoane">
             <a href="{{base_path}}/clasament?action=exportCSV" class="btn-export">Export CSV</a>

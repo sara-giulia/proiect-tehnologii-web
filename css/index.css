@@ -59,6 +59,7 @@ nav a:hover {
     text-decoration: none;
     border-radius: 8px;
     font-size: 16px;
+    transition: background-color 0.2s, color 0.2s; 
 }
 
 .buton:hover {
@@ -109,8 +110,6 @@ a {
     font-weight: bold;
 }
 
-
-/* ── Cum funcționează ──────────────────────────────────────────────────────── */
 
 .cum-functioneaza {
     padding: 60px 32px;
@@ -180,7 +179,6 @@ a {
     margin: 0;
 }
 
-/* ── Top grădinari ─────────────────────────────────────────────────────────── */
 
 .top-gradinari {
     background: white;
@@ -249,7 +247,6 @@ a {
     color: #2d6a2d;
 }
 
-/* ── Breakpoint tablete medii ──────────────────────────────────────────────── */
 @media (max-width: 900px) {
     nav {
         width: 80%;
@@ -261,7 +258,6 @@ a {
     }
 }
 
-/* ── Breakpoint tablete mici / telefon landscape ──────────────────────────── */
 @media (max-width: 768px) {
     nav {
         margin: -80px auto 0; /* nav-ul "intra" si mai mult peste banner (banner mai scurt) */
@@ -350,7 +346,6 @@ a {
     }
 }
 
-/* ── Breakpoint telefon portrait ──────────────────────────────────────────── */
 @media (max-width: 480px) {
     nav {
         margin: -32px auto 0;   /* nav-ul nu mai intra peste banner-ul scurt - aproape lipit */

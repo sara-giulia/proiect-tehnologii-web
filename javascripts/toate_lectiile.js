@@ -1,4 +1,4 @@
-const PER_PAGE = 5;
+const PER_PAGE = window.LECTII_PER_PAGE; // sursa unica in global.js
 
 const state = {
     categorieActiva:   '',
@@ -40,18 +40,17 @@ function renderPaginare(total) {
     }
 
     const pagina = state.paginaActuala;
-    const set    = new Set([1, totalPagini]);
-    for (let i = Math.max(1, pagina - 1); i <= Math.min(totalPagini, pagina + 1); i++) set.add(i);
-    const pagini = [...set].sort((a, b) => a - b);
+
+    // fereastra glisanta de max 3 numere centrata pe pagina curenta, ajustata la capete
+    let start = Math.max(1, pagina - 1);
+    let end   = Math.min(totalPagini, start + 2);
+    start     = Math.max(1, end - 2);
 
     let html = '<div class="tl-paginare">';
     html += `<button class="tl-pag-btn" data-pag="${pagina - 1}"${pagina === 1 ? ' disabled' : ''}>&#8249;</button>`;
 
-    let prev = 0;
-    for (const p of pagini) {
-        if (p - prev > 1) html += '<span class="tl-pag-ellipsis">…</span>';
+    for (let p = start; p <= end; p++) {
         html += `<button class="tl-pag-btn${p === pagina ? ' activ' : ''}" data-pag="${p}">${p}</button>`;
-        prev = p;
     }
 
     html += `<button class="tl-pag-btn" data-pag="${pagina + 1}"${pagina === totalPagini ? ' disabled' : ''}>&#8250;</button>`;

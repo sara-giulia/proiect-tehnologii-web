@@ -13,7 +13,6 @@ class ListaLectiiController extends Controller {
         parent::__construct();
 
         if ($action === 'getJson') {
-            $slug = $slug ?? ($_GET['slug'] ?? null); // fallback la $_GET daca apelantul nu a pasat slug-ul
             $this->getJson($slug);
             return;
         }
@@ -46,14 +45,13 @@ class ListaLectiiController extends Controller {
             echo json_encode(['success' => false, 'eroare' => 'Slug lipsă'], JSON_UNESCAPED_UNICODE);
             exit();
         }
-        // Mapeaza slug -> id (modelul accepta doar id-uri); ar putea fi mutata in model pentru consistenta
-        $row = DB::getRow("SELECT id FROM categorii WHERE slug = ?", [$slug]);
-        if (!$row) {
+        // Mapeaza slug -> id; metoda statica e folosita si de router pentru pagina HTML
+        $id = ListaLectiiModel::getIdBySlug($slug);
+        if (!$id) {
             http_response_code(404);
             echo json_encode(['success' => false, 'eroare' => 'Categoria nu a fost găsită'], JSON_UNESCAPED_UNICODE);
             exit();
         }
-        $id       = (int)$row['id'];
         $categorie = $this->model->getCategorie($id);
         $lectii    = $this->model->getLectii($id);
         // JSON_UNESCAPED_UNICODE = pastreaza diacriticele asa cum sunt (ș, ț, ă) in loc de ş etc.

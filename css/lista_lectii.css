@@ -1,30 +1,29 @@
+/* margin/font-family vin din global.css; aici doar prevenim scroll orizontal cauzat de bannerul full-width */
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
     overflow-x: hidden;
 }
 
 .banner-categorie {
-    position: relative;
+    position: relative; /* ancora pt. .banner-text care e absolute */
     height: 350px;
-    overflow: hidden;
+    overflow: hidden;   /* taie imaginea daca depaseste */
 }
 
 .banner-categorie img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover;  /* umple containerul fara sa deformeze (taie ce nu incape) */
     display: block;
     margin: 0;
 }
 
 .banner-text {
-    position: absolute;
+    position: absolute; /* asezat peste imagine, in josul ei */
     bottom: 0;
     left: 0;
     right: 0;
     padding: 24px 32px;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.45); /* overlay semi-transparent ca textul sa fie lizibil pe orice imagine */
     color: white;
 }
 
@@ -40,42 +39,37 @@ body {
     color: rgba(255, 255, 255, 0.85);
 }
 
-main {
-    flex: 1;
-    padding: 0;
-}
-
 #lista-lectii-container {
     padding: 0 32px 32px;
 }
 
 .lista-lectii {
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* carduri stivuite vertical */
     gap: 12px;
     margin-top: 24px;
 }
 
 .card-lectie {
-    display: flex;
+    display: flex;          /* layout orizontal: imagine | text | sageata */
     background: white;
     border: 0.5px solid #d0d0d0;
     border-radius: 12px;
-    overflow: hidden;
+    overflow: hidden;       /* clip imaginea la colturile rotunjite */
     text-decoration: none;
     align-items: center;
-    min-height: 110px;
+    min-height: 110px;      /* la fel ca inaltimea imaginii ca sa ramana consistent cand textul e scurt */
 }
 
 .card-lectie:hover {
-    border-color: #2d6a2d;
+    border-color: #2d6a2d; /* feedback hover: rama verde gradina */
 }
 
 .card-lectie-imagine {
     width: 160px;
     height: 110px;
-    flex-shrink: 0;
-    background: #eaf3de;
+    flex-shrink: 0;         /* imaginea NU se micsoreaza cand textul cere spatiu */
+    background: #eaf3de;    /* verde palid cand inca se incarca imaginea sau nu exista */
     overflow: hidden;
 }
 
@@ -85,6 +79,7 @@ main {
     object-fit: cover;
 }
 
+/* placeholder pus din JS cand lectia nu are poza_card */
 .imagine-placeholder-card {
     width: 100%;
     height: 100%;
@@ -93,7 +88,7 @@ main {
 
 .card-lectie-info {
     padding: 16px 20px;
-    flex: 1;
+    flex: 1;                /* ia tot spatiul ramas dintre imagine si sageata */
 }
 
 .card-lectie-info h2 {
@@ -114,7 +109,7 @@ main {
     color: #0c447c;
     font-size: 11px;
     padding: 3px 10px;
-    border-radius: 20px;
+    border-radius: 20px;    /* pill shape */
 }
 
 .card-lectie-arrow {
@@ -128,7 +123,7 @@ main {
 .tl-paginare {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: center; /* centrat orizontal sub lista */
     gap: 4px;
     padding: 24px 32px 32px;
 }
@@ -143,26 +138,17 @@ main {
     font-size: 14px;
     color: #444;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    transition: background 0.15s, border-color 0.15s, color 0.15s; /* fade scurt la hover/click */
 }
 
+/* :not([disabled]) → nu evidentiem cu hover butoanele dezactivate (« pe pag 1, » pe ultima) */
 .tl-pag-btn:hover:not([disabled]) { background: #eaf3de; border-color: #2d6a2d; color: #27500a; }
-.tl-pag-btn.activ                 { background: #2d6a2d; border-color: #2d6a2d; color: white; }
+.tl-pag-btn.activ                 { background: #2d6a2d; border-color: #2d6a2d; color: white; } /* pagina curenta, verde plin */
 .tl-pag-btn[disabled]             { opacity: 0.35; cursor: default; }
-
-.tl-pag-ellipsis {
-    min-width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    color: #888;
-}
 
 @media (max-width: 768px) {
     .banner-categorie {
-        height: 250px;
+        height: 250px; /* banner mai scurt pe ecran mai mic */
     }
 
     #lista-lectii-container {
@@ -198,16 +184,16 @@ main {
     }
 
     .card-lectie {
-        flex-direction: column;
+        flex-direction: column; /* imagine pe sus, text dedesubt — nu mai incape orizontal */
     }
 
     .card-lectie-imagine {
-        width: 100%;
+        width: 100%;            /* imagine full-width pe card vertical */
         height: 160px;
     }
 
     .card-lectie-arrow {
-        display: none;
+        display: none;          /* sageata nu mai are sens cand cardul e vertical */
     }
 
     .card-lectie-info {

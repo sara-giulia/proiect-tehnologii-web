@@ -4,12 +4,14 @@ require_once __DIR__ . '/Controller.php';
 
 class ClasamentController extends Controller {
 
+    // 5 actiuni: renderTemplate (HTML), getJson (top N), getJsonMe (pozitia user-ului logat), exportCSV / exportJSON
     public function __construct($action = 'renderTemplate') {
         parent::__construct();
 
         if($action === 'exportCSV')   { $this->exportCSV();  return; }
         if($action === 'exportJSON')  { $this->exportJSON(); return; }
         if($action === 'getJson')     { $this->getJson();    return; }
+        if($action === 'getJsonMe')   { $this->getJsonMe();  return; }
 
         $auth = getAuthUser();
         $this->view->render(
@@ -19,52 +21,55 @@ class ClasamentController extends Controller {
     }
 
     private function getJson(): void {
-        $limit = min((int)($_GET['limit'] ?? 10), 50);
+        $limit = max(1, min((int)($_GET['limit'] ?? 10), 50)); // clamp intre 1 si 50, default 10
         echo json_encode(['success' => true, 'data' => $this->model->getRezultat($limit)], JSON_UNESCAPED_UNICODE);
         exit();
     }
 
-    // export clasament ca CSV
-    private function exportCSV() {
-        $date = $this->model->getDateExport();
+    private function getJsonMe(): void {
+        $auth = getAuthUser();
+        if (!$auth) {
+            http_response_code(401);
+            echo json_encode(['success' => false, 'eroare' => 'Neautentificat'], JSON_UNESCAPED_UNICODE);
+            exit();
+        }
+        $data = $this->model->getPozitieUtilizator($auth->user_id);
+        echo json_encode(['success' => true, 'data' => $data], JSON_UNESCAPED_UNICODE);
+        exit();
+    }
 
+    // pregateste datele pentru export: ia top 10 si adauga pozitia 1..N pe fiecare rand
+    private function getDateClasament(): array {
+        $rezultat = [];
+        $pozitie  = 1;
+        foreach($this->model->getRezultat(10) as $row) {
+            $rezultat[] = [
+                'username'          => $row['username'],
+                'pozitie'           => $pozitie++,
+                'puncte'            => $row['puncte'],
+                'lectii_completate' => $row['lectii_completate'],
+            ];
+        }
+        return $rezultat;
+    }
+
+    private function exportCSV(): void {
         header('Content-Type: text/csv; charset=utf-8');
         header('Content-Disposition: attachment; filename="clasament.csv"');
 
-        $output = fopen('php://output', 'w');
-        // header CSV
-        fputcsv($output, ['Pozitie', 'Username', 'Puncte', 'Lectii completate']);
-
-        $pozitie = 1;
-        foreach($date as $row) {
-            fputcsv($output, [$pozitie, $row['username'], $row['puncte'], $row['lectii_completate']]);
-            $pozitie++;
+        $output = fopen('php://output', 'w'); // scriere directa in raspunsul HTTP, fara fisier temporar
+        fputcsv($output, ['Username', 'Pozitie', 'Puncte', 'Lectii completate']);
+        foreach($this->getDateClasament() as $row) {
+            fputcsv($output, [$row['username'], $row['pozitie'], $row['puncte'], $row['lectii_completate']]);
         }
-
         fclose($output);
         exit();
     }
 
-    // export clasament ca JSON
-    private function exportJSON() {
-        $date = $this->model->getDateExport();
-
-        $pozitie = 1;
-        $rezultat = [];
-        foreach($date as $row) {
-            $rezultat[] = [
-                'pozitie' => $pozitie,
-                'username' => $row['username'],
-                'puncte' => $row['puncte'],
-                'lectii_completate' => $row['lectii_completate']
-            ];
-            $pozitie++;
-        }
-
+    private function exportJSON(): void {
         header('Content-Type: application/json; charset=utf-8');
         header('Content-Disposition: attachment; filename="clasament.json"');
-        echo json_encode($rezultat, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        echo json_encode($this->getDateClasament(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
         exit();
     }
 }
-

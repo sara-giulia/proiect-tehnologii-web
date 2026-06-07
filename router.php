@@ -115,10 +115,10 @@ switch($route) {
 
     case 'categorie':
         if($param) {
-            $categorie = DB::getRow("SELECT id FROM categorii WHERE slug = ?", [$param]);
-            if($categorie) {
-                $_GET['categorie'] = $categorie['id'];
-                $_GET['slug'] = $param; 
+            $idCategorie = ListaLectiiModel::getIdBySlug($param); // lookup slug->id (metoda comuna cu endpoint-ul JSON)
+            if($idCategorie) {
+                $_GET['categorie'] = $idCategorie;
+                $_GET['slug'] = $param;
                 new ListaLectiiController();
             } else {
                 render404();

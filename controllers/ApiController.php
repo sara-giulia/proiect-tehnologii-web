@@ -28,7 +28,7 @@ class ApiController {
             case 'test':            $this->handleTests($id, $sub);          break;
             case 'test-attempt':    $this->handleTestAttempts($id, $sub);   break;
             case 'create-test' :    $this->handleCreateTest($id, $sub);     break;
-            case 'clasament':       $this->handleClasament();               break;
+            case 'clasament':       $this->handleClasament($id);            break;
             case 'profil':          $this->handleProfil($id);               break;
             case 'gradina':         $this->handleGradina();                 break;
             //case 'drafts':          $this->handleDrafts();                  break;
@@ -363,11 +363,16 @@ class ApiController {
 
 
     // ── Clasament ────────────────────────────────────────────────────────────
-    //  GET /api/clasament    ?limit=10
+    //  GET /api/clasament       ?limit=10
+    //  GET /api/clasament/me    pozitia user-ului logat (cand nu e in top N)
 
-    private function handleClasament(): void {
+    private function handleClasament($sub = null): void {
         $this->only('GET');
-        new ClasamentController('getJson');
+        if ($sub === 'me') {
+            new ClasamentController('getJsonMe');
+        } else {
+            new ClasamentController('getJson');
+        }
     }
 
     // ── Profil ───────────────────────────────────────────────────────────────
