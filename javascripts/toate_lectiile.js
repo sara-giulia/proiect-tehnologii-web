@@ -1,7 +1,3 @@
-function encodeHTML(str) {
-    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 const PER_PAGE = 5;
 
 const state = {

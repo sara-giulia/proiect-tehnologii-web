@@ -701,25 +701,23 @@ Proiect-Tehnologii-Web/
 |   |-- ClasamentController.php      # Pagina clasament + export CSV/JSON
 |   |-- RssController.php            # Generare RSS 2.0 cu XMLWriter
 |   |-- GradinaController.php
-|   |-- lectieController.php
+|   |-- LectieController.php
 |   |-- ListaLectiiController.php
 |   |-- ToateLectiiController.php
-|   |-- testController.php
+|   |-- TestController.php
 |   |-- TestResultController.php
 |   |-- CreateLessonController.php   # Creare lectie + ciorne
-|   |-- createTestController.php
+|   |-- CreateTestController.php
 |   |-- AdminPanelController.php
-|   |-- DraftsController.php
-|   |-- HelpController.php
-|   `-- userController.php
+|   `-- HelpController.php
 |
 |-- models/                          # Acces la date (cate un model per controller)
 |   |-- AuthModel.php
 |   |-- ApiModel.php
-|   |-- clasamentModel.php
+|   |-- ClasamentModel.php
 |   |-- ProfilModel.php
-|   |-- lectieModel.php
-|   |-- testModel.php
+|   |-- LectieModel.php
+|   |-- TestModel.php
 |   |-- AdminPanelModel.php
 |   `-- ... (cate un model per controller)
 |

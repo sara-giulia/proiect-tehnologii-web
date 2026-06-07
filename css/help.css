@@ -1,3 +1,4 @@
+/* Banda verde de sus cu titlul paginii Help */
 .help-hero {
     background: #f5f9f0;
     padding: 32px;
@@ -6,10 +7,11 @@
 .help-hero h1 { color: #27500a; font-size: 26px; font-weight: 500; margin-bottom: 6px; }
 .help-hero p  { color: #639922; font-size: 14px; margin: 0; }
 
+/* Layout principal: sidebar fix 220px | continut elastic (1fr = restul spatiului) */
 .help-layout {
     display: grid;
     grid-template-columns: 220px 1fr;
-    min-height: calc(100vh - 200px);
+    min-height: calc(100vh - 200px); /* umple ecranul minus hero + footer aprox 200px */
 }
 
 .help-sidebar {
@@ -20,6 +22,7 @@
     gap: 4px;
 }
 
+/* Etichetele "GENERAL" / "ADMINISTRARE" deasupra grupurilor de butoane */
 .help-sidebar-titlu {
     font-size: 10px;
     font-weight: 500;
@@ -30,6 +33,7 @@
     margin: 12px 0 6px;
 }
 
+/* prima eticheta nu are spatiu deasupra (lipita de marginea de sus a sidebar-ului) */
 .help-sidebar-titlu:first-child { margin-top: 0; }
 
 .help-cat-btn {
@@ -47,8 +51,9 @@
     text-align: left;
 }
 
+/* 4 stari pentru butoanele de categorie: hover/activ pe varianta normala (verde) si admin (rosu) */
 .help-cat-btn:hover              { background: #eaf3de; color: #27500a; }
-.help-cat-btn.activ              { background: #2d6a2d; color: white; }
+.help-cat-btn.activ              { background: #2d6a2d; color: white; }  /* clasa "activ" pusa din JS pe butonul clickat */
 .help-cat-btn.admin-btn:hover    { background: #fcebeb; color: #791f1f; }
 .help-cat-btn.admin-btn.activ    { background: #a32d2d; color: white; }
 
@@ -78,14 +83,15 @@
     margin-bottom: 20px;
 }
 
+/* Container intrebare+raspuns; .open = expandat (clasa toggleita de JS la click pe intrebare) */
 .help-faq-item {
     border: 0.5px solid #e0e0e0;
     border-radius: 10px;
     margin-bottom: 8px;
-    overflow: hidden;
+    overflow: hidden;                /* taie border-top-ul raspunsului ca sa respecte border-radius-ul */
 }
 
-.help-faq-item.open { border-color: #c0dd97; }
+.help-faq-item.open { border-color: #c0dd97; } /* border verde subtil cand intrebarea e desfasurata */
 
 .help-faq-q {
     display: flex;
@@ -102,6 +108,7 @@
 
 .help-faq-q:hover { background: #fafff8; }
 
+/* Sageata "▾" din dreapta intrebarii; se animeaza la deschidere */
 .help-faq-arrow {
     color: #888;
     font-size: 14px;
@@ -109,37 +116,41 @@
     transition: transform 0.2s;
 }
 
-.help-faq-item.open .help-faq-arrow { transform: rotate(180deg); }
+.help-faq-item.open .help-faq-arrow { transform: rotate(180deg); } /* "▾" devine "▴" cand intrebarea e deschisa */
 
+/* Raspunsul - ascuns implicit, vizibil cand item-ul are .open */
 .help-faq-a {
     display: none;
     padding: 12px 16px 14px;
     font-size: 13px;
     color: #555;
     line-height: 1.7;
-    border-top: 0.5px solid #eaf3de;
+    border-top: 0.5px solid #eaf3de; /* linie subtire de separare intre intrebare si raspuns */
 }
 
 .help-faq-item.open .help-faq-a { display: block; }
 
+/* Pe ecrane mici: sidebar-ul devine bara orizontala de pill-uri deasupra continutului */
 @media (max-width: 768px) {
     .help-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* o singura coloana - sidebar peste continut, nu langa */
+        align-content: start;       /* fara stretch pe randuri: cand continutul e scurt, sidebar-ul nu se umfla sa umple min-height */
     }
 
     .help-sidebar {
         border-right: none;
-        border-bottom: 0.5px solid #eaf3de;
-        flex-direction: row;
-        flex-wrap: wrap;
+        border-bottom: 0.5px solid #eaf3de; /* separator orizontal in loc de vertical */
+        flex-direction: row;                /* butoanele pe orizontala */
+        flex-wrap: wrap;                    /* trec pe rand nou daca nu mai incap */
+        align-items: center;                /* fara stretch: butoanele scurte nu se umfla la inaltimea celor de 2 randuri */
         padding: 12px;
         gap: 6px;
     }
 
-    .help-sidebar-titlu { display: none; }
+    .help-sidebar-titlu { display: none; }  /* "GENERAL"/"ADMINISTRARE" ascunse - butoanele se inteleg din culoare */
 
     .help-cat-btn {
-        width: auto;
+        width: auto;          /* anuleaza width: 100% de pe desktop, butoanele se aseaza cap la cap */
         font-size: 12px;
         padding: 6px 12px;
     }

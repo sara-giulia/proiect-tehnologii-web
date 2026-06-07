@@ -338,23 +338,4 @@ async function submitTest() {
     }
 }
 
-// Functie helper pentru encodarea caracterelor speciale HTML pentru a preveni injectii XSS
-
-function encodeHTML(str) {
-    if(str==null){
-        return "";
-    }
-    //Construieste un dictionar care traduce caracterele special HTML in forma lor special encodata
-  const encodedCharacters = {
-    '&': '&amp;',
-    '<': '&lt;',    
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;'
-  };
-
-  //inlocuieste caracterele specifice la nivel (g)lobal cu echivalentul din map
-  return str.replace(/[&<>"']/g, function(character) { return encodedCharacters [character]; });
-}
-
 fetchData();

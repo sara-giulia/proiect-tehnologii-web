@@ -2,10 +2,6 @@ const apiPath = window.APP_BASE_PATH + '/api';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-function encodeHTML(str) {
-    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 function formatData(isoStr) {
     if (!isoStr) return '';
     const d = new Date(isoStr);

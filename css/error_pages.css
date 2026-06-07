@@ -1,3 +1,4 @@
+/* Container central pentru ambele pagini de eroare: tot continutul centrat vertical+orizontal */
 .pagina-404, .pagina-banned {
     display: flex;
     flex-direction: column;
@@ -5,36 +6,37 @@
     justify-content: center;
     padding: 80px 24px;
     text-align: center;
-    gap: 16px;
+    gap: 16px;          /* spatiu uniform intre cod-eroare, titlu, linie, paragraf, emoji */
 }
 
 .main-banned {
-    background-color: #fdf1f1;
+    background-color: #fdf1f1; /* fundal usor rozaliu pentru pagina ban (accent rosu de avertizare) */
 }
 
+/* Numarul mare ("404" / "403") afisat ca eyecatcher */
 .cod-404, .cod-403 {
     font-size: 120px;
     font-weight: 900;
-    line-height: 1;
-    letter-spacing: -4px;
+    line-height: 1;       /* fara spatiu suplimentar tipic font-ului => cifrele se lipesc strans */
+    letter-spacing: -4px; /* cifrele apropiate => arata mai compact, ca un logo */
 }
 
 .cod-404 {
-    color: #2d6a2d;
+    color: #2d6a2d;       /* verde - 404 e o eroare "blanda" (pagina inexistenta) */
 }
 
 
 .cod-403 {
-    color: #bb1a1a;
+    color: #bb1a1a;       /* rosu - 403 e o eroare "dura" (acces interzis / ban) */
 }
 
 .floare-ofilita {
-    font-size: 52px;
+    font-size: 52px;      /* emoji 🥀 marit, ca element decorativ pe 404 */
     line-height: 1;
 }
 
 .stop {
-    font-size: 140px;
+    font-size: 140px;     /* emoji 🛑 mai mare ca "404" - rolul de stop sign principal pe banned */
     line-height: 1;
 }
 
@@ -51,6 +53,7 @@
     margin: 0;
 }
 
+/* Paragraful descriptiv sub titlu: max-width forteaza textul pe mai multe randuri scurte (mai usor de citit) */
 .pagina-404 p, .pagina-banned p {
     font-size: 16px;
     color: #555;
@@ -59,10 +62,11 @@
     margin: 0;
 }
 
+/* Liniuta decorativa de sub h2 (verde pe 404, rosie pe 403) */
 .linie-verde-404, .linie-403 {
     width: 60px;
     height: 4px;
-    border-radius: 2px;
+    border-radius: 2px;   /* colturi rotunjite, arata ca un underline elegant */
 }
 
 .linie-403 {
@@ -73,14 +77,16 @@
     background: #2d6a2d;
 }
 
+/* Container pentru cele 2 CTA-uri din 404 (banned nu are butoane - user-ul nu poate naviga) */
 .butoane-404 {
     display: flex;
     gap: 12px;
-    flex-wrap: wrap;
+    flex-wrap: wrap;          /* pe ecrane inguste butoanele trec unul sub altul */
     justify-content: center;
     margin-top: 8px;
 }
 
+/* Buton principal ("Inapoi acasa"): umplut cu verde plin, atrage atentia */
 .buton-primar {
     background-color: #2d6a2d;
     color: white;
@@ -89,13 +95,14 @@
     text-decoration: none;
     font-size: 15px;
     font-weight: 600;
-    transition: background 0.2s;
+    transition: background 0.2s;  /* tranzitie smooth pe hover */
 }
 
 .buton-primar:hover {
-    background-color: #1f4e1f;
+    background-color: #1f4e1f;    /* verde mai inchis la hover */
 }
 
+/* Buton secundar ("Exploreaza lectiile"): doar contur verde, mai discret ca cel primar */
 .buton-secundar {
     background-color: transparent;
     color: #2d6a2d;
@@ -109,7 +116,7 @@
 }
 
 .buton-secundar:hover {
-    background-color: #2d6a2d;
+    background-color: #2d6a2d;    /* la hover devine umplut, ca cel primar */
     color: white;
 }
 

@@ -383,14 +383,6 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         container.innerHTML = html || '<p class="preview-placeholder">Începe să scrii pentru a vedea preview-ul...</p>';
     }
 
-    function encodeHTML(str) {
-        if(!str) return '';
-        const encodedCharacters = {
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
-        };
-        return str.replace(/[&<>"']/g, c => encodedCharacters[c]);
-    }
-
     function getIndexedValue(value, index) {
         if(!value) return '';
 

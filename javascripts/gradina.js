@@ -1,7 +1,3 @@
-function encodeHTML(str) {
-    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 async function apiGet(url) {
     const r = await globalApiFetch(url);
     if (!r.ok) throw new Error(await r.text());

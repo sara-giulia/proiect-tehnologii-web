@@ -12,6 +12,13 @@ const globalBasePath = globalScriptSrc.endsWith('/javascripts/global.js')
 // "||" = nu suprascriem daca scriptul e inclus de doua ori
 window.APP_BASE_PATH = window.APP_BASE_PATH || globalBasePath;
 
+// Escape XSS pentru valori inserate cu innerHTML
+function encodeHTML(str) {
+    if (str == null) return '';
+    const encodedCharacters = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+    return String(str).replace(/[&<>"']/g, c => encodedCharacters[c]);
+}
+
 // Wrapper peste fetch() folosit de aproape toate cererile API din aplicatie
 window.globalApiFetch = async function(url, options = {}) {
     const response = await fetch(url, options);

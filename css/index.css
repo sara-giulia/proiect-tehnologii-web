@@ -1,10 +1,10 @@
 body {
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: hidden; /* taie scroll orizontal cauzat de banner-ul lat 100vw */
 }
 
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: smooth; /* anchor links (#categorii) animate, nu salt brusc */
 }
 
 nav {
@@ -17,8 +17,8 @@ nav {
     width: 70%;
     border-radius: 12px;
     position: relative;
-    z-index: 1;
-    margin: -65px auto 0;
+    z-index: 1;              /* deasupra banner-ului ca sa fie clickabil */
+    margin: -65px auto 0;    /* margin-top negativ => nav "intra" peste banner cu 65px */
 }
 
 nav a {
@@ -32,18 +32,18 @@ nav a:hover {
 
 .banner {
     background-image: url('../images/index/banner.png');
-    background-size: cover;
+    background-size: cover;        /* imaginea umple zona, taie ce nu incape (nu deformeaza) */
     background-position: center;
     height: 500px;
     display: flex;
-    align-items: center;
+    align-items: center;           /* centreaza .banner-text pe verticala */
     padding-left: 60px;
     margin-bottom: 40px;
-    padding-bottom: 60px;
+    padding-bottom: 60px;          /* spatiu sub text ca sa nu se lipeasca de nav */
 }
 
 .banner-text {
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: rgba(0, 0, 0, 0.45); /* overlay semi-transparent ca textul alb sa fie lizibil */
     padding: 40px;
     border-radius: 12px;
     color: white;
@@ -68,12 +68,12 @@ nav a:hover {
 
 .categorii {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, 1fr); /* 5 coloane egale (1fr fiecare) pe desktop */
     padding-top: 30px;
 }
 
 .card {
-    position: relative;
+    position: relative;       /* ancora pentru .card span (pozitionat absolut peste imagine) */
     width: 100%;
     text-decoration: none;
     font-weight: bold;
@@ -81,22 +81,22 @@ nav a:hover {
 
 .card img {
     width: 100%;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 2 / 3;      /* poster vertical: pastreaza raportul indiferent de latime */
     object-fit: cover;
-    display: block;
-    transition: transform 0.3s;
+    display: block;           /* elimina spatiul fantoma de sub <img> (inline by default) */
+    transition: transform 0.3s; /* anim de zoom usor la hover */
 }
 
 .card:hover img {
-    transform: scale(1.02);
+    transform: scale(1.02);   /* zoom subtle 2% la hover */
 }
 
 .card span {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: rgba(45, 106, 45, 0.75);
+    top: 50%;                 /* trucul standard pentru centrare absoluta: */
+    left: 50%;                /*   muta coltul stanga-sus la mijloc... */
+    transform: translate(-50%, -50%); /*   ...apoi trage elementul inapoi cu jumatatea propriei marimi */
+    background-color: rgba(45, 106, 45, 0.75); /* verde semi-transparent peste poza */
     color: white;
     padding: 14px 0;
     font-size: 20px;
@@ -124,20 +124,21 @@ a {
     margin: 0 0 12px;
 }
 
+/* selectorul "h2 + .linie-verde" = .linie-verde plasata IMEDIAT dupa h2 in DOM (sibling adjacent) */
 .cum-functioneaza h2 + .linie-verde,
 .top-gradinari h2 + .linie-verde {
     width: 60px;
     height: 3px;
     background: #2d6a2d;
-    margin: 0 auto 32px;
+    margin: 0 auto 32px;     /* margin auto stanga/dreapta => centrare orizontala */
 }
 
 .pasi-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr); /* 3 cartonase egale (pas 1/2/3) */
     gap: 32px;
     max-width: 900px;
-    margin: 0 auto;
+    margin: 0 auto;          /* centreaza grid-ul */
 }
 
 .pas {
@@ -146,7 +147,7 @@ a {
     border-radius: 12px;
     padding: 24px 16px;
     display: flex;
-    flex-direction: column;
+    flex-direction: column;  /* numar -> titlu -> descriere, vertical */
     align-items: center;
     gap: 8px;
 }
@@ -154,15 +155,15 @@ a {
 .pas-numar {
     width: 48px;
     height: 48px;
-    border-radius: 50%;
+    border-radius: 50%;      /* cerc perfect (50% pe square) */
     background: #2d6a2d;
     color: white;
-    display: flex;
+    display: flex;           /* flex + center + center => cifra centrata in cerc */
     align-items: center;
     justify-content: center;
     font-size: 20px;
     font-weight: bold;
-    flex-shrink: 0;
+    flex-shrink: 0;          /* nu se micsoreaza cand parintele e ingust */
     margin-bottom: 8px;
 }
 
@@ -193,38 +194,40 @@ a {
     margin: 0 0 12px;
 }
 
+/* Fiecare rand din widget-ul "Top gradinari" (randat din JS via innerHTML) */
 .top-rand {
-    display: flex;
+    display: flex;           /* medalie | poza | username | puncte pe orizontala */
     align-items: center;
     gap: 16px;
     padding: 16px 24px;
     border: 0.5px solid #eaf3de;
     border-radius: 12px;
     background: #fafff8;
-    margin: 0 auto 12px;
+    margin: 0 auto 12px;     /* auto stanga/dreapta => randul centrat in pagina */
     max-width: 600px;
 }
 
 .medalie {
     font-size: 28px;
-    line-height: 1;
+    line-height: 1;          /* fara spatiu extra in jurul emoji-ului */
 }
 
 .top-rand .poza-mica {
     width: 32px;
     height: 32px;
-    border-radius: 50%;
+    border-radius: 50%;      /* poza rotunda */
     object-fit: cover;
-    flex-shrink: 0;
+    flex-shrink: 0;          /* nu se striveste daca username-ul e lung */
 }
 
+/* Cerc cu initiala, randat din JS cand user-ul nu are poza_profil */
 .top-rand .poza-mica-placeholder {
     width: 32px;
     height: 32px;
     border-radius: 50%;
     background: #eaf3de;
     color: #3b6d11;
-    display: flex;
+    display: flex;           /* centreaza initiala in cerc */
     align-items: center;
     justify-content: center;
     font-size: 13px;
@@ -233,7 +236,7 @@ a {
 }
 
 .top-username {
-    flex: 1;
+    flex: 1;                 /* "consuma" tot spatiul liber, impinge .top-puncte la dreapta */
     text-align: left;
     font-size: 15px;
     font-weight: 500;
@@ -246,26 +249,29 @@ a {
     color: #2d6a2d;
 }
 
+/* ── Breakpoint tablete medii ──────────────────────────────────────────────── */
 @media (max-width: 900px) {
     nav {
         width: 80%;
         padding: 12px 20px;
-        flex-wrap: wrap;
+        flex-wrap: wrap;     /* permite item-uri pe mai multe randuri cand nu mai incap */
         gap: 10px;
         justify-content: space-between;
         border-radius: 12px;
     }
 }
 
+/* ── Breakpoint tablete mici / telefon landscape ──────────────────────────── */
 @media (max-width: 768px) {
     nav {
-        margin: -80px auto 0;
+        margin: -80px auto 0; /* nav-ul "intra" si mai mult peste banner (banner mai scurt) */
     }
 
+    /* al 3-lea pas se aseaza singur sub primii 2, centrat (grid pe 2 coloane) */
     .pasi-grid .pas:nth-child(3) {
-        grid-column: 1 / -1;
-        justify-self: center;
-        width: calc(50% - 12px);
+        grid-column: 1 / -1;     /* ocupa toata latimea grid-ului... */
+        justify-self: center;    /* ...dar se centreaza ca o coloana */
+        width: calc(50% - 12px); /* lat cat o cartonas dintr-un rand de 2 (50% - jumate din gap) */
     }
 
     .banner {
@@ -292,6 +298,7 @@ a {
         box-sizing: border-box;
     }
 
+    /* Categoriile trec de la 5 coloane (desktop) la 2 coloane pe tableta/telefon */
     .categorii {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -301,35 +308,36 @@ a {
 
     .card {
         border-radius: 12px;
-        overflow: hidden;
+        overflow: hidden;        /* taie coltul imaginii ca sa urmeze border-radius-ul */
     }
 
     .card img {
         height: 140px;
-        aspect-ratio: unset;
+        aspect-ratio: unset;     /* anuleaza raportul 2/3 de pe desktop, folosim inaltime fixa */
         width: 100%;
         object-fit: cover;
     }
 
+    /* a 5-a categorie (impara) ocupa ambele coloane => arata centrata pe ultimul rand */
     .card:last-child {
         grid-column: span 2;
     }
 
     .card:last-child img {
-        height: 120px;
+        height: 120px;           /* putin mai scurta ca nu pare disproportionat de lata */
     }
 
     .card span {
         font-size: 15px;
         padding: 8px 6px;
-        white-space: nowrap;
+        white-space: nowrap;     /* numele intr-o singura linie... */
         overflow: hidden;
-        text-overflow: ellipsis;
+        text-overflow: ellipsis; /* ...iar daca nu incape, "..." la final */
         width: 90%;
     }
 
     .pasi-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr); /* 3 pasi -> 2 sus + 1 jos (vezi regula :nth-child(3)) */
         gap: 24px;
     }
 
@@ -342,9 +350,10 @@ a {
     }
 }
 
+/* ── Breakpoint telefon portrait ──────────────────────────────────────────── */
 @media (max-width: 480px) {
     nav {
-        margin: -32px auto 0;
+        margin: -32px auto 0;   /* nav-ul nu mai intra peste banner-ul scurt - aproape lipit */
     }
 
     .banner {
@@ -352,12 +361,12 @@ a {
         padding: 24px 16px;
         margin-bottom: 16px;
         width: 100%;
-        box-sizing: border-box;
+        box-sizing: border-box; /* padding-ul intra in 100% width, nu peste */
     }
 
     .banner-text {
         padding: 16px;
-        max-width: 88%;
+        max-width: 88%;          /* lasa marja vizibila in jurul cutiei pe ecran ingust */
     }
 
     .banner-text h1 {
@@ -417,10 +426,11 @@ a {
     }
 
     .pasi-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr;  /* o singura coloana pe telefon: pasii stivuiti vertical */
         gap: 20px;
     }
 
+    /* anuleaza regula speciala de la 768px (al 3-lea pas centrat pe jumate) - acum toti la fel */
     .pasi-grid .pas:nth-child(3) {
         width: auto;
         justify-self: stretch;

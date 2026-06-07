@@ -1,10 +1,6 @@
 const apiPath = window.APP_BASE_PATH + '/api';
 const currentUsername = document.getElementById('tabel-clasament')?.dataset.username ?? '';
 
-function encodeHTML(str) {
-    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 async function apiGet(cale) {
     const result = await globalApiFetch(apiPath + cale);
     const response = await result.json().catch(() => null);
