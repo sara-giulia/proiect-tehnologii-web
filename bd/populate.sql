@@ -7,7 +7,6 @@ DELETE FROM teste;
 DELETE FROM campuri_lectie;
 DELETE FROM categorii;
 DELETE FROM lectii;
-DELETE FROM permisiuni;
 DELETE FROM admin;
 DELETE FROM utilizatori_normali;
 DELETE FROM utilizatori;
@@ -20,28 +19,37 @@ INSERT INTO categorii (id, nume, descriere, imagine, imagine_banner, slug) VALUE
 (4, 'Sol și îngrășăminte', 'Tipuri de sol și nutrienți', 'images/index/sol.png', 'images/categorii/sol.jpg', 'sol-si-ingrasaminte'),
 (5, 'Unelte', 'Uneltele esențiale pentru grădinărit', 'images/index/unelte.png', 'images/categorii/unelte.png', 'unelte');
 
-INSERT INTO utilizatori (id, username, parola, email, poza_profil) VALUES
-(1, 'admin', '$2y$10$NYpnJrUSiUXacKg7sTI6Nek55y/tYghwj3cS2RUzHHcoI9mYSSS8.', 'admin@gmail.com', NULL),
-(2, 'ion_popescu', '$2y$10$wZw1LsaI6i1DDD/AaZ0jDedkYkeyLtZ28UVIuYnKIasJJcCWQURa.', 'ion@gmail.com', NULL),
-(3, 'maria_ionescu', '$2y$10$T/7fXVrwz5K5QuKpJ/ENFOjxPZ4CR2/TiP03T3MlNCFw6EyoP6cRW', 'maria@gmail.com', NULL),
-(4, 'andrei_popa', '$2y$10$rxmGz/gtKIbxcUfcJuRqvOlFXQMLKjKdJFa2YsAsQNeAl7d951XQq', 'andrei@gmail.com', NULL),
-(5, 'elena_dumitrescu', '$2y$10$9xUZuG3u3lf7w9fz1xIF7.qGGUfHuchK/CUMHpmDPDMTJ8efCUPda', 'elena@gmail.com', NULL),
-(6, 'mihai_constantin', '$2y$10$1wSv3Oh7qasQN1ta8dnu/uBPpHJwgq9r9YDtfv3olwkETcajlobbK', 'mihai@gmail.com', NULL);
+INSERT INTO utilizatori (id, username, parola, email, poza_profil, status_cont) VALUES
+(1, 'admin', '$2y$10$NYpnJrUSiUXacKg7sTI6Nek55y/tYghwj3cS2RUzHHcoI9mYSSS8.', 'admin@gmail.com', NULL, 'Activ'),
+(2, 'ion_popescu', '$2y$10$wZw1LsaI6i1DDD/AaZ0jDedkYkeyLtZ28UVIuYnKIasJJcCWQURa.', 'ion@gmail.com', NULL, 'Activ'),
+(3, 'maria_ionescu', '$2y$10$T/7fXVrwz5K5QuKpJ/ENFOjxPZ4CR2/TiP03T3MlNCFw6EyoP6cRW', 'maria@gmail.com', NULL, 'Activ'),
+(4, 'andrei_popa', '$2y$10$rxmGz/gtKIbxcUfcJuRqvOlFXQMLKjKdJFa2YsAsQNeAl7d951XQq', 'andrei@gmail.com', NULL, 'Activ'),
+(5, 'elena_dumitrescu', '$2y$10$9xUZuG3u3lf7w9fz1xIF7.qGGUfHuchK/CUMHpmDPDMTJ8efCUPda', 'elena@gmail.com', NULL, 'Activ'),
+(6, 'mihai_constantin', '$2y$10$1wSv3Oh7qasQN1ta8dnu/uBPpHJwgq9r9YDtfv3olwkETcajlobbK', 'mihai@gmail.com', NULL, 'Activ'),
+(7, 'admin2', '$2y$10$MHTFd3AI9l6qqsZqYlETROq9oZhifBxgoktgNLdCD4FlvOFvfE8w6', 'admin2@gmail.com', NULL, 'Activ'),
+(8, 'admin3', '$2y$10$MHTFd3AI9l6qqsZqYlETROq9oZhifBxgoktgNLdCD4FlvOFvfE8w6', 'admin3@gmail.com', NULL, 'Activ'),
+(9, 'ana_marin', '$2y$10$MHTFd3AI9l6qqsZqYlETROq9oZhifBxgoktgNLdCD4FlvOFvfE8w6', 'ana.marin@gmail.com', NULL, 'Banned'),
+(10, 'vlad_ionescu', '$2y$10$MHTFd3AI9l6qqsZqYlETROq9oZhifBxgoktgNLdCD4FlvOFvfE8w6', 'vlad.ionescu@gmail.com', NULL, 'Banned'),
+(11, 'irina_stoica', '$2y$10$MHTFd3AI9l6qqsZqYlETROq9oZhifBxgoktgNLdCD4FlvOFvfE8w6', 'irina.stoica@gmail.com', NULL, 'Banned'),
+(12, 'radu_dobre', '$2y$10$MHTFd3AI9l6qqsZqYlETROq9oZhifBxgoktgNLdCD4FlvOFvfE8w6', 'radu.dobre@gmail.com', NULL, 'Banned'),
+(13, 'cristina_neagu', '$2y$10$MHTFd3AI9l6qqsZqYlETROq9oZhifBxgoktgNLdCD4FlvOFvfE8w6', 'cristina.neagu@gmail.com', NULL, 'Banned');
 
-INSERT INTO admin (id_utilizator, rank) VALUES (1, 3);
-
-INSERT INTO permisiuni (id_admin, can_manage_users, can_manage_content, can_manage_admins)
-VALUES (
-    (SELECT id FROM admin WHERE id_utilizator = 1),
-    TRUE, TRUE, TRUE
-);
+INSERT INTO admin (id_utilizator, rank) VALUES
+(1, 3),
+(7, 2),
+(8, 1);
 
 INSERT INTO utilizatori_normali (id_utilizator, puncte) VALUES
 (2, 85),
 (3, 120),
 (4, 45),
 (5, 200),
-(6, 30);
+(6, 30),
+(9, 10),
+(10, 0),
+(11, 25),
+(12, 5),
+(13, 15);
 
 INSERT INTO lectii (id, titlu, descriere, dificultate, id_categorie, id_autor, moment_propice, status, imagine_banner, slug) VALUES
 -- Semănat
@@ -58,7 +66,9 @@ INSERT INTO lectii (id, titlu, descriere, dificultate, id_categorie, id_autor, m
 (8, 'Pregătirea solului pentru grădină', 'Cum să pregătești solul pentru un sezon de succes', 'Începător', 4, 1, 'Martie - Aprilie', 'publicata', 'images/lectii/banner_sol.jpg', 'pregatirea-solului'),
 (9, 'Compostarea acasă', 'Fă-ți propriul compost din resturi organice', 'Intermediar', 4, 1, 'Tot anul', 'publicata', 'images/lectii/banner_compost.jpg', 'compostarea-acasa'),
 -- Unelte
-(10, 'Unelte esențiale pentru grădinărit', 'Ce unelte ai nevoie pentru o grădină productivă', 'Începător', 5, 1, 'Oricând', 'publicata', 'images/lectii/banner_unelte.jpg', 'unelte-esentiale');
+(10, 'Unelte esențiale pentru grădinărit', 'Ce unelte ai nevoie pentru o grădină productivă', 'Începător', 5, 1, 'Oricând', 'publicata', 'images/lectii/banner_unelte.jpg', 'unelte-esentiale'),
+(11, 'Cositul corect al ierbii', 'Tehnici pentru cosirea eficientă și sigură a ierbii din grădină', 'Intermediar', 3, 7, 'Aprilie - Octombrie', 'publicata', 'images/lectii/ascutire_coasa_thumbnail.jpg', 'cositul-corect-al-ierbii'),
+(12, 'Planificarea întreținerii gazonului', 'Draft despre lucrările sezoniere pentru un gazon sănătos', 'Începător', 3, 7, 'Primăvara - Toamna', 'draft', 'images/lectii/ascutire_coasa_thumbnail.jpg', 'planificarea-intretinerii-gazonului');
 
 INSERT INTO campuri_lectie (id_lectie, continut, ordine, tip) VALUES
 (1, 'Roșiile sunt una dintre cele mai populare legume din grădinile românești. Semănatul timpuriu, în răsadniță, este esențial pentru obținerea unor plante viguroase și productive. Perioada optimă de semănat este februarie-martie pentru a obține răsaduri gata de plantat în mai.', 1, 1);
@@ -209,6 +219,24 @@ INSERT INTO campuri_lectie (id_lectie, sfat_practic, ordine, tip) VALUES
  
 INSERT INTO campuri_lectie (id_lectie, imagine, ordine, tip) VALUES
 (10, 'images/lectii/depozitare_unelte.jpg', 5, 2);
+
+INSERT INTO campuri_lectie (id_lectie, continut, ordine, tip) VALUES
+(11, 'Cositul regulat menține iarba densă, reduce buruienile și ajută gazonul să se regenereze uniform. În grădinile mici se poate folosi coasa sau o mașină de tuns iarba, dar principiul rămâne același: se taie treptat, fără a scurta excesiv firul de iarbă.', 1, 1);
+
+INSERT INTO campuri_lectie (id_lectie, continut, ordine, tip) VALUES
+(11, '{"tip_stanga":"imagine","tip_dreapta":"text","text_stanga":"","text_dreapta":"Înainte de cosit, verifică zona și îndepărtează pietrele, crengile sau obiectele care pot deteriora lama. Lucrează dimineața târziu sau seara, când iarba nu mai este udă, iar temperatura este mai blândă.","img_stanga":"images/lectii/ascutire_coasa_thumbnail.jpg","img_dreapta":""}', 2, 4);
+
+INSERT INTO campuri_lectie (id_lectie, sfat_practic, ordine, tip) VALUES
+(11, 'Nu tăia mai mult de o treime din înălțimea ierbii într-o singură sesiune. O tundere prea agresivă slăbește rădăcinile și lasă solul expus la uscare.', 3, 3);
+
+INSERT INTO campuri_lectie (id_lectie, continut, ordine, tip) VALUES
+(11, '{"tip_stanga":"text","tip_dreapta":"imagine","text_stanga":"Pentru cosirea manuală, lama trebuie să fie bine ascuțită. O lamă tocită rupe iarba, solicită mai mult utilizatorul și lasă un aspect neuniform. După lucru, curăță unealta și depoziteaz-o într-un loc uscat.","text_dreapta":"","img_stanga":"","img_dreapta":"images/lectii/iamgine_ascutire.jpg"}', 4, 4);
+
+INSERT INTO campuri_lectie (id_lectie, imagine, ordine, tip) VALUES
+(11, 'images/lectii/imagine_ascutire_2.webp', 5, 2);
+
+INSERT INTO campuri_lectie (id_lectie, continut, ordine, tip) VALUES
+(12, 'Acest draft urmărește organizarea lucrărilor de întreținere a gazonului pe sezoane: aerare, fertilizare, completarea zonelor rare și programarea cositului în funcție de ritmul de creștere.', 1, 1);
  
 INSERT INTO teste (id, id_lectie, premiu, timp_limita, punctaj_maxim, punctaj_minim) VALUES
 (1, 1, 'images/premii/rosie.png', 300, 100, 60),
@@ -220,7 +248,8 @@ INSERT INTO teste (id, id_lectie, premiu, timp_limita, punctaj_maxim, punctaj_mi
 (7, 7, 'images/premii/tutore.png', 240, 100, 60),
 (8, 8, 'images/premii/lopata.png', 300, 100, 60),
 (9, 9, 'images/premii/compost.png', 300, 100, 60),
-(10, 10, 'images/premii/grebla.png', 240, 100, 60);
+(10, 10, 'images/premii/grebla.png', 240, 100, 60),
+(11, 11, 'images/premii/coasa.png', 240, 100, 60);
 
 -- Test 1 (Rosii)
 INSERT INTO intrebare (id, id_test, textul_intrebarii, alegeri_multiple, punctaj) VALUES
@@ -352,6 +381,19 @@ INSERT INTO optiuni_intrebare (id_intrebare, textul_optiunii, este_corecta) VALU
 (39, 'Ergonomice', 1), (39, 'Cât mai scurte', 0), (39, 'Din plastic ieftin', 0), (39, 'Nu contează tipul', 0),
 (40, 'Pentru a preveni rugina și a prelungi durata de viață', 1), (40, 'Nu este importantă', 0), (40, 'Doar pentru aspect', 0), (40, 'Pentru a le face mai grele', 0);
 
+-- Test 11 (Cosit)
+INSERT INTO intrebare (id, id_test, textul_intrebarii, alegeri_multiple, punctaj) VALUES
+(41, 11, 'De ce este important cositul regulat al ierbii?', 0, 25),
+(42, 11, 'Cât din înălțimea ierbii este recomandat să tai într-o singură sesiune?', 0, 25),
+(43, 11, 'Când este mai potrivit să cosești iarba?', 0, 25),
+(44, 11, 'Ce efect are o lamă tocită asupra ierbii?', 0, 25);
+
+INSERT INTO optiuni_intrebare (id_intrebare, textul_optiunii, este_corecta) VALUES
+(41, 'Menține iarba densă și reduce buruienile', 1), (41, 'Oprește complet creșterea ierbii', 0), (41, 'Înlocuiește udarea', 0), (41, 'Nu are niciun efect', 0),
+(42, 'Cel mult o treime', 1), (42, 'Jumătate din fir', 0), (42, 'Toată iarba până la sol', 0), (42, 'Nu contează cât se taie', 0),
+(43, 'Când iarba nu este udă și temperatura este blândă', 1), (43, 'Imediat după ploaie', 0), (43, 'La prânz în zile caniculare', 0), (43, 'Doar noaptea', 0),
+(44, 'Rupe iarba și lasă un aspect neuniform', 1), (44, 'Taie mai curat decât o lamă ascuțită', 0), (44, 'Fertilizează solul', 0), (44, 'Nu influențează cositul', 0);
+
 INSERT INTO progres (id_utilizator, id_lectie, scor, finalizat, data_ultima_actualizare) VALUES
 -- ion_popescu (id=2): a completat lectiile 1, 4, 8
 (2, 1, 85, 1, '2026-04-15 10:30:00'),
@@ -379,9 +421,6 @@ INSERT INTO progres (id_utilizator, id_lectie, scor, finalizat, data_ultima_actu
 
 UPDATE lectii SET dificultate = 'Avansat' WHERE id IN (8, 10);
 
-ALTER TABLE utilizatori
-  ADD COLUMN status_cont ENUM('Activ', 'Banned') NOT NULL DEFAULT 'Activ';
-
 INSERT INTO comentarii (id_lectie, id_utilizator, continut, data_publicare) VALUES
 -- Lectia 1 (Cum sa semeni rosii)
 (1, 3, 'Ghid foarte clar, am reușit să obțin răsaduri viguroase chiar de prima dată. Mulțumesc!', '2026-04-11 09:15:00'),
@@ -405,4 +444,3 @@ INSERT INTO comentarii (id_lectie, id_utilizator, continut, data_publicare) VALU
 -- Lectia 10 (Unelte)
 (10, 6, 'Mulțumesc pentru recomandări, mi-am luat un set de bază și sunt foarte mulțumit.', '2026-05-13 11:25:00'),
 (10, 4, 'Foarte util sfatul cu uleiul mineral pentru piesele metalice.', '2026-05-14 15:00:00');
-  

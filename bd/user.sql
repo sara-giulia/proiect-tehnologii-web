@@ -21,12 +21,3 @@ CREATE TABLE admin (
     id_utilizator INT, FOREIGN KEY (id_utilizator) REFERENCES utilizatori(id) ON DELETE CASCADE,
     rank INT DEFAULT 1 -- 1 - creator de lectii, 2 - admin, 3 - admin cu drepturi maxime
 );
-
-CREATE TABLE permisiuni (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_admin INT, FOREIGN KEY (id_admin) REFERENCES admin(id),
-    can_manage_users BOOLEAN DEFAULT FALSE, -- are permisiunea de a gestiona utilizatori normali
-    can_manage_content BOOLEAN DEFAULT FALSE, -- poate sterge lectii, adauga lectii noi etc.
-    can_manage_admins BOOLEAN DEFAULT FALSE -- administreaza admini de rang inferior
-);
-

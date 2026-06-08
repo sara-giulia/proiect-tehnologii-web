@@ -342,7 +342,7 @@ Toate endpoint-urile cer rol de administrator (rank ≥ 1). Endpoint-urile pentr
 
 | Metoda | Endpoint | Descriere |
 |---|---|---|
-| GET | `/api/admin-panel/me` | Informatii cont admin curent (rank, permisiuni) |
+| GET | `/api/admin-panel/me` | Informatii cont admin curent (rank) |
 | GET | `/api/admin-panel/lessons` | Lectiile create de admin-ul curent |
 | GET | `/api/admin-panel/lessons/other` | Lectii ale altor autori |
 | GET | `/api/admin-panel/drafts` | Lista draft-uri |
@@ -421,7 +421,7 @@ GaT este o aplicatie Web autonoma, rulata pe server Apache/PHP si conectata la o
 - Utilizator autentificat: poate parcurge teste, salva progres, consulta profilul si gradina proprie.
 - Creator de lectii: poate crea sau edita continut educational.
 - Administrator: poate gestiona utilizatori, continut si teste.
-- Administrator cu drepturi maxime: poate gestiona alti administratori si permisiuni.
+- Administrator cu drepturi maxime: poate gestiona administratori de rang inferior.
 
 #### 2.4 Mediu de operare
 
@@ -523,7 +523,7 @@ Sistemul genereaza un flux RSS 2.0 pentru clasamentul celor mai sarguinciosi uti
 
 #### FR8 - Administrare
 
-Sistemul include un panou de administrare pentru lectii, teste, utilizatori, conturi banate, administratori si permisiuni.
+Sistemul include un panou de administrare pentru lectii, teste, utilizatori, conturi banate si administratori.
 
 #### FR9 - Profil utilizator
 
@@ -575,7 +575,7 @@ Aceste exporturi functioneaza ca endpoint-uri HTTP de export: returneaza date st
 - Progresul este unic pentru fiecare utilizator si lectie.
 - Punctele utilizatorilor determina ordinea in clasament.
 - Utilizatorii banati nu pot folosi contul in mod normal.
-- Permisiunile admin controleaza actiunile de management.
+- Rangul adminului controleaza actiunile de management.
 
 ### 6. Alte cerinte
 
@@ -797,16 +797,6 @@ Baza de date `gat` (MySQL / MariaDB, encoding `utf8mb4_unicode_ci`) este definit
 | `id_utilizator` | INT | FK → `utilizatori(id)` ON DELETE CASCADE |
 | `rank` | INT | 1 = creator lectii, 2 = admin, 3 = admin maxim |
 
-#### `permisiuni`
-
-| Coloana | Tip | Descriere |
-|---|---|---|
-| `id` | INT PK | — |
-| `id_admin` | INT | FK → `admin(id)` |
-| `can_manage_users` | BOOLEAN | DEFAULT FALSE |
-| `can_manage_content` | BOOLEAN | DEFAULT FALSE |
-| `can_manage_admins` | BOOLEAN | DEFAULT FALSE |
-
 ### Tabele continut educational
 
 #### `categorii`
@@ -937,7 +927,7 @@ Pentru tipul 4, coloana `continut` stocheaza un JSON cu structura:
 ```text
 utilizatori 1 ─── 1 utilizatori_normali
        \
-        └─ 1 ─── 1 admin ─── 1 ─── 1 permisiuni
+        └─ 1 ─── 1 admin
         \
          ├─ 1 ─── N lectii (id_autor)
          │          \
