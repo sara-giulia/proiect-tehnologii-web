@@ -2,6 +2,19 @@ function nl2br(str) {
     return encodeHTML(str).replace(/\n/g, '<br>');
 }
 
+/*
+     Event listener pentru afisarea paginii. Daca pagina a fost restaurata din cache, se va reincarca pagina pentru a asigura ca 
+     datele de pe pagina sunt la zi si cand acesta revine pe pagina. Totodata, previne utilizatorii care dau teste sa se intoarca
+     direct pe pagina apasand butonul de back
+
+*/
+
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+
 async function apiGet(url) {
     const r = await globalApiFetch(url);
     if (!r.ok) throw new Error(await r.text());

@@ -16,6 +16,25 @@ const currentDate = new Date();
 let timestamp = currentDate.getTime();
 let testId;
 
+let timerInterval = null;
+
+
+/*
+     Event listener pentru afisarea paginii. Daca pagina a fost restaurata din cache, se va asigura ca timerul testului va fi singurul
+     element ce necesita actualizare, pentru a preveni eventuale inconsistente ale timerul cand utilizatorul se intoarce pe pagina
+     de test care a fost anterior si salvata in cache
+
+*/
+
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted && testData) {
+        const timerEl = document.getElementById("timer");
+        timerEl.textContent = "-- : --";
+        startTimer(testData.timp_limita, new Date(testData.time_of_start.replace(" ", "T")).getTime());
+    }
+});
+
+
 /*
     Transforma timpul ramas in formatul mm : ss, adica minute : secunde, pentru a fi afisat in 
     portiunea de timer a paginii. Pentru numere formate dintr-o singura cifra, se adauga un 0
@@ -24,7 +43,7 @@ let testId;
 */
 
 function timerString(timeLeft){
-    console.log(timeLeft);
+    //console.log(timeLeft);
     let minutes = Math.floor(timeLeft/60);
     let seconds = timeLeft%60;
     if(minutes<10){
@@ -38,37 +57,44 @@ function timerString(timeLeft){
 
 /*
 
-    Porneste un timer care scade in fiecare secunda, si actualizeaza portiunea de timer a paginii
-    cu timpul ramas. La expirarea timpului, timerul este oprit, iar testul este trimis automat.
-    Daca durata de timp a testului este negativa, aceasta va fi infinita, fiind specifica
-    administratorilor.
+    Porneste un timer care scade in fiecare secunda, si actualizeaza portiunea de timer a paginii cu timpul ramas. 
+    La expirarea timpului, timerul este oprit, iar testul este trimis automat. Daca durata de timp a testului este negativa, 
+    aceasta va fi infinita, fiind specifica administratorilor.
 
 */
 
-function startTimer(duration, time_of_start) {
+    function startTimer(duration, time_of_start) {
 
-  const timerEl = document.getElementById("timer");
-  if(duration<0){
-        timerEl.textContent = "Nelimitat";
-        return;
+        if(timerInterval!==null){
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+
+        const timerEl = document.getElementById("timer");
+        if(duration<0){
+                timerEl.textContent = "Nelimitat";
+                return;
+            }
+        let elapsed = Math.floor((Date.now() - time_of_start)/1000);
+        let timeLeft = duration - elapsed;
+        if(timeLeft<=0){
+            submitTest();
+        }
+        //console.log(Date.now());
+        
+        
+
+        timerInterval = setInterval(() => {
+            timerEl.textContent = timerString(timeLeft >= 0 ? timeLeft : 0);
+
+            timeLeft--;
+
+            if (timeLeft < 0) {
+            clearInterval(timerInterval);
+            submitTest();
+            }
+        }, 1000);
     }
-  let elapsed = Math.floor((Date.now() - time_of_start)/1000);
-  let timeLeft = duration - elapsed;
-  console.log(Date.now());
-  
-  
-
-  const interval = setInterval(() => {
-    timerEl.textContent = timerString(timeLeft >= 0 ? timeLeft : 0);
-
-    timeLeft--;
-
-    if (timeLeft < 0) {
-      clearInterval(interval);
-      submitTest();
-    }
-  }, 1000);
-}
 
 
 /* 

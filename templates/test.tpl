@@ -18,7 +18,7 @@
             <p id="question_counter"></p>
             <div class="timer">
                 <p>TIMP RAMAS: </p>
-                <div class="time_left"><span id="timer"></span></div>
+                <div class="time_left"><span id="timer">-- : --</span></div>
             </div>
         </div>
         <div id="test_container" class="test_container"></div>

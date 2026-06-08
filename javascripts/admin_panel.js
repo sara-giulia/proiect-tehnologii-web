@@ -78,6 +78,20 @@ let paginaCurentaLectieOthers = 0;
 let paginiTotaleLectieOthers = 0;
 let listaLectiiOthers  = [];
 
+/*
+     Event listener pentru afisarea paginii. Daca pagina a fost restaurata din cache, se va reincarca pagina pentru a asigura ca 
+     datele de pe pagina sunt la zi si cand acesta revine pe pagina
+
+*/
+
+
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+
+
 //Functie helper pentru apelul unui entrypoint de tipul GET
 
 async function apiGet(apiCall) {
