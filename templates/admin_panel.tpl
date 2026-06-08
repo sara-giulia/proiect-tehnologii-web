@@ -16,9 +16,6 @@
     <main>
         <h1>Panou de administrare</h1>
 
-
-        <div id="mesaj" class="mesaj" style="display:none"></div>
-
         <div class="sectiune">
             <h2>Lecțiile mele publice</h2>
             <div class="sectiune-header">
@@ -30,7 +27,7 @@
             </div>
         </div>
 
-        <div id="drafts"><div>
+        <div id="drafts"></div>
 
         <div class="sectiune">
             <h2>Drafturile mele</h2>

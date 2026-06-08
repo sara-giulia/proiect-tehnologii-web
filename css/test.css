@@ -1,35 +1,12 @@
+/* Spatiul principal al testului */
 main {
     flex: 1;
     padding: 40px 60px;
     font-size: 16px;
 }
 
-nav {
-    background-color: #2d6a2d;
-    padding: 16px 40px;
-    display: flex;
-    gap: 20px;
-    justify-content: space-evenly;
-    align-items: center;
-}
 
-nav a {
-    color: white;
-    text-decoration: none;
-}
-
-
-.premiu{
-    width: 50px;
-    height: 50px;
-}
-
-.premiu_img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
+/* Caseta timerului si continul acesteia */
 .timer{
     width: auto;
     background-color: rgb(225, 225, 225);
@@ -40,19 +17,6 @@ nav a {
     color: #1a6a25;
     text-align: center;
     margin: 0;
-}
-
-#submitButton button{
-    width: auto;
-    height: 54px;
-    box-sizing: border-box;
-    background-color:  #2d6a2d;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    padding: 8px 16px;
-    border-radius: 16px;
-    box-shadow: 2px 2px 7px 0px rgb(0, 0, 0);
 }
 
 .timer p {
@@ -69,6 +33,24 @@ nav a {
     text-align: center;
 }
 
+/* Butonul de submit are inaltime fixa si padding intern, ca textul sa ramana usor de apasat si aliniat cu timerul din acelasi rand. */
+#submitButton button{
+    width: auto;
+    height: 54px;
+    box-sizing: border-box;
+    background-color:  #2d6a2d;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 16px;
+    box-shadow: 2px 2px 7px 0px rgb(0, 0, 0);
+}
+
+
+
+/* Randul superior grupeaza finalizarea testului, numarul intrebarii si timpul ramas.
+   Latimea maxima pastreaza continutul concentrat in centrul paginii. */
 #question_top {
     display: flex;
     align-items: stretch;
@@ -80,11 +62,15 @@ nav a {
     gap: 16px;
 }
 
+/* Submit si timer primesc aceeasi baza fixa, pentru ca zona centrala cu numarul
+   intrebarii sa nu se deplaseze cand se schimba textul timerului. */
 #submitButton, #question_top .timer {
     flex: 0 0 130px;
     min-width: 0;
 }
 
+/* Counterul ocupa spatiul ramas dintre submit si timer si permite afisarea
+   pe doua randuri a numarului intrebarii si punctajului. */
 #question_counter {
     flex: 1 1 auto;
     flex-direction: column;
@@ -92,12 +78,16 @@ nav a {
     min-width: 0;
 }
 
+/* Wrapperul butonului de finalizare il centreaza vertical in randul de sus, dar il tine lipit spre stanga zonei rezervate pentru 
+   submit */
 #submitButton {
     display: flex;
     align-items: center;
     justify-content: flex-start;
 }
 
+/* Counterul este si container flex, pentru ca numarul intrebarii si punctajul randate din JavaScript sa ramana centrate in
+   spatiul dintre buton si timer. */
 #question_counter {
     display: flex;
     align-items: center;
@@ -109,6 +99,8 @@ nav a {
     margin: 0;
 }
 
+/* Timerul din randul de sus isi centreaza vertical titlul si valoarea timpului ramas.
+   Box-sizing-ul pastreaza dimensiunea previzibila cand are padding. */
 #question_top .timer {
     display: flex;
     flex-direction: column;
@@ -119,6 +111,8 @@ nav a {
     align-self: center;
 }
 
+/* Zona imaginii intrebarii pastreaza raportul 16:9 si limiteaza latimea maxima, astfel incat imaginile incarcate diferit 
+   sa fie afisate consecvent. */
 .question_content > .imagine_intrebare_container > p{
     display: flex;
     flex-direction: row;
@@ -142,6 +136,8 @@ nav a {
     object-fit: cover;
 }
 
+/* Containerul raspunsurilor foloseste flex-wrap pentru a aseza optiunile pe doua coloane pe desktop si pentru a permite
+   rearanjarea lor pe rezolutii mai mici. */
 .option_container{
     display: flex;
     flex-wrap: wrap;
@@ -156,6 +152,8 @@ nav a {
 }
 
 
+/* Fiecare raspuns ocupa jumatate din rand, calculand spatiul dintre coloane.
+   Daca exista un numar impar de optiuni, ultima este centrata pentru echilibru vizual. */
 .option_field_test {
     display: flex;
     flex: 0 0 calc((100% - 40px) / 2);
@@ -168,10 +166,10 @@ nav a {
     margin-right: auto;
 }
 
+/* Eticheta raspunsului functioneaza ca un card apasabil pentru intreaga optiune.
+   Width 100% o face sa umple coloana, iar flex-ul aseaza inputul langa text. */
 .option_field_label{
     width: 100%;
-    min-width: 0;
-    max-width: 100%;
     height: auto;
     box-sizing: border-box;
     border:  #275c27 solid 3px;
@@ -181,12 +179,13 @@ nav a {
     align-items: flex-start;
     padding-left: 1vw;
     padding-top: 0.5vh;
-    overflow: hidden;
     color: white;
     font-size: 24px;
     border-radius: 10px;
 }
 
+/* Textul raspunsului are voie sa se imparta pe mai multe randuri.
+   Astfel optiunile lungi raman in interiorul cardului, fara sa forteze latimea coloanei. */
 .option_text {
     min-width: 0;
     max-width: 100%;
@@ -195,12 +194,15 @@ nav a {
     word-break: normal;
 }
 
+
 .option_field_label:hover{
     border:  #275c27 solid 3px;
     background-color:  #3a743a;
     box-shadow: 2px 2px 7px 0px rgb(7, 52, 2);
 }
 
+/* Radio/checkbox-ul din optiune ramane la dimensiunea lui proprie in layoutul flex.
+   Transform scale il mareste vizual, iar accent-color aplica o culoare cand este apasat*/
 .option_field_label input{
     flex: 0 0 auto;
     border: #10422e solid 3px;
@@ -209,6 +211,8 @@ nav a {
     transform: scale(2);
 }
 
+/* Corpul paginii de test foloseste imaginea de fundal si o structura flex verticala, pentru ca zona principala sa poata ocupa
+   toata inaltimea viewportului. */
 #test_body{
     background-size: cover;
     background-image: url("../images/misc/Wallpaper_3.png");
@@ -219,6 +223,8 @@ nav a {
 }
 
 
+/* Caseta intrebarii se adapteaza la textul curent si ramane intre sagetile de navigare.
+   Regulile de wrap protejeaza layoutul pentru intrebari lungi. */
 .question_box{
     width: 93.5%;
     height: auto;
@@ -239,13 +245,8 @@ nav a {
     margin-left: 1vw;
 }
 
-#question_counter{
-    text-align: center;
-    color: #27500a;
-    font-size: 20px;
-    font-weight: bolder;
-}
-
+/* Zona intrebarii pune sagetile si cardul textului pe acelasi rand.
+   Gap-ul mic pastreaza navigarea aproape de continutul pe care il controleaza. */
 .question_display{
     padding-left: 20px;
     padding-right: 20px;
@@ -256,6 +257,7 @@ nav a {
     
 }
 
+/* Sagetile de navigare sunt butoane circulare cu dimensiune fixa */
 .question_display button{
     border:  #275c27 solid 3px;
     background-color:  #2d6a2d;
@@ -267,6 +269,7 @@ nav a {
     box-shadow: 2px 2px 2px 0px rgb(0, 0, 0);
 }
 
+/* Distinge vizual sagetile care nu pot fi apasate */
 .question_display button[disabled] {
     background-color: #787878;
     border-color: #727272;
@@ -284,6 +287,7 @@ nav a {
     border:  #275c27 solid 3px;
 }
 
+/* Afisarea specifica asociata intrebarilor fara imagini */
 .no_image_question_content{
     display: flex;
     flex-direction: column;
@@ -291,6 +295,8 @@ nav a {
     gap: 40px;
 }
 
+/* Pe tablete se reduc dimensiunile headerului de test si optiunile trec pe o coloana, pentru a pastra textul lizibil fara 
+   scroll orizontal. */
 @media (max-width: 768px) {
 
     main {
@@ -374,6 +380,8 @@ nav a {
     }
 }
 
+/* Pentru telefoane, headerul testului este compactat:
+   scade paddingul, butonul de finalizare si timerul primesc latimi mai mici, iar raspunsurile ocupa toata latimea. */
 @media (max-width: 480px) {
 
     #question_top {

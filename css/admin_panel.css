@@ -1,27 +1,11 @@
+/* Seteaza baza vizuala a panoului de administrare  */
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #f5f9f0;
 }
 
-nav {
-    background-color: #2d6a2d;
-    padding: 16px 24px;
-    display: flex;
-    gap: 20px;
-    justify-content: space-evenly;
-    align-items: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-}
-
-nav a:hover {
-    color: #a3d977;
-}
-
+/* Butoanele de stergere pentru lectii si teste sunt marcate cu rosu, ca utilizatorul sa le distinga rapid de restul actiunilor. */
 .btn-delete-lesson, .btn-delete-test {
     border: 1px solid #d72215;
     color: #a32d2d;
@@ -30,6 +14,7 @@ nav a:hover {
     cursor: pointer;
 }
 
+/* Stilul disabled reduce opacitatea si schimba cursorul, indicand indisponibilitatea butonului. */
 .btn-delete-test:disabled, .btn-link[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
@@ -49,31 +34,9 @@ nav a:hover {
     background-color: rgb(224, 176, 176);
 }
 
-.eroare {
-    padding: 8px 12px;
-    background: #fde8e8;
-    border-left: 3px solid #c0392b;
-    border-radius: 0 6px 6px 0;
-    color: #c0392b;
-    font-size: 14px;
-    margin-bottom: 12px;
-}
 
-.succes {
-    padding: 8px 12px;
-    background: #eaf3de;
-    border-left: 3px solid #3b6d11;
-    border-radius: 0 6px 6px 0;
-    color: #3b6d11;
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.ascuns {
-    display: none;
-}
-
-
+/* Zona principala a panoului ocupa spatiul ramas sub navigare si limiteaza latimea continutului.
+   Margin auto centreaza sectiunile administrative cand ecranul este mai lat decat 1200px. */
 main {
     flex: 1;
     padding: 24px;
@@ -91,26 +54,8 @@ main h1 {
 }
 
 
-.mesaj {
-    padding: 10px 14px;
-    border-radius: 6px;
-    font-size: 14px;
-    margin-bottom: 16px;
-}
-
-.mesaj-success {
-    background: #eaf3de;
-    border-left: 3px solid #3b6d11;
-    color: #3b6d11;
-}
-
-.mesaj-error {
-    background: #fde8e8;
-    border-left: 3px solid #c0392b;
-    color: #c0392b;
-}
-
-
+/* Fiecare sectiune este un bloc alb separat pentru administrarea lectiilor, testelor, utilizatorilor sau rolurilor,
+   cu spatiu clar intre zone. */
 .sectiune {
     background: white;
     border-radius: 12px;
@@ -119,6 +64,13 @@ main h1 {
     margin-bottom: 20px;
 }
 
+/* Titlurile sectiunilor folosesc verde inchis pentru a separa vizual fiecare zona administrata. */
+.sectiune h2{
+    color: #1d3b07;
+}
+
+/* Zona de actiuni rapide din sectiune aliniaza butoanele de creare si le permite
+   sa treaca pe rand nou cand nu mai au suficient spatiu. */
 .sectiune-header {
     display: flex;
     align-items: center;
@@ -128,20 +80,7 @@ main h1 {
     min-width: 0;
 }
 
-.sectiune-header h2 {
-    font-size: 16px;
-    font-weight: 500;
-    color: #27500a;
-    margin: 0;
-    flex: 1; 
-    max-width: 100%;
-    min-width: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-all;
-}
-
-
+/* Folosit pentru butoanele de creeare de teste si lectii noi, din sectiunea de lectii proprii ale administratorului */
 .btn-nou {
     font-size: 13px;
     padding: 7px 14px;
@@ -156,6 +95,7 @@ main h1 {
     background: #27500a;
 }
 
+/* Folosit strict de butonul de editare al drafturilor*/
 .btn-edit {
     font-size: 12px;
     padding: 5px 10px;
@@ -171,6 +111,7 @@ main h1 {
     background: #eaf3de;
 }
 
+/* Confera linkurilor care folosesc aceasta clasa un aspect de buton, folosi in special pentru actiuni pozitive/neutre */
 .btn-link {
     font-size: 12px;
     padding: 5px 10px;
@@ -186,20 +127,25 @@ main h1 {
     background: #eaf3de;
 }
 
-.btn-promoveaza {
+/* Butoane reale, pentru promovarea de administratori sau debanarea de utilizatori.
+   Pastreaza aceeasi identitate vizuala cu linkuri ce folosesc clasa `btn-link` */
+.btn-unban, .btn-promote {
     font-size: 12px;
     padding: 5px 10px;
-    border: 0.5px solid #639922;
+    border: 0.5px solid #2d6a2d;
     border-radius: 6px;
-    color: #27500a;
+    color: #0c4320;
     background: white;
     cursor: pointer;
 }
 
-.btn-promoveaza:hover {
+.btn-unban:hover, .btn-promote:hover {
     background: #eaf3de;
 }
 
+
+
+/* Eliminarea de continut este stilizata cu rosu, pentru a semnala o actiune destructiva */
 .btn-remove {
     font-size: 12px;
     padding: 5px 10px;
@@ -232,8 +178,6 @@ main h1 {
     background-color: rgb(224, 176, 176);
 }
 
-
-
 .btn-ban {
     font-size: 12px;
     padding: 5px 10px;
@@ -249,27 +193,15 @@ main h1 {
     background-color: rgb(224, 176, 176);
 }
 
-.btn-unban, .btn-promote {
-    font-size: 12px;
-    padding: 5px 10px;
-    border: 0.5px solid #2d6a2d;
-    border-radius: 6px;
-    color: #0c4320;
-    background: white;
-    cursor: pointer;
-}
-
-.btn-unban:hover, .btn-promote:hover {
-    background: #7fefa6;
-}
-
-
+/* Listele administrative sunt construite ca randuri flexibile, ceea ce permite wrap si rearanjarea actiunilor pe ecrane mici. */
 .tabel {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
+/* Randul unei liste grupeaza informatia principala si actiunile entitatii.
+   Flex-wrap permite trecerea butoanelor pe rand separat cand spatiul scade. */
 .rand {
     display: flex;
     align-items: center;
@@ -286,8 +218,10 @@ main h1 {
     border-color: #c5e0a0;
 }
 
+/* Titlul primeste spatiul disponibil din rand si este trunchiat cu ellipsis, pentru ca numele lungi sa nu impinga butoanele 
+   in afara containerului. */
 .rand .titlu {
-    flex: 1; /* ocupa spatiul disponibil */
+    flex: 1;
     font-size: 14px;
     color: #1a1a1a;
     font-weight: 500;
@@ -296,6 +230,8 @@ main h1 {
     text-overflow: ellipsis;
 }
 
+/* Autorul, username-ul, emailul si campurile de umplere au latimi fixe, pentru ca randurile diferite sa ramana aliniate ca
+   intr-un tabel. */
 .rand .autor, .rand .username, .rand .email, .rand .filler {
     min-width: 240px;
     max-width: 240px;
@@ -303,24 +239,22 @@ main h1 {
     text-overflow: ellipsis;
 }
 
-.filler-test {
-    min-width: 50px;
-    max-width: 50px;
-}
-
 .rand p {
     font-size: 13px;
     color: #555;
 }
 
+/* Grupul de actiuni este impins spre dreapta pe desktop, separand informatia citita de comenzile disponibile pentru rand. */
 .rand .actiuni {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
-    margin-left: auto; /* impinge butoanele la dreapta */
+    margin-left: auto;
 }
 
 
+/* Badge-urile folosesc dimensiune mica si forma rotunjita pentru a marca stari sau roluri fara sa concureze vizual cu 
+   titlul si butoanele. */
 .badge {
     font-size: 11px;
     padding: 2px 10px;
@@ -333,18 +267,23 @@ main h1 {
     color: #1a4a8a;
 }
 
+/* Textul de incarcare este discret si apare cat timp JavaScript-ul asteapta date pentru listele administrate prin API. */
 .loading {
     font-size: 13px;
     color: #888;
     padding: 12px 0;
 }
 
+/* Miniatura lectiei fixeaza imaginea intr-un patrat mic si foloseste object-fit,  astfel incat bannerele cu proportii diferite
+   sa fie uniforme in lista. */
 .thumbnail-lectie {
     width: 32px;
     height: 32px;
     object-fit: cover;
 }
 
+/* Paginarea centreaza butoanele de navigare intre pagini si le da dimensiuni constante pentru schimbarea previzibila 
+   a paginii curente. */
 .paginare{
     display: flex;
     justify-content: center;
@@ -376,7 +315,8 @@ main h1 {
     color: #27500a; 
 }
 
-/* RESPONSIVE css */
+/* Pe tablete navigarea se poate infasura, iar actiunile randului trec pe linie separata, pastrand datele si butoanele lizibile 
+   fara scroll orizontal. */
 @media (max-width: 768px) {
     nav {
         flex-wrap: wrap;
@@ -422,17 +362,14 @@ main h1 {
         max-width: 120px;
     }
 
-    .filler-test {
-        min-width: 0px;
-        max-width: 0px
-    }
-
     .rand .username, .rand .email {
         min-width: 150px;
         max-width: 150px;
     }
 }
 
+/* Pe telefoane actiunile devin verticale si latimile coloanelor sunt reduse, pentru ca panoul sa ramana utilizabil chiar pe 
+   viewporturi mai inguste. */
 @media (max-width: 480px) {
     nav {
         display: flex;
@@ -460,7 +397,6 @@ main h1 {
     .btn-nou,
     .btn-edit,
     .btn-test,
-    .btn-promoveaza,
     .btn-remove,
     .btn-demote,
     .btn-ban,

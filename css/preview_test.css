@@ -1,3 +1,12 @@
+/* 
+    In general, fisierul asta se asigura ca previzualizarea testelor se face asemanator cu un test real, adaptat la spatiul alocat
+    previzualizarilor. Schimbarile sunt practic la nivel de adaptare.
+    
+ */
+
+
+/* Aseaza previzualizarea intrebarii pe un rand: buton inapoi, caseta textului si buton inainte.
+   Flex-ul pastreaza caseta centrala extensibila, iar butoanele raman langa ea. */
 .preview_question_display{
     padding-left: 20px;
     padding-right: 20px;
@@ -8,6 +17,8 @@
     gap: 5px;
 }
 
+/* Stilizeaza sagetile de navigare din preview ca butoane circulare fixe.
+   Dimensiunea fixa impiedica mutarea casetei intrebarii cand se schimba continutul. */
 .preview_question_display button{
     border:  #275c27 solid 3px;
     background-color:  #2d6a2d;
@@ -28,6 +39,8 @@
     box-shadow: none;
 }
 
+/* Caseta textului intrebarii se intinde pe spatiul ramas dintre sageti.
+   Regulile de wrap previn iesirea textelor lungi din cardul de preview. */
 .preview_question_box{
     flex: 1 1 auto;
     min-width: 0;
@@ -47,12 +60,16 @@
     margin-left: 1vw;
 }
 
+/* Evidentiaza doar sagetile active la hover.
+   Selectorul exclude butoanele dezactivate, ca acestea sa nu para apasabile. */
 .preview_question_display button:hover:not([disabled]) {
     border:  #275c27 solid 3px;
     background-color:  #4a8a4a;
     box-shadow: 2px 2px 7px 0px rgb(7, 52, 2);
 }
 
+/* Organizeaza optiunile de raspuns in randuri flexibile, cu doua coloane pe desktop.
+   Spatierea laterala lasa optiunile aliniate sub zona intrebarii. */
 .preview_option_container{
     display: flex;
     flex-wrap: wrap;
@@ -66,6 +83,8 @@
     box-sizing: border-box;
 }
 
+/* Stabileste latimea fiecarei optiuni la jumatate din rand, tinand cont de spatiul dintre coloane.
+   Regula urmatoare centreaza ultima optiune atunci cand numarul de raspunsuri este impar. */
 .preview_option_field_test {
     display: flex;
     flex: 0 0 calc((100% - 30px) / 2);
@@ -78,6 +97,8 @@
     margin-right: auto;
 }
 
+/* Containerul imaginii pastreaza raportul 16:9 si limiteaza latimea maxima.
+   Overflow-ul ascuns si border-radius-ul fac imaginea sa ramana taiata curat in card. */
 .preview_imagine_intrebare_container{
     position: relative;
     width: min(75%, 650px);
@@ -98,6 +119,8 @@
     display: block;
 }
 
+/* Eticheta ocupa toata latimea optiunii si devine zona principala de click pentru raspuns.
+   Flex-ul aliniaza inputul cu textul */
 .preview_option_field_label{
     width: 100%;
     min-width: 0;
@@ -111,7 +134,6 @@
     align-items: flex-start;
     padding-left: 1vw;
     padding-top: 0.5vh;
-    overflow: hidden;
     color: white;
     font-size: 1.5vw;
     border-radius: 10px;
@@ -123,6 +145,7 @@
     box-shadow: 2px 2px 7px 0px rgb(7, 52, 2);
 }
 
+/* Afiseaza central numarul intrebarii curente si punctajul asociat in zona de preview. */
 .question_counter{
     text-align: center;
     color: #27500a;
@@ -130,6 +153,8 @@
     font-weight: bolder;
 }
 
+/* Mareste radio/checkbox-ul din fiecare optiune si ii seteaza culoarea de accent.
+   Flex-basis-ul fix il impiedica sa se micsoreze cand textul raspunsului este lung. */
 .preview_option_field_label input{
     flex: 0 0 auto;
     border: #10422e solid 3px;
@@ -138,6 +163,8 @@
     transform: scale(2);
 }
 
+/* Pe ecrane medii, imaginea din preview este redusa si deplasata pentru a incapea
+   mai bine in coloana din dreapta a editorului. */
 @media (max-width: 1200px) {
     .preview_imagine_intrebare_container{
         margin-left: 90px;

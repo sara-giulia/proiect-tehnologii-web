@@ -46,7 +46,7 @@
 
                 <div class="buttons">
                     <button type="button" id="btnAdaugaPremiu" onclick="adaugaPremiu()">+ Premiu</button>
-                    <button type="button" onclick="adaugaIntrebari()">+ Întrebare nouă</button>
+                    <button type="button" onclick="adaugaIntrebari()">+ Întrebare</button>
                 </div>
 
                 <div id="prize_container"></div>

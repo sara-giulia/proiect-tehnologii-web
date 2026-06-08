@@ -1,3 +1,5 @@
+/* Imparte editorul in doua zone egale: formularul din stanga si preview-ul din dreapta.
+   Inaltimea raportata la viewport permite scroll separat in fiecare coloana. */
 .editor-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -5,6 +7,7 @@
     gap: 0;
 }
 
+/* Formularul are padding intern si scroll vertical, necesar cand testul contine multe intrebari si optiuni generate dinamic. */
 .formular {
     padding: 24px 32px;
     border-right: 0.5px solid #d0d0d0;
@@ -16,12 +19,15 @@
     color: #2d6a2d;
 }
 
+/* Formularul foloseste coloana flex pentru a pastra o ordine clara intre campuri, fara margini manuale pe fiecare element. */
 .formular form {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
+/* Normalizeaza dimensiunea campurilor text, textarea si select.
+   Box-sizing-ul include paddingul si borderul in latime, prevenind depasirea containerului. */
 .formular input, .formular textarea, .formular select {
     width: 100%;
     padding: 8px;
@@ -31,15 +37,13 @@
     box-sizing: border-box;
 }
 
+/* Permite redimensionarea strict verticala a campurilor textarea, cand utilizatorul introduce date mai lungi  */
 .formular textarea {
     resize: vertical;
 }
 
-input[type="checkbox"] {
-    display: inline;
-    width: auto;
-}
-
+/* Stilizeaza butoanele de actiune din formular cu verdele aplicatiei.
+   Latimea fixa le mentine aliniate chiar daca textele au lungimi diferite. */
 .formular button {
     width: 150px;
     background: #2d6a2d;
@@ -53,6 +57,8 @@ input[type="checkbox"] {
     margin-top: 8px;
 }
 
+/* Incadreaza fiecare grup dinamic al formularului, cum ar fi o intrebare sau o optiune,
+   pentru ca utilizatorul sa vada clar ce controale apartin aceluiasi bloc. */
 .field{
     width: auto;
     height: auto;
@@ -61,6 +67,8 @@ input[type="checkbox"] {
     margin-top: 8px;
     padding: 8px;
 }
+
+/* Aliniaza pe centru butonul de submit */
 
 .formular button[type="submit"] {
     width: auto;
@@ -71,11 +79,8 @@ input[type="checkbox"] {
     background: #3a8a3a;
 }
 
-.formular button:focus {
-    outline: none;
-    background: #2d6a2d;
-}
-
+/* Preview-ul reproduce fundalul paginii de test si are scroll propriu,
+   astfel incat autorul sa vada forma finala fara sa piarda pozitia din formular. */
 .preview {
     padding: 24px 32px;
     background: #f9f9f9;
@@ -90,11 +95,11 @@ input[type="checkbox"] {
     color: #2d6a2d;
 }
 
+/* Mesajele de eroare si succes sunt pastrate compacte, dar accentuate prin font bold,
+   ca sa poata fi observate fara sa ocupe mult spatiu in editor. */
 .mesaj_eroare, .mesaj_success{
     font-size: 14px;
-    font-weight: bold;
-    border-radius: 25px;   
-    padding: 0px 0px 0px 10px;
+    font-weight: bold;   
 }
 
 .mesaj_success{
@@ -105,12 +110,16 @@ input[type="checkbox"] {
     color:#ac0505;;
 }
 
+/* Controalele unei optiuni sunt asezate vertical pentru a lega textul optiunii, marcarea raspunsului corect si eventualele actiuni de
+   stergere. */
 .option_field{
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
+/* Butoanele de stergere sunt rosii pentru a semnala o actiune ireversibila sau sensibila fata de actiunile normale de 
+   adaugare/salvare. */
 .formular button.btn-delete {
     background: #ac0505;
 }
@@ -122,6 +131,7 @@ input[type="checkbox"] {
 
 
 
+/* Eticheta checkbox-ului foloseste inline-flex ca textul si inputul marit sa ramana aliniate pe aceeasi linie. */
 .checkbox-label{
     display: inline-flex;
     align-items: center;
@@ -134,61 +144,20 @@ input[type="checkbox"] {
     height: 30px;
 }
 
-@media (max-width: 900px) {
-    .editor-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .preview {
-        display: none;
-    }
-}
-
-@media (max-width: 768px) {
-    .formular {
-        padding: 16px;
-    }
-
-    .formular button {
-        font-size: 14px;
-        padding: 10px;
-    }
-}
-
-@media (max-width: 480px) {
-    .formular h2 {
-        font-size: 18px;
-    }
-
-    .formular input,
-    .formular textarea,
-    .formular select {
-        font-size: 16px;
-    }
-
-    .formular button {
-        font-size: 15px;
-    }
-
-    .btn-import {
-        height: auto !important;
-        min-height: unset !important;
-        padding: 10px 16px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-}
-
+/* Zona de import distribuie controalele pentru incarcarea datelor de test, pastrandu-le separate de campurile editabile ale
+   formularului. */
 .import-data{
     display: flex;
     justify-content: space-around;
 }
 
+/* Inputul file nativ este ascuns pentru a putea folosi un buton personalizat, mai coerent cu restul interfetei. */
 .import-data input[type="file"]{
     display: none;
 }
 
+/* Butonul de import este elementul vizibil care declanseaza selectarea fisierului, folosind stil secundar pentru a diferentia rolul
+   acestuia */
 .btn-import {
     margin-top: 10px;
     display: inline-block;
@@ -202,4 +171,61 @@ input[type="checkbox"] {
 
 .btn-import:hover {
     background-color: #b6d3b6;
+}
+
+/* Sub 900px, editorul trece pe o singura coloana si ascunde preview-ul, prioritizand strict aspectul de editare */
+@media (max-width: 900px) {
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .preview {
+        display: none;
+    }
+}
+
+/* Pe tablete se reduce paddingul formularului si dimensiunea butoanelor, pentru a compacta elementele vizibile pe pagina */
+@media (max-width: 768px) {
+    .formular {
+        padding: 16px;
+    }
+
+    .formular button {
+        font-size: 16px;
+        width: 140px;
+        padding: 10px;
+    }
+
+    .formular button[type="submit"] {
+        width: auto;
+    }
+}
+
+/* Pe telefoane campurile primesc font suficient de mare pentru tastare, iar butonul de import este lasat sa isi calculeze natural
+   inaltimea. */
+@media (max-width: 480px) {
+    .formular h2 {
+        font-size: 18px;
+    }
+
+    .formular input,
+    .formular textarea,
+    .formular select {
+        font-size: 16px;
+    }
+
+    .formular button {
+        font-size: 14px;
+        width: 100px;
+    }
+
+    .formular button[type="submit"] {
+        width: auto;
+    }
+
+    .btn-import {
+        height: auto;
+        padding: 10px 16px;
+    }
+    
 }
