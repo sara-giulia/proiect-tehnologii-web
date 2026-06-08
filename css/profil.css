@@ -1,3 +1,5 @@
+/* ===== RESET LOCAL ===== */
+/* Override-uri minore peste global.css — fundalul verde-crem deschis al sectiunii */
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -5,48 +7,53 @@ body {
 }
 
 main {
-    flex: 1;
+    flex: 1; /* main umple inaltimea ramasa intre nav si footer (sticky footer pattern din global.css) */
     padding: 0;
     margin: 0;
 }
 
-/* layout principal in 2 coloane */
+/* ===== LAYOUT PRINCIPAL — 2 COLOANE ===== */
+/* Coloana stanga = 300px fix (avatar + butoane); dreapta = 1fr (datele + formul de editare) */
 .profil-layout {
     display: grid;
     grid-template-columns: 300px 1fr;
     gap: 0;
     background: white;
-    min-height: calc(100vh - 50px);
+    min-height: calc(100vh - 50px); /* ~50px = inaltime nav+footer; pagina pare "plina" chiar daca user-ul are putin continut */
 }
 
+/* ===== COLOANA STANGA — AVATAR + BUTOANE ===== */
 .profil-stanga {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: center; /* totul centrat orizontal (poza, nume, badge, butoane) */
     gap: 12px;
     padding: 24px 16px;
     background: #f5f9f0;
-    border-right: 0.5px solid #d0d0d0;
+    border-right: 0.5px solid #d0d0d0; /* separator vertical fata de coloana dreapta */
 }
 
+/* Avatar real (cand user-ul a uploadat poza) */
 .poza-profil {
     width: 100px;
     height: 100px;
-    border-radius: 50%;
-    object-fit: cover; /* taie poza ca sa nu se deformeze */
+    border-radius: 50%; /* perfect rotund */
+    object-fit: cover; /* taie poza ca sa umple cercul fara distorsiune */
     border: 2px solid #639922;
 }
 
+/* Avatar placeholder (cand user-ul NU are poza — afisat de template via {{#if poza_src}}) */
+/* Vizibilitate: trebuie sa fie identic ca dimensiune cu .poza-profil ca sa nu sara layout-ul cand vine poza reala */
 .poza-placeholder {
     width: 100px;
     height: 100px;
     border-radius: 50%;
     background: #eaf3de;
     border: 2px solid #639922;
-    display: flex;
+    display: flex;            /* flex pentru centrare verticala+orizontala a literei */
     align-items: center;
     justify-content: center;
-    font-size: 36px;
+    font-size: 36px;          /* litera mare ca initiala sa se vada bine in cerc */
     font-weight: 500;
     color: #27500a;
 }
@@ -59,22 +66,25 @@ main {
     text-align: center;
 }
 
+/* Eticheta sub nume — "Utilizator" / "Creator" / "Admin" / "Super Admin" (valoarea vine din ProfilView::render) */
 .badge {
     font-size: 11px;
     background: #eaf3de;
     color: #27500a;
     padding: 2px 10px;
-    border-radius: 20px;
+    border-radius: 20px; /* pill-shape */
 }
 
+/* Container pentru lista de butoane din stanga (Modifica profilul, Gradina, RSS, Logout) */
 .profil-butoane {
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* unul sub altul pe desktop (devine row pe mobile, vezi media queries) */
     gap: 6px;
     width: 100%;
     margin-top: 8px;
 }
 
+/* Buton generic de actiune — stil outline (background alb cu border verde) */
 .btn-actiune {
     font-size: 12px;
     padding: 7px 12px;
@@ -82,17 +92,18 @@ main {
     border-radius: 6px;
     color: #27500a;
     background: white;
-    text-decoration: none;
+    text-decoration: none; /* scoatem underline-ul default pentru <a> care folosesc clasa */
     text-align: center;
-    cursor: pointer; /* manuta la hover */
+    cursor: pointer;
     width: 100%;
-    box-sizing: border-box; /* padding inclus in latime */
+    box-sizing: border-box; /* padding inclus in 100% — fara asta, padding-ul ar adauga 24px peste 100% si butonul ar iesi */
 }
 
 .btn-actiune:hover {
-    background: #eaf3de;
+    background: #eaf3de; /* hover: verde foarte pal */
 }
 
+/* Variant rosu pentru butonul de logout — semnal vizual ca e o actiune "negativa" */
 .btn-logout {
     border-color: #e24b4a;
     color: #a32d2d;
@@ -102,39 +113,42 @@ main {
     background: #fde8e8;
 }
 
+/* ===== COLOANA DREAPTA — DATELE PROFILULUI ===== */
 .profil-dreapta {
     padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 20px; /* spatiu intre sectiuni (info, statistici, activitate, progres) */
 }
 
+/* Container generic pentru o sectiune din dreapta — gap-ul de 20px din .profil-dreapta separa deja vizual sectiunile, fara nevoie de border */
 .profil-sectiune {
-    border-bottom: 0.5px solid #eee;
     padding-bottom: 20px;
 }
 
+/* Rand cu "Label — Valoare" (Username, Email, Membru din) */
 .info-rand {
     display: flex;
-    justify-content: space-between; /* label stanga valoare dreapta */
+    justify-content: space-between; /* label la stanga, valoare la dreapta */
     padding: 8px 0;
     font-size: 13px;
     border-bottom: 0.5px solid #f5f5f5;
 }
 
 .info-label {
-    color: #666;
+    color: #666; /* gri — subtil pentru label */
 }
 
 .info-val {
     color: #1a1a1a;
-    font-weight: 500;
+    font-weight: 500; /* valoarea mai accentuata vizual decat label-ul */
 }
 
-/* grid 2x2 pentru statistici */
+/* ===== STATISTICI — GRID 2x2 ===== */
+/* 4 carduri (puncte, lectii, plante, pozitie) aranjate 2x2 */
 .statistici-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; /* doua coloane egale; randul al doilea apare automat (auto-fill) */
     gap: 10px;
 }
 
@@ -145,7 +159,7 @@ main {
 }
 
 .stat-numar {
-    font-size: 22px;
+    font-size: 22px; /* numarul mare — atrage privirea */
     font-weight: 500;
     color: #27500a;
 }
@@ -155,6 +169,8 @@ main {
     color: #639922;
 }
 
+/* ===== FORMULAR EDITARE PROFIL ===== */
+/* Stiluri scopate cu #profil-form pentru a nu afecta alte form-uri din site */
 #profil-form h2 {
     font-size: 22px;
     font-weight: 700;
@@ -162,6 +178,7 @@ main {
     margin: 0 0 20px;
 }
 
+/* Titlu de "categorie" in formular ("Poza profil", "Informatii cont", "Schimba parola") */
 .form-sectiune {
     font-size: 11px;
     font-weight: 600;
@@ -170,9 +187,10 @@ main {
     color: #639922;
     margin: 20px 0 10px;
     padding-top: 20px;
-    border-top: 0.5px solid #eee;
+    border-top: 0.5px solid #eee; /* separator subtil deasupra fiecarei sectiuni */
 }
 
+/* Prima sectiune nu trebuie sa aiba separator deasupra (n-are ce despartea de h2-ul de mai sus) */
 #profil-form .form-sectiune:first-child {
     margin-top: 0;
     padding-top: 0;
@@ -182,10 +200,11 @@ main {
 #profil-form label {
     font-size: 13px;
     color: #666;
-    display: block;
+    display: block; /* fiecare label pe randul lui (default-ul de la <label> e inline) */
     margin-bottom: 4px;
 }
 
+/* Input-uri text/password/email — stil unificat */
 #profil-form input[type="text"],
 #profil-form input[type="password"],
 #profil-form input[type="email"] {
@@ -194,19 +213,21 @@ main {
     border: 0.5px solid #a3c97a;
     border-radius: 6px;
     font-size: 14px;
-    box-sizing: border-box;
+    box-sizing: border-box; /* padding inclus in 100% (vezi explicatia de la .btn-actiune) */
     margin-bottom: 14px;
-    background: #fafff6;
+    background: #fafff6; /* fundal verde foarte pal in stare normala */
     transition: border-color 0.15s;
 }
 
+/* Focus state — utilizator face click in input */
 #profil-form input[type="text"]:focus,
 #profil-form input[type="password"]:focus {
-    outline: none;
+    outline: none; /* eliminam outline-ul default al browserului (urat) — il inlocuim cu border colorat */
     border-color: #2d6a2d;
-    background: white;
+    background: white; /* fundal alb cand focus, ca user-ul sa vada clar unde scrie */
 }
 
+/* Input file (upload poza) — alt stil decat input-urile text (n-are border, e default browser-ul) */
 #profil-form input[type="file"] {
     font-size: 13px;
     color: #444;
@@ -214,6 +235,7 @@ main {
     display: block;
 }
 
+/* Buton de submit (Salveaza, Schimba poza, Schimba parola) — verde plin, contrast cu input-urile */
 #profil-form button[type="submit"] {
     padding: 9px 20px;
     background: #2d6a2d;
@@ -226,17 +248,19 @@ main {
 }
 
 #profil-form button[type="submit"]:hover {
-    background: #3a8a3a;
+    background: #3a8a3a; /* verde mai deschis la hover */
 }
 
+/* Footer cu butonul "← Inapoi" la finalul formularului */
 .form-footer {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-end; /* butonul la dreapta */
     margin-top: 28px;
     padding-top: 16px;
     border-top: 0.5px solid #eee;
 }
 
+/* Buton "← Inapoi" — vizual identic cu submit-ul (decizie de design — ai semnalat-o, lasata cum era) */
 .btn-anuleaza {
     padding: 9px 20px;
     background: #2d6a2d;
@@ -252,10 +276,16 @@ main {
     background: #3a8a3a;
 }
 
+/* Container pentru mesajul de succes/eroare — adauga spatiu dedesubt DOAR cand are continut */
+/* :not(:empty) = nu se aplica cand <div id="mesaj-profil"></div> e gol (initial sau dupa ascundeFormular) */
 #mesaj-profil:not(:empty) {
     margin-bottom: 16px;
 }
 
+/* ===== MESAJE EROARE / SUCCES ===== */
+/* Override-uri locale peste .eroare / .succes din global.css */
+/* Difera prin: padding mai mare, margin-bottom 16px in loc de 12px, border-radius asimetric (0 6px 6px 0) */
+/* Border-radius asimetric (doar pe partea dreapta) e mostenire de la o iteratie veche care avea border accent stang */
 .eroare {
     padding: 10px 14px;
     background: #fde8e8;
@@ -274,10 +304,7 @@ main {
     margin-bottom: 16px;
 }
 
-.ascuns {
-    display: none;
-}
-
+/* ===== ACTIVITATE RECENTA ===== */
 .sectiune-titlu {
     font-size: 14px;
     font-weight: 500;
@@ -289,15 +316,17 @@ main {
     margin-top: 24px;
 }
 
+/* Rand cu "Titlu lectie ............ data" */
 .activitate-rand {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* titlu la stanga, data la dreapta */
     align-items: center;
     padding: 8px 0;
     border-bottom: 0.5px solid #f5f5f5;
     font-size: 13px;
 }
 
+/* Link spre lectie — fara underline default, doar la hover */
 .activitate-lectie {
     color: #2d6a2d;
     text-decoration: none;
@@ -312,14 +341,16 @@ main {
     font-size: 12px;
 }
 
+/* ===== PROGRES PE CATEGORII ===== */
 #progres-container {
     margin-top: 20px;
 }
 
 .categorie-progres {
-    margin-bottom: 12px;
+    margin-bottom: 12px; /* spatiu intre bare-le de progres ale categoriilor */
 }
 
+/* Randul cu "Nume categorie .... X/Y completate" deasupra bare-i */
 .categorie-info {
     display: flex;
     justify-content: space-between;
@@ -336,57 +367,49 @@ main {
     font-weight: 500;
 }
 
+/* "Conducta" goala — fundal verde pal cu margini rotunjite */
 .progress-bar-container {
     height: 6px;
     background: #eaf3de;
     border-radius: 3px;
-    overflow: hidden;
+    overflow: hidden; /* taie bara umpluta cand ajunge la 100% sa nu iasa din container */
 }
 
+/* Bara umpluta — latimea e setata inline din JS via style="width:X%" */
 .progress-bar {
     height: 100%;
     background: #639922;
     border-radius: 3px;
 }
 
-.form-subtitlu {
-    font-size: 13px;
-    color: #666;
-    margin: -12px 0 16px;
-}
-
+/* ===== RESPONSIVE — MOBILE ===== */
+/* La <=768px micsoram sidebar-ul (200px in loc de 300px), restul layout-ului ramane similar */
 @media (max-width: 768px) {
     .profil-layout {
         grid-template-columns: 200px 1fr;
     }
-
-    .statistici-grid {
-        grid-template-columns: 1fr 1fr;
-    }
 }
 
+/* La <=600px sidebar-ul trece SUB continut (grid 1fr in loc de 2 coloane), butoanele devin row */
 @media (max-width: 600px) {
     .profil-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* o singura coloana — sidebar sub */
     }
 
     .profil-stanga {
-        border-right: none;
-        border-bottom: 0.5px solid #d0d0d0;
+        border-right: none;                       /* nu mai e separator vertical (sidebar-ul nu mai e la stanga) */
+        border-bottom: 0.5px solid #d0d0d0;       /* in loc, separator orizontal sub sidebar */
         padding: 16px;
     }
 
+    /* Butoanele de actiune devin inline orizontal (chips) cand sidebar-ul e sus */
     .profil-butoane {
         flex-direction: row;
         flex-wrap: wrap;
     }
 
     .btn-actiune {
-        width: auto;
-    }
-
-    .statistici-grid {
-        grid-template-columns: 1fr 1fr;
+        width: auto; /* nu mai ocupa 100% — se aliniaza intr-un rand */
     }
 
     .profil-dreapta {
@@ -394,26 +417,19 @@ main {
     }
 }
 
+/* La <=480px (telefoane) — padding ajustat + butoane mai mari pentru atins cu degetul */
 @media (max-width: 480px) {
-    .profil-layout {
-        grid-template-columns: 1fr;
-    }
-
     .profil-stanga {
-        border-right: none;
-        border-bottom: 0.5px solid #d0d0d0;
-        padding: 20px 16px;
+        padding: 20px 16px; /* override peste 600px — putin mai mult padding vertical */
     }
 
     .profil-butoane {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
+        justify-content: center; /* butoanele centrate orizontal cand sunt putine */
         gap: 8px;
     }
 
+    /* min-height 40px = standard accesibilitate pentru touch target (Apple HIG / Material) */
     .btn-actiune {
-        width: auto;
         min-height: 40px;
         padding: 10px 16px;
         font-size: 13px;
@@ -426,10 +442,7 @@ main {
         padding: 20px 16px;
     }
 
-    .statistici-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
+    /* Butoanele de submit mai mari pe telefon — touch target accesibil (min 44px) */
     #profil-form button[type="submit"],
     .btn-anuleaza {
         min-height: 44px;
