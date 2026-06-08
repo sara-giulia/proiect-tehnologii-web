@@ -1,25 +1,31 @@
+/* ===== HEADER ===== */
+/* banda de sus cu titlu + subtitlu, separata de continut printr-o linie verde-pal */
 .tl-header {
     padding: 32px 32px 0;
     border-bottom: 0.5px solid #eaf3de;
 }
 
 .tl-header h1 { color: #27500a; font-size: 28px; margin: 0 0 6px; }
-.tl-subtitlu  { color: #666; font-size: 14px; margin: 0 0 24px; }
+.tl-subtitlu  { color: #666; font-size: 14px; margin: 0 0 24px; } /* afisat de PHP: "X lectii disponibile • Y/X completate" */
 
+/* ===== LAYOUT PRINCIPAL ===== */
+/* grid 2 coloane: sidebar fix 220px + zona de continut elastica (1fr ia restul) */
 .tl-layout {
     display: grid;
     grid-template-columns: 220px 1fr;
-    min-height: calc(100vh - 200px);
+    min-height: calc(100vh - 200px); /* ~200px = inaltimea header+nav+footer; tine pagina sa nu apara "scurta" */
 }
 
+/* ===== SIDEBAR (filtre) ===== */
 .tl-sidebar {
-    border-right: 0.5px solid #eaf3de;
+    border-right: 0.5px solid #eaf3de; /* separator vertical fata de continut */
     padding: 24px 16px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 24px; /* spatiu intre sectiunile "Categorii" si "Dificultate" */
 }
 
+/* titlul fiecarei sectiuni din sidebar — stil "label" uppercase, mic si discret */
 .tl-sidebar-titlu {
     font-size: 11px;
     font-weight: 500;
@@ -29,12 +35,14 @@
     margin: 0 0 10px;
 }
 
+/* container pentru butoanele de filtru — pe desktop stack vertical, pe mobil devine row (vezi media query) */
 .tl-filtre {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
+/* buton de filtru — fara border/background default, arata ca un link pana la hover */
 .tl-filtru {
     text-align: left;
     padding: 7px 12px;
@@ -44,20 +52,24 @@
     font-size: 13px;
     color: #444;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.15s; /* tranzitie scurta = hover responsive, dar nu lent */
 }
 
-.tl-filtru:hover { background: #eaf3de; color: #27500a; }
-.tl-filtru.activ { background: #2d6a2d; color: white; }
+.tl-filtru:hover { background: #eaf3de; color: #27500a; } /* hover: verde foarte pal */
+.tl-filtru.activ { background: #2d6a2d; color: white; } /* clasa .activ = filtrul selectat (toggle-uit din JS) */
 
+/* ===== ZONA DE CONTINUT (carduri + paginare) ===== */
 .tl-continut { padding: 20px 24px; }
 
+/* "X lectii gasite" — afisat deasupra listei, actualizat de JS la fiecare filtrare */
 .tl-stats {
     font-size: 13px;
     color: #888;
     margin-bottom: 16px;
 }
 
+/* ===== CARD LECTIE ===== */
+/* cardul e un <a> intreg — click oriunde duce la lectie; flex pune imagine | info | sageata pe acelasi rand */
 .tl-card {
     display: flex;
     align-items: center;
@@ -65,37 +77,40 @@
     padding: 14px;
     border: 0.5px solid #e0e0e0;
     border-radius: 12px;
-    text-decoration: none;
+    text-decoration: none; /* scoatem underline-ul default de pe <a> */
     margin-bottom: 10px;
-    transition: border-color 0.15s;
+    transition: border-color 0.15s; /* doar border-ul tranzitioneaza la hover — restul instant */
 }
 
-.tl-card:hover   { border-color: #2d6a2d; }
-.tl-card.completat { border-color: #c0dd97; background: #fafff8; }
+.tl-card:hover   { border-color: #2d6a2d; } /* hover: border verde inchis */
+.tl-card.completat { border-color: #c0dd97; background: #fafff8; } /* clasa .completat = lectie cu test promovat (din JS) */
 
+/* "poster"-ul lectiei in stanga cardului */
 .tl-card-imagine {
     width: 72px;
     height: 56px;
     border-radius: 8px;
-    overflow: hidden;
-    flex-shrink: 0;
-    background: #eaf3de;
+    overflow: hidden;       /* taie tot ce iese din container (img sau gradient) */
+    flex-shrink: 0;         /* nu se striveste cand titlul/descrierea sunt foarte lungi */
+    background: #eaf3de;    /* fundal verde pal vizibil cand lectia n-are imagine_banner */
 }
 
-.tl-card-imagine img { width: 100%; height: 100%; object-fit: cover; }
+.tl-card-imagine img { width: 100%; height: 100%; object-fit: cover; } /* cover = umple si crop, fara distorsiune */
 
-.tl-card-info { flex: 1; min-width: 0; }
+/* zona din mijloc: badges + titlu + descriere */
+.tl-card-info { flex: 1; min-width: 0; } /* min-width:0 OBLIGATORIU in flex item ca <p> cu ellipsis sa se poata strivi */
 
 .tl-card-badges {
     display: flex;
     gap: 6px;
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* daca un titlu/badge e prea lung, badges-urile trec pe rand nou */
     margin-bottom: 4px;
 }
 
+/* cele 3 badge-uri (categorie / dificultate / completat) — design "pill" cu border-radius mare */
 .badge-categorie {
     font-size: 11px;
-    background: #eaf3de;
+    background: #eaf3de;     /* verde pal (asorteaza cu tema) */
     color: #27500a;
     padding: 2px 8px;
     border-radius: 10px;
@@ -103,7 +118,7 @@
 
 .badge-dificultate {
     font-size: 11px;
-    background: #e6f1fb;
+    background: #e6f1fb;     /* albastru pal — distinge vizual de categorie */
     color: #0c447c;
     padding: 2px 8px;
     border-radius: 10px;
@@ -111,7 +126,7 @@
 
 .badge-completat {
     font-size: 11px;
-    background: #c0dd97;
+    background: #c0dd97;     /* verde mai intens — atrage atentia ca e indicator de stare, nu doar metadata */
     color: #27500a;
     padding: 2px 8px;
     border-radius: 10px;
@@ -119,40 +134,45 @@
 
 .tl-card-info h2 {
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 500; /* mai subtil decat default-ul 700 al h2 — vrem ierarhie, nu titlu agresiv */
     color: #1a1a1a;
     margin: 0 0 3px;
 }
 
+/* descrierea lectiei — taiata cu "..." pe o singura linie ca toate cardurile sa aiba aceeasi inaltime */
 .tl-card-info p {
     font-size: 12px;
     color: #666;
     margin: 0;
-    white-space: nowrap;
+    white-space: nowrap;     /* impiedica wrap pe mai multe randuri */
     overflow: hidden;
-    text-overflow: ellipsis;
+    text-overflow: ellipsis; /* "..." la coada cand textul e prea lung */
 }
 
-.tl-arrow { color: #639922; font-size: 20px; flex-shrink: 0; }
+.tl-arrow { color: #639922; font-size: 20px; flex-shrink: 0; } /* "›" la dreapta cardului — semnal vizual de "click aici" */
 
+/* ===== SKELETON (loading state) ===== */
+/* animatie shimmer: gradient mare care aluneca de la stanga la dreapta peste cardurile placeholder */
 @keyframes shimmer {
     0%   { background-position: -600px 0; }
     100% { background-position: 600px 0; }
 }
 
+/* clasa de baza pentru toate blocurile-placeholder; .sk-imagine, .sk-titlu etc o folosesc + adauga doar size */
 .sk {
-    background: linear-gradient(90deg, #edf4e4 25%, #f7fbf2 50%, #edf4e4 75%);
-    background-size: 1200px 100%;
+    background: linear-gradient(90deg, #edf4e4 25%, #f7fbf2 50%, #edf4e4 75%); /* 3 stop-uri = "stralucire" in mijloc */
+    background-size: 1200px 100%; /* gradientul e mai lat decat ecranul ca sa aluneca vizibil prin animatie */
     animation: shimmer 1.4s infinite linear;
     border-radius: 4px;
 }
 
 .tl-card-skeleton {
-    pointer-events: none;
+    pointer-events: none; /* placeholder-ul nu trebuie sa fie clickabil — e fals, nu duce nicaieri */
 }
 
+/* dimensiuni exacte ca placeholder-ele sa "tina locul" cu cardurile reale (evita layout shift cand vin datele) */
 .sk-imagine {
-    width: 72px;
+    width: 72px;            /* = .tl-card-imagine */
     height: 56px;
     border-radius: 8px;
     flex-shrink: 0;
@@ -160,32 +180,34 @@
 
 .sk-badge {
     height: 18px;
-    border-radius: 10px;
+    border-radius: 10px;    /* pill ca badge-urile reale */
 }
 
 .sk-titlu {
     height: 14px;
     margin: 6px 0 5px;
     border-radius: 4px;
-    width: 65%;
+    width: 65%;             /* nu 100% — ca sa para titlu de lungime "naturala", nu o bara perfecta */
 }
 
 .sk-desc {
     height: 12px;
     border-radius: 4px;
-    width: 88%;
+    width: 88%;             /* descriere mai lunga decat titlul */
 }
 
+/* ===== PAGINARE ===== */
 .tl-paginare {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: center; /* centrat orizontal sub lista */
     gap: 4px;
     padding: 24px 0 8px;
 }
 
+/* buton de pagina (numar sau sageata) */
 .tl-pag-btn {
-    min-width: 36px;
+    min-width: 36px;        /* min-width nu width: butoanele cu doua cifre (10, 11) sa nu fie comprimate */
     height: 36px;
     padding: 0 10px;
     border-radius: 8px;
@@ -197,32 +219,35 @@
     transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.tl-pag-btn:hover:not([disabled]) { background: #eaf3de; border-color: #2d6a2d; color: #27500a; }
-.tl-pag-btn.activ                 { background: #2d6a2d; border-color: #2d6a2d; color: white; }
-.tl-pag-btn[disabled]             { opacity: 0.35; cursor: default; }
+.tl-pag-btn:hover:not([disabled]) { background: #eaf3de; border-color: #2d6a2d; color: #27500a; } /* :not([disabled]) — sageata "anterior" pe pagina 1 nu reactioneaza la hover */
+.tl-pag-btn.activ                 { background: #2d6a2d; border-color: #2d6a2d; color: white; } /* pagina curenta — verde plin */
+.tl-pag-btn[disabled]             { opacity: 0.35; cursor: default; } /* sageti la capete — vizibile dar "stinse" */
 
+/* ===== MOBILE ===== */
+/* la <=768px sidebar-ul trece SUB header (in loc de stanga), iar filtrele devin chips orizontale */
 @media (max-width: 768px) {
     .tl-header {
-        padding: 20px 16px 0;
+        padding: 20px 16px 0; /* mai putin padding lateral — ecran mai ingust */
     }
 
-    .tl-header h1 { font-size: 22px; }
+    .tl-header h1 { font-size: 22px; } /* h1 mai mic — 28px e prea agresiv pe telefon */
 
     .tl-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* o singura coloana — sidebar-ul si continutul stau unul sub altul */
     }
 
     .tl-sidebar {
-        border-right: none;
-        border-bottom: 0.5px solid #eaf3de;
+        border-right: none;                       /* nu mai e separator vertical (sidebar-ul nu mai e la stanga) */
+        border-bottom: 0.5px solid #eaf3de;       /* in loc, separator orizontal sub sidebar */
         padding: 12px 16px;
         gap: 16px;
     }
 
     .tl-sidebar-titlu {
-        margin: 0 0 6px;
+        margin: 0 0 6px; /* mai compact pe mobil */
     }
 
+    /* filtrele devin chips orizontale (mai economic ca spatiu vertical decat coloana) */
     .tl-filtre {
         flex-direction: row;
         flex-wrap: wrap;
@@ -243,13 +268,14 @@
         padding: 12px;
     }
 
+    /* poster mai mic pe mobil — lasa mai mult spatiu pentru titlu */
     .tl-card-imagine {
         width: 56px;
         height: 44px;
     }
 
     .tl-card-info p {
-        display: none;
+        display: none; /* descrierea sare pe mobil — titlul + badges-urile sunt destule */
     }
 
     .tl-card-info h2 {

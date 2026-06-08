@@ -1,3 +1,5 @@
+/* ===== RESET LOCAL ===== */
+/* Fundal crem-cald (pamant) pentru tematica de "gradina" */
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -5,10 +7,12 @@ body {
 }
 
 main {
-    flex: 1;
+    flex: 1; /* sticky footer pattern din global.css */
     padding: 40px 32px;
 }
 
+/* ===== HEADER PAGINA ===== */
+/* Rand cu titlu+subtitlu la stanga, caseta cu statistici la dreapta */
 .gradina-header {
     display: flex;
     justify-content: space-between;
@@ -17,21 +21,22 @@ main {
 }
 
 .subtitlu {
-    color: #7a5c3f;
+    color: #7a5c3f; /* maro pamant — asorteaza cu fundalul si border-ul ghivecelor */
     margin: 0 0 12px;
     font-size: 14px;
 }
 
+/* Caseta cu "X/Y plante obtinute" din header */
 .statistici {
     background: white;
-    border: 1px solid #c4a882;
+    border: 1px solid #c4a882; /* contur maro pamant */
     border-radius: 8px;
     padding: 8px 20px;
     text-align: center;
 }
 
 .stat-numar {
-    display: block;
+    display: block; /* numar pe randul lui (deasupra label-ului) */
     font-size: 22px;
     font-weight: 500;
     color: #27500a;
@@ -42,72 +47,55 @@ main {
     color: #7a5c3f;
 }
 
+/* ===== BARA DE PROGRES GENERALA ===== */
+/* "Conducta" sub header — fundal verde pal cu border verde mai inchis (vizibil cand bara e goala) */
 .progress-bar-container {
     height: 8px;
     background: #eaf3de;
     border-radius: 4px;
     margin-bottom: 32px;
-    overflow: hidden;
+    overflow: hidden; /* taie bara umpluta la 100% sa nu iasa din container */
     border: 0.5px solid #c0dd97;
-}
-
-.planta.castigata {
-    border-color: #3b6d11;
-    border-bottom-color: #1a4a1a;
-    background: #f5faf0;
-}
-
-.categorie-sectiune h2 {
-    font-size: 16px;
-    font-weight: 500;
-    color: #27500a;
-    margin: 0 0 16px;
-    padding-bottom: 8px;
-    border-bottom: 0.5px solid #c0dd97;
-}
-
-h1 {
-    color: #27500a;
-    margin: 0 0 4px;
-    font-size: 28px;
 }
 
 .progress-bar {
     height: 100%;
-    background: #639922;
+    background: #639922; /* verde mai intens — bara "plina" */
     border-radius: 4px;
 }
 
-.categorie-sectiune {
-    margin-bottom: 40px;
-}
-
-.gradina-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 16px;
-}
-
+/* ===== CARDS PLANTA — STIL "GHIVECI" ===== */
+/* Creativitate: border-radius doar in colturile de sus + border-bottom gros maro =
+   ilustreaza vizual un ghiveci/glastra cu planta inauntru */
 .planta {
     background: white;
-    border-radius: 10px 10px 0 0;
+    border-radius: 10px 10px 0 0; /* doar coltzurile DE SUS rotunjite — partea de jos ramane patrata ca "fundul" ghiveciului */
     padding: 10px 10px 0;
     text-align: center;
     border: 1px solid #c4a882;
-    border-bottom: 4px solid #7a5c3f;
-    text-decoration: none;
+    border-bottom: 4px solid #7a5c3f; /* "podea" groasa maro inchis — pamantul din ghiveci */
+    text-decoration: none; /* scoatem underline-ul default de pe <a> */
     transition: transform 0.2s;
     display: block;
 }
 
 .planta:hover {
-    transform: translateY(-6px);
+    transform: translateY(-6px); /* "se ridica" la hover — micro-feedback ca e clickabil */
 }
 
+/* Planta blocata = lectie nefinalizata: cardul intreg primeste opacitate redusa */
 .planta.blocata {
     opacity: 0.55;
 }
 
+/* Planta castigata = lectie cu test promovat: border verde + fundal foarte pal verde */
+.planta.castigata {
+    border-color: #3b6d11;
+    border-bottom-color: #1a4a1a; /* podeaua "uscata"/inchisa la culoare cand planta a fost ingrijita */
+    background: #f5faf0;
+}
+
+/* Container pentru imagine — relative ca .lacat (absolute) sa se pozitioneze in el */
 .planta-imagine {
     position: relative;
     width: 100%;
@@ -118,19 +106,22 @@ h1 {
 .planta-imagine img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* umple containerul fara distorsiune */
     border-radius: 6px;
 }
 
+/* Filtru grayscale aplicat IMAGINII din interiorul plantelor blocate */
+/* (logica de blocat e tinuta in JS prin clasa .blocata, dar efectul vizual e exclusiv CSS) */
 .planta.blocata .planta-imagine img {
     filter: grayscale(100%);
 }
 
+/* Iconul de lacat 🔒 suprapus peste imaginea grayscale a plantelor blocate */
 .lacat {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); /* truc clasic pentru centrare perfecta cu position:absolute */
     font-size: 28px;
 }
 
@@ -140,11 +131,36 @@ h1 {
     margin: 0 0 8px;
 }
 
-.gol {
-    color: #7a5c3f;
-    font-size: 14px;
+/* ===== GRUPARE PE CATEGORII ===== */
+/* Fiecare sectiune = o categorie (Sortat, Irigare, Ingrijire etc.) cu cardurile ei dedesubt */
+.categorie-sectiune {
+    margin-bottom: 40px;
 }
 
+.categorie-sectiune h2 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #27500a;
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid #c0dd97; /* separator subtil sub titlul categoriei */
+}
+
+/* Grid responsiv: 150px minim per card, umple cate intra in latimea disponibila */
+.gradina-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+h1 {
+    color: #27500a;
+    margin: 0 0 4px;
+    font-size: 28px;
+}
+
+/* ===== RESPONSIVE — TABLETA ===== */
+/* La <=768px micsoram padding-ul, plantele se micsoreaza (120px minim), header devine column */
 @media (max-width: 768px) {
     main {
         padding: 24px 16px;
@@ -156,17 +172,19 @@ h1 {
     }
 
     .gradina-header {
-        flex-direction: column;
+        flex-direction: column;   /* titlu deasupra, statistici dedesubt */
         align-items: flex-start;
         gap: 12px;
     }
 
     .statistici {
-        width: 100%;
+        width: 100%; /* caseta de statistici se intinde pe toata latimea sub titlu */
         box-sizing: border-box;
     }
 }
 
+/* ===== RESPONSIVE — TELEFON ===== */
+/* La <=480px fortam exact 2 coloane pe rand (auto-fill ar putea face si o singura) */
 @media (max-width: 480px) {
     main {
         padding: 20px 16px;
@@ -177,12 +195,12 @@ h1 {
     }
 
     .gradina-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr); /* exact 2 coloane — predictibil pe ecran ingust */
         gap: 10px;
     }
 
     .planta-imagine {
-        height: 100px;
+        height: 100px; /* mai scund pe telefon ca sa intre mai multe carduri vizibil */
     }
 
     .planta-nume {

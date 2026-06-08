@@ -182,13 +182,14 @@ h1 {
     main {
         flex: 1;
         min-height: 0;
+        padding: 16px 8px;
         overflow-y: auto;
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
     }
 
-    .tabel-clasament {
-        table-layout: auto;
+    .tabel-card {
+        padding: 8px 8px 16px; /* card stramt ca tabelul sa aiba mai mult loc pe ecrane mici */
     }
 
     .tabel-clasament th:nth-child(3),
@@ -196,17 +197,28 @@ h1 {
         display: none;
     }
 
-    .tabel-clasament th:nth-child(1),
-    .tabel-clasament th:nth-child(2),
-    .tabel-clasament th:nth-child(3),
-    .tabel-clasament th:nth-child(4) {
-        width: auto;
-    }
+    /* procente fixe ca tabelul sa nu se umfle dupa continut si sa iasa din card pe latimi mici (~350px) */
+    .tabel-clasament th:nth-child(1) { width: 55%; }
+    .tabel-clasament th:nth-child(2) { width: 20%; }
+    .tabel-clasament th:nth-child(4) { width: 25%; }
 
     .tabel-clasament th,
     .tabel-clasament td {
-        padding: 10px 8px;
-        font-size: 13px;
+        padding: 10px 4px;
+        font-size: 12px;
+    }
+
+    .poza-mica,
+    .poza-mica-placeholder {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+    }
+
+    .utilizator {
+        width: 100%; /* pe mobil container-ul fix de 160px iesea din celula — il las sa umple coloana ca username-ul sa poata face ellipsis */
+        gap: 4px;
+        box-sizing: border-box;
     }
 
     .export-butoane {
