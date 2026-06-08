@@ -330,8 +330,8 @@ Endpoint-urile principale sunt expuse sub prefixul `/api`. Majoritatea raspunsur
 | Metoda | Endpoint | Descriere |
 |---|---|---|
 | GET | `/api/clasament?limit={n}` | Top utilizatori (JSON, `n` max 50) |
-| GET | `/clasament?action=exportCSV` | **Export clasament in format CSV** (descarcare) |
-| GET | `/clasament?action=exportJSON` | **Export clasament in format JSON** (descarcare) |
+| GET | `/api/clasament/exportCSV` | **Export clasament in format CSV** (descarcare) |
+| GET | `/api/clasament/exportJSON` | **Export clasament in format JSON** (descarcare) |
 | GET | `/api/rss/clasament` | Flux RSS 2.0 cu top 10 utilizatori |
 | GET | `/api/rss/clasament/{count}` | Flux RSS parametrizat (numar elemente) |
 | GET | `/rss` | Alias direct pentru fluxul RSS |
@@ -359,7 +359,7 @@ Toate endpoint-urile cer rol de administrator (rank ≥ 1). Endpoint-urile pentr
 
 ## Specificatia cerintelor software
 
-> **Raport complet:** Specificarea detaliata a cerintelor in format **Scholarly HTML** (conform machetei IEEE SRS) este disponibila la [`requirements.html`](requirements.html). Documentul HTML respecta principiile W3C Scholarly HTML (semantica bruta, fara stiluri inline, identificatori unici pentru ancore) si poate fi accesat dupa instalare la URL-ul `<path-instalare>/requirements.html` (ex: `/Proiect-Tehnologii-Web/requirements.html`).
+> **Raport complet:** Specificarea detaliata a cerintelor in format **Scholarly HTML** (conform machetei IEEE SRS) este disponibila la [`documentatie/requirements.html`](documentatie/requirements.html). Documentul HTML respecta principiile W3C Scholarly HTML (semantica bruta, fara stiluri inline, identificatori unici pentru ancore) si poate fi accesat dupa instalare prin URL-ul curat `<path-instalare>/documentatie/requirements` (ex: `/Proiect-Tehnologii-Web/documentatie/requirements`). Varianta fizica se afla in `documentatie/requirements.html`, iar accesul direct la `.html` este normalizat de `.htaccess`.
 
 Sectiunea de fata ofera o sinteza in format Markdown a aceluiasi document, urmand structura IEEE SRS.
 
@@ -535,7 +535,7 @@ Sistemul ofera o pagina de ajutor pentru orientarea utilizatorilor.
 
 #### FR11 - Export date
 
-Sistemul permite descarcarea clasamentului in formate deschise (CSV si JSON) direct din pagina `/clasament`, prin parametrul `action=exportCSV` sau `action=exportJSON`. Implementarea foloseste `fputcsv()` pentru CSV si `json_encode()` cu suport UTF-8 pentru JSON.
+Sistemul permite descarcarea clasamentului in formate deschise (CSV si JSON) direct din pagina `/clasament`, prin endpoint-urile `/api/clasament/exportCSV` si `/api/clasament/exportJSON`. Implementarea foloseste `fputcsv()` pentru CSV si `json_encode()` cu suport UTF-8 pentru JSON.
 
 Aceste exporturi functioneaza ca endpoint-uri HTTP de export: returneaza date standardizate, descarcabile de browser sau consumabile de clienti externi, fara a depinde de randarea HTML a paginii.
 
@@ -616,14 +616,14 @@ Aplicatia ofera export al clasamentului in formate deschise (CSV si JSON) si ser
 
 ### Export clasament
 
-Din pagina `/clasament`, doua butoane permit descarcarea topului complet al utilizatorilor:
+Din pagina `/clasament`, doua butoane permit descarcarea topului complet al utilizatorilor prin servicii API dedicate:
 
 | Format | URL | Tip MIME | Continut |
 |---|---|---|---|
-| CSV | `/clasament?action=exportCSV` | `text/csv; charset=utf-8` | Coloane: `Pozitie`, `Username`, `Puncte`, `Lectii completate` |
-| JSON | `/clasament?action=exportJSON` | `application/json; charset=utf-8` | Array de obiecte cu `pozitie`, `username`, `puncte`, `lectii_completate` |
+| CSV | `/api/clasament/exportCSV` | `text/csv; charset=utf-8` | Coloane: `Pozitie`, `Username`, `Puncte`, `Lectii completate` |
+| JSON | `/api/clasament/exportJSON` | `application/json; charset=utf-8` | Array de obiecte cu `pozitie`, `username`, `puncte`, `lectii_completate` |
 
-Implementarea foloseste `fputcsv()` pentru CSV (escape automat al delimitatorilor) si `json_encode()` cu flag-urile `JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE` pentru JSON. Codul se afla in `controllers/ClasamentController.php`, metodele `exportCSV()` si `exportJSON()`.
+Implementarea foloseste `fputcsv()` pentru CSV (escape automat al delimitatorilor) si `json_encode()` cu flag-urile `JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE` pentru JSON. Rutarea se face prin `controllers/ApiController.php`, iar generarea fisierelor se afla in `controllers/ClasamentController.php`, metodele `exportCSV()` si `exportJSON()`.
 
 **Exemplu CSV:**
 
@@ -756,6 +756,11 @@ Proiect-Tehnologii-Web/
 |
 |-- data/
 |   `-- help.txt                     # Continut pagina de ajutor
+|
+|-- documentatie/
+|   |-- requirements.html            # Specificatia cerintelor software (Scholarly HTML)
+|   |-- api-services.md              # Documentatie separata pentru serviciile API
+|   `-- DiagrameC4/                  # Diagrame arhitecturale C4
 |
 `-- util/
     |-- composer.json                # Dependinta: firebase/php-jwt ^7.0

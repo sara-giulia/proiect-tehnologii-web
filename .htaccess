@@ -6,9 +6,13 @@ RewriteEngine On
 RewriteCond %{REQUEST_URI} !router\.php$
 RewriteRule ^([^/]+)\.php$ $1 [R=301,L]
 
-# Redirecteaza accesul direct la fisiere .html din radacina catre URL curat
+# Redirecteaza accesul direct la fisiere .html catre URL curat
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?]
+RewriteRule ^(.+)\.html$ $1 [R=301,L]
+
+# Serveste fisiere .html prin URL fara extensie, inclusiv din subfoldere
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^([^/]+)$ $1.html [L]
+RewriteRule ^(.+)$ $1.html [L]
 
 # Ruteaza totul prin router.php
 RewriteCond %{REQUEST_FILENAME} !-f

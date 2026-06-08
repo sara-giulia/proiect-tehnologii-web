@@ -58,8 +58,8 @@ switch($route) {
         header("Location: " . app_url('/'));
         exit();
 
-    case 'requirements': // ruta scurta catre fisierul static cu cerintele proiectului
-        header("Location: " . app_url('/requirements.html'));
+    case 'requirements': // ruta curata catre documentatia cerintelor
+        header("Location: " . app_url('/documentatie/requirements'));
         exit();
 
     // Login/register/logout folosesc acelasi controller, diferentiate prin parametrul din constructor

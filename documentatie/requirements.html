@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Specificația Cerințelor Software (SRS) — GaT: Gardening Tutor</title>
     <meta name="description" content="Documentul de specificare a cerințelor software pentru aplicația GaT (Gardening Tutor), în format Scholarly HTML conform machetei IEEE SRS.">
-    <meta name="author" content="Mătăsel Sara-Giulia, Pleșca George-Claude">
-    <link rel="stylesheet" href="css/requirements.css">
+    <meta name="author" content="Mătăsel Sara-Giulia, Pleșca George-Claudiu">
+    <link rel="stylesheet" href="../css/requirements.css">
 </head>
 <body>
 
@@ -20,7 +20,7 @@
                 <span property="schema:name">Mătăsel Sara-Giulia</span>
             </span>,
             <span property="schema:author" typeof="schema:Person">
-                <span property="schema:name">Pleșca George-Claude</span>
+                <span property="schema:name">Pleșca George-Claudiu</span>
             </span>
         </p>
         <p class="meta">
@@ -396,8 +396,11 @@
             <ul>
                 <li><code>README.md</code> — ghid de instalare, configurare, utilizare și descriere
                     arhitecturală a proiectului.</li>
-                <li><code>requirements.html</code> — prezentul document (Scholarly HTML), accesibil la
-                    URL-ul <code>&lt;path-instalare&gt;/requirements.html</code> (ex: <code>/Proiect-Tehnologii-Web/requirements.html</code>).</li>
+                <li><code>documentatie/requirements.html</code> — prezentul document (Scholarly HTML),
+                    accesibil prin ruta curată <code>&lt;path-instalare&gt;/documentatie/requirements</code>
+                    (ex: <code>/Proiect-Tehnologii-Web/documentatie/requirements</code>). Accesul direct la
+                    varianta cu extensie <code>.html</code> este normalizat de <code>.htaccess</code>
+                    către URL-ul fără extensie.</li>
                 <li>Pagina <code>/help</code> din aplicație — informații de orientare pentru
                     utilizatorul final, încărcate din <code>data/help.txt</code>.</li>
                 <li>Comentarii inline în codul sursă PHP și JavaScript.</li>
@@ -744,11 +747,11 @@
             <ul class="requirements-list">
                 <li><span class="req-id">FR-4.8.1</span> Pagina <code>/clasament</code> <em>trebuie</em>
                     să ofere două butoane vizibile pentru descărcarea clasamentului în format CSV și JSON.</li>
-                <li><span class="req-id">FR-4.8.2</span> URL-ul <code>GET /clasament?action=exportCSV</code>
+                <li><span class="req-id">FR-4.8.2</span> URL-ul <code>GET /api/clasament/exportCSV</code>
                     <em>trebuie</em> să returneze un fișier CSV cu coloanele <code>Pozitie</code>,
                     <code>Username</code>, <code>Puncte</code>, <code>Lectii completate</code>, generat
                     cu <code>fputcsv()</code> pentru escape automat al delimitatorilor.</li>
-                <li><span class="req-id">FR-4.8.3</span> URL-ul <code>GET /clasament?action=exportJSON</code>
+                <li><span class="req-id">FR-4.8.3</span> URL-ul <code>GET /api/clasament/exportJSON</code>
                     <em>trebuie</em> să returneze un array JSON serializat cu
                     <code>JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE</code>.</li>
                 <li><span class="req-id">FR-4.8.4</span> Ambele exporturi <em>trebuie</em> să includă
@@ -840,7 +843,9 @@
                     pentru a evita overhead-ul reconectării.</li>
                 <li><span class="req-id">NFR-5.1.4</span> Resursele statice (CSS, JS, imagini) <em>trebuie</em>
                     să fie servite direct de Apache, ocolind PHP-ul (configurat prin <code>.htaccess</code>
-                    cu condiția <code>!-f</code>).</li>
+                    cu condiția <code>!-f</code>). Fișierele HTML statice din subfoldere <em>trebuie</em>
+                    să poată fi accesate și prin URL fără extensie, cu redirect de la varianta
+                    <code>.html</code> la varianta curată.</li>
             </ul>
         </section>
 

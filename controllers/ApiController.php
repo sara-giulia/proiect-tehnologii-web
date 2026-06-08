@@ -31,7 +31,6 @@ class ApiController {
             case 'clasament':       $this->handleClasament($id);            break;
             case 'profil':          $this->handleProfil($id);               break;
             case 'gradina':         $this->handleGradina();                 break;
-            //case 'drafts':          $this->handleDrafts();                  break;
             case 'categorie':       $this->handleCategoriePage($id);        break;
             case 'lectie':          $this->handleLectiePage($id);           break;
             case 'create-lesson':   $this->handleCreateLesson($id, $sub);   break;
@@ -108,6 +107,7 @@ class ApiController {
         exit();
     }
 
+    // Functie helper pentru a limita anumite servicii doar administratorilor
     private function requireAdmin(): int {
         $user_id = $this->requireAuth();
         $userModel = new UserModel();
@@ -118,6 +118,7 @@ class ApiController {
         return $user_id;
     }
 
+    // Functie helper pentru a limita administratorii de un rang inferior din a accesa anumite servicii
     private function requireRank($rank, $admin_id){
         $currentRank = (new AdminPanelModel())->getAdminRank($admin_id);
         if($rank > $currentRank){
@@ -286,10 +287,12 @@ class ApiController {
     }
 
     // ── Teste ────────────────────────────────────────────────────────────────
-    //  GET  /api/test/{id}/start
-    //  POST /api/test-attempt/{id}/submit
-    //  GET  /api/create-test/load
-    //  POST /api/create-test/preview
+    //  GET  /api/test/{id}/start                       - Incepe un attempt nou si preia datele destului          
+    //  GET  /api/create-test/load                      - DEPRECATED. Inainte, reincarca datele editorului de teste
+    //  POST /api/create-test/preview                   - Preia date pentru preview
+    //  POST /api/create-test/save                      - Salveaza testul creat
+    //  POST /api/test-attempt/{attempt_id}/submit      - Face submit la un attempt
+    //  GET  /api/test-attempt/{attempt_id}             - Preia datele legate de rezultatelel optinute
 
     private function handleTests($id, $sub){
         if(!$id || !(new TestModel())->testExistsById($id)){
@@ -363,16 +366,20 @@ class ApiController {
 
 
     // ── Clasament ────────────────────────────────────────────────────────────
-    //  GET /api/clasament       ?limit=10
-    //  GET /api/clasament/me    pozitia user-ului logat (cand nu e in top N)
+    //  GET /api/clasament              ?limit=10
+    //  GET /api/clasament/me           pozitia user-ului logat (cand nu e in top N)
+    //  GET /api/clasament/exportJSON   exporta JSON-ul asociat clasamentului (?limit=10)
+    //  GET /api/clasament/exportCSV    exporta CSV-ul asociat clasamentului (?limit=10)
 
     private function handleClasament($sub = null): void {
         $this->only('GET');
-        if ($sub === 'me') {
-            new ClasamentController('getJsonMe');
-        } else {
-            new ClasamentController('getJson');
+        switch($sub){
+            case 'me':          new ClasamentController('getJsonMe');   break;
+            case 'exportJSON':  new ClasamentController('exportJSON');  break;
+            case 'exportCSV':   new ClasamentController('exportCSV');   break;
+            default:            new ClasamentController('getJson');     break;
         }
+
     }
 
     // ── Profil ───────────────────────────────────────────────────────────────
@@ -479,15 +486,6 @@ class ApiController {
         $this->requireAuth();
         new GradinaController('getJson');
     }
-
-    // ── Drafts ───────────────────────────────────────────────────────────────
-    //  GET /api/drafts    (admin)
-
-    // private function handleDrafts(): void {
-    //     $this->only('GET');
-    //     $this->requireAdmin();
-    //     new DraftsController('getJson');
-    // }
 
     // ── Categorie (lista lectii) ──────────────────────────────────────────────
     //  GET /api/categorie/{slug}
@@ -687,6 +685,9 @@ class ApiController {
 
         $this->respond(405, null, 'Metoda nepermisa');
     }
+
+    // ── Flux RSS ───────────────────────────────────────────────────────────
+    // GET /api/rss/clasament/{count}   - preia clasamentul intr-un flux rss. Numarul de utilizatori preluati se poate modifica
 
     private function handleRss($action, $sub = null){
 
