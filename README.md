@@ -21,7 +21,6 @@ GaT este o aplicatie Web educationala pentru invatarea interactiva a conceptelor
 - [Import si export date](#import-si-export-date)
 - [Structura proiectului](#structura-proiectului)
 - [Model de date](#model-de-date)
-- [Directii viitoare](#directii-viitoare)
 - [Licenta](#licenta)
 - [Autori](#autori)
 
@@ -947,14 +946,6 @@ utilizatori 1 ─── 1 utilizatori_normali
 utilizatori 1 ─── N progres ─── N 1 lectii
 categorii   1 ─── N lectii
 ```
-
-## Directii viitoare
-
-- Extinderea exportului si la lectii/progres in formate CSV si JSON.
-- Normalizarea completa a textelor cu diacritice in fisierele SQL existente.
-- Validarea HTML/CSS cu instrumente W3C.
-- Adaugarea de teste automate pentru API.
-- Extinderea continutului educational cu sezoane, plante si activitati noi.
 
 ## Licenta
 
