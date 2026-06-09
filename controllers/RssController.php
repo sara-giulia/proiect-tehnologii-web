@@ -27,17 +27,14 @@
         }
 
         /* 
-            Folosind XML Writter, se construieste xml-ul echivalent feed-ului RSS, care va fi afisat pe pagina
+            Creeaza fluxul RSS pentru clasament folosind XMLWriter. Un RSS valid are un document XML cu elementul 
+            radacina <rss version="2.0">, in interiorul caruia se afla un singur <channel>. Canalul descrie feed-ul prin elemente
+            precum <title>, <link>, <description> si <pubDate>, iar continutul publicat este reprezentat prin mai multe elemente
+            <item>. Fiecare item din acest feed contine titlul pozitiei din clasament, o descriere, link-ul catre
+            pagina de clasament si un <guid> stabil, astfel incat cititoarele RSS sa poata identifica intrarile.
+            La final, XML-ul este trimis direct ca raspuns.
 
         */
-        // Creeaza fluxul RSS pentru clasament folosind XMLWriter. Un RSS valid are
-        // un document XML cu elementul radacina <rss version="2.0">, in interiorul
-        // caruia se afla un singur <channel>. Canalul descrie feed-ul prin elemente
-        // precum <title>, <link>, <description> si <pubDate>, iar continutul publicat
-        // este reprezentat prin mai multe elemente <item>. Fiecare item din acest
-        // feed contine titlul pozitiei din clasament, o descriere, link-ul catre
-        // pagina de clasament si un <guid> stabil, astfel incat cititoarele RSS sa
-        // poata identifica intrarile. La final, XML-ul este trimis direct ca raspuns.
         public function buildClasamentRss($count, $feedLink){
             $this->items = $this->model->getClasamentData($count);
             $xml = new XMLWriter();

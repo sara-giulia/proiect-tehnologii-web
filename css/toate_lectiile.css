@@ -220,7 +220,7 @@
 }
 
 .tl-pag-btn:hover:not([disabled]) { background: #eaf3de; border-color: #2d6a2d; color: #27500a; } /* :not([disabled]) — sageata "anterior" pe pagina 1 nu reactioneaza la hover */
-.tl-pag-btn.activ                 { background: #2d6a2d; border-color: #2d6a2d; color: white; } /* pagina curenta — verde plin */
+.tl-pag-btn.activ                 { background: #2d6a2d; border-color: #1f4a1f; color: white; } /* pagina curenta — verde plin */
 .tl-pag-btn[disabled]             { opacity: 0.35; cursor: default; } /* sageti la capete — vizibile dar "stinse" */
 
 /* ===== MOBILE ===== */

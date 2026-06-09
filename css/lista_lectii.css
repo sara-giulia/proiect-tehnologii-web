@@ -143,7 +143,7 @@ body {
 
 /* :not([disabled]) → nu evidentiem cu hover butoanele dezactivate (« pe pag 1, » pe ultima) */
 .tl-pag-btn:hover:not([disabled]) { background: #eaf3de; border-color: #2d6a2d; color: #27500a; }
-.tl-pag-btn.activ                 { background: #2d6a2d; border-color: #2d6a2d; color: white; } /* pagina curenta, verde plin */
+.tl-pag-btn.activ                 { background: #2d6a2d; border-color: #1f4a1f; color: white; } /* pagina curenta, verde plin */
 .tl-pag-btn[disabled]             { opacity: 0.35; cursor: default; }
 
 @media (max-width: 768px) {

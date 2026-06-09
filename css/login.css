@@ -38,7 +38,7 @@ form {
     padding: 0;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0,0,0,0);          /* taie continutul vizibil la 0x0 */
+    clip-path: inset(50%);        /* taie continutul vizibil la 0x0 */
     white-space: nowrap;
     border: 0;
 }
