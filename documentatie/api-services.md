@@ -16,7 +16,7 @@ Controller central:
 controllers/ApiController.php
 ```
 
-Exemplu pentru instalarea locala standard:
+Exemplu pentru utilizare serviciu API standard
 
 ```text
 http://localhost/Proiect-Tehnologii-Web/api/lectii
