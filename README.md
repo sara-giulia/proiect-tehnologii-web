@@ -948,14 +948,6 @@ utilizatori 1 ─── N progres ─── N 1 lectii
 categorii   1 ─── N lectii
 ```
 
-## Directii viitoare
-
-- Extinderea exportului si la lectii/progres in formate CSV si JSON.
-- Normalizarea completa a textelor cu diacritice in fisierele SQL existente.
-- Validarea HTML/CSS cu instrumente W3C.
-- Adaugarea de teste automate pentru API.
-- Extinderea continutului educational cu sezoane, plante si activitati noi.
-
 ## Licenta
 
 Codul sursa al proiectului este distribuit sub licenta MIT.
