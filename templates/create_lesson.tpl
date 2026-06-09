@@ -15,7 +15,7 @@
 
     <div class="editor-layout">
         <div class="formular">
-            <h2>{{titlu_pagina}}</h2>
+            <h1>{{titlu_pagina}}</h1>
 
             <span style="display:{{display_eroare}}; color:red;">{{eroare}}</span>
 

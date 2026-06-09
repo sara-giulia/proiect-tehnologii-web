@@ -149,7 +149,7 @@ function renderPreview(data) {
             // img_preview_X = blob: local (upload nou) || imagine_existenta_X = cale BD (editare fara upload nou)
             const url = data['img_preview_' + img_idx] || imagePathForPreview(data['imagine_existenta_' + img_idx]);
             html += isSafeImageUrl(url)                                                             // Whitelist contra URL-urilor maliticioase
-                ? `<img src="${encodeHTML(url)}" class="imagine-mijloc">`                           // OK -> randa imaginea
+                ? `<img src="${encodeHTML(url)}" class="imagine-mijloc" alt="imagine_mijloc">`                           // OK -> randa imaginea
                 : `<div class="imagine-placeholder">Imagine</div>`;                                 // Nu OK / lipseste -> placeholder
             img_idx++;
 
@@ -188,7 +188,7 @@ function renderPreview(data) {
             const colStanga = tipStanga === 'text'
                 ? `<p>${textStanga || '<span class="text-placeholder">Text stânga...</span>'}</p>`  // Placeholder cand text gol
                 : ( isSafeImageUrl(imgStanga)
-                    ? `<img src="${imgStanga}" class="imagine-lateral">`
+                    ? `<img src="${imgStanga}" class="imagine-lateral" alt = "imagine-laterala">`
                     : `<div class="imagine-placeholder">Imagine stânga</div>`
                 );
 
@@ -196,7 +196,7 @@ function renderPreview(data) {
             const colDreapta = tipDreapta === 'text'
                 ? `<p>${textDreapta || '<span class="text-placeholder">Text dreapta...</span>'}</p>`
                 : ( isSafeImageUrl(imgDreapta)
-                    ? `<img src="${imgDreapta}" class="imagine-lateral">`
+                    ? `<img src="${imgDreapta}" class="imagine-lateral" alt = "imagine-laterala">`
                     : `<div class="imagine-placeholder">Imagine dreapta</div>`
                 );
 
