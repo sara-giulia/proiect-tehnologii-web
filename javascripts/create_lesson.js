@@ -149,12 +149,11 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         div.className = 'field';
 
         div.innerHTML = `
-            <label>Paragraf<br>
+            <label>Paragraf</label>
             <div class="paragrafe">
-            <textarea name="paragrafe[]"></textarea>
-            </label>
-            <input type="hidden" name="numar_campuri[]" value="1">
-            <button type="button" class="btn-delete" onclick="stergeCamp(this)">- Paragraf</button>
+                <textarea name="paragrafe[]"></textarea>
+                <input type="hidden" name="numar_campuri[]" value="1">
+                <button type="button" class="btn-delete" onclick="stergeCamp(this)">- Paragraf</button>
             </div>
         `;
 
@@ -192,12 +191,11 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         div.className = 'field';
 
         div.innerHTML = `
-            <label>Sfat<br>
+            <label>Sfat</label>
             <div class="tips_field">
-            <textarea name="sfaturi[]"></textarea>
-            </label>
-            <input type="hidden" name="numar_campuri[]" value="3">
-            <button type="button" class="btn-delete" onclick="stergeCamp(this)">- Sfat</button>
+                <textarea name="sfaturi[]"></textarea>
+                <input type="hidden" name="numar_campuri[]" value="3">
+                <button type="button" class="btn-delete" onclick="stergeCamp(this)">- Sfat</button>
             </div>
         `;
 
@@ -307,7 +305,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             } else if(tip == 2) {
                 const url = data['img_preview_' + img_idx] || imagePathForPreview(data['imagine_existenta_' + img_idx]);
                 html += isSafeImageUrl(url)
-                    ? `<img src="${encodeHTML(url)}" class="imagine-mijloc">`
+                    ? `<img src="${encodeHTML(url)}" class="imagine-mijloc" alt="Imagine lectie">`
                     : `<div class="imagine-placeholder">Imagine</div>`;
                 img_idx++;
 
@@ -342,14 +340,14 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                 const colStanga = tipStanga === 'text'
                     ? `<p>${textStanga || '<span class="text-placeholder">Text stânga...</span>'}</p>`
                     : ( isSafeImageUrl(imgStanga) 
-                        ? `<img src="${imgStanga}" class="imagine-lateral">` 
+                        ? `<img src="${encodeHTML(imgStanga)}" class="imagine-lateral" alt="Imagine coloana stanga">` 
                         : `<div class="imagine-placeholder">Imagine stânga</div>`
                     );
 
                 const colDreapta = tipDreapta === 'text'
                     ? `<p>${textDreapta || '<span class="text-placeholder">Text dreapta...</span>'}</p>`
                     : ( isSafeImageUrl(imgDreapta) 
-                        ? `<img src="${imgDreapta}" class="imagine-lateral">` 
+                        ? `<img src="${encodeHTML(imgDreapta)}" class="imagine-lateral" alt="Imagine coloana dreapta">` 
                         : `<div class="imagine-placeholder">Imagine dreapta</div>`
                     );
 

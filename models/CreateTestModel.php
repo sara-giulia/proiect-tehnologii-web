@@ -343,10 +343,12 @@
     public function getPreviewData() {
         $intrebari = $_POST['intrebari'] ?? [];
         $imagini_preview = $this->createImagePreview(count($intrebari));
+        $lectie = filter_var($_POST['lectie'] ?? 0, FILTER_VALIDATE_INT);
+        $lectie = $lectie === false ? 0 : $lectie;
 
         return [
-            'lectie' => $_POST['lectie'] ?? 0,
-            'lectie_slug' => (new LectieModel())->getLessonSlug($_POST['lectie'] ?? 0), 
+            'lectie' => $lectie,
+            'lectie_slug' => (new LectieModel())->getLessonSlug($lectie), 
             'timp_limita' => $_POST['timp_limita'] ?? '',
             'punctaj_maxim' => $_POST['punctaj_maxim'] ?? '',
             'punctaj_minim' => $_POST['punctaj_minim'] ?? '',

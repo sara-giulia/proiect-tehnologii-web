@@ -40,13 +40,13 @@
     line-height: 1;
 }
 
-.pagina-404 h2 {
+.pagina-404 h1 {
     color: #1a3d1a;
     font-size: 26px;
     margin: 0;
 }
 
-.pagina-banned h2 {
+.pagina-banned h1 {
     color: #bb1a1a;
     font-size: 36px;
     font-weight: bolder;

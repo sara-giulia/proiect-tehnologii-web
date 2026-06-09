@@ -15,7 +15,7 @@
     <main>
         <div class="pagina-404">
             <div class="cod-404">404</div>
-            <h2>Pagina nu a fost găsită</h2>
+            <h1>Pagina nu a fost găsită</h1>
             <div class="linie-verde-404"></div>
             <p>Se pare că pagina pe care o cauți s-a ofilit și a dispărut din grădina noastră. Poate a fost mutată sau nu a existat niciodată.</p>
             <div class="floare-ofilita">🥀</div>
