@@ -144,7 +144,6 @@ Pentru `OPTIONS`, raspunsul este `204 No Content`.
 
 | Metoda | Endpoint | Acces | Body |
 |---|---|---|---|
-| GET | `/api/create-lesson/load` | `[ADMIN]` | - |
 | POST | `/api/create-lesson/preview` | `[ADMIN]` | date formular lectie |
 | POST | `/api/create-lesson/save` | `[ADMIN]` | date formular lectie si fisiere |
 | POST | `/api/create-lesson/save/{id}` | `[ADMIN]` | date formular lectie si fisiere |
@@ -153,7 +152,6 @@ Descrieri:
 
 | Endpoint | Descriere |
 |---|---|
-| `/api/create-lesson/load` | Endpoint auxiliar; implementarea curenta raspunde cu `404` si `No data`. |
 | `/api/create-lesson/preview` | Intoarce datele trimise pentru previzualizarea lectiei. |
 | `/api/create-lesson/save` | Valideaza si salveaza o lectie noua. |
 | `/api/create-lesson/save/{id}` | Valideaza si salveaza modificarile unei lectii existente. |

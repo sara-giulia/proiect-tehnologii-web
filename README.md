@@ -320,7 +320,6 @@ Endpoint-urile principale sunt expuse sub prefixul `/api`. Majoritatea raspunsur
 | GET | `/api/create-test/load` | Endpoint auxiliar/deprecated pentru incarcarea datelor de creare test |
 | POST | `/api/create-test/preview` | Preview live pentru formularul de creare test |
 | POST | `/api/create-test/save` | Salvare test; raspunsul include URL-ul de redirect potrivit pentru lectie publicata sau draft |
-| GET | `/api/create-lesson/load` | Endpoint auxiliar pentru formularul de creare lectie |
 | POST | `/api/create-lesson/preview` | Preview live pentru formularul de creare lectie |
 | POST | `/api/create-lesson/save` | Salvare lectie noua |
 | POST | `/api/create-lesson/save/{id}` | Salvare modificari pentru lectie existenta |

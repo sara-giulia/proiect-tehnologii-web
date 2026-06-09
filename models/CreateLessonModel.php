@@ -2,24 +2,23 @@
 
 class CreateLessonModel {
 
-    // ia categoriile pentru select
+    // Doar id + nume pentru <select> din formular (vs ApiModel::getCategorii care intoarce mai mult)
     public function getCategorii() {
         return DB::getData("SELECT id, nume FROM categorii");
     }
 
-    // ia lectia pentru editare (doar daca apartine autorului)
+    // Ownership-check chiar in WHERE: adminul vede DOAR lectiile proprii (chiar si rang superior)
     public function getLectieEditata($id, $user_id) {
-        return DB::getRow("SELECT * FROM lectii WHERE id = ? AND id_autor = ?", 
+        return DB::getRow("SELECT * FROM lectii WHERE id = ? AND id_autor = ?",
             [$id, $user_id]);
     }
 
-    // ia campurile lectiei pentru editare
     public function getCampuriEditare($id_lectie) {
-        return DB::getData("SELECT * FROM campuri_lectie WHERE id_lectie = ? ORDER BY ordine ASC", 
+        return DB::getData("SELECT * FROM campuri_lectie WHERE id_lectie = ? ORDER BY ordine ASC",
             [$id_lectie]);
     }
 
-    // valideaza datele lectiei
+    // Validarile severe se aplica DOAR la publicare; draft-ul permite orice (work-in-progress)
     public function verifyLessonData($data) {
         $titlu = $data['titlu'];
         $status = $data['status'];
@@ -30,9 +29,11 @@ class CreateLessonModel {
         }
 
         if($status === 'publicata') {
+            // Tipurile vin ca string-uri din $_POST -> comparam cu '1','2'... nu cu int
             if(!in_array('1', $tipuri)) {
                 return ['success' => false, 'message' => 'Lecția trebuie să aibă cel puțin un paragraf!'];
             }
+            // Imagine = tip 2 (standalone) sau tip 4 (in coloana din 2col)
             if(!in_array('2', $tipuri) && !in_array('4', $tipuri)) {
                 return ['success' => false, 'message' => 'Lecția trebuie să aibă cel puțin o imagine!'];
             }
@@ -44,25 +45,27 @@ class CreateLessonModel {
         return ['success' => true, 'message' => ''];
     }
 
-    // salveaza sau actualizeaza lectia
+    // Salveaza/actualizeaza lectia + campurile, totul intr-o tranzactie
     public function saveLectie($data, $user_id, $lectie_editata) {
         try {
             DB::beginTransaction();
-            
+
+            // Atentie: uploadBanner muta fisierul fizic INAINTE de BD-transaction.
+            // Daca tranzactia da rollback, fisierul ramane orphan pe disc.
             $banner = $this->uploadBanner($lectie_editata);
 
-            // genereaza slug din titlu
+            // Slug = titlu lowercased, fara diacritice, doar [a-z0-9-]
             $slug = mb_strtolower($data['titlu']);
             $diacritice = [
                 'ă'=>'a', 'â'=>'a', 'î'=>'i', 'ș'=>'s', 'ț'=>'t',
                 'Ă'=>'a', 'Â'=>'a', 'Î'=>'i', 'Ș'=>'s', 'Ț'=>'t',
-                'ş'=>'s', 'ţ'=>'t', 'Ş'=>'s', 'Ţ'=>'t'
+                'ş'=>'s', 'ţ'=>'t', 'Ş'=>'s', 'Ţ'=>'t'  // varianta veche cu sedila
             ];
             $slug = strtr($slug, $diacritice);
             $slug = preg_replace('/[^a-z0-9]+/', '-', $slug);
             $slug = trim($slug, '-');
 
-            // verifica unicitatea slugului
+            // Daca slug-ul exista la ALTA lectie -> adaugam timestamp pentru a-l face unic
             $exists = DB::getRow("SELECT id FROM lectii WHERE slug = ?", [$slug]);
             if($exists && (!$lectie_editata || $exists['id'] != $lectie_editata['id'])) {
                 $slug = $slug . '-' . time();
@@ -73,6 +76,7 @@ class CreateLessonModel {
                     [$data['titlu'], $data['descriere'], $data['dificultate'], $data['categorie'],
                     $data['moment_propice'], $data['status'], $banner, $slug, $lectie_editata['id']]);
                 $lesson_id = $lectie_editata['id'];
+                // Strategie simpla: stergem TOATE campurile vechi si le re-inseram. Pierde id-urile -> ancorele #camp-X cad.
                 DB::execute("DELETE FROM campuri_lectie WHERE id_lectie = ?", [$lesson_id]);
             } else {
                 DB::execute("INSERT INTO lectii (titlu, descriere, dificultate, id_categorie, id_autor, moment_propice, status, imagine_banner, slug) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -92,7 +96,8 @@ class CreateLessonModel {
         }
     }
 
-    // upload banner lectie
+    // Upload banner sau pastreaza calea existenta (banner_existent vine din form ca hidden input)
+    // Validare: doar pe EXTENSIA fisierului - nu pe MIME type real. Atac posibil cu fisier rebranded.
     private function uploadBanner($lectie_editata) {
         if(isset($_FILES['imagine_banner']) && $_FILES['imagine_banner']['error'] === 0 && $_FILES['imagine_banner']['size'] > 0) {
             $ext = strtolower(pathinfo($_FILES['imagine_banner']['name'], PATHINFO_EXTENSION));
@@ -109,11 +114,11 @@ class CreateLessonModel {
         return $_POST['banner_existent'] ?? ($lectie_editata['imagine_banner'] ?? '');
     }
 
-    // salveaza campurile lectiei in bd
+    // Insereaza fiecare camp in ordinea trimisa de client. Indici separati per tip pentru ca $_POST le grupeaza pe categorii.
     private function saveCampuri($tipuri, $lesson_id, $data) {
         $imagini = $_FILES['imageField'] ?? null;
         $ordine = 1;
-        $p_idx = 0; $s_idx = 0; $img_idx = 0; $col_idx = 0;
+        $p_idx = 0; $s_idx = 0; $img_idx = 0; $col_idx = 0; // contor per tip - $_POST['paragrafe'][0], $_POST['paragrafe'][1]...
 
         foreach($tipuri as $type) {
             if($type == 1) {
@@ -191,7 +196,7 @@ class CreateLessonModel {
         return $_POST[$field . '_existenta'][$col_idx] ?? '';
     }
 
-    // ia datele din POST pentru salvare
+    // Maps directe pe form fields. 'actiune' = butonul apasat (Publica/Ciorna); default = draft.
     public function getLessonData() {
         return [
             'titlu' => $_POST['title'] ?? '',
@@ -204,35 +209,6 @@ class CreateLessonModel {
             'moment_propice' => $_POST['moment_propice'] ?? '',
             'status' => ($_POST['actiune'] ?? '') === 'publicata' ? 'publicata' : 'draft'
         ];
-    }
-
-    // ia datele pentru campuri salvate la eroare
-    public function getCampuriSalvate($tipuri) {
-        $campuri_salvate = [];
-        $p = 0; $s = 0; $img = 0; $col = 0;
-
-        foreach($tipuri as $tip) {
-            if($tip == 1) {
-                $campuri_salvate[] = ['tip' => 1, 'valoare' => $_POST['paragrafe'][$p] ?? ''];
-                $p++;
-            } elseif($tip == 2) {
-                $campuri_salvate[] = ['tip' => 2];
-                $img++;
-            } elseif($tip == 3) {
-                $campuri_salvate[] = ['tip' => 3, 'valoare' => $_POST['sfaturi'][$s] ?? ''];
-                $s++;
-            } elseif($tip == 4) {
-                $campuri_salvate[] = [
-                    'tip' => 4,
-                    'tip_stanga' => $_POST['col_stanga_tip'][$col] ?? 'text',
-                    'tip_dreapta' => $_POST['col_dreapta_tip'][$col] ?? 'text',
-                    'text_stanga' => $_POST['col_stanga_text'][$col] ?? '',
-                    'text_dreapta' => $_POST['col_dreapta_text'][$col] ?? '',
-                ];
-                $col++;
-            }
-        }
-        return $campuri_salvate;
     }
 }
 

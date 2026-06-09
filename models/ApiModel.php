@@ -2,8 +2,12 @@
 
 class ApiModel {
 
+    // Model READ-ONLY pentru endpoint-urile publice /api/categorii si /api/lectii.
+    // Scrierile (creare lectie/test) sunt in CreateLessonModel / CreateTestModel.
+
     // ── Categorii ────────────────────────────────────────────────────────────
 
+    // LEFT JOIN cu conditia pe ON (nu pe WHERE) -> apar si categoriile fara nicio lectie publicata (numar_lectii=0)
     public function getCategorii() {
         return DB::getData("
             SELECT c.id, c.nume, c.descriere, c.slug,
@@ -15,6 +19,7 @@ class ApiModel {
         ");
     }
 
+    // Acelasi query ca getCategorii, dar filtrat pe slug. GROUP BY ramane pt COUNT.
     public function getCategorie($slug) {
         return DB::getRow("
             SELECT c.id, c.nume, c.descriere, c.slug,
@@ -26,6 +31,8 @@ class ApiModel {
         ", [$slug]);
     }
 
+    // Pentru fiecare lectie incercam sa gasim O imagine de card: intai banner-ul; daca nu, primul camp cu imagine (tip 2 standalone sau tip 4 quiz cu coloane).
+    // NULLIF(x,'') trateaza string-ul gol ca null -> COALESCE poate sari peste el. JSON_EXTRACT scoate img din continutul JSON al quiz-ului.
     public function getLectiiCategorie($slug) {
         return DB::getData("
             SELECT l.id, l.titlu, l.descriere, l.dificultate, l.slug,
@@ -56,6 +63,8 @@ class ApiModel {
 
     // ── Lectii ───────────────────────────────────────────────────────────────
 
+    // $filtru['categorie'] e slug-ul categoriei (NU id sau nume). $filtru['dificultate'] = 'Începător'/'Intermediar'/'Avansat'.
+    // Construim WHERE dinamic ca sa pasam doar filtrele setate.
     public function getLectii($filtru = []) {
         $where = ["l.status = 'publicata'"];
         $params = [];
@@ -69,6 +78,7 @@ class ApiModel {
             $params[] = $filtru['dificultate'];
         }
 
+        // Acelasi subquery pentru imagine card ca in getLectiiCategorie - aici aliasat 'imagine_banner' (inconsistenta de contract!)
         $sql = "
             SELECT l.id, l.titlu, l.descriere, l.dificultate, l.slug,
                    l.data_publicare, l.moment_propice,
@@ -99,6 +109,7 @@ class ApiModel {
         return DB::getData($sql, $params);
     }
 
+    // Lectia completa cu campurile ei. Atentie: cheia 'continut' la nivel de lectie = lista de campuri (nu textul lectiei).
     public function getLectie($slug) {
         $lectie = DB::getRow("
             SELECT l.id, l.titlu, l.descriere, l.dificultate, l.slug,
@@ -118,6 +129,7 @@ class ApiModel {
             ORDER BY ordine ASC
         ", [$lectie['id']]);
 
+        // tip 4 = quiz cu 2 coloane (continut = JSON serializat). Pentru rest, continut e string raw.
         $lectie['continut'] = array_map(function ($c) {
             if ($c['tip'] == 4 && $c['continut']) {
                 $c['continut'] = json_decode($c['continut'], true);

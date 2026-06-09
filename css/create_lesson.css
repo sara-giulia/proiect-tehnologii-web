@@ -1,3 +1,4 @@
+/* 100vh - 60px presupune ca nav-ul are ~60px. Daca schimbi nav-ul -> ajusteaza si aici. */
 .editor-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -112,6 +113,7 @@
     width: 100%;
 }
 
+/* Sub 900px ascundem coloana de preview - prea putin spatiu pt 2col side-by-side */
 @media (max-width: 900px) {
     .editor-layout {
         grid-template-columns: 1fr;
@@ -143,6 +145,7 @@
         font-size: 18px;
     }
 
+    /* font-size: 16px = anti iOS zoom (input < 16px declanseaza zoom automat) */
     .formular input,
     .formular textarea,
     .formular select {
@@ -162,4 +165,17 @@
     .doua-coloane {
         grid-template-columns: 1fr;
     }
+}
+
+/* Placeholder-e folosite in preview-ul editorului (cand un camp nu are inca text/imagine) */
+.imagine-placeholder {
+    background: #eee;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.text-placeholder {
+    color: #aaa;
 }

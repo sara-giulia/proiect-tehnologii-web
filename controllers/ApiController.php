@@ -12,6 +12,8 @@ class ApiController {
         $this->body   = $this->parseBody();
 
         header('Content-Type: application/json; charset=utf-8');
+        // CORS deschis (*) - clientii externi pot consuma API-ul. Cookie-ul gat_token e SameSite=Strict deci nu se expune oricum.
+        // NOTA: lipseste 'Authorization' din Allow-Headers - clientii cross-origin care folosesc Bearer nu pot trimite tokenul!
         header('Access-Control-Allow-Origin: *');
         header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
         header('Access-Control-Allow-Headers: Content-Type');
@@ -45,6 +47,7 @@ class ApiController {
 
     // ── Utilitare ────────────────────────────────────────────────────────────
 
+    // Citeste body-ul: incearca JSON pe php://input intai, apoi cade pe $_POST pentru form-urilor multipart/x-www-form-urlencoded
     private function parseBody(): array {
         $raw = file_get_contents('php://input');
         if (!empty($raw)) {
@@ -506,7 +509,6 @@ class ApiController {
     }
 
     // ── Create Lesson ────────────────────────────────────────────────────────────
-    //  GET  /api/create-lesson/load
     //  POST /api/create-lesson/preview
     //  POST /api/create-lesson/save
     //  POST /api/create-lesson/save/{id}   (editare)
@@ -515,10 +517,6 @@ class ApiController {
         $this->requireAdmin();
         if ($action === null) {
             $this->respond(404, null, 'Actiune inexistenta');
-            return;
-        }
-        if ($this->method === 'GET' && $action === 'load') {
-            new CreateLessonController('loadData');
             return;
         }
         if ($this->method === 'POST') {

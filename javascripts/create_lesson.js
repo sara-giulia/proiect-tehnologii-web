@@ -2,6 +2,7 @@ const base_path = window.APP_BASE_PATH;
 const apiPath = base_path + "/api";
 const lessonApiPath = "/create-lesson";
 
+// Trackeaza ce buton de submit a fost apasat (Publica vs Ciorna) -> trimitem ca 'actiune' la server
 let clickedActiune = 'draft';
 document.querySelectorAll('#formLectie button[type="submit"]').forEach(btn => {
     btn.addEventListener('click', function() { clickedActiune = this.value; });
@@ -63,13 +64,23 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
     document.querySelectorAll('input[type="file"]').forEach(input => {
         input.addEventListener('change', function() {
             if (this.files && this.files[0]) {
+                // Eliberam blob-ul vechi inainte de a crea unul nou (altfel memory leak la reupload)
+                if (this.dataset.previewUrl) URL.revokeObjectURL(this.dataset.previewUrl);
                 this.dataset.previewUrl = URL.createObjectURL(this.files[0]);
             }
             actualizeazaPreview();
         });
     });
 
+    // Debounce: la tastare rapida (mai multe input-uri pe secunda) facem UN singur POST dupa ce userul se opreste
+    let previewTimer = null;
     function actualizeazaPreview() {
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(actualizeazaPreviewNow, 250);
+    }
+
+    // Strange tot form-ul si trimite la /preview ca server-ul sa-l valideze + sa ne intoarca exact ce avem
+    function actualizeazaPreviewNow() {
         const date = new FormData();
         document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea, #formLectie select').forEach(input => {
             date.append(input.name, input.value);
@@ -78,6 +89,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
             date.append(input.name, input.value);
         });
 
+        // URL-urile blob: din file inputs nu pot fi trimise prin POST -> le pasam ca string cu cheie speciala
         let imgIdx = 0;
         document.querySelectorAll('#formLectie input[name="imageField[]"]').forEach((input) => {
             if (input.dataset.previewUrl) {
@@ -118,6 +130,8 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         div.querySelectorAll('input[type="file"]').forEach(el => {
             el.addEventListener('change', function() {
                 if (this.files && this.files[0]) {
+                    // Eliberam blob-ul vechi inainte de a crea unul nou (altfel memory leak la reupload)
+                    if (this.dataset.previewUrl) URL.revokeObjectURL(this.dataset.previewUrl);
                     this.dataset.previewUrl = URL.createObjectURL(this.files[0]);
                     const wrapper = this.closest('.image_field');
                     const p = wrapper && wrapper.querySelector('p');
@@ -131,13 +145,11 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
     function adaugaParagraf() {
         const container = document.getElementById('fields-container');
 
-        const index = document.querySelectorAll('textarea[name="paragrafe[]"]').length + 1;
-
         const div = document.createElement('div');
         div.className = 'field';
 
         div.innerHTML = `
-            <label>Paragraf ${index}<br>
+            <label>Paragraf<br>
             <div class="paragrafe">
             <textarea name="paragrafe[]"></textarea>
             </label>
@@ -154,13 +166,12 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
 
     function adaugaImagine() {
         const container = document.getElementById('fields-container');
-        const index = document.querySelectorAll('input[name="imageField[]"]').length + 1;
 
         const div = document.createElement('div');
         div.className = 'field';
 
         div.innerHTML = `
-            <label>Imagine ${index}</label>
+            <label>Imagine</label>
             <div class="image_field">
                 <input type="file" name="imageField[]" accept="image/*">
             </div>
@@ -175,15 +186,13 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
 
     function adaugaSfat() {
         const container = document.getElementById('fields-container');
-    
-        const index = document.querySelectorAll('textarea[name="sfaturi[]"]').length + 1;
 
         const div = document.createElement('div');
 
         div.className = 'field';
 
         div.innerHTML = `
-            <label>Sfat ${index}<br>
+            <label>Sfat<br>
             <div class="tips_field">
             <textarea name="sfaturi[]"></textarea>
             </label>
@@ -204,42 +213,23 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         actualizeazaPreview()
     }
 
-    window.onload = fetchFormData;
-
-    async function fetchFormData() {
-        let response = await globalApiFetch(apiPath + lessonApiPath + '/load');
-        
-        if(!response.ok) {
-            // nu exista date salvate - adauga un paragraf gol
-            if(campuriSalvate && campuriSalvate.length > 0) {
-                reloadData(campuriSalvate);
-            } else {
-                adaugaParagraf();
-            }
-            return;
-        }
-        
-        const data = await response.json();
-        if(data && !data.error) {
-            reloadData(data);
+    // campuriSalvate vine injectat din template (PHP -> JSON in <script>). La editare contine campurile lectiei; gol la creare noua.
+    window.addEventListener('load', function() {
+        if (campuriSalvate && campuriSalvate.length > 0) {
+            reloadData(campuriSalvate);
         } else {
-            if(campuriSalvate && campuriSalvate.length > 0) {
-                reloadData(campuriSalvate);
-            } else {
-                adaugaParagraf();
-            }
+            adaugaParagraf();
         }
-    }
+    });
 
     function adaugaSectiune2Col() {
         const container = document.getElementById('fields-container');
-        const index = document.querySelectorAll('.sectiune-2col').length + 1;
 
         const div = document.createElement('div');
         div.className = 'field sectiune-2col';
 
         div.innerHTML = `
-            <label>Secțiune 2 coloane ${index}</label>
+            <label>Secțiune 2 coloane</label>
             <div class="doua-coloane">
                 <div class="coloana">
                     <select class="tip-coloana" onchange="schimbaTip(this)">
@@ -311,14 +301,14 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                     Array.isArray(data.paragrafe) ? data.paragrafe :
                     [data['paragrafe[]'] || data.paragrafe || ''];
                 const text = encodeHTML(paragrafe[p_idx] || '');
-                html += text ? `<p>${text.replace(/\n/g, '<br>')}</p>` : `<p>Paragraful ${p_idx + 1}</p>`;
+                html += text ? `<p>${text.replace(/\n/g, '<br>')}</p>` : `<p>Paragraf</p>`;
                 p_idx++;
 
             } else if(tip == 2) {
                 const url = data['img_preview_' + img_idx] || imagePathForPreview(data['imagine_existenta_' + img_idx]);
                 html += isSafeImageUrl(url)
                     ? `<img src="${encodeHTML(url)}" class="imagine-mijloc">`
-                    : `<div class="imagine-placeholder">Imagine ${img_idx + 1}</div>`;
+                    : `<div class="imagine-placeholder">Imagine</div>`;
                 img_idx++;
 
             } else if(tip == 3) {
@@ -328,7 +318,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
                 const text = encodeHTML(sfaturi[s_idx] || '');
                 html += `
                 <div class="sfat-practic">
-                    <p class="sfat-titlu">Sfat practic ${s_idx + 1}</p>
+                    <p class="sfat-titlu">Sfat practic</p>
                     <p>${text}</p>
                 </div>`;
                 s_idx++;
@@ -397,6 +387,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         return '';
     }
 
+    // blob: = upload local (in-memory), /... = path absolut deja, altfel prefixam cu base_path
     function imagePathForPreview(path) {
         if(!path) return '';
 
@@ -407,6 +398,7 @@ document.querySelectorAll('#formLectie input[type="text"], #formLectie textarea,
         return `${base_path}/${path}`;
     }
 
+    // Whitelist contra URL-urilor arbitrare (data:, javascript:, http://evil...) injectate prin form
     function isSafeImageUrl(url) {
         if (!url) return false;
 

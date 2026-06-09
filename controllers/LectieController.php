@@ -4,14 +4,17 @@ require_once __DIR__ . '/Controller.php';
 
 class LectieController extends Controller {
 
+    // Default: renderPage (HTML). Cand vine din API trecem action='getJson' + slug.
     public function __construct($action = 'renderPage', $slug = null) {
-        parent::__construct();
+        parent::__construct(); // instantiaza LectieModel + LectieView
 
+        // Ramura API: raspunde JSON pe baza slug-ului
         if ($action === 'getJson') {
             $this->getJson($slug ?? ($_GET['slug'] ?? null));
             return;
         }
 
+        // Pagina HTML are nevoie de ?id=... in URL
         if(!isset($_GET['id'])) {
             header("Location: " . app_url('/'));
             exit();
@@ -23,6 +26,7 @@ class LectieController extends Controller {
     }
 
     private function renderPage($id) {
+        // getLectie filtreaza pe status='publicata' -> draft-urile nu apar prin ruta normala
         $lectie = $this->model->getLectie($id);
 
         if(!$lectie) {
@@ -30,30 +34,29 @@ class LectieController extends Controller {
             exit();
         }
 
-        $campuri = $this->model->getCampuri($id);
         $auth    = getAuthUser();
         $user_id = $auth->user_id ?? null;
         $test    = $this->model->getTest($id);
-        $attempt = null;
-        $userModel = new UserModel();
-        $punctaj_final = $this->model->getFinalScore($id, $user_id);
-        if ($test && $user_id) {
-            $attempt = $this->model->getTestAttempt($test['id'], $user_id);
-        }
 
-
-        if($user_id && $test && $userModel->hasActiveAttempt($user_id, $id)) {
+        // Redirect ANTE query-urile costisitoare: daca are attempt IN_PROGRES, nu mai are rost sa incarcam campuri/scor
+        if ($user_id && $test && (new UserModel())->hasActiveAttempt($user_id, $id)) {
             header("Location: " . app_url('/test/' . $test['id']));
             exit();
         }
 
+        $campuri        = $this->model->getCampuri($id);
+        $attempt        = ($test && $user_id) ? $this->model->getTestAttempt($test['id'], $user_id) : null;
+        $punctaj_final  = $user_id ? $this->model->getFinalScore($id, $user_id) : null;
+        $total_attempts = $attempt ? (new TestModel())->totalAttemptCount((int)$attempt['id'], $user_id) : 0;
+
         $this->view->render($lectie,
-                            $auth->username ?? null, 
-                            $user_id, $campuri, 
-                            $test, 
-                            $attempt, 
-                            $punctaj_final);
-        
+                            $auth->username ?? null,
+                            $user_id, $campuri,
+                            $test,
+                            $attempt,
+                            $punctaj_final,
+                            $total_attempts);
+
     }
 
     private function getJson(?string $slug): void {
@@ -68,9 +71,10 @@ class LectieController extends Controller {
             echo json_encode(['success' => false, 'eroare' => 'Lecția nu a fost găsită'], JSON_UNESCAPED_UNICODE);
             exit();
         }
-        $campuri = $this->model->getCampuri($lectie['id']);
-        $test    = $this->model->getTest($lectie['id']);
+        $campuri = $this->model->getCampuri((int)$lectie['id']);
+        $test    = $this->model->getTest((int)$lectie['id']);
 
+        // Pe API expunem doar attempt-ul FINALIZAT (pt link la rezultat); cel in progres nu intereseaza clientul
         $attempt_result_id = null;
         $auth = getAuthUser();
         if ($test && $auth && $auth->user_id) {
@@ -91,7 +95,8 @@ class LectieController extends Controller {
             'campuri'        => array_map(fn($c) => [
                 'id'           => (int)$c['id'],
                 'tip'          => (int)$c['tip'],
-                'continut'     => $c['tip'] == 4 ? json_decode($c['continut'], true) : ($c['continut'] ?? ''),
+                // tip == 4 = quiz/chestionar -> continut e JSON serializat in BD, il decodam pt client (?? [] daca e corupt)
+                'continut'     => $c['tip'] == 4 ? (json_decode($c['continut'] ?? '{}', true) ?? []) : ($c['continut'] ?? ''),
                 'imagine'      => $c['imagine'] ?? '',
                 'sfat_practic' => $c['sfat_practic'] ?? '',
             ], $campuri),

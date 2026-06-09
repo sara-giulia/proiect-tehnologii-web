@@ -1,4 +1,4 @@
-<div class="sidebar-card">
+<div class="sidebar-card sidebar-card-cuprins">
     <h2>Cuprins</h2>
     <ul class="cuprins-lista">
         {{#foreach cuprins_items}}
