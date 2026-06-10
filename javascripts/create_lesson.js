@@ -1,23 +1,17 @@
-// =====================================================================
-// === 1. CONSTANTE GLOBALE ============================================
-// =====================================================================
+// CONSTANTE GLOBALE
 
 const base_path = window.APP_BASE_PATH;             // URL de baza al aplicatiei (ex: "/proiect"), setat pe window din template-ul PHP
 const apiPath = base_path + "/api";                 // Prefix pt endpoint-uri API (ex: "/proiect/api")
 const lessonApiPath = "/create-lesson";             // Sub-path pt endpoint-urile lectiei
 
 
-// =====================================================================
-// === 2. STATE GLOBAL =================================================
-// =====================================================================
+// STATE GLOBAL
 
 let clickedActiune = 'draft';                       // Ce buton de submit a fost apasat (publicata/draft). Default = draft (defensive)
 let previewTimer = null;                            // ID-ul setTimeout-ului curent pt debounce-ul de preview
 
 
-// =====================================================================
-// === 3. HELPERS / UTILS (functii pure, fara side effects pe DOM global)
-// =====================================================================
+// HELPERS / UTILS 
 
 // Afiseaza mesaj de eroare in span-ul din .formular si scroll la el ca user-ul sa-l vada
 function showEroare(msg) {
@@ -66,14 +60,12 @@ function getIndexedValue(value, index) {
 }
 
 
-// =====================================================================
-// === 4. PREVIEW LIVE =================================================
-// =====================================================================
+// PREVIEW LIVE
 
 // Debounce: la tastare rapida facem UN singur POST dupa ce userul se opreste 250ms
 function actualizeazaPreview() {
     clearTimeout(previewTimer);                                             // Anulam timer-ul anterior (daca exista)
-    previewTimer = setTimeout(actualizeazaPreviewNow, 250);                 // Programam apel real dupa 250ms
+    previewTimer = setTimeout(actualizeazaPreviewNow, 100);                 // Programam apel real dupa 250ms
 }
 
 // Strange tot form-ul si trimite la /preview - server-ul ne reflecta exact ce avem
@@ -221,9 +213,7 @@ function renderPreview(data) {
 }
 
 
-// =====================================================================
-// === 5. CONSTRUCTORI FIELD-URI DINAMICE ==============================
-// =====================================================================
+// CONSTRUCTORI FIELD-URI DINAMICE
 
 // Bind handlere pe field-urile DIN INTERIORUL unui field nou adaugat dinamic (paragraf/imagine/sfat/2col)
 function adaugaListener(div) {                                              // div = wrapper-ul field-ului nou
@@ -393,9 +383,7 @@ function stergeCamp(btn) {                                                  // b
 }
 
 
-// =====================================================================
-// === 6. EDITARE - RECONSTRUIRE FIELD-URI LA LOAD =====================
-// =====================================================================
+// EDITARE - RECONSTRUIRE FIELD-URI LA LOAD
 
 // Ataseaza "Imagine salvata: ..." + hidden in coloana din sectiunea 2col
 // Hidden-ul e indexat ca array (col_stanga_imagine_existenta[N]) - PHP-ul citeste array
@@ -472,9 +460,7 @@ function reloadData(campuri) {
 }
 
 
-// =====================================================================
-// === 7. INITIALIZARE - BIND-URI INITIALE (rulate o data, la load) ====
-// =====================================================================
+// INITIALIZARE - BIND-URI INITIALE (rulate o data, la load) 
 
 // --- 7.1 Tracking buton submit (Publica vs Ciorna) ---
 // Pe fiecare buton de submit din form, salvam value-ul cand e click

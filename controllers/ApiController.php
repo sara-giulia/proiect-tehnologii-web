@@ -57,7 +57,7 @@ class ApiController {
         return $_POST ?: [];
     }
 
-    private function respond(int $status, $data = null, string $error = null): void {
+    private function respond(int $status, $data = null, ?string $error = null): void {
         http_response_code($status);
         if ($error !== null) {
             echo json_encode(['success' => false, 'eroare' => $error], JSON_UNESCAPED_UNICODE);
