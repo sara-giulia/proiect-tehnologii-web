@@ -16,7 +16,7 @@
         <div class="pagina-banned">
             <div class="stop">🛑</div>
             <div class="cod-403">403</div>
-            <h2>Cont banat</h2>
+            <h1>Cont banat</h1>
             <div class="linie-403"></div>
             <p>Cu părere de rău, acest cont nu mai are dreptul de a utiliza facilitățile platformei Gardening Tutor, întrucat a încălcat regulile de utilizare ale aplicației.</p>
         </div>

@@ -14,7 +14,7 @@
     overflow-y: auto;
 }
 
-.formular h2 {
+.formular h1 {
     margin-top: 0;
     color: #2d6a2d;
 }
@@ -204,7 +204,7 @@
 /* Pe telefoane campurile primesc font suficient de mare pentru tastare, iar butonul de import este lasat sa isi calculeze natural
    inaltimea. */
 @media (max-width: 480px) {
-    .formular h2 {
+    .formular h1 {
         font-size: 18px;
     }
 

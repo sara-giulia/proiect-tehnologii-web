@@ -141,7 +141,7 @@ function renderPreview(data) {
             // img_preview_X = blob: local (upload nou) || imagine_existenta_X = cale BD (editare fara upload nou)
             const url = data['img_preview_' + img_idx] || imagePathForPreview(data['imagine_existenta_' + img_idx]);
             html += isSafeImageUrl(url)                                                             // Whitelist contra URL-urilor maliticioase
-                ? `<img src="${encodeHTML(url)}" class="imagine-mijloc">`                           // OK -> randa imaginea
+                ? `<img src="${encodeHTML(url)}" class="imagine-mijloc" alt="imagine_mijloc">`                           // OK -> randa imaginea
                 : `<div class="imagine-placeholder">Imagine</div>`;                                 // Nu OK / lipseste -> placeholder
             img_idx++;
 
@@ -180,7 +180,7 @@ function renderPreview(data) {
             const colStanga = tipStanga === 'text'
                 ? `<p>${textStanga || '<span class="text-placeholder">Text stânga...</span>'}</p>`  // Placeholder cand text gol
                 : ( isSafeImageUrl(imgStanga)
-                    ? `<img src="${imgStanga}" class="imagine-lateral">`
+                    ? `<img src="${imgStanga}" class="imagine-lateral" alt = "imagine-laterala">`
                     : `<div class="imagine-placeholder">Imagine stânga</div>`
                 );
 
@@ -188,7 +188,7 @@ function renderPreview(data) {
             const colDreapta = tipDreapta === 'text'
                 ? `<p>${textDreapta || '<span class="text-placeholder">Text dreapta...</span>'}</p>`
                 : ( isSafeImageUrl(imgDreapta)
-                    ? `<img src="${imgDreapta}" class="imagine-lateral">`
+                    ? `<img src="${imgDreapta}" class="imagine-lateral" alt = "imagine-laterala">`
                     : `<div class="imagine-placeholder">Imagine dreapta</div>`
                 );
 
@@ -246,23 +246,20 @@ function adaugaParagraf() {
     const div = document.createElement('div');                              // Wrapper nou
     div.className = 'field';                                                // CSS class comuna
 
-    div.innerHTML = `
-        <label>Paragraf<br>
-        <div class="paragrafe">
-        <textarea name="paragrafe[]"></textarea>
-        </label>
-        <input type="hidden" name="numar_campuri[]" value="1">
-        <button type="button" class="btn-delete" onclick="stergeCamp(this)">- Paragraf</button>
-        </div>
-    `;
-    // ^ name="paragrafe[]"     -> PHP grupeaza in array $_POST['paragrafe']
-    // ^ numar_campuri[]=1      -> spune server-ului ce tip e (1=paragraf)
-    // ^ onclick="stergeCamp"   -> handler de stergere (definit mai jos)
+        div.innerHTML = `
+            <label>Paragraf</label>
+            <div class="paragrafe">
+                <textarea name="paragrafe[]"></textarea>
+                <input type="hidden" name="numar_campuri[]" value="1">
+                <button type="button" class="btn-delete" onclick="stergeCamp(this)">- Paragraf</button>
+            </div>
+        `;
 
-    container.appendChild(div);                                             // Inseram in DOM
-    adaugaListener(div);                                                    // Bind preview update pe noul textarea
-    actualizeazaPreview()                                                   // Trigger preview imediat (apare "Paragraf" gol)
-}
+        container.appendChild(div);
+
+        adaugaListener(div);
+        actualizeazaPreview()
+    }
 
 // Tip 2 = imagine
 function adaugaImagine() {
@@ -296,17 +293,14 @@ function adaugaSfat() {
 
     div.className = 'field';
 
-    div.innerHTML = `
-        <label>Sfat<br>
-        <div class="tips_field">
-        <textarea name="sfaturi[]"></textarea>
-        </label>
-        <input type="hidden" name="numar_campuri[]" value="3">
-        <button type="button" class="btn-delete" onclick="stergeCamp(this)">- Sfat</button>
-        </div>
-    `;
-    // ^ name="sfaturi[]"      -> $_POST['sfaturi'] = array de string-uri
-    // ^ numar_campuri[]=3     -> tip 3 = sfat practic
+        div.innerHTML = `
+            <label>Sfat</label>
+            <div class="tips_field">
+                <textarea name="sfaturi[]"></textarea>
+                <input type="hidden" name="numar_campuri[]" value="3">
+                <button type="button" class="btn-delete" onclick="stergeCamp(this)">- Sfat</button>
+            </div>
+        `;
 
     container.appendChild(div);
 
